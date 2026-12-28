@@ -28,34 +28,78 @@
     }
     renderTopicNav();
     runDefaultWidgets();
+    if (window.JAMB.widgets) window.JAMB.widgets.mountAll();
   });
 
   window.JAMB = window.JAMB || {};
 
-  /* ---- shared MCQ helper: JAMB.mcq(containerId, choices, correctIndex, explanations) ---- */
+  /* ---- shared MCQ helper: JAMB.mcq(containerId, choices, correctIndex, explanations) ----
+      Built with document.createElement (no innerHTML string concat). Buttons use
+      type="button"; the group has role="group" and feedback uses role="status"
+      with aria-live="polite". A reset/retry is available by re-clicking the
+      feedback after an attempt, guarding against missing data-i attributes. */
   window.JAMB.mcq = function (containerId, choices, correctIndex, explanations) {
     var c = document.getElementById(containerId);
     if (!c) return;
-    var html = '<div class="mcq" id="' + containerId + '-inner">';
+    while (c.firstChild) c.removeChild(c.firstChild);
+    var inner = document.createElement("div");
+    inner.className = "mcq";
+    inner.id = containerId + "-inner";
+    inner.setAttribute("role", "group");
+    inner.setAttribute("aria-label", "Multiple choice");
     for (var i = 0; i < choices.length; i++) {
-      var letter = String.fromCharCode(65 + i);
-      html += '<button type="button" data-i="' + i + '">' + letter + ". " + choices[i] + "</button>";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-i", i);
+      btn.textContent = String.fromCharCode(65 + i) + ". " + choices[i];
+      inner.appendChild(btn);
     }
-    html += '<div class="mcq-fb" role="status"></div></div>';
-    c.innerHTML = html;
-    var inner = document.getElementById(containerId + "-inner");
-    var fb = inner.querySelector(".mcq-fb");
-    inner.addEventListener("click", function (ev) {
-      var t = ev.target;
-      if (t.tagName !== "BUTTON") return;
-      var i = parseInt(t.getAttribute("data-i"), 10);
-      if (i === correctIndex) {
-        fb.className = "mcq-fb correct";
-        fb.textContent = "Correct! " + (explanations && explanations[i] ? explanations[i] : "");
-      } else {
-        fb.className = "mcq-fb wrong";
-        fb.textContent = "Not quite. " + (explanations && explanations[i] ? explanations[i] : "Try again — re-read the rule above.");
+    var fb = document.createElement("div");
+    fb.className = "mcq-fb";
+    fb.setAttribute("role", "status");
+    fb.setAttribute("aria-live", "polite");
+    inner.appendChild(fb);
+    c.appendChild(inner);
+
+    var answered = false;
+    function reset() {
+      answered = false;
+      fb.className = "mcq-fb";
+      fb.textContent = "";
+      for (var k = 0; k < inner.children.length; k++) {
+        var b = inner.children[k];
+        if (b.tagName === "BUTTON") {
+          b.disabled = false;
+          b.style.opacity = "";
+        }
       }
+    }
+    inner.addEventListener("click", function (ev) {
+      if (answered) return;
+      var t = ev.target;
+      while (t && t !== inner) {
+        if (t.tagName === "BUTTON") break;
+        t = t.parentNode;
+      }
+      if (!t || t.tagName !== "BUTTON") return;
+      var raw = t.getAttribute("data-i");
+      if (raw == null) return; // guard against missing data-i
+      var i = parseInt(raw, 10);
+      answered = true;
+      var isCorrect = i === correctIndex;
+      fb.className = "mcq-fb " + (isCorrect ? "correct" : "wrong");
+      fb.textContent = (isCorrect ? "Correct! " : "Not quite. ") +
+        (explanations && explanations[i] ? explanations[i] :
+         (isCorrect ? "" : "Try again — re-read the rule above."));
+      for (var k = 0; k < inner.children.length; k++) {
+        var b = inner.children[k];
+        if (b.tagName === "BUTTON") b.disabled = true;
+      }
+    });
+    // retry/reset: re-click the feedback to re-arm the question
+    fb.addEventListener("click", function () {
+      if (!answered) return;
+      reset();
     });
   };
 
@@ -75,7 +119,15 @@
     if (!host || !window.JAMB_TOPICS) return;
     var list = window.JAMB_TOPICS;
     var idx = -1;
-    var here = location.pathname.split("/").pop();
+    var here = decodeURIComponent(location.pathname)
+      .replace(/\\/g, "/")
+      .split("/")
+      .pop()
+      .split("?")[0];
+    if (!here || here === "/" || here === "") {
+      var bodyFile = document.body && document.body.getAttribute("data-topic-file");
+      here = bodyFile || here;
+    }
     for (var i = 0; i < list.length; i++) { if (list[i].file === here) { idx = i; break; } }
     if (idx < 0) return;
     var html = "";

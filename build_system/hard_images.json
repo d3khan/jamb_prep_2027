@@ -1,0 +1,58 @@
+[
+  {
+    "subject": "MATHEMATICS",
+    "study_date": "Jan 13, 2027",
+    "topic": "Mensuration: Perimeters, Areas & Volumes",
+    "section": "Mensuration solids",
+    "description": "Sphere, cone, cylinder, prism volume & surface-area illustrations (3D forms hard to render cleanly in flat SVG)",
+    "suggested_filename": "assets/math_15_mensuration_3d_solids.png"
+  },
+  {
+    "subject": "MATHEMATICS",
+    "study_date": "Jan 21 - Jan 22, 2027",
+    "topic": "Statistics: Central Tendency & Dispersion",
+    "section": "Frequency histogram",
+    "description": "Grouped-frequency histogram with modal class and central-tendency markers",
+    "suggested_filename": "assets/math_21_statistics_histogram.png"
+  },
+  {
+    "subject": "PHYSICS",
+    "study_date": "Dec 27, 2026",
+    "topic": "Measurements, Units, Errors & Dimensions",
+    "section": "Measuring instruments",
+    "description": "Vernier calipers, micrometer screw gauge, stopwatch, thermometer close-ups (real instrument photos)",
+    "suggested_filename": "assets/phys_01_measurement_instruments.png"
+  },
+  {
+    "subject": "PHYSICS",
+    "study_date": "Jan 20 - Jan 21, 2027",
+    "topic": "Magnetism, Magnetic Fields & Electromagnetic Induction",
+    "section": "CRT & oscilloscope",
+    "description": "Cathode-ray-tube electron beam deflection and oscilloscope waveform traces (needs photo/reference)",
+    "suggested_filename": "assets/phys_20_crt_oscilloscope.png"
+  },
+  {
+    "subject": "PHYSICS",
+    "study_date": "Jan 23 - Jan 24, 2027",
+    "topic": "Atomic Models, Photoelectric Effect, X-Rays & Radioactivity",
+    "section": "Radioactive decay & fission",
+    "description": "Alpha/beta/gamma decay and nuclear fission chain visuals",
+    "suggested_filename": "assets/phys_22_radioactivity_decay.png"
+  },
+  {
+    "subject": "COMPUTER STUDIES",
+    "study_date": "Dec 30, 2026",
+    "topic": "Number Systems, Data Representation & Logic Gates",
+    "section": "Logic gate chips",
+    "description": "Physical logic-gate IC chips and pin diagrams (hard to render as clean SVG)",
+    "suggested_filename": "assets/cs_04_logic_gate_chips.png"
+  },
+  {
+    "subject": "COMPUTER STUDIES",
+    "study_date": "Jan 2, 2027",
+    "topic": "Data Processing, Databases & Information Security",
+    "section": "Server rack & storage",
+    "description": "Database server rack, disk drive, backup tape visuals",
+    "suggested_filename": "assets/cs_06_server_storage.png"
+  }
+]
