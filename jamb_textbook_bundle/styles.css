@@ -370,12 +370,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-2); outline-
 .build-stamp { font-size: 8pt; color: var(--text-dim); margin-top: 8px; text-align: center; }
 
 @media print {
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .widget { display: none; }
   .mcq .mcq-fb { display: none; }
   .mini-check { display: none; }
   .topic-nav { display: none; }
   .build-stamp { display: none; }
   .date-badge, .review-badge, .study-date, .sub-date-badge { display: none; }
+  .calc-btn, .calc-panel { display: none !important; }
 }
 
 /* ---------- questions ---------- */
@@ -444,3 +446,43 @@ body.bundle { padding: 18px 22px 40px; }
 .topic-list a:hover { background: var(--panel); }
 .topic-list .tnum { color: var(--accent); font-family: "Consolas", monospace; font-weight: 700; }
 .bundle-footer { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 10px; font-size: 9pt; color: var(--text-dim); }.ipa, .phon { font-family: "Times New Roman", Times, "Segoe UI", serif; }
+
+/* ---------- nerfed JAMB CBT calculator (floating, offline) ---------- */
+.calc-btn {
+  position: fixed; top: 12px; right: 12px; z-index: 9999;
+  background: var(--accent-2); color: #0b1016; border: 1px solid var(--border);
+  border-radius: 6px; width: 44px; height: 44px; font-size: 14px; font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
+.calc-btn:hover { background: #79c2ff; }
+.calc-btn:active { transform: translateY(1px); }
+.calc-btn:focus-visible { outline: 2px solid var(--head); outline-offset: 2px; }
+
+.calc-panel {
+  display: none; position: fixed; z-index: 10000; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,.45);
+  font-family: "Consolas","Monaco",monospace;
+}
+.calc-panel.desktop { width: 252px; height: 328px; top: 70px; right: 14px; }
+.calc-panel.mobile { top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; border-radius: 0; border: none; }
+.calc-bar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--border); cursor: move; }
+.calc-bar .calc-handle { width: 26px; height: 4px; background: var(--border); border-radius: 2px; flex-shrink: 0; }
+.calc-bar .calc-title { flex: 1; font-size: 9pt; color: var(--text-dim); letter-spacing: .4px; }
+.calc-close { background: transparent; border: 1px solid var(--border); color: var(--text-dim); border-radius: 4px; width: 26px; height: 24px; font-size: 12px; cursor: pointer; flex-shrink: 0; }
+.calc-close:hover { background: var(--bg-soft); color: var(--head); }
+.calc-display { background: #0b1016; color: var(--head); border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px; text-align: right; font-size: 22px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.calc-keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 8px; }
+.calc-btn-key { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); border-radius: 5px;
+  height: 40px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.calc-btn-key:hover { background: var(--panel-2); border-color: var(--accent-2); }
+.calc-btn-key:active { transform: scale(.96); }
+.calc-btn-key.fn { color: var(--accent-2); }
+.calc-btn-key.eq { background: var(--accent-2); color: #0b1016; font-weight: 700; }
+.calc-btn-key.eq:hover { background: #79c2ff; }
+.calc-hint { font-size: 8pt; color: var(--text-dim); padding: 6px 10px; border-top: 1px solid var(--border); text-align: center; }
+
+@media (max-width: 640px) {
+  .calc-panel.desktop { display: none !important; }
+  .calc-panel.mobile { display: var(--calc-mobile-display, none); }
+}

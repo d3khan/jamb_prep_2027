@@ -1,0 +1,29 @@
+name: Validate JAMB bundle
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Regenerate topics.js from progress.json
+        run: python build_system/gen_topics_js.py
+
+      - name: Validate all topic HTML files
+        run: python build_system/validate_bundle.py
+
+      - name: Check all local links and assets
+        run: python build_system/check_links.py

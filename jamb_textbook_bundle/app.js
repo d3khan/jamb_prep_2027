@@ -29,6 +29,7 @@
     renderTopicNav();
     runDefaultWidgets();
     if (window.JAMB.widgets) window.JAMB.widgets.mountAll();
+    createCalculator();
   });
 
   window.JAMB = window.JAMB || {};
@@ -225,5 +226,164 @@
       get: function () { return state; },
       setN: function (n) { if (n >= 2) { state.n = n; build(); if (opts.onValue) opts.onValue(state.a, state.n); } }
     };
+  };
+
+  /* ---- nerfed JAMB CBT calculator (floating, offline, no eval) ----
+     Immediate execution: each op applies as pressed. Only 0-9 . + − × ÷ % √ ± C ⌫ =.
+     Shows Error on divide-by-zero or sqrt of negative. Hidden when printing. */
+  function createCalculator() {
+    var panel = document.createElement("div");
+    panel.className = "calc-panel " + (window.innerWidth <= 640 ? "mobile" : "desktop");
+    panel.setAttribute("aria-label", "Calculator");
+    panel.innerHTML =
+      '<div class="calc-bar"><div class="calc-handle"></div><div class="calc-title">JAMB Calculator</div>' +
+      '<button class="calc-close" type="button" title="Close">&times;</button></div>' +
+      '<div class="calc-display" role="log" aria-live="polite">0</div>' +
+      '<div class="calc-keys">' +
+      '<button class="calc-btn-key fn" type="button" data-op="√">√</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="±">±</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="%">%</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="C">C</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="7">7</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="8">8</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="9">9</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="÷">÷</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="4">4</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="5">5</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="6">6</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="×">×</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="1">1</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="2">2</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="3">3</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="−">−</button>' +
+      '<button class="calc-btn-key" type="button" data-digit="0">0</button>' +
+      '<button class="calc-btn-key" type="button" data-dot=".">.</button>' +
+      '<button class="calc-btn-key" type="button" data-back="⌫">⌫</button>' +
+      '<button class="calc-btn-key fn" type="button" data-op="+">+</button>' +
+      '<button class="calc-btn-key eq" type="button" data-eq="1">=</button>' +
+      '</div>' +
+      '<div class="calc-hint">0&ndash;9 . + − × ÷ % √ ± C ⌫ = &mdash; no eval, no memory</div>';
+    document.body.appendChild(panel);
+
+    var btn = document.createElement("button");
+    btn.className = "calc-btn";
+    btn.type = "button";
+    btn.title = "Open calculator";
+    btn.textContent = "C";
+    document.body.appendChild(btn);
+
+    var state = { disp: "0", pendingOp: null, pendingVal: null, resetNext: false, error: false };
+    var disp = panel.querySelector(".calc-display");
+    function render() { disp.textContent = state.error ? "Error" : state.disp; }
+    function clearAll() {
+      state.disp = "0"; state.pendingOp = null; state.pendingVal = null;
+      state.resetNext = false; state.error = false; render();
+    }
+    function setDisp(s) { state.disp = s; state.error = false; render(); }
+    function opResult(a, op, b) {
+      if (op === "+") return a + b;
+      if (op === "−") return a - b;
+      if (op === "×") return a * b;
+      if (op === "÷") return b === 0 ? null : a / b;
+      return b;
+    }
+    function pressOp(op) {
+      var cur = parseFloat(state.disp);
+      if (isNaN(cur)) cur = 0;
+      if (state.pendingOp !== null && state.pendingVal !== null && !state.resetNext) {
+        var r = opResult(state.pendingVal, state.pendingOp, cur);
+        if (r === null) { setDisp("Error"); state.error = true; state.pendingOp = op; state.resetNext = true; render(); return; }
+        state.disp = String(r);
+      }
+      state.pendingVal = parseFloat(state.disp);
+      state.pendingOp = op;
+      state.resetNext = true;
+      render();
+    }
+    panel.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t.tagName !== "BUTTON") return;
+      if (t.classList.contains("calc-close")) { panel.style.display = "none"; open = false; return; }
+      if (t.hasAttribute("data-digit")) {
+        if (state.error || state.resetNext) { state.disp = t.getAttribute("data-digit"); state.error = false; state.resetNext = false; }
+        else { state.disp = state.disp === "0" ? t.getAttribute("data-digit") : state.disp + t.getAttribute("data-digit"); }
+        render(); return;
+      }
+      if (t.hasAttribute("data-dot")) {
+        if (state.error) { setDisp("0."); render(); return; }
+        if (state.resetNext) { setDisp("0."); render(); return; }
+        if (state.disp.indexOf(".") === -1) { state.disp = state.disp + "."; render(); }
+        return;
+      }
+      if (t.hasAttribute("data-back")) {
+        if (state.error) { clearAll(); render(); return; }
+        if (state.resetNext) { setDisp("0"); render(); return; }
+        var s = state.disp.slice(0, -1);
+        setDisp(s === "" || s === "-" ? "0" : s); render(); return;
+      }
+      if (t.hasAttribute("data-eq")) {
+        if (state.pendingOp !== null && state.pendingVal !== null) {
+          var r2 = opResult(state.pendingVal, state.pendingOp, parseFloat(state.disp));
+          if (r2 === null) { setDisp("Error"); state.error = true; }
+          else setDisp(String(r2));
+          state.pendingOp = null; state.pendingVal = null; state.resetNext = true;
+        } else { state.resetNext = true; }
+        render(); return;
+      }
+      if (t.hasAttribute("data-op")) {
+        var op = t.getAttribute("data-op");
+        if (op === "C") { clearAll(); render(); return; }
+        if (op === "√") {
+          var v = parseFloat(state.disp);
+          if (isNaN(v) || v < 0) { setDisp("Error"); state.error = true; }
+          else setDisp(String(Math.sqrt(v)));
+          state.resetNext = true; render(); return;
+        }
+        if (op === "±") {
+          if (state.disp.indexOf("-") === 0) state.disp = state.disp.slice(1);
+          else if (state.disp !== "0") state.disp = "-" + state.disp;
+          state.resetNext = true; render(); return;
+        }
+        if (op === "%") {
+          var pv = parseFloat(state.disp) / 100;
+          setDisp(String(pv)); state.resetNext = true; render(); return;
+        }
+        pressOp(op); return;
+      }
+    });
+
+    var open = false;
+    function isMobile() { return window.innerWidth <= 640; }
+    function setOpen(o) {
+      open = o;
+      panel.style.display = open ? "block" : "none";
+      panel.className = "calc-panel " + (isMobile() ? "mobile" : "desktop");
+    }
+    btn.addEventListener("click", function () { setOpen(!open); });
+    window.addEventListener("resize", function () {
+      if (!open) return;
+      panel.className = "calc-panel " + (isMobile() ? "mobile" : "desktop");
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (!open) return;
+      if (ev.key === "Escape") { setOpen(false); }
+    });
+
+    var bar = panel.querySelector(".calc-bar");
+    var dragging = false, offX = 0, offY = 0;
+    bar.addEventListener("mousedown", function (ev) {
+      if (isMobile()) return;
+      dragging = true;
+      offX = ev.clientX - panel.offsetLeft;
+      offY = ev.clientY - panel.offsetTop;
+      panel.style.cursor = "move";
+    });
+    window.addEventListener("mousemove", function (ev) {
+      if (!dragging) return;
+      panel.style.left = (ev.clientX - offX) + "px";
+      panel.style.top = (ev.clientY - offY) + "px";
+      panel.style.right = "auto"; panel.style.bottom = "auto";
+    });
+    window.addEventListener("mouseup", function () { dragging = false; panel.style.cursor = ""; });
   };
 })();

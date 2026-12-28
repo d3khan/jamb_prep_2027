@@ -34,6 +34,27 @@ HEXADECIMAL base 16: digits 0&ndash;9 and A&ndash;F (A=10&hellip;F=15)</pre>
 <p>Computers use binary internally; JAMB asks you to convert between bases and to read logic-gate truth tables.</p>
 </div>
 
+<figure class="svgwrap">
+<svg viewBox="0 0 460 200" width="460" role="img" aria-label="Number bases: decimal, binary, octal, hexadecimal digits">
+  <rect x="10" y="10" width="440" height="180" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">Base</text>
+  <text x="24" y="52" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Decimal 10:</text>
+  <text x="150" y="52" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">0 1 2 3 4 5 6 7 8 9</text>
+  <text x="24" y="74" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Binary 2:</text>
+  <text x="150" y="74" fill="#f78166" font-size="12" font-family="Consolas,monospace">0 1</text>
+  <text x="24" y="96" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Octal 8:</text>
+  <text x="150" y="96" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">0 1 2 3 4 5 6 7</text>
+  <text x="24" y="118" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Hex 16:</text>
+  <text x="150" y="118" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">0&ndash;9 A&ndash;F</text>
+  <text x="240" y="52" fill="#3fb950" font-size="12" font-family="Consolas,monospace">digits 0&ndash;9</text>
+  <text x="240" y="74" fill="#3fb950" font-size="12" font-family="Consolas,monospace">digits 0, 1</text>
+  <text x="240" y="96" fill="#3fb950" font-size="12" font-family="Consolas,monospace">digits 0&ndash;7</text>
+  <text x="240" y="118" fill="#3fb950" font-size="12" font-family="Consolas,monospace">A=10&hellip;F=15</text>
+  <text x="230" y="155" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Computers use binary internally; JAMB converts between bases.</text>
+</svg>
+<figcaption>Figure 1 &mdash; Number bases: each base uses digits 0 up to base&minus;1.</figcaption>
+</figure>
+
 <h2>1. Number systems &amp; conversions</h2>
 <p>Each position in a number has a place value that is a power of the base. In binary, the places from right to left
 are 1, 2, 4, 8, 16&hellip; (2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup>&hellip;).</p>
@@ -80,6 +101,23 @@ BINARY &rarr; DECIMAL: add the place values (1, 2, 4, 8&hellip;) where the digit
   <div id="mini-check-1"></div>
 </div>
 
+<figure class="svgwrap">
+<svg viewBox="0 0 460 180" width="460" role="img" aria-label="Bit and byte: 8 bits make a byte">
+  <rect x="10" y="10" width="440" height="160" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">1 bit = 0 or 1</text>
+  <rect x="180" y="30" width="260" height="24" fill="#1c2333" stroke="#58a6ff" rx="4"/>
+  <text x="200" y="46" fill="#f78166" font-size="14" text-anchor="middle" font-family="Consolas,monospace">1</text>
+  <text x="310" y="30" fill="#9db1c4" font-size="10">1 bit (one switch)</text>
+  <text x="24" y="62" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">1 byte = 8 bits</text>
+  <rect x="180" y="62" width="260" height="24" fill="#1c2333" stroke="#3fb950" rx="4"/>
+  <text x="202" y="78" fill="#3fb950" font-size="13" text-anchor="middle" font-family="Consolas,monospace">0 1 0 1 1 0 0 1</text>
+  <text x="310" y="62" fill="#9db1c4" font-size="10">8 bits = 1 byte</text>
+  <text x="24" y="100" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">1 byte = 256 values (0&ndash;255)</text>
+  <text x="240" y="130" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="Consolas,monospace">A byte can store one character (ASCII) or a small number.</text>
+</svg>
+<figcaption>Figure 2 &mdash; Bit vs byte: 8 bits grouped together make 1 byte (256 values).</figcaption>
+</figure>
+
 <h2>2. Data representation</h2>
 <p>Inside a computer, everything is stored as bits. A <strong>bit</strong> is 0 or 1 (the smallest unit). A
 <strong>byte</strong> is 8 bits. Characters are stored using codes such as ASCII (each character = one byte) and Unicode
@@ -90,6 +128,33 @@ BINARY &rarr; DECIMAL: add the place values (1, 2, 4, 8&hellip;) where the digit
 <pre>1 bit   = 0 or 1
 1 byte  = 8 bits</pre>
 </div>
+
+<figure class="svgwrap">
+<svg viewBox="0 0 460 200" width="460" role="img" aria-label="Logic gate symbols AND OR NOT with truth-table outputs">
+  <rect x="10" y="10" width="440" height="180" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <!-- AND gate -->
+  <path d="M 70,40 L 70,70 Q 100,65 130,55 Q 100,45 70,40 Z" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="50" y1="55" x2="70" y2="55" stroke="#58a6ff" stroke-width="2"/>
+  <line x1="130" y1="55" x2="150" y2="55" stroke="#58a6ff" stroke-width="2"/>
+  <text x="100" y="30" fill="#58a6ff" font-size="13" text-anchor="middle" font-family="Consolas,monospace">AND</text>
+  <text x="100" y="88" fill="#3fb950" font-size="12" text-anchor="middle" font-family="Consolas,monospace">1 only if both inputs are 1</text>
+  <!-- OR gate -->
+  <path d="M 220,40 Q 230,30 260,55 Q 230,80 220,40 Z" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <line x1="200" y1="55" x2="220" y2="55" stroke="#f78166" stroke-width="2"/>
+  <line x1="260" y1="55" x2="280" y2="55" stroke="#f78166" stroke-width="2"/>
+  <text x="240" y="30" fill="#f78166" font-size="13" text-anchor="middle" font-family="Consolas,monospace">OR</text>
+  <text x="240" y="88" fill="#f78166" font-size="12" text-anchor="middle" font-family="Consolas,monospace">1 if any input is 1</text>
+  <!-- NOT gate -->
+  <path d="M 370,45 L 400,55 L 370,65 Z" fill="#1c2333" stroke="#bc8cff" stroke-width="2"/>
+  <circle cx="406" cy="55" r="5" fill="none" stroke="#bc8cff" stroke-width="2"/>
+  <line x1="350" y1="55" x2="370" y2="55" stroke="#bc8cff" stroke-width="2"/>
+  <line x1="412" y1="55" x2="422" y2="55" stroke="#bc8cff" stroke-width="2"/>
+  <text x="385" y="30" fill="#bc8cff" font-size="13" text-anchor="middle" font-family="Consolas,monospace">NOT</text>
+  <text x="385" y="88" fill="#bc8cff" font-size="12" text-anchor="middle" font-family="Consolas,monospace">inverts the input</text>
+  <text x="230" y="150" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Inputs and outputs are bits: 0 or 1.</text>
+</svg>
+<figcaption>Figure 3 &mdash; Logic gates AND, OR, NOT: each maps input bits to an output bit.</figcaption>
+</figure>
 
 <h2>3. Logic gates</h2>
 <p>A <strong>logic gate</strong> takes one or more binary inputs (0/1) and produces one binary output. JAMB tests the
@@ -141,6 +206,60 @@ XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
 </div>
 
 <div class="practice-section" id="practice">
+<figure class="svgwrap">
+<svg viewBox="0 0 460 220" width="460" role="img" aria-label="Two-input truth tables for AND OR XOR">
+  <rect x="10" y="10" width="440" height="200" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">Two-input truth tables</text>
+  <!-- header row -->
+  <line x1="24" y1="42" x2="436" y2="42" stroke="#58a6ff" stroke-width="1"/>
+  <text x="60" y="40" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">A</text>
+  <text x="130" y="40" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">B</text>
+  <text x="230" y="40" fill="#58a6ff" font-size="12" font-family="Consolas,monospace">AND</text>
+  <text x="320" y="40" fill="#f78166" font-size="12" font-family="Consolas,monospace">OR</text>
+  <text x="410" y="40" fill="#bc8cff" font-size="12" font-family="Consolas,monospace">XOR</text>
+  <text x="60" y="62" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="130" y="62" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="230" y="62" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="320" y="62" fill="#f78166" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="410" y="62" fill="#bc8cff" font-size="13" font-family="Consolas,monospace">0</text>
+  <line x1="24" y1="70" x2="436" y2="70" stroke="#30363d" stroke-width="1"/>
+  <text x="60" y="92" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="130" y="92" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="230" y="92" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="320" y="92" fill="#f78166" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="410" y="92" fill="#bc8cff" font-size="13" font-family="Consolas,monospace">1</text>
+  <line x1="24" y1="100" x2="436" y2="100" stroke="#30363d" stroke-width="1"/>
+  <text x="60" y="122" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="130" y="122" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="230" y="122" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="320" y="122" fill="#f78166" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="410" y="122" fill="#bc8cff" font-size="13" font-family="Consolas,monospace">1</text>
+  <line x1="24" y1="130" x2="436" y2="130" stroke="#30363d" stroke-width="1"/>
+  <text x="60" y="152" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="130" y="152" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="230" y="152" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="320" y="152" fill="#f78166" font-size="13" font-family="Consolas,monospace">1</text>
+  <text x="410" y="152" fill="#bc8cff" font-size="13" font-family="Consolas,monospace">0</text>
+  <text x="230" y="185" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">XOR = 1 only when inputs differ</text>
+</svg>
+<figcaption>Figure 4 &mdash; Truth tables: XOR is 1 only when the two inputs differ.</figcaption>
+</figure>
+
+<figure class="svgwrap">
+<svg viewBox="0 0 460 150" width="460" role="img" aria-label="NAND NOR XOR summary gates">
+  <rect x="10" y="10" width="440" height="130" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">NAND / NOR / XOR (derived gates)</text>
+  <text x="80" y="60" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">NAND = NOT AND</text>
+  <text x="80" y="80" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">0 only when both inputs are 1</text>
+  <text x="240" y="60" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">NOR = NOT OR</text>
+  <text x="240" y="80" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">1 only when both inputs are 0</text>
+  <text x="400" y="60" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">XOR = odd parity</text>
+  <text x="400" y="80" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">1 when inputs differ</text>
+  <text x="230" y="115" fill="#3fb950" font-size="12" text-anchor="middle" font-family="Consolas,monospace">NAND alone can build any logic circuit (universal gate).</text>
+</svg>
+<figcaption>Figure 5 &mdash; Derived gates: NAND, NOR, XOR — NAND is universal.</figcaption>
+</figure>
+
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> Binary is base:

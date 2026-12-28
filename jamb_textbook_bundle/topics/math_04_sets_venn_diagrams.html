@@ -76,6 +76,21 @@ inclusion&ndash;exclusion formula (Section 3) exists to fix.
   <div id="mini-check-1"></div>
 </div>
 
+<figure class="svgwrap">
+<svg viewBox="0 0 430 230" width="430" role="img" aria-label="Two-set union and intersection regions">
+  <rect x="10" y="10" width="410" height="210" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">U</text>
+  <circle cx="150" cy="130" r="70" fill="rgba(88,166,255,0.16)" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="280" cy="130" r="70" fill="rgba(247,129,102,0.16)" stroke="#f78166" stroke-width="2"/>
+  <text x="100" y="105" fill="#58a6ff" font-size="15" font-family="Consolas,monospace">A</text>
+  <text x="320" y="105" fill="#f78166" font-size="15" font-family="Consolas,monospace">B</text>
+  <text x="215" y="120" fill="#3fb950" font-size="12" text-anchor="middle" font-family="Consolas,monospace">A&#8745;B</text>
+  <text x="150" y="200" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">A&#8746;B = everything in either circle</text>
+  <text x="215" y="218" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">outside both = (A&#8746;B)&prime;</text>
+</svg>
+<figcaption>Figure 2 &mdash; Union and intersection: A &cup; B covers both circles; A &cap; B is the green overlap.</figcaption>
+</figure>
+
 <h2>2. Reading a two-set Venn diagram</h2>
 <p>A rectangle is the universal set <span class="math">U</span>; two overlapping circles are sets
 <span class="math">A</span> and <span class="math">B</span>. The picture has <strong>four regions</strong>:
@@ -148,6 +163,22 @@ the 50. Always subtract n(A &cap; B) once. A quick sanity check: n(A &cup; B) ca
   <div class="widget-hint">Drag &ldquo;Both&rdquo;: watch A-only and B-only shrink while the overlap grows. Set Both &gt; n(A) to see the validator complain.</div>
 </div>
 
+<figure class="svgwrap">
+<svg viewBox="0 0 430 260" width="430" role="img" aria-label="Three-set Venn diagram with eight regions">
+  <rect x="10" y="10" width="410" height="240" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">U</text>
+  <circle cx="140" cy="150" r="62" fill="rgba(88,166,255,0.15)" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="290" cy="150" r="62" fill="rgba(247,129,102,0.15)" stroke="#f78166" stroke-width="2"/>
+  <circle cx="215" cy="60" r="62" fill="rgba(188,140,255,0.15)" stroke="#bc8cff" stroke-width="2"/>
+  <text x="100" y="120" fill="#58a6ff" font-size="14" font-family="Consolas,monospace">A</text>
+  <text x="320" y="120" fill="#f78166" font-size="14" font-family="Consolas,monospace">B</text>
+  <text x="215" y="35" fill="#bc8cff" font-size="14" font-family="Consolas,monospace">C</text>
+  <text x="215" y="138" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">A&#8745;B&#8745;C</text>
+  <text x="215" y="225" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">8 regions total: fill from the centre outwards</text>
+</svg>
+<figcaption>Figure 3 &mdash; Three-set Venn: eight regions; start at the centre A &cap; B &cap; C and work outward.</figcaption>
+</figure>
+
 <h2>3. Three-set Venn diagrams</h2>
 <p>Three overlapping circles create <strong>eight regions</strong>: three &ldquo;only&rdquo; regions,
 three &ldquo;exactly two&rdquo; lens regions, one &ldquo;all three&rdquo; centre, and one outside.
@@ -213,6 +244,21 @@ removed 3 times by the pairwise subtractions &mdash; leaving them out entirely. 
   <div id="mini-check-2"></div>
 </div>
 
+<figure class="svgwrap">
+<svg viewBox="0 0 430 200" width="430" role="img" aria-label="Inclusion-exclusion principle |A U B| = |A| + |B| - |A n B|">
+  <rect x="10" y="10" width="410" height="180" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">U</text>
+  <circle cx="140" cy="120" r="55" fill="rgba(88,166,255,0.17)" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="270" cy="120" r="55" fill="rgba(247,129,102,0.17)" stroke="#f78166" stroke-width="2"/>
+  <text x="100" y="95" fill="#58a6ff" font-size="14" font-family="Consolas,monospace">A</text>
+  <text x="300" y="95" fill="#f78166" font-size="14" font-family="Consolas,monospace">B</text>
+  <text x="205" y="115" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">A&#8745;B</text>
+  <text x="205" y="170" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="Consolas,monospace">|A&#8746;B| = |A| + |B| &minus; |A&#8745;B|</text>
+  <text x="205" y="188" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">subtract the overlap once (it was counted twice)</text>
+</svg>
+<figcaption>Figure 4 &mdash; Inclusion-exclusion: count A and B, then subtract the overlap A &cap; B so it is not double-counted.</figcaption>
+</figure>
+
 <h2>4. Counting subsets</h2>
 <p>Each element of a set can either be <strong>in</strong> a subset or <strong>out</strong> of it &mdash;
 two choices per element. So a set with <span class="math">n</span> elements has
@@ -244,6 +290,18 @@ two choices per element. So a set with <span class="math">n</span> elements has
 </div>
 
 <div class="practice-section" id="practice">
+<figure class="svgwrap">
+<svg viewBox="0 0 430 170" width="430" role="img" aria-label="Power set: a 3-element set has 2^3 = 8 subsets">
+  <rect x="10" y="10" width="410" height="150" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">S = {a, b, c}</text>
+  <text x="150" y="60" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">{}  {a}  {b}  {c}  {a,b}  {a,c}  {b,c}  {a,b,c}</text>
+  <text x="215" y="90" fill="#f78166" font-size="16" text-anchor="middle" font-family="Consolas,monospace">8 subsets</text>
+  <text x="215" y="115" fill="#e6edf3" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Each element is in or out &#8594; 2 choices &#215; 2 &#215; 2 = 2<sup>3</sup> = 8</text>
+  <text x="215" y="138" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">|P(S)| = 2<sup>n</sup> where n = |S|</text>
+</svg>
+<figcaption>Figure 5 &mdash; Power set: a 3-element set has 2<sup>3</sup> = 8 subsets (in or out, 2 choices each).</figcaption>
+</figure>
+
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> If <span class="mono">U = {1, 2, ..., 10}</span>, <span class="mono">A = {2, 4, 6, 8, 10}</span> and <span class="mono">B = {1, 2, 3, 4, 5}</span>, then <span class="mono">A &cap; B</span> is
