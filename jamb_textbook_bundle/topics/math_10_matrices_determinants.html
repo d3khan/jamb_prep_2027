@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 10 — Matrices &amp; Determinants</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 5, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 10 of 22</div>
+  <h1>Matrices &amp; Determinants</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Matrix notation: rows, columns, order (m &times; n), and when two matrices can even meet.</li>
+  <li>Addition, subtraction and scalar multiplication &mdash; element by element.</li>
+  <li>Multiplication: the row-by-column dot product, and why AB &ne; BA in general.</li>
+  <li>Determinants: 2&times;2 by the cross-rule, 3&times;3 by expansion, and what a zero determinant means.</li>
+  <li>Inverses: the 2&times;2 inverse formula, the A A<sup>&minus;1</sup> = I check, and solving linear systems.</li>
+</ul>
+
+<h2>1. Matrices: notation and the basics</h2>
+<p>A <strong>matrix</strong> is a rectangular array of numbers. A matrix with m rows and n columns
+has <strong>order m &times; n</strong> (&ldquo;m by n&rdquo; &mdash; rows first, columns second, always).</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 460 170" width="460" role="img" aria-label="Anatomy of a 2 by 3 matrix">
+  <g font-family="Consolas,monospace" font-size="15" text-anchor="middle">
+    <text x="60" y="30" fill="#9db1c4" font-size="12">row 1</text>
+    <rect x="120" y="40" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="150" y="62" fill="#e6edf3">1</text>
+    <rect x="185" y="40" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="215" y="62" fill="#e6edf3">2</text>
+    <rect x="250" y="40" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="280" y="62" fill="#e6edf3">3</text>
+    <text x="345" y="62" fill="#9db1c4" font-size="12">col 1, 2, 3</text>
+    <text x="60" y="100" fill="#9db1c4" font-size="12">row 2</text>
+    <rect x="120" y="80" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="150" y="102" fill="#e6edf3">4</text>
+    <rect x="185" y="80" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="215" y="102" fill="#e6edf3">5</text>
+    <rect x="250" y="80" width="60" height="34" fill="#1c2333" stroke="#30363d"/><text x="280" y="102" fill="#e6edf3">6</text>
+  </g>
+  <text x="215" y="145" fill="#3fb950" font-size="13" text-anchor="middle" font-family="Consolas,monospace">2 rows x 3 columns -> order 2 x 3 (rows FIRST)</text>
+</svg>
+<figcaption>Figure 1 &mdash; Anatomy of a 2&times;3 matrix. Entry a&#8322;&#8321; sits in row 2, column 1.</figcaption>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: When Operations Are Allowed</h3>
+<pre>Addition/subtraction: SAME order only (element by element)
+Scalar multiplication: kA multiplies EVERY entry by k
+Multiplication AB:    columns of A must equal rows of B
+                      (2x3)(3x4) -> 2x4 result;  (2x3)(4x2) -> IMPOSSIBLE</pre>
+<p>Why the shape rule? Each entry of AB is a row of A dotted with a column of B &mdash;
+a dot product needs equal lengths.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Addition</h4>
+<p>A = [[1, 2], [3, 4]], B = [[5, 6], [7, 8]]. Find A + B.</p>
+<ol class="steps">
+  <li>Add corresponding entries: <span class="mono">1+5, 2+6, 3+7, 4+8</span>.</li>
+</ol>
+<div class="final-line">A + B = [[6, 8], [10, 12]]</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Multiplication: AB</h4>
+<p>With the same A and B, find AB.</p>
+<ol class="steps">
+  <li>Entry (1,1): row 1 of A &middot; column 1 of B = <span class="mono">1(5) + 2(7) = 19</span>.</li>
+  <li>Entry (1,2): <span class="mono">1(6) + 2(8) = 22</span>.</li>
+  <li>Entry (2,1): <span class="mono">3(5) + 4(7) = 43</span>.</li>
+  <li>Entry (2,2): <span class="mono">3(6) + 4(8) = 50</span>.</li>
+</ol>
+<div class="final-line">AB = [[19, 22], [43, 50]]</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> multiplying matrices entry-by-entry (the &ldquo;schoolbook&rdquo; habit).<br>
+<span class="w-label">Wrong answer:</span> [[1x5, 2x6], [3x7, 4x8]] = [[5, 12], [21, 32]].<br>
+<strong>Why it is wrong:</strong> matrix multiplication sums a whole ROW against a whole COLUMN.
+Each output entry blends four inputs. Also note AB &ne; BA in general &mdash; order matters,
+unlike ordinary numbers.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; shapes</div>
+  <p class="small">Can a 2&times;3 matrix be multiplied by a 3&times;2 matrix?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Determinants</h2>
+<p>Only <strong>square</strong> matrices have determinants. For 2&times;2:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The 2&times;2 Determinant</h3>
+<pre>| a  b |
+| c  d |   =   ad - bc      (down-right product MINUS down-left product)</pre>
+<p>The determinant is a single NUMBER that tells you how the matrix scales areas &mdash;
+and whether it can be inverted at all (det = 0 &rArr; no inverse &rArr; &ldquo;singular&rdquo;).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; 2&times;2 determinant</h4>
+<p>Find det [[1, 2], [3, 4]].</p>
+<ol class="steps">
+  <li><span class="mono">(1)(4) &minus; (2)(3) = 4 &minus; 6</span>.</li>
+</ol>
+<div class="final-line">det = &minus;2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; 3&times;3 determinant (expansion along row 1)</h4>
+<p>Find det [[1, 2, 3], [0, 1, 4], [5, 6, 0]].</p>
+<ol class="steps">
+  <li><span class="mono">1 x |1 4; 6 0| = 1(1x0 &minus; 4x6) = &minus;24</span>.</li>
+  <li><span class="mono">&minus;2 x |0 4; 5 0| = &minus;2(0x0 &minus; 4x5) = &minus;2(&minus;20) = +40</span>.</li>
+  <li><span class="mono">+3 x |0 1; 5 6| = 3(0x6 &minus; 1x5) = &minus;15</span>.</li>
+  <li>Sum: <span class="mono">&minus;24 + 40 &minus; 15 = 1</span>.</li>
+</ol>
+<div class="final-line">det = 1 &nbsp;(signs alternate: +, &minus;, + across the row)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting the alternating signs in 3&times;3 expansion (+, &minus;, +).<br>
+<span class="w-label">Wrong answer:</span> &ldquo;&minus;24 &minus; 40 &minus; 15 = &minus;79&rdquo; (all minus).<br>
+<strong>Why it is wrong:</strong> the second term carries a MINUS from the cofactor pattern, and the
+2&times;2 minor itself was negative, so the two negatives multiply to +40. Write the signs explicitly
+before computing.
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Singular matrix</h4>
+<p>Show [[2, 4], [1, 2]] has no inverse.</p>
+<ol class="steps">
+  <li><span class="mono">det = 2(2) &minus; 4(1) = 4 &minus; 4 = 0</span>.</li>
+  <li>Inverting divides by det &rArr; division by zero &rArr; <strong>no inverse exists</strong>.</li>
+</ol>
+<div class="final-line">det = 0 &rArr; singular &rArr; A<sup>&minus;1</sup> does not exist</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; determinant</div>
+  <p class="small">What is det [[3, 5], [2, 4]]?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="widget" id="w-mat2">
+  <div class="widget-title">Try it: 2&times;2 matrix lab (determinant, inverse, product)</div>
+  <p class="small">Matrix A:
+    <input type="number" id="ma11" value="4" size="3"> <input type="number" id="ma12" value="7" size="3"><br>
+    <input type="number" id="ma21" value="1" size="3"> <input type="number" id="ma22" value="2" size="3">
+    &nbsp;&nbsp; Matrix B:
+    <input type="number" id="mb11" value="1" size="3"> <input type="number" id="mb12" value="0" size="3"><br>
+    <input type="number" id="mb21" value="0" size="3"> <input type="number" id="mb22" value="1" size="3">
+  </p>
+  <button type="button" id="mat-go" class="primary">Compute</button>
+  <div class="widget-out" id="mat-out">det(A) = 1; A^-1 = [[2, -7], [-1, 4]]; AB = A</div>
+  <div class="widget-hint">Try A = [[2, 4], [1, 2]] to see the singular-matrix warning (det = 0).</div>
+</div>
+
+<h2>3. The inverse matrix</h2>
+<p>The inverse A<sup>&minus;1</sup> undoes A: <span class="mono">A A<sup>&minus;1</sup> = A<sup>&minus;1</sup> A = I</span>,
+where I is the identity matrix [[1, 0], [0, 1]]. For a 2&times;2 matrix there is a formula worth
+knowing cold:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The 2&times;2 Inverse Formula</h3>
+<pre>A = | a  b |        1 |  d  -b |
+    | c  d |   A^-1 = --- | -c   a |      (det A != 0)
+            det A</pre>
+<p>In words: <strong>swap</strong> a and d, <strong>negate</strong> b and c, <strong>divide</strong>
+everything by the determinant. (&ldquo;Swap, switch, scale&rdquo;.)</p>
+<p>Always verify: multiply A by your answer &mdash; you must get I exactly.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Inverse: [[4, 7], [1, 2]]</h4>
+<ol class="steps">
+  <li>det = 4(2) &minus; 7(1) = 8 &minus; 7 = <span class="mono">1</span> (lucky! dividing by 1 changes nothing).</li>
+  <li>Swap and negate: <span class="mono">[[2, &minus;7], [&minus;1, 4]]</span>.</li>
+  <li>Verify: [[4,7],[1,2]] x [[2,&minus;7],[&minus;1,4]] = [[8&minus;7, &minus;28+28], [2&minus;2, &minus;7+8]] = [[1,0],[0,1]] &#10003;.</li>
+</ol>
+<div class="final-line">A<sup>&minus;1</sup> = [[2, &minus;7], [&minus;1, 4]]</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Inverse with det = &minus;2: [[1, 2], [3, 4]]</h4>
+<ol class="steps">
+  <li>det = 1(4) &minus; 2(3) = &minus;2.</li>
+  <li>Swap/negate: [[4, &minus;2], [&minus;3, 1]]; divide by &minus;2: [[&minus;2, 1], [3/2, &minus;1/2]].</li>
+  <li>Verify: [[1,2],[3,4]] x [[&minus;2,1],[1.5,&minus;0.5]] = [[&minus;2+3, 1&minus;1], [&minus;6+6, 3&minus;2]] = I &#10003;.</li>
+</ol>
+<div class="final-line">A<sup>&minus;1</sup> = [[&minus;2, 1], [1.5, &minus;0.5]]</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> negating the wrong pair (negating a and d instead of b and c).<br>
+<span class="w-label">Wrong answer:</span> for [[4,7],[1,2]]: &ldquo;[[&minus;4, 7], [1, &minus;2]]&rdquo;.<br>
+<strong>Why it is wrong:</strong> the swaps happen on the MAIN diagonal (a &harr; d); the negations
+happen on the OFF diagonal (b, c). Test your candidate inverse by multiplying &mdash; the formula
+memory is only as good as the verification.
+</div>
+
+<h2>4. Solving linear systems with matrices</h2>
+<p>The system <span class="mono">2x + y = 5</span>, <span class="mono">x + 3y = 7</span> becomes
+<span class="mono">AX = B</span> with A = [[2,1],[1,3]], X = [[x],[y]], B = [[5],[7]]. Then
+<span class="mono">X = A<sup>&minus;1</sup>B</span>.</p>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Matrix solution: 2x + y = 5, x + 3y = 7</h4>
+<ol class="steps">
+  <li>det A = 2(3) &minus; 1(1) = 5 &ne; 0, so the inverse exists.</li>
+  <li>A<sup>&minus;1</sup> = (1/5)[[3, &minus;1], [&minus;1, 2]].</li>
+  <li>X = A<sup>&minus;1</sup>B = (1/5)[[3(5) &minus; 1(7)], [&minus;1(5) + 2(7)]] = (1/5)[[8], [9]] = [[1.6], [1.8]].</li>
+  <li>Verify: 2(1.6) + 1.8 = 5 &#10003;; 1.6 + 3(1.8) = 7 &#10003;.</li>
+</ol>
+<div class="final-line">x = 8/5 = 1.6, &nbsp;y = 9/5 = 1.8</div>
+</div>
+
+<div class="tip-box">
+<strong>Properties worth memorising (each saves time on JAMB):</strong>
+det(AB) = det(A) det(B); &nbsp;det(A<sup>&minus;1</sup>) = 1/det(A); &nbsp;for an n&times;n matrix,
+det(kA) = k<sup>n</sup> det(A) &mdash; note the POWER n, not just k (a 2&times;2 scaled by 2 has
+det multiplied by 4, not 2).
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; inverse check</div>
+  <p class="small">Which statement about a matrix with det = 0 is TRUE?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The determinant of [[3, 5], [2, 4]] is
+<ul class="options"><li>A. 2</li><li>B. 22</li><li>C. &minus;2</li><li>D. 7</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The determinant of [[6, 3], [8, 4]] is
+<ul class="options"><li>A. 0</li><li>B. 48</li><li>C. &minus;48</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The determinant of [[2, 0], [0, 2]] is
+<ul class="options"><li>A. 4</li><li>B. 0</li><li>C. 2</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> If A = [[1, 2], [3, 4]], the first COLUMN of A is
+<ul class="options"><li>A. (1, 3)</li><li>B. (1, 2)</li><li>C. (3, 4)</li><li>D. (2, 1)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> If det A = &minus;2 and det B = 4 (both 2&times;2), then det(AB) is
+<ul class="options"><li>A. &minus;8</li><li>B. 8</li><li>C. 2</li><li>D. &minus;2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The inverse of [[1, 2], [3, 4]] is
+<ul class="options"><li>A. [[&minus;2, 1], [1.5, &minus;0.5]]</li><li>B. [[4, &minus;2], [&minus;3, 1]]</li><li>C. [[2, &minus;1], [&minus;1.5, 0.5]]</li><li>D. [[&minus;4, 2], [3, &minus;1]]</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The matrix [[2, 1], [4, 2]] is
+<ul class="options"><li>A. singular (no inverse)</li><li>B. invertible</li><li>C. the identity</li><li>D. a column matrix</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> For the product AB to exist, we need
+<ul class="options"><li>A. columns of A = rows of B</li><li>B. rows of A = rows of B</li><li>C. columns of A = columns of B</li><li>D. A and B square of same order</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A 2&times;3 matrix times a 3&times;2 matrix gives a matrix of order
+<ul class="options"><li>A. 2&times;2</li><li>B. 3&times;3</li><li>C. 2&times;3</li><li>D. not possible</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The determinant of [[5, 2], [3, 1]] is
+<ul class="options"><li>A. &minus;1</li><li>B. 1</li><li>C. 11</li><li>D. &minus;11</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> If I = [[1, 0], [0, 1]], then I&sup2; equals
+<ul class="options"><li>A. I</li><li>B. 2I</li><li>C. 0</li><li>D. I but with rows swapped</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> If det A = 3 for a 2&times;2 matrix A, then det(2A) is
+<ul class="options"><li>A. 6</li><li>B. 12</li><li>C. 3</li><li>D. 9</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The determinant of [[0, 1], [1, 0]] is
+<ul class="options"><li>A. &minus;1</li><li>B. 1</li><li>C. 0</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The inverse of [[2, 0], [0, 2]] is
+<ul class="options"><li>A. [[0.5, 0], [0, 0.5]]</li><li>B. [[2, 0], [0, 2]]</li><li>C. [[&minus;2, 0], [0, &minus;2]]</li><li>D. [[0, 0.5], [0.5, 0]]</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The trace (sum of diagonal entries) of [[3, 1], [2, 4]] is
+<ul class="options"><li>A. 7</li><li>B. 5</li><li>C. 12</li><li>D. 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Multiply A = [[2, 1], [3, 4]] by B = [[1, 2], [0, 5]].
+<div class="theory-final">[Final Answer: [[2, 9], [3, 26]]]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find det [[3, 1], [5, 2]].
+<div class="theory-final">[Final Answer: 1]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the inverse of [[2, 3], [1, 4]] and verify A A<sup>&minus;1</sup> = I.
+<div class="theory-final">[Final Answer: [[0.8, &minus;0.6], [&minus;0.2, 0.4]]]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Show that [[1, 2], [2, 4]] has no inverse.
+<div class="theory-final">[Final Answer: det = 0, so singular]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Solve the system 2x + y = 5, x + 3y = 7 using matrices. <em>(Multi-concept: inverse matrix method.)</em>
+<div class="theory-final">[Final Answer: x = 1.6, y = 1.8]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Evaluate det [[2, 0, 1], [3, 1, 0], [1, 2, 3]] by expansion along the first row.
+<div class="theory-final">[Final Answer: 11]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Find the inverse of [[1, 2], [0, 1]] and verify.
+<div class="theory-final">[Final Answer: [[1, &minus;2], [0, 1]]]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> With B = [[1, 2], [0, 5]] and A = [[2, 1], [3, 4]] from T1, compute BA and compare with AB. <em>(Cross-topic: links to Topic 12 &mdash; simultaneous equations written as matrices.)</em>
+<div class="theory-final">[Final Answer: BA = [[8, 9], [15, 20]] &ne; AB = [[2, 9], [3, 26]]]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (2).</strong> det = 3(4) &minus; 5(2) = 12 &minus; 10 = 2.
+<span class="distractor-note">B (22) adds the products; C (&minus;2) reverses the subtraction order (bc &minus; ad); D (7) is 3 + 4.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>2. A (0).</strong> det = 6(4) &minus; 3(8) = 24 &minus; 24 = 0 &rArr; the matrix is singular (row 2 = 4/3 &times; row 1 &mdash; proportional rows always give det 0).
+<span class="distractor-note">B (48) multiplies; C (&minus;48) reverses and multiplies; D (12) is 6 + 3 +... unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (singular matrices).</span></div>
+
+<div class="explanation"><strong>3. A (4).</strong> det = 2(2) &minus; 0(0) = 4.
+<span class="distractor-note">B (0) assumes off-diagonals force zero; C (2) forgets to multiply; D (8) adds 2+2+2+2-style.</span>
+<span class="rel">Where to re-learn: Section 2, cross-rule.</span></div>
+
+<div class="explanation"><strong>4. A ((1, 3)).</strong> Column 1 = entries down the first column: a&#8321;&#8321; = 1, a&#8322;&#8321; = 3.
+<span class="distractor-note">B (1, 2) is ROW 1; C (3, 4) is row 2; D (2, 1) reverses column 1.</span>
+<span class="rel">Where to re-learn: Section 1, Figure 1 (rows vs columns).</span></div>
+
+<div class="explanation"><strong>5. A (&minus;8).</strong> det(AB) = det(A) det(B) = (&minus;2)(4) = &minus;8.
+<span class="distractor-note">B (8) drops the sign; C (2) adds; D (&minus;2) is det A alone.</span>
+<span class="rel">Where to re-learn: Section 4, tip box (product property).</span></div>
+
+<div class="explanation"><strong>6. A.</strong> det = &minus;2; swap/negate gives [[4, &minus;2], [&minus;3, 1]]; divide by &minus;2: [[&minus;2, 1], [1.5, &minus;0.5]]. Verify the product = I.
+<span class="distractor-note">B forgets the division by det; C negates the wrong diagonal; D negates everything.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 and its mistake box.</span></div>
+
+<div class="explanation"><strong>7. A (singular).</strong> det = 2(2) &minus; 1(4) = 0 &rArr; no inverse.
+<span class="distractor-note">B is the opposite conclusion; C is false (entries are not 1, 0); D confuses matrix types.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>8. A.</strong> AB exists exactly when the number of COLUMNS of A equals the number of ROWS of B.
+<span class="distractor-note">B, C, D describe shapes that do not make the dot products align.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule box; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>9. A (2&times;2).</strong> Inner dimensions match (3 = 3); the result takes the OUTER dimensions: 2 rows, 2 columns.
+<span class="distractor-note">B (3&times;3) keeps the inner size; C (2&times;3) keeps A&rsquo;s shape; D is wrong &mdash; it is possible.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule box.</span></div>
+
+<div class="explanation"><strong>10. A (&minus;1).</strong> det = 5(1) &minus; 2(3) = 5 &minus; 6 = &minus;1.
+<span class="distractor-note">B (1) mis-subtracts; C (11) adds (5 + 6); D (&minus;11) mis-adds negatives.</span>
+<span class="rel">Where to re-learn: Section 2, cross-rule.</span></div>
+
+<div class="explanation"><strong>11. A (I).</strong> The identity is the multiplicative 1 of matrices: I x I = I.
+<span class="distractor-note">B (2I) adds instead of multiplying; C (0) is the additive identity&rsquo;s behaviour; D invents a swap.</span>
+<span class="rel">Where to re-learn: Section 3, inverse definition.</span></div>
+
+<div class="explanation"><strong>12. B (12).</strong> det(kA) = k&#8319; det(A) with n = 2: 2&sup2; x 3 = 12.
+<span class="distractor-note">A (6) uses k&sup1; (the #1 trap for 2&times;2); C (3) forgets scaling entirely; D (9) is 3&sup2;.</span>
+<span class="rel">Where to re-learn: Section 4, tip box (det(kA) = k&#8319;det A).</span></div>
+
+<div class="explanation"><strong>13. A (&minus;1).</strong> det = 0(0) &minus; 1(1) = &minus;1.
+<span class="distractor-note">B (1) reverses the subtraction; C (0) assumes a zero entry forces det 0; D (2) adds.</span>
+<span class="rel">Where to re-learn: Section 2; zero entries do NOT automatically make det zero.</span></div>
+
+<div class="explanation"><strong>14. A.</strong> det = 4; swap/negate: [[2, 0], [0, 2]] (diagonal is symmetric); divide by 4: [[0.5, 0], [0, 0.5]].
+<span class="distractor-note">B is A itself; C negates; D swaps the diagonal wrongly (0.5 off-diagonal).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 pattern.</span></div>
+
+<div class="explanation"><strong>15. A (7).</strong> Trace = 3 + 4 = 7 (main diagonal only).
+<span class="distractor-note">B (5) is the off-diagonal sum; C (12) is the product 3x4; D (6) is 2 + 4.</span>
+<span class="rel">Where to re-learn: Section 2 (diagonal entries); trace = sum of eigenvalues later in higher maths.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. [[2, 9], [3, 26]].</strong> (1,1): 2(1) + 1(0) = 2; (1,2): 2(2) + 1(5) = 9; (2,1): 3(1) + 4(0) = 3; (2,2): 3(2) + 4(5) = 26.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 1.</strong> det = 3(2) &minus; 1(5) = 6 &minus; 5 = 1.
+<span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T3. [[0.8, &minus;0.6], [&minus;0.2, 0.4]].</strong> det = 2(4) &minus; 3(1) = 5. Swap/negate: [[4, &minus;3], [&minus;1, 2]]; divide by 5. Verify: [[2,3],[1,4]] x [[0.8,&minus;0.6],[&minus;0.2,0.4]] = [[1.6&minus;0.6, &minus;1.2+1.2], [0.8&minus;0.8, &minus;0.6+1.6]] = I &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. det = 0.</strong> det = 1(4) &minus; 2(2) = 0. The inverse formula divides by det &rArr; division by zero &rArr; no inverse. (Row 2 = 2 x Row 1: proportional rows always give det 0.)
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T5. x = 1.6, y = 1.8.</strong> A = [[2,1],[1,3]], det = 5. A<sup>&minus;1</sup> = (1/5)[[3,&minus;1],[&minus;1,2]]. X = A<sup>&minus;1</sup>B = (1/5)[[8],[9]]. Verify both equations.
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T6. 11.</strong> Expansion: 2|1 0; 2 3| &minus; 0|3 0; 1 3| + 1|3 1; 1 2| = 2(3) &minus; 0 + 1(6&minus;1) = 6 + 5 = 11.
+<span class="distractor-note">Error: forgetting the middle term&rsquo;s zero multiplier saves work but the SIGN pattern (+, &minus;, +) must still be written.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T7. [[1, &minus;2], [0, 1]].</strong> det = 1; swap/negate: [[1, &minus;2], [0, 1]]. Verify: [[1,2],[0,1]] x [[1,&minus;2],[0,1]] = [[1, &minus;2+2], [0, 1]] = I &#10003;.
+<span class="rel">Where to re-learn: Section 3; this is the &ldquo;shear&rdquo; matrix pattern.</span></div>
+
+<div class="explanation"><strong>T8. BA = [[8, 9], [15, 20]], which is NOT equal to AB = [[2, 9], [3, 26]].</strong> Matrix multiplication is generally non-commutative &mdash; T1 and T8 use the same two matrices in opposite orders and get different results.
+<span class="rel">Where to re-learn: Section 1, mistake box; cross-reference Topic 12 (systems as matrices).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:45:25Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 10 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- 2x2 matrix lab ---- */
+  function matRun() {
+    var ids = ["ma11","ma12","ma21","ma22","mb11","mb12","mb21","mb22"];
+    var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
+    var out = document.getElementById("mat-out");
+    if (v.some(isNaN)) { out.textContent = "Enter 8 numbers (matrices A then B)."; return; }
+    var a = [[v[0], v[1]], [v[2], v[3]]];
+    var b = [[v[4], v[5]], [v[6], v[7]]];
+    var det = a[0][0]*a[1][1] - a[0][1]*a[1][0];
+    function f(x) { return Math.round(x * 1e6) / 1e6; }
+    var msg = "det(A) = " + f(det);
+    if (det === 0) {
+      msg += "\nA is SINGULAR (det = 0): no inverse exists.";
+    } else {
+      var inv = [[a[1][1]/det, -a[0][1]/det], [-a[1][0]/det, a[0][0]/det]];
+      msg += "\nA^-1 = [[" + f(inv[0][0]) + ", " + f(inv[0][1]) + "], [" + f(inv[1][0]) + ", " + f(inv[1][1]) + "]]";
+    }
+    var ab = [[a[0][0]*b[0][0]+a[0][1]*b[1][0], a[0][0]*b[0][1]+a[0][1]*b[1][1]],
+              [a[1][0]*b[0][0]+a[1][1]*b[1][0], a[1][0]*b[0][1]+a[1][1]*b[1][1]]];
+    msg += "\nAB = [[" + f(ab[0][0]) + ", " + f(ab[0][1]) + "], [" + f(ab[1][0]) + ", " + f(ab[1][1]) + "]]";
+    out.textContent = msg;
+  }
+  var matGo = document.getElementById("mat-go");
+  if (matGo) matGo.addEventListener("click", matRun);
+  window.JAMB.onDefault(matRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Yes \u2014 the result is 2\u00D72", "No \u2014 shapes must match differently", "Only if square", "Never"], 0,
+      ["Correct: (2\u00D73)(3\u00D72) \u2192 inner dims match, result takes outer dims: 2\u00D72.",
+       "The inner dimensions (3 and 3) DO match.",
+       "Neither matrix needs to be square.",
+       "It is perfectly possible."]);
+    window.JAMB.mcq("mini-check-2",
+      ["22", "2", "\u22122", "7"], 1,
+      ["That adds the products (3\u00D74 + 5\u00D72).",
+       "Correct: 3\u00D74 \u2212 5\u00D72 = 12 \u2212 10 = 2.",
+       "That reverses the subtraction order.",
+       "That is 3 + 4."]);
+    window.JAMB.mcq("mini-check-3",
+      ["It has no inverse", "It is the identity", "Its determinant is 1", "It must be symmetric"], 0,
+      ["Correct: the inverse formula divides by det, and det = 0 makes that impossible.",
+       "The identity has det = 1, not 0.",
+       "det is 0 by hypothesis.",
+       "Symmetry is unrelated \u2014 [[1,2],[2,1]] has det \u22123."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 11 — Temperature &amp; Thermometric Properties</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 7, 2027</div>
+  <div class="kicker">Physics &middot; Topic 11 of 23</div>
+  <h1>Temperature &amp; Thermometric Properties</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The three temperature scales (Celsius, Fahrenheit, Kelvin) and the two conversion formulas that never fail.</li>
+  <li>Absolute zero, fixed points, and why Kelvin is the SCIENTIFIC scale (no negatives in gas laws).</li>
+  <li>Thermal expansion: linear, area and volume coefficients &mdash; and the 1 : 2 : 3 relationship.</li>
+  <li>Heat transfer: conduction, convection, radiation &mdash; which medium each needs.</li>
+  <li>Heat capacity, specific heat capacity, Q = mc&Delta;T, and how thermometers actually work.</li>
+</ul>
+
+<h2>1. Temperature scales and conversions</h2>
+<p>Temperature measures the average kinetic energy of particles. Three scales quote it; physics
+does its own calculations in KELVIN.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Conversion Pair</h3>
+<pre>F = (9/5)C + 32        C = (5/9)(F &minus; 32)
+K = C + 273.15         (JAMB often uses 273)
+Fixed points:  ice melts 0&deg;C = 273.15 K = 32&deg;F
+               water boils 100&deg;C = 373.15 K = 212&deg;F
+Absolute zero: 0 K = &minus;273.15&deg;C (the coldest possible; unattainable)
+A CHANGE of 1&deg;C = a change of 1 K = a change of 1.8&deg;F</pre>
+<p>Why Kelvin is the scientific scale: gas laws (PV = nRT) need temperature PROPORTIONAL to
+energy &mdash; only an absolute zero (no negative values) makes ratios meaningful. Doubling K
+doubles the molecular energy; doubling &deg;C does not.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Body temperature in all three scales</h4>
+<ol class="steps">
+  <li>37&deg;C &rarr; K: <span class="mono">37 + 273.15 = 310.15 K</span>.</li>
+  <li>37&deg;C &rarr; F: <span class="mono">(9/5)(37) + 32 = 66.6 + 32 = 98.6&deg;F</span>.</li>
+</ol>
+<div class="final-line">37&deg;C = 310.15 K = 98.6&deg;F</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Fahrenheit to Celsius</h4>
+<ol class="steps">
+  <li>77&deg;F &rarr; <span class="mono">C = (5/9)(77 &minus; 32) = (5/9)(45) = 25&deg;C</span>.</li>
+  <li>Sanity: 77&deg;F is a warm day &mdash; 25&deg;C matches. &#10003;</li>
+</ol>
+<div class="final-line">77&deg;F = 25&deg;C</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; The crossing point</h4>
+<ol class="steps">
+  <li>Set F = C: <span class="mono">C = (9/5)C + 32</span> &rArr; <span class="mono">-(4/5)C = 32</span> &rArr; <span class="mono">C = &minus;40</span>.</li>
+  <li>&minus;40&deg;C = &minus;40&deg;F &mdash; the only temperature where the scales agree.</li>
+</ol>
+<div class="final-line">&minus;40&deg; is where C and F meet</div>
+</div>
+
+<div class="widget" id="w-temp">
+  <div class="widget-title">Try it: temperature converter (live, all three scales)</div>
+  <label>&deg;C: <span id="tp-c-val">25</span>
+    <input type="range" id="tp-c" min="-100" max="200" step="1" value="25" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="tp-out">25 °C = 298.15 K = 77 °F</div>
+  <div class="widget-hint">Drag past &minus;40: watch C and F cross exactly there. Past 0&deg;C, K stays positive &mdash; that is why gas laws live in Kelvin.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding 273 instead of 273.15 when precision matters, or forgetting the &minus;32 BEFORE multiplying by 5/9.
+<br><span class="w-label">Wrong answer:</span> &ldquo;77&deg;F &rarr; (5/9)(77) = 42.8&deg;C&rdquo; (skipping the &minus;32 shift).
+<br><strong>Why it is wrong:</strong> the Fahrenheit zero is OFFSET by 32 degrees; you must remove the
+offset FIRST, then rescale. Order of operations is the whole formula.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; conversion order</div>
+  <p class="small">212&deg;F in Celsius is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Thermal expansion</h2>
+<p>Heat adds kinetic energy; particles vibrate more and sit further apart &mdash; materials grow.
+The growth is proportional to the original size and the temperature change.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Expansion Coefficients</h3>
+<pre>Linear:   &Delta;L = &alpha; L &Delta;T          (&alpha; = linear coefficient, per &deg;C or K)
+Area:     &Delta;A = &beta; A &Delta;T,  &beta; &asymp; 2&alpha;
+Volume:   &Delta;V = &gamma; V &Delta;T,  &gamma; &asymp; 3&alpha;
+(1 : 2 : 3 — each dimension adds independently, so areas and volumes grow faster)</pre>
+<p>Why &gamma; = 3&alpha;: a cube stretched by &alpha;&Delta;T in EACH of three directions has volume
+(1 + &alpha;&Delta;T)&sup3; &asymp; 1 + 3&alpha;&Delta;T (the &alpha;&sup2; terms are tiny). Expansion is why bridge
+gaps, sagging power lines and bimetallic strips exist.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Linear expansion</h4>
+<ol class="steps">
+  <li>A 2 m steel rod (&alpha; = 2&times;10&#8315;&#8310;/&deg;C) heated 50&deg;C.</li>
+  <li><span class="mono">&Delta;L = 2x10&#8315;&#8310; x 2 x 50 = 0.002 m = 2 mm</span>.</li>
+</ol>
+<div class="final-line">&Delta;L = 2 mm (small per metre — but a 1 km rail grows 2 m!)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Bimetallic strip</h4>
+<ol class="steps">
+  <li>Bond brass (&alpha; large) to steel (&alpha; small).</li>
+  <li>Heating: brass side grows MORE &rArr; the strip bends toward the steel side.</li>
+  <li>Cooling: it bends the other way. That is a thermostat switch &mdash; motion from differential expansion.</li>
+</ol>
+<div class="final-line">Unequal &alpha; &rArr; bending &rArr; switches (thermostats, old fire alarms)</div>
+</div>
+
+<div class="widget" id="w-expand">
+  <div class="widget-title">Try it: linear expansion calculator</div>
+  <label>&alpha;: <span id="ex-a-val">20</span> &times;10&#8315;&#8310;/&deg;C
+    <input type="range" id="ex-a" min="1" max="40" step="1" value="20" style="width:32%;vertical-align:middle"></label>
+  <label>L: <span id="ex-l-val">2.0</span> m
+    <input type="range" id="ex-l" min="1" max="100" step="1" value="20" style="width:32%;vertical-align:middle"></label>
+  <label>&Delta;T: <span id="ex-t-val">50</span> &deg;C
+    <input type="range" id="ex-t" min="0" max="500" step="10" value="50" style="width:32%;vertical-align:middle"></label>
+  <div class="widget-out" id="ex-out">ΔL = 0.0020 m = 2.0 mm</div>
+  <div class="widget-hint">Drag &Delta;T to 500: a 100 m bridge deck grows centimetres — hence expansion joints.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; coefficient ratios</div>
+  <p class="small">If the linear coefficient is &alpha;, the VOLUME coefficient is approximately&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Heat transfer and heat capacity</h2>
+<div class="rules-box">
+<h3>Key Rule: The Three Transfer Modes and Q = mc&Delta;T</h3>
+<pre>Conduction:  particle-to-particle; MAINLY in solids (metals best — free electrons)
+             Q = kA&Delta;T t / L   (k = thermal conductivity)
+Convection:  bulk fluid motion; ONLY in liquids/gases (hot rises, cold sinks)
+Radiation:   electromagnetic waves; needs NO medium (sun through vacuum);
+             all objects, all temperatures; black/matt surfaces emit & absorb best
+Heat capacity: C = mc   (J/K)
+Specific heat: c        (J/kg&middot;K);  water c = 4200 J/kg&middot;K (the climate moderator)
+             Q = mc&Delta;T</pre>
+<p>Why metal feels colder than wood at the SAME temperature: metal conducts heat AWAY from your
+hand faster. You feel the heat FLOW RATE, not the temperature.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Heating water</h4>
+<ol class="steps">
+  <li>0.5 kg water heated 50&deg;C: <span class="mono">Q = 0.5 x 4200 x 50 = 105,000 J = 105 kJ</span>.</li>
+  <li>Why oceans moderate climate: that huge c means water absorbs/release big Q for tiny &Delta;T.</li>
+</ol>
+<div class="final-line">Q = 105 kJ</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Conduction through a slab</h4>
+<ol class="steps">
+  <li>k = 50 W/mK, A = 0.01 m&sup2;, &Delta;T = 20 K, thickness L = 0.1 m, time t = 10 s.</li>
+  <li><span class="mono">Q = 50 x 0.01 x 20 x 10 / 0.1 = 1000 J</span>.</li>
+</ol>
+<div class="final-line">Q = 1000 J in 10 s (100 W of heat flow)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> saying convection happens in solids, or radiation needs air.
+<br><span class="w-label">Wrong answer:</span> &ldquo;the oven heats the room by convection through the metal wall&rdquo; / &ldquo;sound-like radiation needs a medium&rdquo;.
+<br><strong>Why it is wrong:</strong> solids&rsquo; particles are locked in place &mdash; no bulk flow, so no
+convection (solids conduct). Radiation is EM waves (like light) &mdash; it crosses the vacuum of space;
+that is how sunlight arrives.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; radiation</div>
+  <p class="small">Thermal radiation differs from conduction/convection because it&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> 37&deg;C in kelvin is
+<ul class="options"><li>A. 273.15 K</li><li>B. 310.15 K</li><li>C. 37.15 K</li><li>D. 98.6 K</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> 0&deg;C in Fahrenheit is
+<ul class="options"><li>A. 0&deg;F</li><li>B. 32&deg;F</li><li>C. 100&deg;F</li><li>D. 212&deg;F</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> 212&deg;F in Celsius is
+<ul class="options"><li>A. 0&deg;C</li><li>B. 100&deg;C</li><li>C. 212&deg;C</li><li>D. 44&deg;C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Absolute zero in Celsius is
+<ul class="options"><li>A. 0&deg;C</li><li>B. &minus;273.15&deg;C</li><li>C. &minus;100&deg;C</li><li>D. 273.15&deg;C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Linear thermal expansion is given by
+<ul class="options"><li>A. &Delta;L = &alpha;L&Delta;T</li><li>B. &Delta;L = &alpha;L/&Delta;T</li><li>C. &Delta;L = L&Delta;T/&alpha;</li><li>D. &Delta;L = &alpha; + &Delta;L</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The area expansion coefficient &beta; is approximately
+<ul class="options"><li>A. &alpha;</li><li>B. 2&alpha;</li><li>C. 3&alpha;</li><li>D. &alpha;/2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The volume expansion coefficient &gamma; is approximately
+<ul class="options"><li>A. &alpha;</li><li>B. 2&alpha;</li><li>C. 3&alpha;</li><li>D. &alpha;&sup2;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The unit of specific heat capacity is
+<ul class="options"><li>A. J/kg&middot;K</li><li>B. J/K</li><li>C. J/kg</li><li>D. W/m&middot;K</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Heat flows spontaneously from
+<ul class="options"><li>A. cold to hot</li><li>B. hot to cold</li><li>C. equal temperatures</li><li>D. none of these</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Conduction occurs mainly in
+<ul class="options"><li>A. solids</li><li>B. liquids only</li><li>C. gases only</li><li>D. vacuum</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Thermal radiation
+<ul class="options"><li>A. needs a medium</li><li>B. travels through vacuum</li><li>C. is the slowest mode</li><li>D. comes only from fire</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A temperature CHANGE of 20&deg;C equals a change of
+<ul class="options"><li>A. 20 K</li><li>B. 293.15 K</li><li>C. 68&deg;F</li><li>D. 0 K</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> 50&deg;F in Celsius is
+<ul class="options"><li>A. 10&deg;C</li><li>B. 50&deg;C</li><li>C. 25&deg;C</li><li>D. 12.2&deg;C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A bimetallic strip bends in a thermostat because the two metals have
+<ul class="options"><li>A. equal expansion</li><li>B. unequal expansion coefficients</li><li>C. magnetism</li><li>D. identical densities</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> 100&deg;C in kelvin is
+<ul class="options"><li>A. 273.15 K</li><li>B. 373.15 K</li><li>C. 100 K</li><li>D. 473.15 K</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Convert 37&deg;C to kelvin and to Fahrenheit.
+<div class="theory-final">[Final Answer: 310.15 K; 98.6&deg;F]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A 5 m steel rod (&alpha; = 1.2&times;10&#8315;&#8310;/&deg;C) is heated 40&deg;C. Find the expansion.
+<div class="theory-final">[Final Answer: 0.0024 m = 2.4 mm]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the heat conducted through a slab (k = 1 W/mK, A = 0.02 m&sup2;, &Delta;T = 10 K, L = 0.05 m) in 5 s. <em>(Multi-concept: conduction formula.)</em>
+<div class="theory-final">[Final Answer: 20 J]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A gas at constant volume is heated from 300 K to 350 K. By what factor does its pressure change?
+<div class="theory-final">[Final Answer: 7/6 &asymp; 1.17]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the heat to raise 2 kg of water (c = 4200 J/kgK) by 30&deg;C.
+<div class="theory-final">[Final Answer: 252,000 J = 252 kJ]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Explain why metal at room temperature feels colder than wood at the same temperature.
+<div class="theory-final">[Final Answer: metal conducts heat away from the hand faster; you sense heat flow rate, not temperature]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Describe how a bimetallic strip acts as a thermostat switch.
+<div class="theory-final">[Final Answer: unequal &alpha; bends the strip; bending makes/breaks an electrical contact]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Name the three modes of heat transfer and state which medium(s) each needs. <em>(Cross-topic: links to Physics Topic 08 &mdash; energy; and Topic 13 &mdash; waves, next topic.)</em>
+<div class="theory-final">[Final Answer: conduction (solids, particle contact); convection (fluids, bulk flow); radiation (none — EM waves)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (310.15 K).</strong> K = C + 273.15 = 37 + 273.15.
+<span class="distractor-note">A (273.15) is 0&deg;C; C (37.15) mis-adds; D (98.6) is the FAHRENHEIT value.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. B (32&deg;F).</strong> F = (9/5)(0) + 32 = 32.
+<span class="distractor-note">A (0) assumes the scales start together; C (100) is the boiling point in C; D (212) is boiling in F.</span>
+<span class="rel">Where to re-learn: Section 1, fixed points.</span></div>
+
+<div class="explanation"><strong>3. B (100&deg;C).</strong> C = (5/9)(212 &minus; 32) = (5/9)(180) = 100.
+<span class="distractor-note">A (0) is the ice point; C (212) copies; D (44) skips the &minus;32 shift.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 and its mistake box.</span></div>
+
+<div class="explanation"><strong>4. B (&minus;273.15&deg;C).</strong> K = C + 273.15 &rArr; 0 K = &minus;273.15&deg;C.
+<span class="distractor-note">A (0) is the ice point; C (&minus;100) is arbitrary; D flips the sign of the offset.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. A (&Delta;L = &alpha;L&Delta;T).</strong> Coefficient x original length x change.
+<span class="distractor-note">B, C, D mis-arrange the product.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>6. B (2&alpha;).</strong> Area grows in two independent directions: (1+&alpha;&Delta;T)&sup2; &asymp; 1 + 2&alpha;&Delta;T.
+<span class="distractor-note">A (single &alpha;) ignores the second dimension; C (3&alpha;) is volume; D halves.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule and the &ldquo;why &gamma; = 3&alpha;&rdquo; note.</span></div>
+
+<div class="explanation"><strong>7. C (3&alpha;).</strong> Three dimensions each contribute &alpha;.
+<span class="distractor-note">A, B, D under-count the dimensions.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule (1:2:3 ratio).</span></div>
+
+<div class="explanation"><strong>8. A (J/kg&middot;K).</strong> c = Q/(m&Delta;T) &rArr; J/(kg&middot;K).
+<span class="distractor-note">B (J/K) is HEAT CAPACITY (whole object); C (J/kg) drops temperature; D (W/mK) is conductivity k.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. B (hot to cold).</strong> The second law of thermodynamics in one line.
+<span class="distractor-note">A (cold to hot) needs work input (a fridge); C transfers nothing net; D is false.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>10. A (solids).</strong> Particles are locked in place &mdash; they jostle neighbours without flowing.
+<span class="distractor-note">B, C describe CONVECTION media; D (vacuum) has no particles at all.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule and its mistake box.</span></div>
+
+<div class="explanation"><strong>11. B (travels through vacuum).</strong> Radiation is EM waves &mdash; no medium needed (sunlight crosses space).
+<span class="distractor-note">A describes conduction/convection; C is wrong (it travels at c); D is wrong (ALL objects radiate).</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>12. A (20 K).</strong> Celsius and Kelvin degrees are the SAME SIZE; only the zero differs.
+<span class="distractor-note">B (293.15) converts an ABSOLUTE temperature, not a change; C (68) is the Fahrenheit-change confusion (a change of 20&deg;C = 36&deg;F change); D (0) denies the change.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (change line).</span></div>
+
+<div class="explanation"><strong>13. A (10&deg;C).</strong> C = (5/9)(50 &minus; 32) = (5/9)(18) = 10.
+<span class="distractor-note">B (50) copies; C (25) is 77&deg;F; D (12.2) skips the &minus;32 shift.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>14. B (unequal expansion coefficients).</strong> One side grows more &rArr; the pair curls.
+<span class="distractor-note">A (equal) would NOT bend; C (magnetism) and D (density) are irrelevant to the bending.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>15. B (373.15 K).</strong> 100 + 273.15.
+<span class="distractor-note">A (273.15) is 0&deg;C; C (100) forgets the offset; D (473.15) adds 373... double-offset.</span>
+<span class="rel">Where to re-learn: Section 1, fixed points.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 310.15 K; 98.6&deg;F.</strong> K = 37 + 273.15; F = (9/5)(37) + 32 = 66.6 + 32 = 98.6.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 2.4 mm.</strong> &Delta;L = 1.2&times;10&#8315;&#8310; x 5 x 40 = 2.4&times;10&#8315;&sup3; m.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. 20 J.</strong> Q = kA&Delta;Tt/L = 1 x 0.02 x 10 x 5 / 0.05 = 1/0.05 = 20 J.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T4. 7/6 &asymp; 1.17.</strong> Constant volume &rArr; P &prop; T (Gay-Lussac): P&#8322;/P&#8321; = T&#8322;/T&#8321; = 350/300 = 7/6.
+<span class="distractor-note">Error: using Celsius (35+273 vs 30+273 is fine, but 350/300 in &deg;C would be wrong) &mdash; gas laws REQUIRE kelvin.</span>
+<span class="rel">Where to re-learn: Section 1, &ldquo;why Kelvin&rdquo;; gas laws come in Physics Topic 12.</span></div>
+
+<div class="explanation"><strong>T5. 252 kJ.</strong> Q = 2 x 4200 x 30 = 252,000 J.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T6. Explained.</strong> Both are at the same temperature, but metal&rsquo;s high conductivity draws heat from your skin FAST; wood barely conducts, so your skin cools slowly. Your nerves report heat FLOW RATE &mdash; hence &ldquo;colder&rdquo; metal.
+<span class="rel">Where to re-learn: Section 3, &ldquo;why metal feels colder&rdquo; note.</span></div>
+
+<div class="explanation"><strong>T7. Explained.</strong> Brass and steel bonded; heating makes brass expand more &rArr; strip bends toward steel; the bend closes (or opens) an electrical contact &rArr; the circuit switches on/off at the set temperature. Cooling reverses the bend.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T8. Three modes.</strong> Conduction: particle collisions, mainly SOLIDS (metals best). Convection: bulk movement of HEATED FLUID (liquids/gases). Radiation: EM waves, NO medium required.
+<span class="rel">Where to re-learn: Section 3, Key Rule; cross-reference Physics Topic 13 (waves/radiation, next topic).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T14:08:30Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 11 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- temperature converter ---- */
+  function tpRun() {
+    var c = parseFloat(document.getElementById("tp-c").value);
+    var out = document.getElementById("tp-out");
+    var cv = document.getElementById("tp-c-val");
+    if (cv) cv.textContent = c;
+    if (isNaN(c)) { out.textContent = "Drag the slider."; return; }
+    var k = c + 273.15;
+    var f = c * 9 / 5 + 32;
+    out.textContent = c + " \u00B0C = " + k.toFixed(2) + " K = " + f.toFixed(1) + " \u00B0F" +
+      (Math.abs(c + 40) < 0.5 ? "  (\u2248 \u221240: where C and F cross!)" :
+       c === 0 ? "  (ice point)" : c === 100 ? "  (steam point)" : "");
+  }
+  var tpC = document.getElementById("tp-c");
+  if (tpC) tpC.addEventListener("input", tpRun);
+  window.JAMB.onDefault(tpRun);
+
+  /* ---- linear expansion calculator ---- */
+  /* alpha slider 1..40 represents α = value × 10⁻⁶ per °C (steel ≈ 12, brass ≈ 19, aluminium ≈ 23) */
+  function exRun() {
+    var aVal = parseInt(document.getElementById("ex-a").value, 10);
+    var alpha = aVal * 1e-6;
+    var L = parseInt(document.getElementById("ex-l").value, 10) / 10;
+    var t = parseInt(document.getElementById("ex-t").value, 10);
+    var out = document.getElementById("ex-out");
+    var av = document.getElementById("ex-a-val"), lv = document.getElementById("ex-l-val"), tv = document.getElementById("ex-t-val");
+    if (av) av.textContent = aVal.toFixed(1);
+    if (lv) lv.textContent = L.toFixed(1);
+    if (tv) tv.textContent = t;
+    if (isNaN(alpha) || isNaN(L) || isNaN(t)) { out.textContent = "Drag the sliders."; return; }
+    var dL = alpha * L * t;
+    out.textContent = "ΔL = αLΔT = " + alpha.toExponential(1) + " × " + L.toFixed(1) +
+      " × " + t + " = " + dL.toFixed(4) + " m = " + (dL * 1000).toFixed(2) + " mm";
+  }
+  ["ex-a", "ex-l", "ex-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", exRun);
+  });
+  window.JAMB.onDefault(exRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["42.8\u00B0C", "100\u00B0C", "212\u00B0C", "44\u00B0C"], 1,
+      ["That skips the \u221232 offset shift.",
+       "Correct: (5/9)(212 \u2212 32) = (5/9)(180) = 100\u00B0C \u2014 the steam point.",
+       "That copies the Fahrenheit value.",
+       "That mis-applies the shift."]);
+    window.JAMB.mcq("mini-check-2",
+      ["\u03B1", "2\u03B1", "3\u03B1", "\u03B1\u00B2"], 2,
+      ["That is the linear coefficient.",
+       "That is the AREA coefficient.",
+       "Correct: three dimensions each add \u03B1 \u21D2 \u03B3 \u2248 3\u03B1.",
+       "Squaring is not how dimensions add."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Needs a medium", "Travels through vacuum as EM waves", "Is slower than sound", "Comes only from very hot objects"], 1,
+      ["That describes conduction/convection.",
+       "Correct: radiation is electromagnetic \u2014 it crosses empty space (sunlight!).",
+       "It travels at the speed of light \u2014 the fastest mode.",
+       "Every object at every temperature radiates."]);
+  }
+})();
+</script>
+</body>
+</html>

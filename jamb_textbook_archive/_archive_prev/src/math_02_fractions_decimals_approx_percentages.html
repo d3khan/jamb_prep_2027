@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../scripts/styles.css">
+</head>
+<body>
+
+<div class="banner">
+  <div class="subj">Mathematics &bull; UTME / JAMB 2027</div>
+  <h1><span class="tnum">Topic 02</span> &mdash; Fractions, Decimals, Approximations &amp; Percentages</h1>
+  <div class="objectives">
+    <b>LEARNING OBJECTIVES</b>
+    <ul>
+      <li>Classify fractions and apply the fundamental principle to simplify, compare and order them.</li>
+      <li>Add, subtract, multiply and divide fractions and mixed numbers, including compound expressions.</li>
+      <li>Convert between terminating and recurring decimals and common fractions.</li>
+      <li>Round numbers to a stated number of decimal places or significant figures, and compute upper and lower bounds.</li>
+      <li>Solve percentage change, successive change, simple and compound interest problems.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="columns">
+
+<h2><span class="hash">#</span> 2.1 The Language of Fractions</h2>
+
+<p>A fraction <b>a/b</b> names part of a whole: <b>a</b> is the <b>numerator</b> (how many parts you have) and <b>b</b> is the <b>denominator</b> (how many equal parts make one whole). Three families cover everything JAMB asks:</p>
+
+<table class="data">
+<tr><th>Type</th><th>Form</th><th>Examples</th></tr>
+<tr><td>Proper</td><td>numerator &lt; denominator</td><td>2/3, 5/8, 17/20</td></tr>
+<tr><td>Improper</td><td>numerator &ge; denominator</td><td>17/12, 9/8, 7/4</td></tr>
+<tr><td>Mixed number</td><td>whole number + proper fraction</td><td>1 5/12, 1 1/8, 3 2/5</td></tr>
+</table>
+
+<p>The <b>fundamental principle of fractions</b> says multiplying or dividing numerator <i>and</i> denominator by the same non-zero number does not change the value: <span class="mono">a/b = (a&times;k)/(b&times;k)</span>. This is the engine behind finding a <b>common denominator</b> for addition and subtraction, and behind cancelling for simplification.</p>
+
+<div class="formula-box">
+  <div class="fb-title">Fraction operations &mdash; the only rules you need</div>
+  <table>
+    <tr><td class="f">a/b + c/d = (ad + cb)/bd</td><td class="d">add over a common denominator</td></tr>
+    <tr><td class="f">a/b &divide; c/d = a/b &times; d/c</td><td class="d">divide by multiplying by the reciprocal ("keep-change-flip")</td></tr>
+    <tr><td class="f">mixed number = (whole &times; den + num)/den</td><td class="d">convert to improper before operating</td></tr>
+    <tr><td class="f">a/b of c means (a/b) &times; c</td><td class="d">"of" is multiplication in fraction language</td></tr>
+  </table>
+</div>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 1 &mdash; mixed operations with mixed numbers</div>
+  <p class="step"><span class="sn">Step 1:</span> Convert to improper fractions: 2 1/4 = 9/4, 1 2/3 = 5/3.</p>
+  <p class="step"><span class="sn">Step 2:</span> Evaluate 9/4 + 5/3 &minus; 3/4. LCM of 4, 3, 4 is 12.</p>
+  <p class="step"><span class="sn">Step 3:</span> 27/12 + 20/12 &minus; 9/12 = 38/12.</p>
+  <p class="step"><span class="sn">Step 4:</span> Simplify: 38/12 = 19/6 = 3 1/6.</p>
+  <p class="ans">ANSWER: 2 1/4 + 1 2/3 &minus; 3/4 = 3 1/6</p>
+</div>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 2 &mdash; division chain</div>
+  <p class="step"><span class="sn">Step 1:</span> 2 1/2 &divide; 1 1/3 &times; 3/5 becomes 5/2 &divide; 4/3 &times; 3/5 (work left to right).</p>
+  <p class="step"><span class="sn">Step 2:</span> Flip the divisor: 5/2 &times; 3/4 &times; 3/5.</p>
+  <p class="step"><span class="sn">Step 3:</span> Multiply across: (5&times;3&times;3)/(2&times;4&times;5) = 45/40 = 9/8.</p>
+  <p class="ans">ANSWER: 9/8 = 1 1/8</p>
+</div>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 3 &mdash; "of" means multiply</div>
+  <p class="step"><span class="sn">Step 1:</span> 3/4 of 8/9 = (3/4) &times; (8/9) = 24/36 = 2/3.</p>
+  <p class="step"><span class="sn">Step 2:</span> Divide by 2 2/3 = 8/3: (2/3) &divide; (8/3) = (2/3) &times; (3/8) = 6/24.</p>
+  <p class="step"><span class="sn">Step 3:</span> Simplify 6/24 = 1/4.</p>
+  <p class="ans">ANSWER: (3/4 of 8/9) &divide; 2 2/3 = 1/4</p>
+</div>
+
+<p>Quick drill: 7/10 &minus; 1/4 + 2/5. The LCM of 10, 4 and 5 is 20, giving 14/20 &minus; 5/20 + 8/20 = <b>17/20</b>. And 3 2/5 &times; 1 1/4 = (17/5) &times; (5/4) = 17/4 = <b>4 1/4</b> &mdash; the 5s cancel before you multiply, which is always faster.</p>
+
+<figure>
+  <img src="../assets/math_02_fraction_bars.png" alt="2/3 and 3/4 rewritten in twelfths sum to 17/12">
+  <figcaption>Fig 2.1 &mdash; 2/3 + 3/4 on a common denominator: 8/12 + 9/12 = 17/12 = 1 5/12</figcaption>
+</figure>
+
+<h2><span class="hash">#</span> 2.2 Decimals: Terminating &amp; Recurring</h2>
+
+<p>A decimal <b>terminates</b> when its digits stop (0.375, 0.0625) and <b>recurring</b> (or repeating) when one digit or a block of digits repeats forever (0.4444&hellip;, 0.2333&hellip;, 0.121212&hellip;). Every terminating decimal is a fraction whose denominator (in lowest terms) has only 2s and 5s as prime factors &mdash; that is exactly when long division stops.</p>
+
+<table class="data">
+<tr><th>Decimal</th><th>Fraction</th><th>Why</th></tr>
+<tr><td>0.375</td><td>375/1000 = 3/8</td><td>denominator 8 = 2&sup3; only</td></tr>
+<tr><td>0.0625</td><td>625/10000 = 1/16</td><td>denominator 16 = 2&#8308; only</td></tr>
+<tr><td>0.(4)</td><td>4/9</td><td>one recurring digit: digit over as many 9s</td></tr>
+<tr><td>0.(45)</td><td>45/99 = 5/11</td><td>two recurring digits: block over two 9s</td></tr>
+<tr><td>0.(12)</td><td>12/99 = 4/33</td><td>block of two over two 9s, then cancel</td></tr>
+<tr><td>0.2(3)</td><td>(23 &minus; 2)/90 = 7/30</td><td>mixed recurring: (all &minus; non-recurring)/(as many 9s as recurring digits, then as many 0s)</td></tr>
+</table>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 4 &mdash; recurring to fraction (algebraic method)</div>
+  <p class="step"><span class="sn">Step 1:</span> Let x = 0.2333&hellip; (the 3 recurs).</p>
+  <p class="step"><span class="sn">Step 2:</span> One non-recurring digit, one recurring digit: multiply by 10 and by 100 to shift both cases past the point: 10x = 2.333&hellip; and 100x = 23.333&hellip;</p>
+  <p class="step"><span class="sn">Step 3:</span> Subtract: 100x &minus; 10x = 23.333&hellip; &minus; 2.333&hellip; so 90x = 21.</p>
+  <p class="step"><span class="sn">Step 4:</span> x = 21/90 = 7/30.</p>
+  <p class="ans">ANSWER: 0.2(3) = 7/30</p>
+</div>
+
+<p>The same method converts a mixed recurring decimal with a whole-number part. For 1.2(6) = 1.2666&hellip;: let x = 1.2666&hellip;, then 10x = 12.666&hellip; and 100x = 126.666&hellip;, so 90x = 114 and x = 114/90 = <b>19/15</b>. Memorise the shortcut pattern: <b>non-mixed</b> recurring uses only 9s (one 9 per recurring digit); <b>mixed</b> recurring uses 9s for the recurring block followed by 0s for the non-recurring decimal digits.</p>
+
+<h2><span class="hash">#</span> 2.3 Approximation: Decimal Places &amp; Significant Figures</h2>
+
+<p><b>Decimal places (d.p.)</b> count digits after the point: 0.84562 to 2 d.p. is 0.85 (the next digit 5 rounds the 4 up). <b>Significant figures (s.f.)</b> count all digits starting from the first non-zero digit: in 0.04562 the significant figures are 4, 5, 6, 2, so to 2 s.f. it is <b>0.046</b> and to 3 s.f. it is <b>0.0456</b>. Leading zeros are never significant &mdash; they only position the point. For whole numbers, 12345 to 3 s.f. is 12300 (write it as 1.23 &times; 10<sup>4</sup> if trailing zeros would confuse).</p>
+
+<p>The rounding rule JAMB uses: look at the first digit being dropped. If it is 5 or more, round up; if 4 or less, stay. Exactly 5 rounds up (2.5 &rarr; 3, 0.85 &rarr; 0.9).</p>
+
+<h3>Upper and lower bounds</h3>
+
+<p>A measurement quoted to a certain accuracy could be any value within half a unit of the last quoted digit. A length L = 8.5 cm correct to 1 d.p. really lies in <b>8.45 &le; L &lt; 8.55</b>: 8.45 is the <b>lower bound</b>, 8.55 the <b>upper bound</b>. When a calculation combines two rounded measurements, the <b>maximum</b> possible result uses upper bounds where the quantity grows and <b>minimum</b> uses lower bounds.</p>
+
+<figure>
+  <img src="../assets/math_02_bounds_numberline.png" alt="Number line showing 8.45 to 8.55 interval rounding to 8.5">
+  <figcaption>Fig 2.2 &mdash; every value in [8.45, 8.55) rounds to 8.5 at 1 d.p.</figcaption>
+</figure>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 5 &mdash; bounds on area and perimeter</div>
+  <p class="step"><span class="sn">Step 1:</span> A rectangle measures L = 8.5 cm and W = 4.5 cm, both to 1 d.p. Bounds: 8.45 &le; L &lt; 8.55 and 4.45 &le; W &lt; 4.55.</p>
+  <p class="step"><span class="sn">Step 2:</span> Upper bound of area = 8.55 &times; 4.55 = 38.9025 cm&sup2;. Lower bound = 8.45 &times; 4.45 = 37.6025 cm&sup2;. (Nominal: 8.5 &times; 4.5 = 38.25 cm&sup2;.)</p>
+  <p class="step"><span class="sn">Step 3:</span> Perimeter P = 2(L + W): UB = 2(8.55 + 4.55) = 26.20 cm; LB = 2(8.45 + 4.45) = 25.80 cm.</p>
+  <p class="ans">ANSWER: 37.6025 &le; Area &lt; 38.9025 cm&sup2;; 25.80 &le; P &lt; 26.20 cm</p>
+</div>
+
+<div class="trap-box">
+  <div class="fb-title">Trap alert &mdash; approximation classics</div>
+  <ul>
+    <li><b>Subtraction flips the bounds.</b> For L &minus; W, the <i>maximum</i> is UB(L) &minus; LB(W), not UB(L) &minus; UB(W). Always ask: does this operation grow or shrink with each input?</li>
+    <li><b>Leading zeros are not significant.</b> 0.04562 has 4 s.f. (4, 5, 6, 2), not 7.</li>
+    <li><b>Bounds are half a unit of the last place</b> &mdash; to 1 d.p. it is &plusmn;0.05, to 2 s.f. of 8.5 it is different again. Read the stated accuracy first.</li>
+  </ul>
+</div>
+
+<h2><span class="hash">#</span> 2.4 Percentages in Action</h2>
+
+<p>"Percent" means per hundred: 36% = 36/100 = 0.36. To find p% of a quantity, multiply by p/100: 15% of 240 = 240 &times; 15/100 = <b>36</b>. To express a as a percentage of b, compute (a/b) &times; 100: 60 out of 75 is (60/75) &times; 100 = <b>80%</b>.</p>
+
+<p>A percentage <b>increase</b> of p% multiplies by (1 + p/100); a <b>decrease</b> multiplies by (1 &minus; p/100). A rise from N400 to N500 is a 25% increase because 400 &times; 1.25 = 500. A 15% discount on N2,400 leaves 2400 &times; 0.85 = <b>N2,040</b>.</p>
+
+<div class="formula-box">
+  <div class="fb-title">Percentage toolchain</div>
+  <table>
+    <tr><td class="f">p% of Q = Q &times; p/100</td><td class="d">finding a percentage of a quantity</td></tr>
+    <tr><td class="f">a as % of b = (a/b) &times; 100</td><td class="d">ratio to percentage</td></tr>
+    <tr><td class="f">increase by p%: &times; (1 + p/100)</td><td class="d">decrease by p%: &times; (1 &minus; p/100)</td></tr>
+    <tr><td class="f">successive changes: multiply the factors</td><td class="d">1.20 &times; 0.90 = 1.08 &rArr; net +8%</td></tr>
+    <tr><td class="f">SI = PRT/100</td><td class="d">simple interest: principal, rate %/yr, years</td></tr>
+    <tr><td class="f">A = P(1 + R/100)<sup>n</sup></td><td class="d">compound interest amount after n years</td></tr>
+  </table>
+</div>
+
+<figure class="full">
+  <img src="../assets/math_02_percent_change.png" alt="100 rises 20 percent to 120 then falls 10 percent to 108, net plus 8 percent" style="max-width:78%">
+  <figcaption>Fig 2.3 &mdash; +20% then &minus;10% gives a net <b>+8%</b>, because the factors multiply: 1.20 &times; 0.90 = 1.08</figcaption>
+</figure>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 6 &mdash; simple vs compound interest</div>
+  <p class="step"><span class="sn">Step 1 (SI):</span> N5,000 at 8% per annum for 3 years: SI = PRT/100 = (5000 &times; 8 &times; 3)/100 = N1,200. Total amount = 5000 + 1200 = <b>N6,200</b>.</p>
+  <p class="step"><span class="sn">Step 2 (CI):</span> N1,200 at 10% compounded annually for 2 years: A = 1200(1.10)&sup2; = 1200 &times; 1.21 = <b>N1,452</b>.</p>
+  <p class="step"><span class="sn">Step 3:</span> Compound interest earns interest on interest &mdash; year 2 earns 10% of 1,320, not of 1,200.</p>
+  <p class="ans">ANSWER: SI total N6,200; CI amount N1,452</p>
+</div>
+
+<div class="worked">
+  <div class="w-title">WORKED EXAMPLE 7 &mdash; successive discounts</div>
+  <p class="step"><span class="sn">Step 1:</span> Goods worth N5,000 get 20% off, then a further 10% off the reduced price.</p>
+  <p class="step"><span class="sn">Step 2:</span> 5000 &times; 0.80 = N4,000; then 4000 &times; 0.90 = <b>N3,600</b>.</p>
+  <p class="step"><span class="sn">Step 3:</span> Equivalent single discount: 1 &minus; (0.8 &times; 0.9) = 1 &minus; 0.72 = 0.28, i.e. <b>28%</b> &mdash; not 30%.</p>
+  <p class="ans">ANSWER: pay N3,600; equivalent to one 28% discount</p>
+</div>
+
+<div class="trap-box">
+  <div class="fb-title">Trap alert &mdash; percentage classics</div>
+  <ul>
+    <li><b>Successive percentages multiply, they never add.</b> +20% then &minus;10% is &times;1.2 &times; &times;0.9 = &times;1.08, a net <b>+8%</b> &mdash; the common wrong answer is +10%.</li>
+    <li><b>The base changes.</b> A 10% rise followed by a 10% fall returns to the <i>original</i> value only if applied to the same base; applied successively it gives 1.1 &times; 0.9 = 0.99, a net 1% loss.</li>
+    <li><b>Percentage error:</b> |measured &minus; actual|/actual &times; 100. Measuring 40 when actual is 38 gives 2/38 &times; 100 = 5.26% error &mdash; the denominator is the <b>actual</b> value.</li>
+  </ul>
+</div>
+
+<div class="section-divider">&bull; &bull; &bull; P R A C T I C E &bull; &bull; &bull;</div>
+
+<h2><span class="hash">#</span> Practice MCQs</h2>
+
+<div class="practice">
+<div class="q"><p class="qtext"><span class="qnum">1.</span> Simplify 2/3 + 3/4.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 5/7</span><span class="opt"><span class="ol">B.</span> 17/12</span><span class="opt"><span class="ol">C.</span> 1 1/12</span><span class="opt"><span class="ol">D.</span> 6/7</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">2.</span> Express 0.2(3) as a common fraction in its lowest terms.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 7/30</span><span class="opt"><span class="ol">B.</span> 23/100</span><span class="opt"><span class="ol">C.</span> 7/300</span><span class="opt"><span class="ol">D.</span> 21/100</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">3.</span> 0.04562 correct to 2 significant figures is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 0.045</span><span class="opt"><span class="ol">B.</span> 0.046</span><span class="opt"><span class="ol">C.</span> 0.05</span><span class="opt"><span class="ol">D.</span> 0.0456</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">4.</span> A rectangle measures 8.5 cm by 4.5 cm, both correct to 1 d.p. The upper bound of its area is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 38.9025 cm&sup2;</span><span class="opt"><span class="ol">B.</span> 38.25 cm&sup2;</span><span class="opt"><span class="ol">C.</span> 37.6025 cm&sup2;</span><span class="opt"><span class="ol">D.</span> 39.0 cm&sup2;</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">5.</span> A trader increases his price by 20%, then reduces the new price by 10%. The net change is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> +10%</span><span class="opt"><span class="ol">B.</span> +8%</span><span class="opt"><span class="ol">C.</span> &minus;8%</span><span class="opt"><span class="ol">D.</span> +2%</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">6.</span> N1,200 is invested at 10% per annum compound. The amount after 2 years is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> N1,320</span><span class="opt"><span class="ol">B.</span> N1,440</span><span class="opt"><span class="ol">C.</span> N1,452</span><span class="opt"><span class="ol">D.</span> N1,512</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">7.</span> N5,000 is invested at 8% simple interest for 3 years. The total amount at the end is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> N5,600</span><span class="opt"><span class="ol">B.</span> N6,200</span><span class="opt"><span class="ol">C.</span> N6,000</span><span class="opt"><span class="ol">D.</span> N6,320</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">8.</span> Evaluate 2 1/2 &divide; 1 1/3 &times; 3/5.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 9/8</span><span class="opt"><span class="ol">B.</span> 25/8</span><span class="opt"><span class="ol">C.</span> 2/3</span><span class="opt"><span class="ol">D.</span> 4/5</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">9.</span> An article costing N5,000 is sold after successive discounts of 20% and 10%. The selling price is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> N4,000</span><span class="opt"><span class="ol">B.</span> N3,600</span><span class="opt"><span class="ol">C.</span> N3,500</span><span class="opt"><span class="ol">D.</span> N3,400</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">10.</span> A candidate scores 60 marks out of 75. Expressing the score as a percentage gives</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 75%</span><span class="opt"><span class="ol">B.</span> 80%</span><span class="opt"><span class="ol">C.</span> 85%</span><span class="opt"><span class="ol">D.</span> 125%</span></span></div>
+</div>
+
+</div>
+
+<div class="answer-key-section">
+<h2><span class="hash">#</span> Answer Key &mdash; Topic 02</h2>
+
+<div class="ak"><div class="ak-head">1. B</div><p class="ak-ans">17/12</p><p class="why">Common denominator 12: 8/12 + 9/12 = 17/12 = 1 5/12. <b>A</b> adds numerators and denominators separately (the classic error); <b>C</b> is 13/12.</p></div>
+
+<div class="ak"><div class="ak-head">2. A</div><p class="ak-ans">7/30</p><p class="why">Mixed recurring: (23 &minus; 2)/90 = 21/90 = 7/30. <b>B</b> ignores the recursion; <b>D</b> forgets to subtract the non-recurring part.</p></div>
+
+<div class="ak"><div class="ak-head">3. B</div><p class="ak-ans">0.046</p><p class="why">Significant figures start at the first non-zero digit: 4, 5, 6, 2. Two s.f. keeps 4 and 5; the next digit 6 rounds 5 up to 6 &rArr; 0.046. <b>D</b> is 3 s.f.</p></div>
+
+<div class="ak"><div class="ak-head">4. A</div><p class="ak-ans">38.9025 cm&sup2;</p><p class="why">Upper bounds are 8.55 and 4.55; 8.55 &times; 4.55 = 38.9025. <b>B</b> is the nominal area, <b>C</b> the lower bound.</p></div>
+
+<div class="ak"><div class="ak-head">5. B</div><p class="ak-ans">+8%</p><p class="why">Factors multiply: 1.20 &times; 0.90 = 1.08 &rArr; +8%. <b>A</b> is the trap of adding/subtracting percentages directly.</p></div>
+
+<div class="ak"><div class="ak-head">6. C</div><p class="ak-ans">N1,452</p><p class="why">A = 1200(1.1)&sup2; = 1200 &times; 1.21 = 1452. <b>B</b> is simple interest (1200 + 240); <b>A</b> is only year one.</p></div>
+
+<div class="ak"><div class="ak-head">7. B</div><p class="ak-ans">N6,200</p><p class="why">SI = 5000 &times; 8 &times; 3/100 = 1200; amount = 5000 + 1200 = 6200.</p></div>
+
+<div class="ak"><div class="ak-head">8. A</div><p class="ak-ans">9/8</p><p class="why">Work left to right: 5/2 &times; 3/4 &times; 3/5 = 45/40 = 9/8. <b>B</b> (25/8) comes from wrongly bracketing the multiplication first.</p></div>
+
+<div class="ak"><div class="ak-head">9. B</div><p class="ak-ans">N3,600</p><p class="why">5000 &times; 0.8 &times; 0.9 = 3600. Equivalent to a single 28% discount, not 30%.</p></div>
+
+<div class="ak"><div class="ak-head">10. B</div><p class="ak-ans">80%</p><p class="why">(60/75) &times; 100 = 80%. <b>D</b> inverts the ratio (75/60 &times; 100 = 125%).</p></div>
+</div>
+
+</body>
+</html>

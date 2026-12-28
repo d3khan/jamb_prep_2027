@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 20 — Calculus: Integration &amp; Area Under Curves</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 19 - Jan 20, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 20 of 22</div>
+  <h1>Calculus: Integration &amp; Area Under Curves</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Indefinite integration as &ldquo;anti-differentiation&rdquo;: reversing the power rule, and the +C.</li>
+  <li>Definite integrals and the fundamental theorem: F(b) &minus; F(a).</li>
+  <li>Area under a curve, area between two curves, and the signed-area subtlety.</li>
+  <li>Integration by substitution (reverse chain rule) and by parts (reverse product rule).</li>
+  <li>Average value of a function.</li>
+</ul>
+
+<h2>1. Indefinite integrals: undoing differentiation <span class="sub-date-badge" title="Study date: Jan 19, 2027">Jan 19</span></h2>
+<p>Integration reverses differentiation. Since d/dx x<sup>n</sup> = n x<sup>n&minus;1</sup>, the reverse
+must raise the power and divide by the NEW power:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Integration Toolkit</h3>
+<pre>Power rule:   &int; x^n dx = x^(n+1)/(n+1) + C     (n != -1)
+Constants:    &int; k dx = kx + C;   &int; 0 dx = C
+Trig:         &int; sin x dx = -cos x + C;   &int; cos x dx = sin x + C
+Exp/log:      &int; e^x dx = e^x + C;        &int; (1/x) dx = ln|x| + C
+Linearity:    integrate term by term, constants ride along</pre>
+<p>Why +C: differentiation kills constants, so ANY constant could have been there before &mdash;
+the antiderivative is a whole FAMILY of curves, and C labels the family. Forgetting +C in an
+indefinite integral loses marks.</p>
+<p>Always verify: differentiate your answer &mdash; you must get the integrand back.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; The power rule reversed</h4>
+<ol class="steps">
+  <li>&int; x<sup>2</sup> dx = <span class="mono">x<sup>3</sup>/3 + C</span> (new power 3, divide by 3).</li>
+  <li>Check: d/dx (x<sup>3</sup>/3) = 3x<sup>2</sup>/3 = x<sup>2</sup>. &#10003;</li>
+</ol>
+<div class="final-line">&int; x<sup>2</sup> dx = x&sup3;/3 + C</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Term by term: &int; (3x<sup>2</sup> + 2x) dx</h4>
+<ol class="steps">
+  <li>3x<sup>2</sup> &rarr; <span class="mono">3 x<sup>3</sup>/3 = x<sup>3</sup></span>.</li>
+  <li>2x &rarr; <span class="mono">2 x<sup>2</sup>/2 = x<sup>2</sup></span>.</li>
+  <li>Add one constant for the whole family.</li>
+</ol>
+<div class="final-line">&int; (3x<sup>2</sup> + 2x) dx = x&sup3; + x&sup2; + C</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Trig and exponential integrals</h4>
+<ol class="steps">
+  <li>&int; sin x dx = <span class="mono">&minus;cos x + C</span> (the MINUS appears because d/dx cos x = &minus;sin x).</li>
+  <li>&int; cos x dx = <span class="mono">sin x + C</span>.</li>
+  <li>&int; e<sup>2x</sup> dx = <span class="mono">e<sup>2x</sup>/2 + C</span> (reverse chain rule: divide by the inner derivative 2).</li>
+  <li>&int; (1/x) dx = <span class="mono">ln|x| + C</span> (the famous n = &minus;1 exception to the power rule).</li>
+</ol>
+<div class="final-line">&minus;cos x + C; &nbsp;sin x + C; &nbsp;e<sup>2x</sup>/2 + C; &nbsp;ln|x| + C</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> applying the power rule WITHOUT raising the power: &ldquo;&int; x<sup>2</sup> dx = 2x + C&rdquo; (differentiating instead of integrating).
+<br><span class="w-label">Wrong answer:</span> 2x + C.
+<br><strong>Why it is wrong:</strong> integration is the REVERSE operation. Test your answer by
+differentiating it: d/dx (2x) = 2, not x<sup>2</sup>. The correct x<sup>3</sup>/3 differentiates back
+to x<sup>2</sup>. Ten seconds of checking catches every direction error.
+</div>
+
+<div class="widget" id="w-int">
+  <div class="widget-title">Try it: integral checker (type an answer, test it)</div>
+  <label>&int; x^n dx with n = <span id="it-n-val">2</span>
+    <input type="range" id="it-n" min="-3" max="5" step="1" value="2" style="width:45%;vertical-align:middle"></label>
+  <label>Your answer (coefficient of x^(n+1)): <input type="number" id="it-c" value="0.3333" step="0.0001" size="8"></label>
+  <button type="button" id="it-go" class="primary">Check</button>
+  <div class="widget-out" id="it-out">For n = 2: ∫x²dx = x³/3 + C, so the coefficient is 1/3 ≈ 0.3333</div>
+  <div class="widget-hint">n = −1 is the exception (ln|x|) — the checker will tell you. Enter 0.3333 for n = 2 and watch it pass.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; reverse the power</div>
+  <p class="small">What is &int; 6x<sup>2</sup> dx?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Definite integrals and area <span class="sub-date-badge" title="Study date: Jan 20, 2027">Jan 20</span></h2>
+<p>A definite integral &int;<sub>a</sub><sup>b</sup> f(x) dx is a NUMBER: evaluate the antiderivative
+F at both limits and subtract. Geometrically it is the SIGNED area between the curve and the
+x-axis from a to b.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Fundamental Theorem (in working form)</h3>
+<pre>&int;[a to b] f(x) dx = [F(x)](from a to b) = F(b) - F(a)
+Area under curve (f >= 0 on [a,b]) = &int;[a to b] f(x) dx
+Area between curves f (top) and g (bottom) = &int;[a to b] (f - g) dx
+Average value of f on [a,b] = (1/(b-a)) &int;[a to b] f(x) dx</pre>
+<p>The +C vanishes in F(b) &minus; F(a) &mdash; that is why definite integrals need no constant.
+Signed area: regions BELOW the x-axis contribute NEGATIVE values; for TOTAL area, split at the
+axis and add absolute values.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; A definite integral</h4>
+<ol class="steps">
+  <li>&int;<sub>0</sub><sup>2</sup> 3x<sup>2</sup> dx = [x<sup>3</sup>]<sub>0</sub><sup>2</sup> = <span class="mono">2<sup>3</sup> &minus; 0<sup>3</sup> = 8</span>.</li>
+  <li>&int;<sub>1</sub><sup>3</sup> (2x &minus; 1) dx = [x<sup>2</sup> &minus; x]<sub>1</sub><sup>3</sup> = <span class="mono">(9 &minus; 3) &minus; (1 &minus; 1) = 6</span>.</li>
+</ol>
+<div class="final-line">8 and 6</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Area under a curve</h4>
+<p>Area under y = x<sup>2</sup> from x = 0 to x = 3.</p>
+<ol class="steps">
+  <li><span class="mono">&int;<sub>0</sub><sup>3</sup> x<sup>2</sup> dx = [x<sup>3</sup>/3]<sub>0</sub><sup>3</sup> = 27/3 &minus; 0</span>.</li>
+</ol>
+<div class="final-line">Area = 9 square units</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Trig definite integral</h4>
+<ol class="steps">
+  <li>&int;<sub>0</sub><sup>&pi;</sup> sin x dx = [&minus;cos x]<sub>0</sub><sup>&pi;</sup> = <span class="mono">(&minus;cos &pi;) &minus; (&minus;cos 0) = (1) &minus; (&minus;1) = 2</span>.</li>
+  <li>&int;<sub>0</sub><sup>&pi;/2</sup> cos x dx = [sin x] = <span class="mono">1 &minus; 0 = 1</span>.</li>
+</ol>
+<div class="final-line">2 and 1</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Area BETWEEN curves</h4>
+<p>Area between y = x (top) and y = x<sup>2</sup> (bottom) from 0 to 1.</p>
+<ol class="steps">
+  <li><span class="mono">&int;<sub>0</sub><sup>1</sup> (x &minus; x<sup>2</sup>) dx = [x<sup>2</sup>/2 &minus; x<sup>3</sup>/3]<sub>0</sub><sup>1</sup> = 1/2 &minus; 1/3</span>.</li>
+</ol>
+<div class="final-line">Area = 1/6 square units</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Substitution (reverse chain rule)</h4>
+<ol class="steps">
+  <li>&int; 2x(x<sup>2</sup> + 1)<sup>3</sup> dx: let u = x<sup>2</sup> + 1 &rArr; du = 2x dx.</li>
+  <li>Integral becomes &int; u<sup>3</sup> du = <span class="mono">u<sup>4</sup>/4 + C = (x<sup>2</sup>+1)<sup>4</sup>/4 + C</span>.</li>
+  <li>Check at x = 1: derivative = (x<sup>2</sup>+1)<sup>3</sup> x 2x = 8 x 2 = 16 = integrand 2(1)(2)<sup>3</sup>. &#10003;</li>
+</ol>
+<div class="final-line">(x&sup2;+1)&#8308;/4 + C</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Integration by parts (reverse product rule)</h4>
+<ol class="steps">
+  <li>&int; x e<sup>x</sup> dx: take u = x, dv = e<sup>x</sup>dx &rArr; du = dx, v = e<sup>x</sup>.</li>
+  <li>&int; u dv = uv &minus; &int; v du = <span class="mono">x e<sup>x</sup> &minus; &int; e<sup>x</sup> dx = x e<sup>x</sup> &minus; e<sup>x</sup> + C</span>.</li>
+  <li>Check: d/dx (x e<sup>x</sup> &minus; e<sup>x</sup>) = e<sup>x</sup> + x e<sup>x</sup> &minus; e<sup>x</sup> = x e<sup>x</sup>. &#10003;</li>
+</ol>
+<div class="final-line">x e<sup>x</sup> &minus; e<sup>x</sup> + C &nbsp;(LIATE picks u: Log, Inverse trig, Algebraic, Trig, Exp)</div>
+</div>
+
+<div class="widget" id="w-area">
+  <div class="widget-title">Try it: area-under-curve explorer (y = x&sup2;, drag the bounds)</div>
+  <label>Lower bound a: <span id="ar-a-val">0</span>
+    <input type="range" id="ar-a" min="0" max="30" step="1" value="0" style="width:38%;vertical-align:middle"></label>
+  <label>Upper bound b: <span id="ar-b-val">3</span>
+    <input type="range" id="ar-b" min="1" max="40" step="1" value="30" style="width:38%;vertical-align:middle"></label>
+  <div class="widget-out" id="ar-out">&int;[0 to 3.0] x² dx = [x³/3] = 9.00 square units</div>
+  <div class="widget-hint">The area is always (b³ − a³)/3 for y = x². Drag a above b to see the signed-area flip.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting that area BELOW the x-axis counts negative in a definite integral.
+<br><span class="w-label">Wrong answer:</span> &ldquo;&int;<sub>&minus;1</sub><sup>1</sup> x dx = [x&sup2;/2] = 0, so the area is 0&rdquo; &mdash; but the actual TOTAL area is 1/4 + 1/4 = 1/2 (two mirror triangles).
+<br><strong>Why it is wrong:</strong> the integral gives NET (signed) area. For physical &ldquo;how much area&rdquo;
+questions, split the interval where the curve crosses the axis and add absolute values. JAMB asks
+both kinds &mdash; read the wording (&ldquo;integral&rdquo; vs &ldquo;total area&rdquo;).
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; definite integral</div>
+  <p class="small">Evaluate &int;<sub>0</sub><sup>1</sup> x<sup>2</sup> dx.</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; trig integral</div>
+  <p class="small">Evaluate &int;<sub>0</sub><sup>&pi;</sup> sin x dx.</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> &int; x<sup>3</sup> dx equals
+<ul class="options"><li>A. x<sup>4</sup>/4 + C</li><li>B. 3x<sup>2</sup> + C</li><li>C. x<sup>4</sup> + C</li><li>D. 4x<sup>3</sup> + C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> &int; 6x<sup>2</sup> dx equals
+<ul class="options"><li>A. 2x<sup>3</sup> + C</li><li>B. 6x<sup>3</sup> + C</li><li>C. 3x<sup>3</sup> + C</li><li>D. 12x + C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> &int;<sub>0</sub><sup>1</sup> x<sup>2</sup> dx equals
+<ul class="options"><li>A. 1/3</li><li>B. 1</li><li>C. 1/2</li><li>D. 3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> &int;<sub>0</sub><sup>2</sup> 3x<sup>2</sup> dx equals
+<ul class="options"><li>A. 6</li><li>B. 8</li><li>C. 12</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> &int; cos x dx equals
+<ul class="options"><li>A. &minus;sin x + C</li><li>B. sin x + C</li><li>C. cos x + C</li><li>D. &minus;cos x + C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> &int; sin x dx equals
+<ul class="options"><li>A. cos x + C</li><li>B. &minus;cos x + C</li><li>C. &minus;sin x + C</li><li>D. sin x + C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> &int; e<sup>x</sup> dx equals
+<ul class="options"><li>A. e<sup>x</sup> + C</li><li>B. e<sup>x+1</sup> + C</li><li>C. x e<sup>x</sup> + C</li><li>D. 1/e<sup>x</sup> + C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> &int; (1/x) dx equals
+<ul class="options"><li>A. &minus;1/x<sup>2</sup> + C</li><li>B. ln|x| + C</li><li>C. 1/x<sup>2</sup> + C</li><li>D. x ln x + C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> &int;<sub>0</sub><sup>&pi;</sup> sin x dx equals
+<ul class="options"><li>A. 0</li><li>B. 2</li><li>C. 1</li><li>D. &minus;2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The area under y = 2x from x = 0 to x = 3 is
+<ul class="options"><li>A. 6</li><li>B. 9</li><li>C. 3</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> &int; (2x + 1) dx equals
+<ul class="options"><li>A. 2x<sup>2</sup> + x + C</li><li>B. x<sup>2</sup> + x + C</li><li>C. 2x<sup>2</sup> + 1 + C</li><li>D. x<sup>2</sup> + 1 + C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> &int;<sub>1</sub><sup>2</sup> (1/x) dx equals
+<ul class="options"><li>A. ln 2</li><li>B. ln 3</li><li>C. 1</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> &int;<sub>0</sub><sup>1</sup> 3x<sup>2</sup> dx equals
+<ul class="options"><li>A. 1</li><li>B. 3</li><li>C. 1/3</li><li>D. 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The area under y = x<sup>2</sup> from x = 0 to x = 2 is
+<ul class="options"><li>A. 8/3</li><li>B. 4</li><li>C. 2</li><li>D. 16/3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> &int; e<sup>2x</sup> dx equals
+<ul class="options"><li>A. 2e<sup>2x</sup> + C</li><li>B. e<sup>2x</sup>/2 + C</li><li>C. e<sup>2x</sup> + C</li><li>D. e<sup>x</sup>/2 + C</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Integrate 4x<sup>3</sup> &minus; 6x + 5, then verify by differentiating your answer.
+<div class="theory-final">[Final Answer: x&#8308; &minus; 3x&sup2; + 5x + C]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Evaluate &int;<sub>0</sub><sup>3</sup> (2x + 3) dx.
+<div class="theory-final">[Final Answer: 18]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Evaluate &int;<sub>0</sub><sup>&pi;/2</sup> cos x dx.
+<div class="theory-final">[Final Answer: 1]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the area under y = x<sup>3</sup> from x = 0 to x = 2.
+<div class="theory-final">[Final Answer: 4 square units]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Integrate 6x(3x<sup>2</sup> + 1)<sup>2</sup> by substitution, and verify at x = 1. <em>(Multi-concept: substitution + check.)</em>
+<div class="theory-final">[Final Answer: (3x&sup2;+1)&sup3;/3 + C; derivative at x=1 is 96 = integrand]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Integrate x cos x by parts and verify the derivative.
+<div class="theory-final">[Final Answer: x sin x + cos x + C]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Find the average value of f(x) = 2x on [0, 4].
+<div class="theory-final">[Final Answer: 4]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Evaluate &int;<sub>&minus;1</sub><sup>1</sup> x<sup>2</sup> dx. <em>(Cross-topic: links to Topic 16 &mdash; symmetric intervals; and Topic 22 &mdash; probability densities integrate to 1.)</em>
+<div class="theory-final">[Final Answer: 2/3]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (x&#8308;/4 + C).</strong> Raise the power to 4, divide by 4.
+<span class="distractor-note">B (3x&sup2;) DIFFERENTIATES; C forgets to divide; D multiplies by the new power.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 and its mistake box.</span></div>
+
+<div class="explanation"><strong>2. A (2x&sup3; + C).</strong> 6x<sup>3</sup>/3 = 2x<sup>3</sup>.
+<span class="distractor-note">B forgets to divide; C divides by 2; D differentiates.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. A (1/3).</strong> [x&sup3;/3]<sub>0</sub><sup>1</sup> = 1/3 &minus; 0.
+<span class="distractor-note">B (1) is the upper limit alone; C (1/2) is the x-integral; D (3) inverts.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>4. B (8).</strong> [x&sup3;]<sub>0</sub><sup>2</sup> = 8 &minus; 0 = 8.
+<span class="distractor-note">A (6) mis-evaluates; C (12) is 3x... ; D (2) is the upper limit.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>5. B (sin x + C).</strong> d/dx sin x = cos x, so the reverse gives sin x.
+<span class="distractor-note">A (&minus;sin x) is the integral of... nothing standard here; C is self; D (&minus;cos x) is the integral of sin x (Q6).</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>6. B (&minus;cos x + C).</strong> d/dx (&minus;cos x) = &minus;(&minus;sin x) = sin x. &#10003;
+<span class="distractor-note">A (cos x) differentiates to &minus;sin x; C (&minus;sin x) differentiates to &minus;cos x; D (sin x) differentiates to cos x.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (the minus-sign home).</span></div>
+
+<div class="explanation"><strong>7. A (e<sup>x</sup> + C).</strong> e<sup>x</sup> is its own derivative, hence its own integral.
+<span class="distractor-note">B (e<sup>x+1</sup>) shifts the exponent; C (x e<sup>x</sup>) is the parts result for x e<sup>x</sup>; D is e<sup>&minus;x</sup>-style.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>8. B (ln|x| + C).</strong> d/dx ln|x| = 1/x. &#10003;
+<span class="distractor-note">A (&minus;1/x&sup2;) differentiates 1/x; C (1/x&sup2;) is the derivative shape; D (x ln x) is a parts result.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (the n = &minus;1 exception).</span></div>
+
+<div class="explanation"><strong>9. B (2).</strong> [&minus;cos x]<sub>0</sub><sup>&pi;</sup> = (&minus;cos &pi;) &minus; (&minus;cos 0) = 1 &minus; (&minus;1) = 2.
+<span class="distractor-note">A (0) is the NET of a full period... wrong interval here; C (1) is the &pi;/2 case; D (&minus;2) sign slip.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>10. B (9).</strong> &int;<sub>0</sub><sup>3</sup> 2x dx = [x&sup2;]<sub>0</sub><sup>3</sup> = 9. (Geometric check: triangle 3 wide, 6 tall &rArr; &frac12;x3x6 = 9 &#10003;.)
+<span class="distractor-note">A (6) is the triangle&rsquo;s... base x height without &frac12;; C (3) is the width; D (12) forgets &frac12; twice.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5; the triangle check is a great habit.</span></div>
+
+<div class="explanation"><strong>11. B (x&sup2; + x + C).</strong> 2x &rarr; x&sup2;; 1 &rarr; x.
+<span class="distractor-note">A (2x&sup2;) forgets to divide; C (2x&sup2;+1) keeps the constant undivided... and mis-powers; D (x&sup2;+1) integrates 1 as a constant.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>12. A (ln 2).</strong> [ln|x|]<sub>1</sub><sup>2</sup> = ln 2 &minus; ln 1 = ln 2.
+<span class="distractor-note">B (ln 3) is the 1-to-2... no, ln 2 &minus; ln 1; ln 3 would be 1-to-3+... ; C (1) is e&minus;1 style; D (2) is the upper limit.</span>
+<span class="rel">Where to re-learn: Section 2; Worked Example 4 pattern.</span></div>
+
+<div class="explanation"><strong>13. A (1).</strong> [x&sup3;]<sub>0</sub><sup>1</sup> = 1 &minus; 0 = 1.
+<span class="distractor-note">B (3) keeps the coefficient; C (1/3) forgets to multiply by 3; D (0) evaluates at 0 only.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>14. A (8/3).</strong> [x&sup3;/3]<sub>0</sub><sup>2</sup> = 8/3.
+<span class="distractor-note">B (4) is 2&sup2;; C (2) is the limit; D (16/3) is 2&#8308;/3 (wrong power).</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>15. B (e<sup>2x</sup>/2 + C).</strong> Reverse chain rule: divide by the inner derivative 2.
+<span class="distractor-note">A (2e<sup>2x</sup>) MULTIPLIES (that is the derivative); C forgets the 2; D halves the exponent wrongly.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3; Worked Example 8 (substitution logic).</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. x&#8308; &minus; 3x&sup2; + 5x + C.</strong> 4x&#8308;/4 = x&#8308;; &minus;6x&sup2;/2 = &minus;3x&sup2;; 5x &rarr; 5x. Verify: d/dx = 4x&sup3; &minus; 6x + 5 &#10003; (at x = 2 both sides give 25).
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 + the always-verify habit.</span></div>
+
+<div class="explanation"><strong>T2. 18.</strong> [x&sup2; + 3x]<sub>0</sub><sup>3</sup> = (9 + 9) &minus; 0 = 18.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. 1.</strong> [sin x]<sub>0</sub><sup>&pi;/2</sup> = sin(&pi;/2) &minus; sin 0 = 1 &minus; 0 = 1.
+<span class="rel">Where to re-learn: Section 2, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. 4 square units.</strong> [x&#8308;/4]<sub>0</sub><sup>2</sup> = 16/4 = 4.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T5. (3x&sup2;+1)&sup3;/3 + C.</strong> u = 3x&sup2;+1 &rArr; du = 6x dx; &int; u&sup2; du = u&sup3;/3. Verify at x = 1: derivative = (3+1)&sup2; x 6 = 96; integrand = 6(1)(4)&sup2; = 96 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T6. x sin x + cos x + C.</strong> u = x, dv = cos x dx &rArr; du = dx, v = sin x. uv &minus; &int;v du = x sin x &minus; &int; sin x dx = x sin x + cos x. Verify: d/dx = sin x + x cos x &minus; sin x = x cos x &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 9 (LIATE for picking u).</span></div>
+
+<div class="explanation"><strong>T7. 4.</strong> Average = (1/(4&minus;0)) &int;<sub>0</sub><sup>4</sup> 2x dx = (1/4)[x&sup2;]<sub>0</sub><sup>4</sup> = (1/4)(16) = 4. (Geometric check: the triangle area is 16, spread over width 4 &rArr; average height 4 &#10003;.)
+<span class="rel">Where to re-learn: Section 2, Key Rule (average value line).</span></div>
+
+<div class="explanation"><strong>T8. 2/3.</strong> [x&sup3;/3]<sub>&minus;1</sub><sup>1</sup> = 1/3 &minus; (&minus;1/3) = 2/3. Note x&sup2; is even: the two halves each contribute 1/3.
+<span class="distractor-note">Error: writing 1/3 &minus; 1/3 = 0 by mishandling the negative lower limit.</span>
+<span class="rel">Where to re-learn: Section 2; symmetric-interval shortcut; cross-reference Topic 22 (densities integrate to 1).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:02:42Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 20 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- integral checker ---- */
+  function itRun() {
+    var n = parseInt(document.getElementById("it-n").value, 10);
+    var c = parseFloat(document.getElementById("it-c").value);
+    var out = document.getElementById("it-out");
+    var nv = document.getElementById("it-n-val");
+    if (nv) nv.textContent = n;
+    if (n === -1) {
+      out.textContent = "n = \u22121 is the EXCEPTION: \u222B(1/x)dx = ln|x| + C (no power rule!).";
+      return;
+    }
+    var correct = 1 / (n + 1);
+    var msg = "For n = " + n + ": \u222Bx" + (n === 1 ? "" : "\u00B" + n) + "dx = x^" + (n + 1) + "/" + (n + 1) + " + C, so the coefficient is 1/" + (n + 1) + " \u2248 " + correct.toFixed(4);
+    if (!isNaN(c) && Math.abs(c - correct) < 1e-3) {
+      msg += "  \u2713 Your " + c + " matches!";
+    } else if (!isNaN(c)) {
+      msg += "  \u2717 Your " + c + " does not match \u2014 recheck the divide-by-(n+1) step.";
+    }
+    out.textContent = msg;
+  }
+  var itGo = document.getElementById("it-go");
+  if (itGo) itGo.addEventListener("click", itRun);
+  var itN = document.getElementById("it-n");
+  if (itN) itN.addEventListener("input", function () {
+    var n = parseInt(itN.value, 10);
+    var c = document.getElementById("it-c");
+    if (c && n !== -1) c.value = (1 / (n + 1)).toFixed(4);
+    itRun();
+  });
+  window.JAMB.onDefault(itRun);
+
+  /* ---- area explorer (y = x²) ---- */
+  function arRun() {
+    var a = parseInt(document.getElementById("ar-a").value, 10) / 10;
+    var b = parseInt(document.getElementById("ar-b").value, 10) / 10;
+    var out = document.getElementById("ar-out");
+    var av = document.getElementById("ar-a-val"), bv = document.getElementById("ar-b-val");
+    if (av) av.textContent = a.toFixed(1);
+    if (bv) bv.textContent = b.toFixed(1);
+    if (isNaN(a) || isNaN(b)) { out.textContent = "Drag the sliders."; return; }
+    var area = (b * b * b - a * a * a) / 3;
+    out.textContent = "\u222B[" + a.toFixed(1) + " to " + b.toFixed(1) + "] x\u00B2 dx = [x\u00B3/3] = " +
+      area.toFixed(2) + " square units" +
+      (a > b ? "  (a > b: the signed area flips negative \u2014 limits go low to high!)" : "");
+  }
+  ["ar-a", "ar-b"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", arRun);
+  });
+  window.JAMB.onDefault(arRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["2x\u00B3 + C", "6x\u00B3 + C", "3x\u00B3 + C", "12x + C"], 0,
+      ["Correct: 6x\u00B3/3 = 2x\u00B3; differentiate back: 6x\u00B2 \u2713.",
+       "That forgets to divide by the new power.",
+       "That divides by 2.",
+       "That differentiates instead of integrating."]);
+    window.JAMB.mcq("mini-check-2",
+      ["1", "1/3", "1/2", "3"], 1,
+      ["That is the upper limit alone.",
+       "Correct: [x\u00B3/3]\u2080\u00B9 = 1/3 \u2212 0 = 1/3.",
+       "That is the integral of x, not x\u00B2.",
+       "That inverts the rule."]);
+    window.JAMB.mcq("mini-check-3",
+      ["0", "2", "1", "\u22122"], 1,
+      ["That is a full-period net, not this interval.",
+       "Correct: [\u2212cos x]\u2080\u1D28 = 1 \u2212 (\u22121) = 2.",
+       "That is the \u03C0/2 case (cos integral).",
+       "Sign slip on \u2212cos \u03C0."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 07 — Friction, Viscosity &amp; Terminal Velocity</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 3, 2027</div>
+  <div class="kicker">Physics &middot; Topic 07 of 23</div>
+  <h1>Friction, Viscosity &amp; Terminal Velocity</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Static vs kinetic friction, limiting friction, and f = &mu;N &mdash; plus what friction does NOT depend on.</li>
+  <li>The angle of repose: tan &theta; = &mu;, derived from a block on an inclined plane.</li>
+  <li>Viscous drag and Stokes&rsquo; law: F = 6&pi;&eta;rv for small spheres in laminar flow.</li>
+  <li>Terminal velocity: the balance of weight, upthrust and drag &mdash; and why v&#7485; &prop; r&sup2;.</li>
+  <li>Applications: raindrops, sedimentation, parachutes, and banking-curve maximum speed.</li>
+</ul>
+
+<h2>1. Friction between solid surfaces</h2>
+<p>Friction opposes RELATIVE MOTION (or attempted motion) between surfaces in contact. It is
+electromagnetic at heart &mdash; microscopic bumps interlocking &mdash; which is why its macroscopic
+rules are so strange (independent of area and speed!).</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Friction Laws (Amontons&ndash;Coulomb)</h3>
+<pre>Limiting (maximum static) friction:  f_max = &mu;N
+Kinetic friction (sliding):          f = &mu;N  (slightly less than f_max)
+&mu; = coefficient of friction (unitless; depends on the PAIR of surfaces)
+
+Friction is INDEPENDENT of:
+  - contact AREA (a brick on its side or end: same f)
+  - sliding SPEED (approximately, for dry friction)
+It IS proportional to: the NORMAL force N</pre>
+<p>Why N and not weight: on an incline or under an extra push, N &ne; mg. Always compute N from the
+force balance PERPENDICULAR to the surface (flat ground: N = mg; incline: N = mg cos&theta;).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Friction on flat ground</h4>
+<p>A 10 kg block (g = 10 m/s&sup2;) with &mu; = 0.3.</p>
+<ol class="steps">
+  <li>N = mg = <span class="mono">100 N</span>.</li>
+  <li>f_max = <span class="mono">0.3 x 100 = 30 N</span>. Push with 29 N &rArr; static friction matches it (29 N), block stays. Push with 31 N &rArr; it slides; kinetic friction &asymp; 30 N opposes.</li>
+</ol>
+<div class="final-line">f_max = 30 N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Angle of repose</h4>
+<p>A block just begins to slide on an incline tilted at &theta;. Show tan &theta; = &mu;.</p>
+<ol class="steps">
+  <li>Along the plane: mg sin&theta; = f = &mu;N.</li>
+  <li>Perpendicular: N = mg cos&theta;.</li>
+  <li>Divide: <span class="mono">tan&theta; = &mu;</span>. With &mu; = 0.5: &theta; = <span class="mono">26.57&deg;</span>.</li>
+</ol>
+<div class="final-line">&theta; = tan&#8315;&sup9;(&mu;) &mdash; the &ldquo;tipping angle&rdquo; measures &mu; directly</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Maximum speed on a flat curve</h4>
+<p>Friction supplies the centripetal force: &mu;mg = mv&sup2;/r.</p>
+<ol class="steps">
+  <li><span class="mono">v_max = &radic;(&mu;rg)</span>. With &mu; = 0.8, r = 50 m: <span class="mono">v = &radic;(0.8 x 50 x 10) = &radic;400 = 20 m/s</span>.</li>
+</ol>
+<div class="final-line">v_max = 20 m/s (mass cancels &mdash; a heavy car skids at the same speed)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using weight instead of normal force on an incline: &ldquo;f = &mu;mg&rdquo; for a block on a slope.
+<br><span class="w-label">Wrong answer:</span> overestimating friction by 1/cos&theta;.
+<br><strong>Why it is wrong:</strong> on a slope only mg cos&theta; presses the surfaces together; N = mg cos&theta; &lt; mg. Friction is weaker on slopes than the flat-ground &mu;mg suggests.
+</div>
+
+<div class="widget" id="w-fric">
+  <div class="widget-title">Try it: friction &amp; repose explorer</div>
+  <label>Mass: <span id="fr-m-val">10</span> kg
+    <input type="range" id="fr-m" min="1" max="50" step="1" value="10" style="width:38%;vertical-align:middle"></label>
+  <label>&mu;: <span id="fr-mu-val">0.30</span>
+    <input type="range" id="fr-mu" min="0" max="100" step="1" value="30" style="width:38%;vertical-align:middle"></label>
+  <div class="widget-out" id="fr-out">N = 100 N; f_max = 30 N; angle of repose = 16.7°</div>
+  <div class="widget-hint">Drag &mu; to 1.0: the repose angle hits 45&deg; (tan 45 = 1). Push &mu; higher and the angle keeps climbing toward 90&deg; &mdash; rubber on rubber (&mu; &gt; 1) can hold a block on a near-vertical face.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; friction independence</div>
+  <p class="small">Dry friction between two solid surfaces is independent of&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Viscosity and Stokes&rsquo; law</h2>
+<p><strong>Viscosity</strong> (&eta;) is a fluid&rsquo;s internal friction &mdash; honey has more than water.
+A small sphere moving slowly (laminar flow, low Reynolds number) through a viscous fluid feels:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Stokes&rsquo; Law and Terminal Velocity</h3>
+<pre>Viscous drag (small sphere, speed v):  F = 6&pi;&eta; r v
+   &eta; = viscosity (Pa&middot;s or N&middot;s/m&sup2;);  water &asymp; 1x10&#8315;&sup3; Pa&middot;s
+Terminal velocity (weight = upthrust + drag, steady speed):
+   mg = U + 6&pi;&eta; r v_t
+   For a sphere of density &rho; in fluid &rho;&#8344;:
+   v_t = 2 r&sup2; g (&rho; &minus; &rho;&#8344;) / (9 &eta;)
+   => v_t &prop; r&sup2;  (radius TRIPLES &rArr; terminal velocity x9)</pre>
+<p>Why v&#7485; &prop; r&sup2;: weight grows as r&sup3; (volume) but drag grows only as r&sup1; &mdash; the ratio
+grows as r&sup2;. Big drops fall much faster; tiny ones drift (dust, fog droplets).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Stokes drag</h4>
+<p>A sphere (r = 0.01 m) moves at 0.05 m/s through a fluid of &eta; = 1 Pa&middot;s.</p>
+<ol class="steps">
+  <li><span class="mono">F = 6&pi;(1)(0.01)(0.05) = 0.00942 N</span>.</li>
+</ol>
+<div class="final-line">F &asymp; 9.4 x 10&#8315;&sup3; N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Terminal velocity of a raindrop</h4>
+<p>A drop (r = 0.01 m, &rho; = 1000 kg/m&sup3;) falls through air taken as &rho;&#8344; &asymp; 0 and &eta; = 1 Pa&middot;s (a textbook simplification).</p>
+<ol class="steps">
+  <li><span class="mono">v_t = 2(0.01)&sup2;(10)(1000)/(9 x 1) = 0.2 m/s</span> in THIS simplified fluid.</li>
+  <li>Real raindrops fall at several m/s because real air&rsquo;s &eta; is &asymp; 1.8x10&#8315;&#8307; Pa&middot;s &mdash; the formula scales correctly; only the numbers change.</li>
+</ol>
+<div class="final-line">v_t = 2r&sup2;g(&rho;&minus;&rho;&#8344;)/(9&eta;) &mdash; use the SAME units throughout</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Parachute physics</h4>
+<ol class="steps">
+  <li>Opening the chute multiplies the drag area &rArr; drag at the SAME speed jumps.</li>
+  <li>Drag now exceeds weight &rArr; net upward force &rArr; the skydiver DECELERATES.</li>
+  <li>Slower &rArr; less drag &rArr; until drag = weight again at a NEW, LOWER terminal velocity.</li>
+</ol>
+<div class="final-line">Terminal velocity is an EQUILIBRIUM speed, not a fixed property</div>
+</div>
+
+<div class="widget" id="w-stokes">
+  <div class="widget-title">Try it: Stokes&rsquo; law &amp; terminal velocity explorer</div>
+  <label>Radius r: <span id="st-r-val">0.010</span> m
+    <input type="range" id="st-r" min="1" max="30" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <label>Speed v: <span id="st-v-val">0.05</span> m/s
+    <input type="range" id="st-v" min="1" max="100" step="1" value="5" style="width:35%;vertical-align:middle"></label>
+  <label>&eta;: <span id="st-e-val">1.0</span> Pa&middot;s
+    <input type="range" id="st-e" min="1" max="100" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="st-out">Drag = 9.42e-03 N; terminal velocity (simplified) = 0.20 m/s</div>
+  <div class="widget-hint">Drag r: v_t scales as r&sup2; &mdash; triple the radius and v_t goes up ninefold.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> confusing viscosity (&eta;, resistance to FLOW) with density (&rho;, mass per volume).
+<br><span class="w-label">Wrong answer:</span> &ldquo;mercury sinks slowly because it is viscous&rdquo; &mdash; mercury&rsquo;s behaviour is about DENSITY vs the fluid, not viscosity.
+<br><strong>Why it is wrong:</strong> in the terminal-velocity formula both appear, differently: &rho; drives the sinking (weight minus upthrust), &eta; resists the motion (drag). Honey is viscous BUT may still float if &rho; &lt; &rho;&#8344;... check both.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; Stokes scaling</div>
+  <p class="small">A sphere&rsquo;s radius is TRIPLED (same material, same fluid). Its terminal velocity becomes&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; terminal velocity condition</div>
+  <p class="small">An object reaches terminal velocity when&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The friction force between surfaces is given by
+<ul class="options"><li>A. f = &mu;N</li><li>B. f = &mu;/N</li><li>C. f = N/&mu;</li><li>D. f = &mu; + N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> With &mu; = 0.25 and N = 40 N, the friction force is
+<ul class="options"><li>A. 4 N</li><li>B. 10 N</li><li>C. 160 N</li><li>D. 0.1 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> At the angle of repose, tan &theta; equals
+<ul class="options"><li>A. &mu;</li><li>B. 1/&mu;</li><li>C. &mu;&sup2;</li><li>D. 1/&mu;&sup2;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> An object moves at terminal velocity when
+<ul class="options"><li>A. weight = drag (+ upthrust)</li><li>B. weight &gt; drag</li><li>C. drag = 0</li><li>D. weight = 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Stokes&rsquo; law for a sphere is
+<ul class="options"><li>A. F = 6&pi;&eta;rv</li><li>B. F = &pi;&eta;rv</li><li>C. F = 6&eta;rv</li><li>D. F = 6&pi;&eta;r&sup2;v</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The SI unit of viscosity is
+<ul class="options"><li>A. Pa&middot;s</li><li>B. N/m</li><li>C. Pa</li><li>D. N&middot;s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Dry friction between solids is independent of
+<ul class="options"><li>A. contact area</li><li>B. the normal force</li><li>C. the materials</li><li>D. surface roughness</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> If &mu; = 0.5, the angle of repose is (to 1 d.p.)
+<ul class="options"><li>A. 26.6&deg;</li><li>B. 30&deg;</li><li>C. 45&deg;</li><li>D. 60&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> In Stokes flow, viscous drag on a sphere is proportional to
+<ul class="options"><li>A. v</li><li>B. v&sup2;</li><li>C. v&#8304;</li><li>D. 1/v</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A body FLOATS in a fluid when its density is
+<ul class="options"><li>A. greater than the fluid&rsquo;s</li><li>B. less than the fluid&rsquo;s</li><li>C. equal to the fluid&rsquo;s</li><li>D. unrelated</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Limiting friction is
+<ul class="options"><li>A. the minimum static friction</li><li>B. the maximum static friction</li><li>C. the kinetic friction</li><li>D. always zero</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A raindrop&rsquo;s radius is TRIPLED. Its terminal velocity becomes
+<ul class="options"><li>A. 3x</li><li>B. 9x</li><li>C. 6x</li><li>D. 1/9</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> With &mu; = 0.4 and m = 20 kg (g = 10), the maximum static friction is
+<ul class="options"><li>A. 2 N</li><li>B. 80 N</li><li>C. 200 N</li><li>D. 0.05 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Compared with water, honey has
+<ul class="options"><li>A. lower viscosity</li><li>B. higher viscosity</li><li>C. the same viscosity</li><li>D. zero viscosity</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A skydiver&rsquo;s terminal velocity DECREASES when
+<ul class="options"><li>A. the parachute opens</li><li>B. their mass increases</li><li>C. nothing happens</li><li>D. gravity stops</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A block just slides on a 30&deg; incline. Find &mu;.
+<div class="theory-final">[Final Answer: &mu; = tan 30&deg; &asymp; 0.577]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the Stokes drag on a sphere (r = 0.02 m) moving at 0.1 m/s through a fluid with &eta; = 3 Pa&middot;s.
+<div class="theory-final">[Final Answer: &asymp; 0.113 N]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the friction force on a 10 kg block (g = 10) sliding with &mu; = 0.2.
+<div class="theory-final">[Final Answer: 20 N]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A sphere (r = 0.01 m) falls at constant 0.05 m/s in a fluid where the measured drag is 0.06 N. Find the fluid&rsquo;s viscosity. <em>(Multi-concept: Stokes&rsquo; law rearranged.)</em>
+<div class="theory-final">[Final Answer: &eta; = F/(6&pi;rv) &asymp; 6.37 Pa&middot;s]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Using v&#7485; &prop; r&sup2;, compare terminal velocities when (a) the radius doubles and (b) it triples.
+<div class="theory-final">[Final Answer: (a) 4x; (b) 9x]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the maximum speed for a car rounding a flat curve of radius 100 m with &mu; = 0.5 (g = 10).
+<div class="theory-final">[Final Answer: &radic;500 &asymp; 22.36 m/s]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Derive v&#7485; = 2r&sup2;g(&rho;&minus;&rho;&#8344;)/(9&eta;) from the force balance at terminal velocity.
+<div class="theory-final">[Final Answer: derived from mg = U + 6&pi;&eta;rv&#7485; with m = (4/3)&pi;r&sup3;&rho;, U = (4/3)&pi;r&sup3;&rho;&#8344;g]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain, using drag and equilibrium, why opening a parachute reduces a skydiver&rsquo;s speed. <em>(Cross-topic: links to Physics Topic 04 &mdash; forces and equilibrium; and Topic 06 &mdash; net force concepts.)</em>
+<div class="theory-final">[Final Answer: area up &rArr; drag up &rArr; net upward force &rArr; deceleration &rArr; new lower equilibrium speed]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (f = &mu;N).</strong> Friction is proportional to the NORMAL force via &mu;.
+<span class="distractor-note">B, C, D mis-arrange the relationship.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. B (10 N).</strong> f = 0.25 x 40 = 10.
+<span class="distractor-note">A (4) divides; C (160) multiplies by 4; D (0.1) inverts.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (&mu;).</strong> tan &theta; = &mu; at the slipping point.
+<span class="distractor-note">B, C, D mis-derive the balance.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>4. A.</strong> Terminal velocity = zero acceleration = balanced forces (weight vs drag + upthrust).
+<span class="distractor-note">B (weight &gt; drag) means still ACCELERATING; C and D are special cases, not the condition.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>5. A (6&pi;&eta;rv).</strong> The full Stokes constant is 6&pi;.
+<span class="distractor-note">B drops the 6; C drops &pi;; D squares r (drag is linear in r).</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>6. A (Pa&middot;s).</strong> From F = 6&pi;&eta;rv: &eta; = F/(rv) &rArr; N/(m x m/s) = N&middot;s/m&sup2; = Pa&middot;s.
+<span class="distractor-note">B (N/m) is surface tension; C (Pa) is pressure; D (N&middot;s) is impulse.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule (unit check).</span></div>
+
+<div class="explanation"><strong>7. A (contact area).</strong> The Amontons&ndash;Coulomb result: same &mu;N regardless of how the surfaces are spread.
+<span class="distractor-note">B, C, D are things friction DOES depend on (N, materials, roughness via &mu;).</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>8. A (26.6&deg;).</strong> &theta; = tan&#8315;&sup9;(0.5) = 26.57&deg;.
+<span class="distractor-note">B (30&deg;) is tan&#8315;&sup9;(0.577); C (45&deg;) needs &mu; = 1; D (60&deg;) needs &mu; = &radic;3.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>9. A (v).</strong> Stokes drag is LINEAR in v at low Reynolds number.
+<span class="distractor-note">B (v&sup2;) is the HIGH-speed (turbulent) drag law; C (v&#8304;) means no drag; D inverts.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule (laminar caveat).</span></div>
+
+<div class="explanation"><strong>10. B (less than).</strong> Upthrust (&rho;&#8344;gV) exceeds weight (&rho;gV) &rArr; net rise &rArr; floats.
+<span class="distractor-note">A sinks; C hovers (neutral); D is false.</span>
+<span class="rel">Where to re-learn: Section 2, Example 5 context; Physics Topic 10 (upthrust, coming later).</span></div>
+
+<div class="explanation"><strong>11. B (maximum static).</strong> Limiting friction is the largest static value &mdash; the threshold before sliding.
+<span class="distractor-note">A inverts &ldquo;limiting&rdquo;; C is the post-slide value (slightly smaller); D is false.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Worked Example 1.</span></div>
+
+<div class="explanation"><strong>12. B (9x).</strong> v&#7485; &prop; r&sup2; &rArr; 3&sup2; = 9.
+<span class="distractor-note">A (3x) uses r&sup1;; C (6x) doubles-and-triples; D inverts.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;why v&#7485; &prop; r&sup2;&rdquo;; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>13. B (80 N).</strong> N = 200 N; f = 0.4 x 200 = 80.
+<span class="distractor-note">A (2) mis-multiplies; C (200) is N itself; D (0.05) inverts.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 pattern.</span></div>
+
+<div class="explanation"><strong>14. B (higher).</strong> Honey&rsquo;s &eta; is orders of magnitude above water&rsquo;s &asymp; 10&#8315;&sup3; Pa&middot;s.
+<span class="distractor-note">A, C, D contradict everyday experience (and the definition of viscosity).</span>
+<span class="rel">Where to re-learn: Section 2, opening paragraph.</span></div>
+
+<div class="explanation"><strong>15. A (parachute opens).</strong> More area &rArr; more drag at the same speed &rArr; net upward force &rArr; slow down to a new equilibrium.
+<span class="distractor-note">B (mass up) RAISES terminal velocity; C changes nothing; D is unphysical.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 6.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. &mu; &asymp; 0.577.</strong> tan &theta; = &mu; &rArr; &mu; = tan 30&deg; = 1/&radic;3 &asymp; 0.577.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. &asymp; 0.113 N.</strong> F = 6&pi;(3)(0.02)(0.1) = 0.0377 x ... compute: 6&pi; = 18.85; x 3 = 56.55; x 0.02 = 1.131; x 0.1 = 0.1131 N.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. 20 N.</strong> N = 100 N; f = 0.2 x 100 = 20 N.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T4. &eta; &asymp; 6.37 Pa&middot;s.</strong> &eta; = F/(6&pi;rv) = 0.06/(6&pi; x 0.01 x 0.05) = 0.06/0.00942 = 6.37 Pa&middot;s.
+<span class="rel">Where to re-learn: Section 2, Key Rule rearranged; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T5. (a) 4x; (b) 9x.</strong> v&#7485; &prop; r&sup2;: 2&sup2; = 4; 3&sup2; = 9.
+<span class="rel">Where to re-learn: Section 2, &ldquo;why v&#7485; &prop; r&sup2;&rdquo;.</span></div>
+
+<div class="explanation"><strong>T6. &asymp; 22.36 m/s.</strong> &mu;mg = mv&sup2;/r &rArr; v = &radic;(&mu;rg) = &radic;(0.5 x 100 x 10) = &radic;500 &asymp; 22.36.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T7. Derived.</strong> At v&#7485;: mg = U + 6&pi;&eta;rv&#7485;. With m = (4/3)&pi;r&sup3;&rho; and U = (4/3)&pi;r&sup3;&rho;&#8344;g:
+(4/3)&pi;r&sup3;g(&rho;&minus;&rho;&#8344;) = 6&pi;&eta;rv&#7485; &rArr; v&#7485; = (4 r&sup2; g(&rho;&minus;&rho;&#8344;))/(18&eta;) = 2r&sup2;g(&rho;&minus;&rho;&#8344;)/(9&eta;). &#8718;
+<span class="rel">Where to re-learn: Section 2, Key Rule; Physics Topic 10 (upthrust formulas).</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Opening the chute increases drag area &rArr; at the current speed drag &gt; weight &rArr; net force UPWARD &rArr; the skydiver decelerates &rArr; drag falls with speed &rArr; a new equilibrium (drag = weight) is reached at a LOWER terminal velocity.
+<span class="rel">Where to re-learn: Section 2, Worked Example 6; cross-reference Physics Topic 04 (force balance).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:34:40Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 07 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var G = 10;
+
+  /* ---- friction & repose explorer ---- */
+  function frRun() {
+    var m = parseFloat(document.getElementById("fr-m").value);
+    var mu = parseInt(document.getElementById("fr-mu").value, 10) / 100;
+    var out = document.getElementById("fr-out");
+    var mv = document.getElementById("fr-m-val"), muv = document.getElementById("fr-mu-val");
+    if (mv) mv.textContent = m;
+    if (muv) muv.textContent = mu.toFixed(2);
+    if (isNaN(m) || isNaN(mu)) { out.textContent = "Drag the sliders."; return; }
+    var N = m * G;
+    var fmax = mu * N;
+    var theta = Math.atan(mu) * 180 / Math.PI;
+    out.textContent = "N = " + N + " N;  f_max = " + fmax.toFixed(1) +
+      " N;  angle of repose = " + theta.toFixed(1) + "\u00B0" +
+      (Math.abs(mu - 1) < 0.005 ? "  (\u03B8 = 45\u00B0 when \u03BC = 1)" : "");
+  }
+  ["fr-m", "fr-mu"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", frRun);
+  });
+  window.JAMB.onDefault(frRun);
+
+  /* ---- Stokes & terminal velocity explorer ---- */
+  function stRun() {
+    var r = parseInt(document.getElementById("st-r").value, 10) / 1000;
+    var v = parseInt(document.getElementById("st-v").value, 10) / 100;
+    var eta = parseInt(document.getElementById("st-e").value, 10) / 10;
+    var out = document.getElementById("st-out");
+    var rv = document.getElementById("st-r-val"), vv = document.getElementById("st-v-val"), ev = document.getElementById("st-e-val");
+    if (rv) rv.textContent = r.toFixed(3);
+    if (vv) vv.textContent = v.toFixed(2);
+    if (ev) ev.textContent = eta.toFixed(1);
+    if ([r, v, eta].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var drag = 6 * Math.PI * eta * r * v;
+    var rho = 1000, rhoF = 0; /* simplified: sphere in vacuum-like fluid */
+    var vt = 2 * r * r * G * (rho - rhoF) / (9 * eta);
+    out.textContent = "Drag = " + drag.toExponential(2) + " N;  terminal velocity (simplified, \u03C1_f = 0) = " +
+      vt.toFixed(3) + " m/s" + (r === 0.01 && eta === 1 ? "  (the Worked Example 5 case: 0.2 m/s)" : "");
+  }
+  ["st-r", "st-v", "st-e"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", stRun);
+  });
+  window.JAMB.onDefault(stRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["The normal force", "The contact area", "The materials", "The surfaces\u2019 roughness"], 1,
+      ["That is what friction IS proportional to (\u03BCN).",
+       "Correct: spread the same weight over more area and f = \u03BCN is unchanged.",
+       "Materials set \u03BC \u2014 friction depends on them.",
+       "Roughness is baked into \u03BC."]);
+    window.JAMB.mcq("mini-check-2",
+      ["3x", "9x", "6x", "1/9"], 1,
+      ["That uses v\u221Dr.",
+       "Correct: v_t \u221D r\u00B2 \u21D2 3\u00B2 = 9.",
+       "That multiplies instead of squaring.",
+       "That inverts."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Weight equals drag (plus upthrust)", "Weight is maximum", "Drag is zero", "It has stopped falling"], 0,
+      ["Correct: zero acceleration \u21D2 balanced forces \u21D2 constant speed.",
+       "Weight is constant; that is not the condition.",
+       "Drag equals weight there, not zero.",
+       "It keeps falling \u2014 at constant speed."]);
+  }
+})();
+</script>
+</body>
+</html>

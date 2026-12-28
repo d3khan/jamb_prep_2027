@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 15 — Reflection, Refraction, TIR &amp; Lenses</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 13 - Jan 15, 2027</div>
+  <div class="kicker">Physics &middot; Topic 15 of 23</div>
+  <h1>Reflection, Refraction, TIR &amp; Lenses</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Reflection: i = r, and why mirrors reverse left&ndash;right but not up&ndash;down.</li>
+  <li>Refraction: refractive index n = c/v, Snell&rsquo;s law n&#8321;sin&theta;&#8321; = n&#8322;sin&theta;&#8322;, and bending direction rules.</li>
+  <li>Total internal reflection: the critical angle formula sin C = n&#8322;/n&#8321;, and optical fibres.</li>
+  <li>Lenses: the thin-lens equation 1/f = 1/u + 1/v, magnification, converging vs diverging.</li>
+  <li>Mirrors: f = R/2, the same lens-style equation, and real vs virtual images.</li>
+</ul>
+
+<h2>1. Reflection <span class="sub-date-badge" title="Study date: Jan 13, 2027">Jan 13</span></h2>
+<div class="rules-box">
+<h3>Key Rule: The Two Laws of Reflection</h3>
+<pre>1. Angle of incidence = angle of reflection (measured from the NORMAL)
+2. Incident ray, reflected ray and normal all lie in ONE plane
+Plane mirror image: same size, same distance behind, VIRTUAL,
+   left-right reversed (but NOT up-down reversed)</pre>
+<p>Why angles are measured from the NORMAL (not the surface): every optical law in this topic uses
+the normal as reference, so one consistent convention covers mirrors, lenses and fibres alike.</p>
+</div>
+
+<h2>2. Refraction and Snell&rsquo;s law</h2>
+<p>Light changes SPEED when it enters a new medium, and the speed change bends the ray. The
+refractive index measures how much a medium slows light:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Refraction Toolkit</h3>
+<pre>Refractive index:   n = c/v   (c = 3x10^8 m/s in vacuum; n >= 1 always)
+Snell's law:        n&#8321; sin&theta;&#8321; = n&#8322; sin&theta;&#8322;   (angles from the NORMAL)
+Less dense -> more dense (air->water): bends TOWARD the normal
+More dense -> less dense (water->air): bends AWAY from the normal
+Apparent depth:     d_apparent = d_real / n   (pool looks shallower)
+Frequency NEVER changes during refraction (source-fixed, Topic 13!)</pre>
+<p>Typical values: air 1.00, water 1.33, glass ~1.5, diamond 2.42. Higher n = slower light =
+more bending = (for diamond) the sparkle.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Snell&rsquo;s law: air into water</h4>
+<ol class="steps">
+  <li>&theta;&#8321; = 30&deg; in air (n&#8321; = 1) into water (n&#8322; = 1.33).</li>
+  <li><span class="mono">sin&theta;&#8322; = n&#8321; sin&theta;&#8321; / n&#8322; = (1 x 0.5)/1.33 = 0.3759</span>.</li>
+  <li><span class="mono">&theta;&#8322; = sin&#8315;&sup9;(0.3759) &asymp; 22.1&deg;</span> &mdash; bent TOWARD the normal, as expected entering a denser medium.</li>
+</ol>
+<div class="final-line">&theta;&#8322; &asymp; 22.1&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Speed from refractive index</h4>
+<ol class="steps">
+  <li>Glass n = 1.5: <span class="mono">v = c/n = 3x10&#8310;/1.5 = 2x10&#8310; m/s</span>.</li>
+  <li>Diamond n = 2.42: <span class="mono">v = 3x10&#8310;/2.42 &asymp; 1.24x10&#8310; m/s</span>.</li>
+</ol>
+<div class="final-line">Higher n &rArr; slower light</div>
+</div>
+
+<div class="widget" id="w-refract">
+  <div class="widget-title">Try it: refraction ray explorer (Snell&rsquo;s law live)</div>
+  <label>&theta;&#8321; (incidence): <span id="rf-i-val">30&deg;</span>
+    <input type="range" id="rf-i" min="0" max="89" step="1" value="30" style="width:35%;vertical-align:middle"></label>
+  <label>n&#8321; (top medium): <span id="rf-n1-val">1.00</span>
+    <input type="range" id="rf-n1" min="100" max="250" step="1" value="100" style="width:35%;vertical-align:middle"></label>
+  <label>n&#8322; (bottom medium): <span id="rf-n2-val">1.33</span>
+    <input type="range" id="rf-n2" min="100" max="250" step="1" value="133" style="width:35%;vertical-align:middle"></label>
+  <div class="svgwrap" id="rf-svgwrap"></div>
+  <div class="widget-out" id="rf-out">&theta;₂ ≈ 22.1° (bends toward normal)</div>
+  <div class="widget-hint">Set n&#8321; &gt; n&#8322; and drag &theta;&#8321; past the critical angle: the refracted ray vanishes and TOTAL INTERNAL REFLECTION kicks in.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; bending direction</div>
+  <p class="small">Light going from air into water bends&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>3. Total internal reflection <span class="sub-date-badge" title="Study date: Jan 14, 2027">Jan 14</span></h2>
+<p>Going from DENSER to LESS dense, the refracted ray bends away from the normal. Push &theta;&#8321;
+far enough and the refracted ray grazes along the boundary (90&deg;) &mdash; beyond that, NO refraction
+is possible: all the light reflects internally. That threshold is the CRITICAL ANGLE.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Critical Angle and TIR</h3>
+<pre>sin C = n&#8322;/n&#8321;   (n&#8321; = denser, n&#8322; = less dense; e.g. water->air: sin C = 1/1.33)
+TIR conditions (BOTH needed):
+   1. light goes from MORE dense to LESS dense
+   2. angle of incidence > critical angle C
+Values: water C &asymp; 48.8&deg;; glass (1.5) C &asymp; 41.8&deg;; diamond (2.42) C &asymp; 24.4&deg;
+Diamond's tiny C &rArr; light bounces inside &rArr; the sparkle. Optical fibres: core (dense)
+   surrounded by cladding (less dense) &rArr; TIR guides light around bends with almost no loss.</pre>
+<p>Why diamond sparkles: its 24.4&deg; critical angle means most entered light TIRs around inside
+before escaping &mdash; cut stones trap and redirect light like a light box.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Critical angles</h4>
+<ol class="steps">
+  <li>Water (1.33) &rarr; air: <span class="mono">sin C = 1/1.33 = 0.7519</span> &rArr; <span class="mono">C &asymp; 48.8&deg;</span>.</li>
+  <li>Glass (1.5) &rarr; air: <span class="mono">sin C = 1/1.5 = 0.6667</span> &rArr; <span class="mono">C &asymp; 41.8&deg;</span>.</li>
+  <li>Diamond (2.42): <span class="mono">C &asymp; 24.4&deg;</span> &mdash; the smallest, hence the brilliance.</li>
+</ol>
+<div class="final-line">Higher n &rArr; smaller C &rArr; easier TIR</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Apparent depth</h4>
+<ol class="steps">
+  <li>A coin 4 m below the water surface (n = 1.33).</li>
+  <li><span class="mono">d_app = 4/1.33 &asymp; 3.01 m</span> &mdash; the pool is &ldquo;shallower&rdquo; than it looks. Spear-fishers aim BELOW the seen coin for this reason.</li>
+</ol>
+<div class="final-line">Apparent depth &asymp; 3.01 m</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> claiming TIR can happen going from less dense to more dense (air &rarr; water).
+<br><span class="w-label">Wrong answer:</span> &ldquo;shine a laser from air into water at 80&deg; and it totally internally reflects&rdquo;.
+<br><strong>Why it is wrong:</strong> going INTO a denser medium, the refracted ray bends TOWARD the normal &mdash;
+it can always refract (max &theta;&#8322; is limited but never zero-reflection). TIR needs the AWAY-bending
+direction: dense &rarr; less dense, with &theta;&#8321; &gt; C. Both conditions, every time.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; TIR conditions</div>
+  <p class="small">Total internal reflection requires light travelling from&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Lenses and mirrors <span class="sub-date-badge" title="Study date: Jan 15, 2027">Jan 15</span></h2>
+<p>Lenses REFRACT; mirrors REFLECT. Both form images governed by one shared equation shape &mdash;
+with sign conventions doing the heavy lifting.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Lens/Mirror Equation</h3>
+<pre>Thin lens:      1/f = 1/u + 1/v      (u = object distance, v = image distance)
+Magnification:  m = v/u  (height ratio; |m|>1 magnified, <1 diminished)
+Converging (convex):  f POSITIVE;  parallel rays meet at focus
+Diverging (concave lens): f NEGATIVE;  parallel rays spread from virtual focus
+Mirror:         1/f = 1/u + 1/v  with  f = R/2  (R = radius of curvature)
+Concave mirror: converging;  convex mirror: diverging</pre>
+<p>Why one equation covers lenses AND mirrors: both are &ldquo;linear optical systems&rdquo; that map
+object distance to image distance affinely. The physics differs (refraction vs reflection); the
+algebra coincides. Learn the equation once, apply the right sign rules.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Converging lens</h4>
+<ol class="steps">
+  <li>f = 10 cm, object at u = 30 cm.</li>
+  <li><span class="mono">1/v = 1/f &minus; 1/u = 1/10 &minus; 1/30 = (3&minus;1)/30 = 2/30</span> &rArr; <span class="mono">v = 15 cm</span> (real image, other side).</li>
+  <li><span class="mono">m = v/u = 15/30 = 0.5</span> &mdash; half size, inverted (real images are inverted).</li>
+</ol>
+<div class="final-line">v = 15 cm; m = 0.5 (diminished, real, inverted)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Concave mirror</h4>
+<ol class="steps">
+  <li>R = 40 cm &rArr; <span class="mono">f = R/2 = 20 cm</span>. Object at u = 30 cm.</li>
+  <li><span class="mono">1/v = 1/20 &minus; 1/30 = 1/60</span> &rArr; <span class="mono">v = 60 cm</span>.</li>
+</ol>
+<div class="final-line">f = 20 cm; v = 60 cm (real, magnified &mdash; the shaving/makeup mirror case is u &lt; f, virtual)</div>
+</div>
+
+<div class="widget" id="w-lens">
+  <div class="widget-title">Try it: lens equation explorer</div>
+  <label>f: <span id="ln-f-val">10</span> cm
+    <input type="range" id="ln-f" min="-40" max="40" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <label>u: <span id="ln-u-val">30</span> cm
+    <input type="range" id="ln-u" min="1" max="80" step="1" value="30" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="ln-out">v = 15 cm; m = 0.50 — real, inverted, diminished</div>
+  <div class="widget-hint">Drag f negative (diverging lens) or u below f (object inside focus): v flips negative &rArr; VIRTUAL image. The sign tells the story.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> plugging u as negative &ldquo;because it is in front&rdquo; without applying a consistent convention, or mixing cm and m mid-calculation.
+<br><span class="w-label">Wrong answer:</span> 1/v = 1/10 + 1/(&minus;30) giving v = 7.5 cm for a converging lens with a real object &mdash; wrong because the standard JAMB/Cartesian convention already encodes direction in the signs of f, u, v; double-counting flips reality.
+<br><strong>Why it is wrong:</strong> pick ONE convention (real-is-positive is fine for JAMB-level work), write 1/f = 1/u + 1/v with all POSITIVE magnitudes for real objects/images, and let the formula&rsquo;s output sign tell you real vs virtual. Consistency beats cleverness.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; lens image type</div>
+  <p class="small">A converging lens with the object INSIDE the focal length forms a&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 16 (dispersion: n varies with colour &mdash; violet bends most);
+Topic 13 (waves: refraction changes &lambda; but NOT f); Maths Topic 14 (sin tables power Snell&rsquo;s law).
+Light is the final exam of everything earlier in this book.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The law of reflection states that the angle of incidence
+<ul class="options"><li>A. is greater than the angle of reflection</li><li>B. equals the angle of reflection</li><li>C. is less than the angle of reflection</li><li>D. is twice the angle of reflection</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The refractive index of a medium is
+<ul class="options"><li>A. c/v</li><li>B. v/c</li><li>C. c&middot;v</li><li>D. v &minus; c</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> In glass of n = 1.5, light travels at
+<ul class="options"><li>A. 2&times;10&#8310; m/s</li><li>B. 3&times;10&#8310; m/s</li><li>C. 1.5&times;10&#8310; m/s</li><li>D. 4.5&times;10&#8310; m/s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Total internal reflection can occur when light travels from
+<ul class="options"><li>A. less dense to more dense</li><li>B. more dense to less dense</li><li>C. vacuum to glass</li><li>D. any direction</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The critical angle for glass (n = 1.5) to air is approximately
+<ul class="options"><li>A. 41.8&deg;</li><li>B. 48.8&deg;</li><li>C. 60&deg;</li><li>D. 30&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> A convex lens is
+<ul class="options"><li>A. diverging</li><li>B. converging</li><li>C. a plane reflector</li><li>D. a mirror</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> For a spherical mirror, the focal length is
+<ul class="options"><li>A. R</li><li>B. R/2</li><li>C. 2R</li><li>D. R/4</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> A converging lens (f = 10 cm) has an object at u = 15 cm. The image distance is
+<ul class="options"><li>A. 30 cm</li><li>B. 6 cm</li><li>C. 15 cm</li><li>D. 45 cm</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Magnification is given by
+<ul class="options"><li>A. m = v/u</li><li>B. m = u/v</li><li>C. m = f/u</li><li>D. m = v &minus; f</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Optical fibres guide light by
+<ul class="options"><li>A. absorption</li><li>B. repeated total internal reflection</li><li>C. reflection off metallic walls</li><li>D. lensing at every metre</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The refractive index of water is approximately
+<ul class="options"><li>A. 1.0</li><li>B. 1.33</li><li>C. 1.5</li><li>D. 2.42</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The critical angle for diamond (n = 2.42) is approximately
+<ul class="options"><li>A. 24.4&deg;</li><li>B. 41.8&deg;</li><li>C. 48.8&deg;</li><li>D. 60&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A pool&rsquo;s bottom looks shallower than it is because of
+<ul class="options"><li>A. reflection</li><li>B. refraction (apparent depth = real depth / n)</li><li>C. diffraction</li><li>D. polarization</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A concave mirror (f = 20 cm) with object at u = 30 cm forms an image at
+<ul class="options"><li>A. 60 cm</li><li>B. 12 cm</li><li>C. 7.5 cm</li><li>D. 50 cm</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A ray passing from a denser to a less dense medium bends
+<ul class="options"><li>A. toward the normal</li><li>B. away from the normal</li><li>C. without deviation</li><li>D. backwards</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Diamond has n = 2.42. Find the speed of light in diamond.
+<div class="theory-final">[Final Answer: &asymp; 1.24&times;10&#8310; m/s]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the critical angle for water (n = 1.33) to air.
+<div class="theory-final">[Final Answer: &asymp; 48.8&deg;]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A convex lens (f = 15 cm) has an object at u = 30 cm. Find v and the magnification. <em>(Multi-concept: lens equation + magnification.)</em>
+<div class="theory-final">[Final Answer: v = 30 cm; m = 1 (same size, at 2f)]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A concave mirror has R = 40 cm. Find f, then the image distance for an object at u = 30 cm.
+<div class="theory-final">[Final Answer: f = 20 cm; v = 60 cm]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A fish 6 m below the surface (n = 1.33) is viewed from above. Find its apparent depth.
+<div class="theory-final">[Final Answer: &asymp; 4.51 m]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Explain how an optical fibre uses TIR to guide light around bends.
+<div class="theory-final">[Final Answer: core (denser) + cladding (less dense); incidence above critical angle at the boundary &rArr; light reflects internally along the fibre]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Derive v = c/n from n = c/v, and explain why higher n means slower light and more bending.
+<div class="theory-final">[Final Answer: v = c/n; Snell&rsquo;s law &rArr; larger n&ndash;ratio &rArr; larger angle change]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Why does a prism split white light into colours (dispersion)? <em>(Cross-topic: links to Physics Topic 16 &mdash; EM spectrum; and this topic&rsquo;s Snell&rsquo;s law.)</em>
+<div class="theory-final">[Final Answer: n depends on wavelength — violet (higher n) bends most, red least]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (equals).</strong> i = r, both from the normal &mdash; law one of reflection.
+<span class="distractor-note">A, C, D invent inequalities that contradict every mirror you have used.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. A (c/v).</strong> Vacuum speed over medium speed &mdash; &ge; 1 by definition.
+<span class="distractor-note">B (v/c) is &le; 1 &mdash; the inverse; C, D are dimensionally wrong.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>3. A (2&times;10&#8310; m/s).</strong> v = c/n = 3&times;10&#8310;/1.5.
+<span class="distractor-note">B (3&times;10&#8310;) is vacuum; C (1.5&times;10&#8310;) mis-divides; D (4.5&times;10&#8310;) multiplies.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>4. B (more dense to less dense).</strong> The away-bending direction &mdash; plus &theta;&#8321; &gt; C.
+<span class="distractor-note">A (into denser) always refracts toward the normal; C is the air&ndash;glass case (refracts); D ignores the two conditions.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule and its mistake box; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>5. A (41.8&deg;).</strong> sin C = 1/1.5 = 0.667 &rArr; C &asymp; 41.8&deg;.
+<span class="distractor-note">B (48.8&deg;) is water; C (60&deg;) is sin&sup1;(0.866); D (30&deg;) is sin&sup1;(0.5).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>6. B (converging).</strong> Convex (thicker at centre) lens converges parallel rays to the focus.
+<span class="distractor-note">A (diverging) is concave LENS; C, D confuse lens with mirror.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>7. B (R/2).</strong> The focal point sits halfway between the mirror&rsquo;s surface and its centre of curvature.
+<span class="distractor-note">A (R) is the radius itself; C (2R) doubles; D (R/4) quarters.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>8. A (30 cm).</strong> 1/v = 1/10 &minus; 1/15 = (3&minus;2)/30 = 1/30 &rArr; v = 30.
+<span class="distractor-note">B (6) is 1/(1/10+1/15) (adds instead of subtracts); C (15) is the u=30 case; D (45) mis-combines.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>9. A (m = v/u).</strong> Image height / object height = v/u (with sign telling orientation).
+<span class="distractor-note">B (u/v) inverts; C (f/u) and D (v&minus;f) are not magnifications.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>10. B (repeated TIR).</strong> Core denser than cladding &rArr; &theta; &gt; C at the boundary &rArr; light zig-zags down the fibre.
+<span class="distractor-note">A (absorption) would LOSE the signal; C (metallic walls) is not how fibres work; D (lensing) is not the guiding mechanism.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule; T6 below.</span></div>
+
+<div class="explanation"><strong>11. B (1.33).</strong> The standard water value.
+<span class="distractor-note">A (1.0) is air/vacuum; C (1.5) is glass; D (2.42) is diamond.</span>
+<span class="rel">Where to re-learn: Section 2, typical values.</span></div>
+
+<div class="explanation"><strong>12. A (24.4&deg;).</strong> sin C = 1/2.42 = 0.4132 &rArr; C &asymp; 24.4&deg;.
+<span class="distractor-note">B (41.8&deg;) is glass; C (48.8&deg;) is water; D (60&deg;) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 3 (diamond&rsquo;s sparkle).</span></div>
+
+<div class="explanation"><strong>13. B (refraction).</strong> Light from the bottom bends away from the normal on exit; your eye traces rays straight back &rArr; the image appears at real depth / n.
+<span class="distractor-note">A (reflection) bounces light off surfaces; C (diffraction) bends around obstacles; D (polarization) filters wave orientation.</span>
+<span class="rel">Where to re-learn: Section 2, apparent depth; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>14. A (60 cm).</strong> f = R/2 = 20; 1/v = 1/20 &minus; 1/30 = 1/60 &rArr; v = 60.
+<span class="distractor-note">B (12) is 1/(1/20+1/30); C (7.5) mis-combines; D (50) is arbitrary.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>15. B (away from the normal).</strong> Less dense = faster = the wavefront pivots away.
+<span class="distractor-note">A (toward) is the denser-entry case; C (undeviated) only at &theta; = 0; D (backwards) never.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule bending directions.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. &asymp; 1.24&times;10&#8310; m/s.</strong> v = c/n = 3&times;10&#8310;/2.42 = 1.2397&times;10&#8310;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. &asymp; 48.8&deg;.</strong> sin C = 1/1.33 = 0.7519 &rArr; C = sin&sup1;(0.7519) &asymp; 48.75&deg;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. v = 30 cm; m = 1.</strong> 1/v = 1/15 &minus; 1/30 = 1/30 &rArr; v = 30. m = v/u = 30/30 = 1 &mdash; object at 2f gives an image at 2f, same size, inverted, real.
+<span class="rel">Where to re-learn: Section 4, Worked Example 5; the 2f&ndash;2f symmetry is a JAMB classic.</span></div>
+
+<div class="explanation"><strong>T4. f = 20 cm; v = 60 cm.</strong> f = R/2 = 20. 1/v = 1/20 &minus; 1/30 = 1/60 &rArr; v = 60.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T5. &asymp; 4.51 m.</strong> d_app = 6/1.33 = 4.51 m.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T6. Explained.</strong> The fibre has a dense CORE inside a less-dense CLADDING. Light entering within the acceptance cone strikes the core&ndash;cladding boundary at angles ABOVE the critical angle, so TIR reflects it back into the core &mdash; thousands of times, zig-zagging around bends with almost no loss. Exit the far end and the signal arrives.
+<span class="rel">Where to re-learn: Section 3, Key Rule; Q10 above.</span></div>
+
+<div class="explanation"><strong>T7. v = c/n derived; higher n &rArr; slower &rArr; more bending.</strong> n = c/v &rArr; v = c/n. Snell: n&#8321;sin&theta;&#8321; = n&#8322;sin&theta;&#8322;; a larger n&#8322;/n&#8321; ratio forces a smaller sin&theta;&#8322; &rArr; the ray pivots more toward (or away from) the normal. Diamond&rsquo;s 2.42 is the extreme case.
+<span class="rel">Where to re-learn: Section 2, Key Rule; Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> n depends on WAVELENGTH: violet (~400 nm) sees a higher n than red (~700 nm). Inside the prism, each colour refracts by a slightly different amount (Snell), and the two surfaces SEPARATE the angles further. Emerging: a fan of colours &mdash; violet deviated most, red least.
+<span class="rel">Where to re-learn: Section 2, Snell&rsquo;s law; cross-reference Physics Topic 16 (EM spectrum/dispersion).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T23:16:57Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 14 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- refraction ray explorer ---- */
+  function rfRun() {
+    var i = parseFloat(document.getElementById("rf-i").value);
+    var n1 = parseInt(document.getElementById("rf-n1").value, 10) / 100;
+    var n2 = parseInt(document.getElementById("rf-n2").value, 10) / 100;
+    var out = document.getElementById("rf-out");
+    var iv = document.getElementById("rf-i-val"), n1v = document.getElementById("rf-n1-val"), n2v = document.getElementById("rf-n2-val");
+    if (iv) iv.textContent = i + "\u00B0";
+    if (n1v) n1v.textContent = n1.toFixed(2);
+    if (n2v) n2v.textContent = n2.toFixed(2);
+    if ([i, n1, n2].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var sinT2 = n1 * Math.sin(i * Math.PI / 180) / n2;
+    var msg;
+    if (sinT2 > 1) {
+      var crit = n1 > n2 ? Math.asin(n2 / n1) * 180 / Math.PI : 0;
+      msg = "sin\u03B8\u2082 = " + sinT2.toFixed(3) + " > 1 \u21D2 NO refraction: TOTAL INTERNAL REFLECTION! " +
+        "(critical angle C \u2248 " + crit.toFixed(1) + "\u00B0)";
+    } else {
+      var t2 = Math.asin(sinT2) * 180 / Math.PI;
+      msg = "\u03B8\u2082 = " + t2.toFixed(1) + "\u00B0 (" + (n2 > n1 ? "bends TOWARD normal" : n2 < n1 ? "bends AWAY from normal" : "no bending — equal n") + ")";
+    }
+    out.textContent = msg;
+    /* draw */
+    var wrap = document.getElementById("rf-svgwrap");
+    if (wrap) {
+      var W = 420, H = 200, cx = W / 2, cy = H / 2;
+      var ir = i * Math.PI / 180;
+      var incLen = 85;
+      var x1 = cx - incLen * Math.sin(ir), y1 = cy - incLen * Math.cos(ir);
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Refraction diagram">' +
+        '<line x1="20" y1="' + cy + '" x2="' + (W - 20) + '" y2="' + cy + '" stroke="#9db1c4" stroke-width="2"/>' +
+        '<line x1="' + cx + '" y1="20" x2="' + cx + '" y2="' + (H - 20) + '" stroke="#30363d" stroke-width="1" stroke-dasharray="4 3"/>' +
+        '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + cx + '" y2="' + cy + '" stroke="#f78166" stroke-width="2"/>' +
+        '<text x="' + (x1 - 5).toFixed(1) + '" y="' + (y1 - 5).toFixed(1) + '" fill="#f78166" font-size="11" font-family="Consolas,monospace">\u03B8\u2081</text>';
+      if (sinT2 <= 1) {
+        var tr = Math.asin(sinT2);
+        var x2 = cx + incLen * Math.sin(tr), y2 = cy + incLen * Math.cos(tr);
+        svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#3fb950" stroke-width="2"/>';
+      } else {
+        var xr = cx + incLen * Math.sin(ir), yr = cy - incLen * Math.cos(ir);
+        svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + xr.toFixed(1) + '" y2="' + yr.toFixed(1) + '" stroke="#f85149" stroke-width="2"/>';
+        svg += '<text x="' + (xr + 5).toFixed(1) + '" y="' + (yr - 5).toFixed(1) + '" fill="#f85149" font-size="11" font-family="Consolas,monospace">TIR!</text>';
+      }
+      svg += '<text x="30" y="30" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">n\u2081=' + n1.toFixed(2) + '</text>' +
+        '<text x="30" y="' + (H - 15) + '" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">n\u2082=' + n2.toFixed(2) + '</text></svg>';
+      wrap.innerHTML = svg;
+    }
+  }
+  ["rf-i", "rf-n1", "rf-n2"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", rfRun);
+  });
+  window.JAMB.onDefault(rfRun);
+
+  /* ---- lens equation explorer ---- */
+  function lnRun() {
+    var f = parseFloat(document.getElementById("ln-f").value);
+    var u = parseFloat(document.getElementById("ln-u").value);
+    var out = document.getElementById("ln-out");
+    var fv = document.getElementById("ln-f-val"), uv = document.getElementById("ln-u-val");
+    if (fv) fv.textContent = f;
+    if (uv) uv.textContent = u;
+    if (isNaN(f) || isNaN(u) || f === 0 || u === 0) { out.textContent = "Set valid f and u."; return; }
+    var invv = 1 / f - 1 / u;
+    if (Math.abs(invv) < 1e-12) { out.textContent = "v = infinity (object at the focus — rays emerge parallel)."; return; }
+    var v = 1 / invv;
+    var m = v / u;
+    var kind = f > 0 ? "converging" : "diverging";
+    var img = v > 0 ? "real, inverted" : "virtual, upright";
+    var size = Math.abs(m) > 1.001 ? "magnified" : (Math.abs(m) < 0.999 ? "diminished" : "same size");
+    out.textContent = "v = " + v.toFixed(1) + " cm;  m = " + m.toFixed(2) + " — " + img + ", " + size +
+      " (" + kind + " lens" + (f < 0 ? "; negative v confirms virtual" : u < Math.abs(f) && f > 0 ? "; object inside f \u21D2 virtual" : "") + ")";
+  }
+  ["ln-f", "ln-u"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", lnRun);
+  });
+  window.JAMB.onDefault(lnRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Away from the normal", "Toward the normal", "Without bending", "Backwards"], 1,
+      ["That is the less-dense direction.",
+       "Correct: entering a DENSER medium slows the wave \u21D2 bends toward the normal.",
+       "Only at \u03B8 = 0 (straight-on) does it skip bending.",
+       "Never."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Less dense to more dense", "More dense to less dense, with \u03B8 > critical angle", "Any direction", "Vacuum only"], 1,
+      ["Into denser always refracts (toward the normal).",
+       "Correct: BOTH conditions \u2014 dense\u2192less dense AND incidence above C.",
+       "Direction matters critically here.",
+       "Vacuum has no boundary to reflect from."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Real and inverted", "Virtual, upright and magnified", "Same size", "No image at all"], 1,
+      ["That happens for u > f.",
+       "Correct: object inside f \u21D2 rays diverge after the lens \u21D2 virtual, upright, magnified (the magnifying-glass case).",
+       "Same size happens exactly at u = 2f.",
+       "An image always forms (real or virtual)."]);
+  }
+})();
+</script>
+</body>
+</html>

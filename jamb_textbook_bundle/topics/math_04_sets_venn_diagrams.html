@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 04 — Sets &amp; Venn Diagrams</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 30, 2026</div>
+  <div class="kicker">Mathematics &middot; Topic 04 of 22</div>
+  <h1>Sets &amp; Venn Diagrams</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Set language: elements, subsets, union, intersection, complement &mdash; and the symbols.</li>
+  <li>Reading and drawing two-set and three-set Venn diagrams region by region.</li>
+  <li>The inclusion&ndash;exclusion formula for two and three sets (and why double-counting is the enemy).</li>
+  <li>&ldquo;Only&rdquo;, &ldquo;exactly two&rdquo; and &ldquo;neither&rdquo; questions &mdash; the JAMB favourites.</li>
+  <li>Counting subsets: why a set of <span class="math">n</span> elements has <span class="mono">2<sup>n</sup></span> subsets.</li>
+</ul>
+
+<h2>1. Sets and the basic operations</h2>
+<p>A <strong>set</strong> is a well-defined collection of objects, called <strong>elements</strong>.
+We write <span class="mono">A = {1, 2, 3}</span> and say &ldquo;2 is an element of A&rdquo;
+(<span class="mono">2 &isin; A</span>). The <strong>universal set</strong> <span class="math">U</span>
+is everything under discussion in a problem.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Four Operations</h3>
+<pre>A &cup; B  (union)      = everything in A OR B (or both)
+A &cap; B  (intersection) = everything in A AND B (the overlap)
+A'       (complement)  = everything in U that is NOT in A
+A &sube; B  (subset)       = every element of A is also in B</pre>
+<p>The union&rsquo;s &ldquo;or&rdquo; is inclusive: an element in BOTH sets still counts once.
+Sets never list duplicates &mdash; <span class="mono">{1,2,3} &cup; {3,4,5} = {1,2,3,4,5}</span>,
+not <span class="mono">{1,2,3,3,4,5}</span>.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Union and intersection</h4>
+<p>Given <span class="mono">A = {1, 2, 3}</span> and <span class="mono">B = {3, 4, 5}</span>:</p>
+<ol class="steps">
+  <li>Union: collect everything from either set, no duplicates: <span class="mono">{1, 2, 3, 4, 5}</span>.</li>
+  <li>Intersection: keep only what appears in BOTH: <span class="mono">{3}</span>.</li>
+</ol>
+<div class="final-line">A &cup; B = {1, 2, 3, 4, 5} &nbsp;&nbsp; A &cap; B = {3}</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Complement</h4>
+<p><span class="math">U = {1, 2, &hellip;, 10}</span>, <span class="mono">A = {2, 4, 6, 8, 10}</span>. Find <span class="mono">A&prime;</span>.</p>
+<ol class="steps">
+  <li>A&prime; = members of U missing from A: <span class="mono">{1, 3, 5, 7, 9}</span>.</li>
+  <li>Check: n(A) + n(A&prime;) = 5 + 5 = 10 = n(U). &#10003;</li>
+</ol>
+<div class="final-line">A&prime; = {1, 3, 5, 7, 9}</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> treating the union&rsquo;s &ldquo;or&rdquo; as exclusive (either/or, not both).<br>
+<span class="w-label">Wrong answer:</span> listing the overlap element twice, or excluding it from A &cup; B.<br>
+<strong>Why it is wrong:</strong> in mathematics &ldquo;or&rdquo; always means &ldquo;and/or&rdquo;.
+A &cup; B counts every element at least once &mdash; never twice. Double-counting is exactly what the
+inclusion&ndash;exclusion formula (Section 3) exists to fix.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; operations</div>
+  <p class="small">With <span class="mono">A = {1,2,3}</span>, <span class="mono">B = {3,4,5}</span>, what is <span class="mono">A &cap; B</span>?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Reading a two-set Venn diagram</h2>
+<p>A rectangle is the universal set <span class="math">U</span>; two overlapping circles are sets
+<span class="math">A</span> and <span class="math">B</span>. The picture has <strong>four regions</strong>:
+A-only, the overlap A &cap; B, B-only, and outside both (the complement of A &cup; B).</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 420 240" width="420" role="img" aria-label="Two-set Venn diagram with labelled regions">
+  <rect x="10" y="10" width="400" height="220" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <text x="24" y="32" fill="#9db1c4" font-size="13" font-family="Consolas,monospace">U</text>
+  <circle cx="160" cy="125" r="80" fill="rgba(88,166,255,0.18)" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="260" cy="125" r="80" fill="rgba(247,129,102,0.18)" stroke="#f78166" stroke-width="2"/>
+  <text x="110" y="105" fill="#58a6ff" font-size="15" font-family="Consolas,monospace">A</text>
+  <text x="295" y="105" fill="#f78166" font-size="15" font-family="Consolas,monospace">B</text>
+  <text x="112" y="140" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">A only</text>
+  <text x="210" y="128" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">A&#8745;B</text>
+  <text x="308" y="140" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">B only</text>
+  <text x="380" y="215" fill="#9db1c4" font-size="11" text-anchor="middle" font-family="Consolas,monospace">(A&#8746;B)&prime;</text>
+</svg>
+<figcaption>Figure 1 &mdash; The four regions of a two-set Venn diagram. Every element sits in exactly one.</figcaption>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: Region formulas (two sets)</h3>
+<pre>A only      = n(A) - n(A &cap; B)
+B only      = n(B) - n(A &cap; B)
+neither     = n(U) - n(A &cup; B)
+n(A &cup; B)  = n(A) + n(B) - n(A &cap; B)   (inclusion-exclusion)</pre>
+<p>Why subtract the overlap in &ldquo;A only&rdquo;? Because n(A) counts the overlap too,
+and &ldquo;A only&rdquo; must exclude it.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Inclusion&ndash;exclusion</h4>
+<p>In a class, n(A) = 40 study Physics, n(B) = 30 study Chemistry, and 10 study both.
+How many study at least one?</p>
+<ol class="steps">
+  <li><span class="mono">n(A &cup; B) = n(A) + n(B) &minus; n(A &cap; B) = 40 + 30 &minus; 10</span>.</li>
+  <li>The 10 double-studiers were counted twice in 40 + 30, so remove them once.</li>
+</ol>
+<div class="final-line">n(A &cup; B) = 60 study at least one subject</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Survey with &ldquo;neither&rdquo;</h4>
+<p>100 students were asked about subjects. 60 study Mathematics, 50 study English, 20 study both.
+How many study neither?</p>
+<ol class="steps">
+  <li>At least one: <span class="mono">60 + 50 &minus; 20 = 90</span>.</li>
+  <li>Neither: <span class="mono">100 &minus; 90 = 10</span>.</li>
+</ol>
+<div class="final-line">10 students study neither subject</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting to subtract the overlap: &ldquo;60 + 50 = 110 study something&rdquo;.<br>
+<span class="w-label">Wrong answer:</span> 110 (impossible &mdash; there are only 100 students!), and &ldquo;neither = &minus;10&rdquo;.<br>
+<strong>Why it is wrong:</strong> the 20 both-subject students were counted inside the 60 AND inside
+the 50. Always subtract n(A &cap; B) once. A quick sanity check: n(A &cup; B) can never exceed n(U).
+</div>
+
+<div class="widget" id="w-venn">
+  <div class="widget-title">Try it: live Venn diagram</div>
+  <label>Universe U: <input type="number" id="vn-u" value="100" min="1" size="5"></label>
+  <label>n(A): <input type="number" id="vn-a" value="60" min="0" size="5"></label>
+  <label>n(B): <input type="number" id="vn-b" value="50" min="0" size="5"></label>
+  <label>Both: <span id="vn-c-val">20</span>
+    <input type="range" id="vn-c" min="0" max="50" value="20" style="width:45%;vertical-align:middle"></label>
+  <button type="button" id="vn-go" class="primary">Fill diagram</button>
+  <div class="widget-out" id="vn-out">A only = 40, A&B = 20, B only = 30, neither = 10</div>
+  <div class="widget-hint">Drag &ldquo;Both&rdquo;: watch A-only and B-only shrink while the overlap grows. Set Both &gt; n(A) to see the validator complain.</div>
+</div>
+
+<h2>3. Three-set Venn diagrams</h2>
+<p>Three overlapping circles create <strong>eight regions</strong>: three &ldquo;only&rdquo; regions,
+three &ldquo;exactly two&rdquo; lens regions, one &ldquo;all three&rdquo; centre, and one outside.
+The strategy is always the same: <strong>fill from the centre outwards</strong>.</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 420 280" width="420" role="img" aria-label="Three-set Venn diagram with labelled regions">
+  <rect x="10" y="10" width="400" height="260" fill="#161b22" stroke="#58a6ff" rx="8"/>
+  <circle cx="160" cy="120" r="85" fill="rgba(88,166,255,0.15)" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="260" cy="120" r="85" fill="rgba(247,129,102,0.15)" stroke="#f78166" stroke-width="2"/>
+  <circle cx="210" cy="195" r="85" fill="rgba(63,185,80,0.15)" stroke="#3fb950" stroke-width="2"/>
+  <text x="95" y="80" fill="#58a6ff" font-size="14" font-family="Consolas,monospace">P</text>
+  <text x="310" y="80" fill="#f78166" font-size="14" font-family="Consolas,monospace">C</text>
+  <text x="205" y="262" fill="#3fb950" font-size="14" font-family="Consolas,monospace">B</text>
+  <text x="210" y="140" fill="#bc8cff" font-size="10" text-anchor="middle" font-family="Consolas,monospace">all three</text>
+  <text x="120" y="120" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">P only</text>
+  <text x="300" y="120" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">C only</text>
+  <text x="210" y="230" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">B only</text>
+</svg>
+<figcaption>Figure 2 &mdash; Three-set Venn diagram: eight regions. Fill the centre first, then the lenses, then the &ldquo;only&rdquo; regions.</figcaption>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: Inclusion&ndash;Exclusion (three sets)</h3>
+<pre>n(P &cup; C &cup; B) = n(P) + n(C) + n(B)
+                - n(P&C) - n(P&B) - n(C&B)
+                + n(P&C&B)</pre>
+<p>Why add the centre back? Subtracting each pairwise overlap removes the centre
+<strong>three times</strong> (it lives in all three pairs), but it was only added
+<strong>three times</strong> at the start &mdash; so it has vanished. Adding it once restores it.</p>
+<p>&ldquo;Exactly two&rdquo; regions: <span class="mono">n(P&C) - n(P&C&B)</span> for the P&C lens, and similarly for the others.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Filling a three-set diagram from the centre</h4>
+<p>50 students study Physics (P), Chemistry (C) or Biology (B): n(P) = 20, n(C) = 25, n(B) = 20;
+n(P&C) = 10, n(P&B) = 8, n(C&B) = 9; all three = 3.</p>
+<ol class="steps">
+  <li>Centre: all three = <span class="mono">3</span>.</li>
+  <li>Lenses (subtract the centre): P&C only = <span class="mono">10 &minus; 3 = 7</span>;
+      P&B only = <span class="mono">8 &minus; 3 = 5</span>; C&B only = <span class="mono">9 &minus; 3 = 6</span>.</li>
+  <li>Only-regions (subtract every lens that touches them):
+      P only = <span class="mono">20 &minus; 7 &minus; 5 &minus; 3 = 5</span>;
+      C only = <span class="mono">25 &minus; 7 &minus; 6 &minus; 3 = 9</span>;
+      B only = <span class="mono">20 &minus; 5 &minus; 6 &minus; 3 = 6</span>.</li>
+  <li>At least one: <span class="mono">5 + 9 + 6 + 7 + 5 + 6 + 3 = 41</span>.
+      Check with the formula: <span class="mono">20+25+20&minus;10&minus;8&minus;9+3 = 41</span>. &#10003;</li>
+  <li>Neither: <span class="mono">50 &minus; 41 = 9</span>.</li>
+</ol>
+<div class="final-line">At least one = 41; neither = 9; exactly one subject = 5 + 9 + 6 = 20</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> subtracting pairwise overlaps from the totals but forgetting to add the centre back.<br>
+<span class="w-label">Wrong answer:</span> <span class="mono">20+25+20&minus;10&minus;8&minus;9 = 38</span> instead of 41.<br>
+<strong>Why it is wrong:</strong> the 3 all-three students were counted 3 times in the first sum and
+removed 3 times by the pairwise subtractions &mdash; leaving them out entirely. Add n(P&C&B) once.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; three sets</div>
+  <p class="small">In Worked Example 5, how many students study <em>exactly two</em> subjects?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Counting subsets</h2>
+<p>Each element of a set can either be <strong>in</strong> a subset or <strong>out</strong> of it &mdash;
+two choices per element. So a set with <span class="math">n</span> elements has
+<span class="mono">2<sup>n</sup></span> subsets (including the empty set and the set itself).</p>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Subsets of a 3-element set</h4>
+<ol class="steps">
+  <li><span class="mono">{a, b, c}</span>: each of a, b, c is in or out &rArr; <span class="mono">2 x 2 x 2 = 8</span> subsets.</li>
+  <li>List them: {}, {a}, {b}, {c}, {a,b}, {a,c}, {b,c}, {a,b,c}. &#10003;</li>
+</ol>
+<div class="final-line">A set of 3 elements has 2&sup3; = 8 subsets</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Proper subsets</h4>
+<p>How many <em>proper</em> subsets (all subsets except the set itself) does a 4-element set have?</p>
+<ol class="steps">
+  <li>Total subsets: <span class="mono">2<sup>4</sup> = 16</span>.</li>
+  <li>Proper subsets: <span class="mono">16 &minus; 1 = 15</span> (remove the set itself).</li>
+</ol>
+<div class="final-line">15 proper subsets</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; subset count</div>
+  <p class="small">How many subsets does a set with 4 elements have?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> If <span class="mono">U = {1, 2, ..., 10}</span>, <span class="mono">A = {2, 4, 6, 8, 10}</span> and <span class="mono">B = {1, 2, 3, 4, 5}</span>, then <span class="mono">A &cap; B</span> is
+<ul class="options"><li>A. {2, 4}</li><li>B. {1, 2, 3, 4, 5}</li><li>C. {2, 4, 6, 8, 10}</li><li>D. {1, 3, 5}</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> If n(A) = 25, n(B) = 20 and n(A &cap; B) = 8, then n(A &cup; B) is
+<ul class="options"><li>A. 45</li><li>B. 37</li><li>C. 53</li><li>D. 13</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> If n(A &cup; B) = 50, n(A) = 30 and n(B) = 25, then n(A &cap; B) is
+<ul class="options"><li>A. 5</li><li>B. 15</li><li>C. 25</li><li>D. 55</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> If <span class="mono">A &sube; B</span>, then <span class="mono">A &cup; B</span> equals
+<ul class="options"><li>A. A</li><li>B. B</li><li>C. the empty set</li><li>D. U</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> In a class of 40 students, 25 play football, 20 play netball and 10 play both. How many play neither?
+<ul class="options"><li>A. 5</li><li>B. 10</li><li>C. 15</li><li>D. 25</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> In <span class="mono">U = {1, 2, ..., 20}</span>, how many elements are multiples of 2 or 3?
+<ul class="options"><li>A. 13</li><li>B. 16</li><li>C. 10</li><li>D. 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> If n(P &cap; Q) = 12, n(P &cup; Q) = 28 and n(P) = 20, then n(Q) is
+<ul class="options"><li>A. 8</li><li>B. 12</li><li>C. 20</li><li>D. 40</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The set {a, b, c} has how many subsets?
+<ul class="options"><li>A. 3</li><li>B. 6</li><li>C. 8</li><li>D. 9</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> In a school of 60 pupils, 35 study Chemistry, 38 study Biology and 22 study both. How many study neither?
+<ul class="options"><li>A. 9</li><li>B. 11</li><li>C. 19</li><li>D. 22</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> If <span class="mono">A = {1, 2, 3, 4, 5}</span>, which statement is TRUE?
+<ul class="options"><li>A. 5 &notin; A</li><li>B. A &sube; {1, 2, 3, 4, 5}</li><li>C. {3} &isin; A</li><li>D. A = {0, 1, 2, 3, 4, 5}</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> In a group of 45 students, 28 study Music, 22 study Drama and 10 study both. How many study Music only?
+<ul class="options"><li>A. 10</li><li>B. 12</li><li>C. 18</li><li>D. 28</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">12.</span> If n(A) = 15, n(B) = 12 and n(A &cup; B) = 20, then n(A &cap; B) is
+<ul class="options"><li>A. 5</li><li>B. 7</li><li>C. 8</li><li>D. 27</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> If n(U) = 50, n(A) = 32, n(B) = 25 and n(A &cap; B) = 10, then n((A &cup; B)&prime;) is
+<ul class="options"><li>A. 3</li><li>B. 7</li><li>C. 13</li><li>D. 23</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Which expression counts the &ldquo;A only&rdquo; region of a two-set Venn diagram?
+<ul class="options"><li>A. n(A) &minus; n(A &cap; B)</li><li>B. n(A) + n(A &cap; B)</li><li>C. n(A) &minus; n(B)</li><li>D. n(U) &minus; n(A)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Of 30 students, 18 play rugby, 15 play football and 7 play both. How many play rugby only?
+<ul class="options"><li>A. 7</li><li>B. 11</li><li>C. 18</li><li>D. 26</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> In a school of 80 students, 45 study Physics, 40 study Chemistry and 25 study both. How many study neither?
+<div class="theory-final">[Final Answer: 20]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> In a class of 120 pupils, 60 study French, 55 study Igbo, 50 study Hausa; 25 study French and Igbo, 20 study French and Hausa, 15 study Igbo and Hausa, and 8 study all three. How many study at least one language? How many study none? <em>(Multi-concept: three-set inclusion&ndash;exclusion.)</em>
+<div class="theory-final">[Final Answer: at least one = 113; none = 7]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Using the same data as T2, how many pupils study <em>exactly two</em> languages?
+<div class="theory-final">[Final Answer: 36]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> If n(U) = 40, n(A) = 22, n(B) = 20 and n(A &cap; B) = 8, find n((A &cap; B)&prime;).
+<div class="theory-final">[Final Answer: 32]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> In a examination, 50 candidates: 32 passed Mathematics, 30 passed English and 20 passed both. How many passed neither?
+<div class="theory-final">[Final Answer: 8]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Let A = {factors of 12} and B = {factors of 18}. List A, B and A &cap; B. <em>(Cross-topic: links to Topic 05 &mdash; factors and factorisation.)</em>
+<div class="theory-final">[Final Answer: A = {1,2,3,4,6,12}; B = {1,2,3,6,9,18}; A &cap; B = {1,2,3,6}]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> In a survey of 100 people, 60 drink tea, 50 drink coffee and 20 drink both. If one person is chosen at random, what is the probability that they drink neither? <em>(Cross-topic: links to Topic 22 &mdash; probability.)</em>
+<div class="theory-final">[Final Answer: 10/100 = 1/10 = 0.1]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> In a group of 65 students, 30 play chess, 25 play ludo and 12 play both. How many play chess only? How many play neither game?
+<div class="theory-final">[Final Answer: chess only = 18; neither = 22]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A ({2, 4}).</strong> Intersection keeps only elements in both lists: 2 and 4 appear in A and B.
+<span class="distractor-note">B is just B; C is just A; D ({1,3,5}) is the odd numbers of B, unrelated to the intersection.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. B (37).</strong> Inclusion&ndash;exclusion: 25 + 20 &minus; 8 = 37.
+<span class="distractor-note">A (45) forgets to subtract the overlap; C (53) adds wrongly; D (13) is 25&minus;20+8-style confusion.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>3. A (5).</strong> Rearrange: n(A &cap; B) = n(A) + n(B) &minus; n(A &cup; B) = 30 + 25 &minus; 50 = 5.
+<span class="distractor-note">B (15) subtracts only one set; C (25) is n(B); D (55) adds the two sets.</span>
+<span class="rel">Where to re-learn: Section 2, region formulas.</span></div>
+
+<div class="explanation"><strong>4. B.</strong> If every element of A is already in B, the union adds nothing new: A &cup; B = B.
+<span class="distractor-note">A (A) would be the intersection case (A &cap; B = A); C and D ignore the subset condition.</span>
+<span class="rel">Where to re-learn: Section 1, subset definition.</span></div>
+
+<div class="explanation"><strong>5. A (5).</strong> At least one = 25 + 20 &minus; 10 = 35; neither = 40 &minus; 35 = 5.
+<span class="distractor-note">B (10) is the overlap; C (15) forgets the overlap subtraction; D (25) is n(football).</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>6. A (13).</strong> Multiples of 2: 10; of 3: 6; of 6 (counted twice): 3. So 10 + 6 &minus; 3 = 13.
+<span class="distractor-note">B (16) adds without subtracting the multiples of 6; C (10) is only the even numbers; D (6) is only the multiples of 3.</span>
+<span class="rel">Where to re-learn: Section 2, inclusion&ndash;exclusion; count multiples directly to check.</span></div>
+
+<div class="explanation"><strong>7. C (20).</strong> n(Q) = n(P &cup; Q) &minus; n(P) + n(P &cap; Q) = 28 &minus; 20 + 12 = 20.
+<span class="distractor-note">A (8) mis-rearranges; B (12) is the intersection; D (40) adds everything.</span>
+<span class="rel">Where to re-learn: Section 2, region formulas.</span></div>
+
+<div class="explanation"><strong>8. C (8).</strong> 2<sup>3</sup> = 8 subsets (in-or-out per element).
+<span class="distractor-note">A (3) counts elements; B (6) counts ordered pairs; D (9) is 3<sup>2</sup>.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>9. A (9).</strong> At least one = 35 + 38 &minus; 22 = 51; neither = 60 &minus; 51 = 9.
+<span class="distractor-note">B (11) mis-subtracts; C (19) forgets the overlap; D (22) is the overlap itself.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>10. B.</strong> A is identical to {1,2,3,4,5}, so A &sube; {1,...,5} is true (every set is a subset of itself).
+<span class="distractor-note">A is false (5 IS in A); C confuses element-of with subset (&{3} &sube; A, not &isin;); D wrongly adds 0.</span>
+<span class="rel">Where to re-learn: Section 1, subset vs element notation.</span></div>
+
+<div class="explanation"><strong>11. C (18).</strong> Music only = n(Music) &minus; n(both) = 28 &minus; 10 = 18.
+<span class="distractor-note">A (10) is the overlap; B (12) is 22&minus;10 (Drama only); D (28) forgets to remove the overlap.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;A only&rdquo; formula; Question 14.</span></div>
+
+<div class="explanation"><strong>12. B (7).</strong> n(A &cap; B) = n(A) + n(B) &minus; n(A &cup; B) = 15 + 12 &minus; 20 = 7.
+<span class="distractor-note">A (5) mis-subtracts; C (8) is close-arithmetic; D (27) adds the two sets.</span>
+<span class="rel">Where to re-learn: Section 2, region formulas.</span></div>
+
+<div class="explanation"><strong>13. A (3).</strong> n(A &cup; B) = 32 + 25 &minus; 10 = 47; complement = 50 &minus; 47 = 3.
+<span class="distractor-note">B (7) forgets to subtract the overlap inside the union; C (13) is 50&minus;37 (using 32+25 without the intersection); D (23) is n(U) &minus; n(A) style error.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;neither&rdquo; formula.</span></div>
+
+<div class="explanation"><strong>14. A.</strong> n(A) counts the overlap too, so remove it: A only = n(A) &minus; n(A &cap; B).
+<span class="distractor-note">B adds the overlap (wrong direction); C subtracts a whole set; D is the complement of A, which includes B-only and neither.</span>
+<span class="rel">Where to re-learn: Section 2, region formulas box.</span></div>
+
+<div class="explanation"><strong>15. B (11).</strong> Rugby only = 18 &minus; 7 = 11.
+<span class="distractor-note">A (7) is the overlap; C (18) is total rugby; D (26) is 33&minus;7-style union error.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;A only&rdquo; formula.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 20.</strong> At least one = 45 + 40 &minus; 25 = 60; neither = 80 &minus; 60 = 20.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T2. At least one = 113; none = 7.</strong> Inclusion&ndash;exclusion: 60 + 55 + 50 &minus; 25 &minus; 20 &minus; 15 + 8 = 165 &minus; 60 + 8 = 113. None = 120 &minus; 113 = 7.
+<span class="rel">Where to re-learn: Section 3, three-set formula and Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. 36.</strong> Exactly-two lenses: (25&minus;8) + (20&minus;8) + (15&minus;8) = 17 + 12 + 7 = 36.
+<span class="rel">Where to re-learn: Section 3, &ldquo;exactly two&rdquo; line of the rules box.</span></div>
+
+<div class="explanation"><strong>T4. 32.</strong> (A &cap; B)&prime; is everything except the 8 in the overlap: 40 &minus; 8 = 32.
+<span class="rel">Where to re-learn: Section 1, complement definition.</span></div>
+
+<div class="explanation"><strong>T5. 8.</strong> At least one = 32 + 30 &minus; 20 = 42; neither = 50 &minus; 42 = 8.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T6. A = {1,2,3,4,6,12}; B = {1,2,3,6,9,18}; A &cap; B = {1,2,3,6}.</strong> List every divisor of each number, then keep the common ones.
+<span class="distractor-note">Common error: missing 1 or the number itself when listing factors.</span>
+<span class="rel">Where to re-learn: Section 1; cross-reference Topic 05 (factorisation).</span></div>
+
+<div class="explanation"><strong>T7. 0.1.</strong> Neither = 100 &minus; (60 + 50 &minus; 20) = 10; probability = 10/100 = 1/10 = 0.1.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; cross-reference Topic 22 (probability).</span></div>
+
+<div class="explanation"><strong>T8. Chess only = 18; neither = 22.</strong> Chess only = 30 &minus; 12 = 18. At least one = 30 + 25 &minus; 12 = 43; neither = 65 &minus; 43 = 22.
+<span class="rel">Where to re-learn: Section 2, &ldquo;A only&rdquo; and &ldquo;neither&rdquo; formulas.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:58:29Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 04 widgets — self-contained, offline, no fetch().
+   Each widget runs its default example on load (JAMB.onDefault). */
+(function () {
+  "use strict";
+
+  /* ---- live Venn diagram ---- */
+  function vnRun() {
+    var U = parseInt(document.getElementById("vn-u").value, 10);
+    var A = parseInt(document.getElementById("vn-a").value, 10);
+    var B = parseInt(document.getElementById("vn-b").value, 10);
+    var C = parseInt(document.getElementById("vn-c").value, 10);
+    var out = document.getElementById("vn-out");
+    var cv = document.getElementById("vn-c-val");
+    if (cv) cv.textContent = C;
+    if (isNaN(U) || isNaN(A) || isNaN(B) || isNaN(C) || U < 1) {
+      out.textContent = "Enter positive whole numbers (U >= 1)."; return;
+    }
+    if (C > A || C > B) {
+      out.textContent = "Invalid: the overlap cannot exceed either set (Both <= n(A) and Both <= n(B))."; return;
+    }
+    var aOnly = A - C, bOnly = B - C, union = A + B - C, neither = U - union;
+    if (neither < 0) {
+      out.textContent = "Invalid: A only=" + aOnly + ", B only=" + bOnly + ", overlap=" + C +
+        " already exceed the universe U=" + U + " (union=" + union + ")."; return;
+    }
+    out.textContent = "A only = " + aOnly + ",  A\u2229B = " + C + ",  B only = " + bOnly +
+      ",  neither = " + neither + "   (union = " + union + ")";
+  }
+  var vnGo = document.getElementById("vn-go");
+  if (vnGo) vnGo.addEventListener("click", vnRun);
+  var vnC = document.getElementById("vn-c");
+  if (vnC) vnC.addEventListener("input", vnRun);
+  window.JAMB.onDefault(vnRun);
+
+  /* ---- in-between mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["{3}", "{1,2,3,4,5}", "{1,2}", "{4,5}"], 0,
+      ["Correct: only 3 appears in both sets.",
+       "That is the union A \u222A B, not the intersection.",
+       "Those elements are in A but not B.",
+       "Those elements are in B but not A."]);
+    window.JAMB.mcq("mini-check-2",
+      ["15", "18", "20", "23"], 1,
+      ["That forgets one of the three lenses.",
+       "Correct: P&C lens = 10-3 = 7, P&B lens = 8-3 = 5, C&B lens = 9-3 = 6; total = 18.",
+       "That is the exactly-one total (5 + 9 + 6 = 20), not exactly-two.",
+       "That adds the all-three centre into the lenses."]);
+    window.JAMB.mcq("mini-check-3",
+      ["4", "8", "16", "32"], 2,
+      ["That is 2n, not 2^n.",
+       "That is 2^3.",
+       "Correct: 2^4 = 16 (in-or-out for each of 4 elements).",
+       "That is 2^5."]);
+  }
+})();
+</script>
+</body>
+</html>

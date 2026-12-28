@@ -1,0 +1,267 @@
+/* JAMB 2027 Textbook - shared stylesheet.
+   Layout rules to guarantee NO clipping/overflow in Chrome print-to-PDF:
+   - border-box + max-width:100% + word-break everywhere
+   - monospace blocks use white-space: pre-wrap
+   - two-column body via column-count; wide boxes span with break-inside: avoid
+   - no fixed pixel widths wider than the printable column */
+
+@page {
+  size: A4;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+* {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", "Noto Sans", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.42;
+  color: #1a1a2e;
+}
+
+.columns {
+  column-count: 2;
+  column-gap: 9mm;
+}
+
+/* ---------- headings ---------- */
+h1, h2, h3, h4 {
+  font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif;
+  color: #14213d;
+  break-after: avoid;
+  margin: 0.7em 0 0.35em 0;
+}
+h1 {
+  font-size: 20pt;
+  border-bottom: 3px solid #fca311;
+  padding-bottom: 4px;
+}
+h2 {
+  font-size: 14.5pt;
+  border-bottom: 1.5px solid #ccc;
+  padding-bottom: 2px;
+}
+h3 { font-size: 12pt; color: #1d3557; }
+h4 { font-size: 11pt; color: #333; }
+
+p { margin: 0.35em 0; }
+
+/* ---------- topic header banner ---------- */
+.topic-banner {
+  background: #14213d;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  break-inside: avoid;
+}
+.topic-banner h1 {
+  color: #ffffff;
+  border: none;
+  margin: 0;
+  font-size: 18pt;
+}
+.topic-banner .kicker {
+  color: #fca311;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 9pt;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.topic-banner .subtitle {
+  color: #cdd5e0;
+  font-size: 10pt;
+  margin-top: 3px;
+}
+
+/* ---------- callout boxes ---------- */
+.formula-box, .rules-box, .keyfacts-box {
+  border: 1.5px solid #1d3557;
+  border-left: 6px solid #1d3557;
+  background: #eef3fa;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+.rules-box { border-color: #2a9d8f; border-left-color: #2a9d8f; background: #eaf6f4; }
+.keyfacts-box { border-color: #7209b7; border-left-color: #7209b7; background: #f4ecfb; }
+.formula-box h3, .rules-box h3, .keyfacts-box h3 { margin-top: 0; }
+.formula-box h3 { color: #1d3557; }
+.rules-box h3 { color: #1f7468; }
+.keyfacts-box h3 { color: #7209b7; }
+
+.traps-box {
+  border: 1.5px solid #d62828;
+  border-left: 6px solid #d62828;
+  background: #fdeeee;
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  break-inside: avoid;
+}
+.traps-box h3 { color: #b21e1e; margin-top: 0; }
+
+.tip-box {
+  border-left: 4px solid #fca311;
+  background: #fff7e8;
+  padding: 6px 10px;
+  margin: 6px 0;
+  border-radius: 3px;
+  break-inside: avoid;
+}
+
+/* ---------- worked examples ---------- */
+.example {
+  border: 1px solid #b0c4de;
+  border-radius: 5px;
+  padding: 8px 10px;
+  margin: 8px 0;
+  background: #fbfdff;
+  break-inside: avoid;
+}
+.example h4 {
+  margin-top: 0;
+  color: #1d3557;
+  border-bottom: 1px dashed #b0c4de;
+  padding-bottom: 3px;
+}
+.example .steps { margin: 4px 0 4px 1.1em; padding: 0; }
+.example .steps li { margin: 3px 0; }
+.final-line {
+  margin-top: 6px;
+  padding: 4px 8px;
+  background: #e8f5e9;
+  border-left: 4px solid #2e7d32;
+  border-radius: 3px;
+  font-weight: 600;
+}
+
+/* ---------- tables ---------- */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 100%;
+  margin: 8px 0;
+  font-size: 9.5pt;
+  break-inside: avoid;
+}
+th, td {
+  border: 1px solid #90a4ae;
+  padding: 3px 6px;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+th { background: #1d3557; color: #fff; font-weight: 600; }
+tr:nth-child(even) td { background: #f2f6fb; }
+
+/* ---------- code / math monospace ---------- */
+code, .mono, pre {
+  font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+code {
+  background: #eef1f5;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 9.5pt;
+}
+pre {
+  background: #f6f8fa;
+  border: 1px solid #d0d7de;
+  border-radius: 4px;
+  padding: 7px 9px;
+  font-size: 9pt;
+  line-height: 1.35;
+  margin: 6px 0;
+  break-inside: avoid;
+}
+
+.math {
+  font-family: "Cambria Math", "Georgia", serif;
+  font-style: italic;
+}
+
+/* ---------- diagrams ---------- */
+figure {
+  margin: 8px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #cfd8dc;
+  border-radius: 4px;
+  background: #fff;
+}
+figcaption {
+  font-size: 8.5pt;
+  color: #546e7a;
+  margin-top: 3px;
+}
+.svgwrap { break-inside: avoid; text-align: center; margin: 8px 0; }
+.svgwrap svg { max-width: 100%; height: auto; }
+
+/* ---------- questions ---------- */
+.question {
+  margin: 7px 0;
+  padding: 6px 9px;
+  border-left: 4px solid #fca311;
+  background: #fffdf7;
+  border-radius: 3px;
+  break-inside: avoid;
+}
+.question .qtag {
+  font-weight: 700;
+  color: #b26a00;
+}
+.options {
+  margin: 3px 0 0 0.6em;
+  padding: 0;
+  list-style: none;
+}
+.options li { margin: 1px 0; }
+
+/* ---------- answer key ---------- */
+.answer-key-section {
+  page-break-before: always;
+}
+.answer-key-section h2 { border-bottom: 2.5px solid #2e7d32; color: #2e7d32; }
+.explanation {
+  margin: 6px 0;
+  padding: 6px 9px;
+  border: 1px solid #c8e6c9;
+  border-left: 4px solid #2e7d32;
+  background: #f7fcf7;
+  border-radius: 3px;
+  break-inside: avoid;
+}
+.explanation .rel {
+  display: block;
+  margin-top: 4px;
+  font-size: 8.5pt;
+  color: #37474f;
+  background: #eceff1;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+
+/* ---------- misc ---------- */
+ul, ol { margin: 4px 0 6px 1.2em; padding: 0; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1px solid #cfd8dc; margin: 12px 0; }
+.small { font-size: 8.5pt; color: #546e7a; }
+strong { color: #14213d; }
+.section-break { break-before: page; }
+.avoid-break { break-inside: avoid; }

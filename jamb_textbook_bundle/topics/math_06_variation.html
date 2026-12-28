@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 06 — Variation (Direct, Inverse, Joint &amp; Partial)</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 1, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 06 of 22</div>
+  <h1>Variation (Direct, Inverse, Joint &amp; Partial)</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The variation language: &ldquo;y varies directly as x&rdquo;, &ldquo;inversely&rdquo;, &ldquo;jointly&rdquo;, &ldquo;partially&rdquo;.</li>
+  <li>The universal 3-step method: <strong>write the formula &rarr; find k &rarr; substitute</strong>.</li>
+  <li>Direct variation with powers (y &prop; x<sup>2</sup>, &radic;x, 1/x<sup>2</sup>).</li>
+  <li>Joint and partial variation, including the classic &ldquo;two data points, two unknowns&rdquo; setup.</li>
+  <li>How variation shows up in Physics (Hooke&rsquo;s law, Ohm&rsquo;s law, gravity).</li>
+</ul>
+
+<h2>1. The universal method</h2>
+<p>Every variation question is the same three steps:</p>
+<div class="rules-box">
+<h3>Key Rule: The 3-Step Variation Method</h3>
+<ol>
+  <li><strong>Write the general formula</strong> with an unknown constant k:
+      &ldquo;y varies directly as x&rdquo; &rArr; <span class="mono">y = kx</span>.</li>
+  <li><strong>Substitute the given pair</strong> (x, y) to find k.</li>
+  <li><strong>Use k</strong> to answer the actual question (find a new y, or a new x).</li>
+</ol>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: The Four Variation Forms</h3>
+<pre>Direct:      y = k x        (y grows x-fold when x grows k-fold... when x doubles, y doubles)
+Inverse:     y = k / x      (when x doubles, y HALVES)
+Joint:       z = k x y      (z varies directly as BOTH x and y together)
+Partial:     p = k(ab) + c  (a varying part PLUS a fixed constant)</pre>
+<p>Also common: y &prop; x<sup>2</sup> &rArr; <span class="mono">y = kx<sup>2</sup></span>;
+y &prop; &radic;x &rArr; <span class="mono">y = k&radic;x</span>;
+y &prop; 1/x<sup>2</sup> &rArr; <span class="mono">y = k/x<sup>2</sup></span>.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Direct: y &prop; x</h4>
+<p>y varies directly as x. y = 3 when x = 2. Find y when x = 6.</p>
+<ol class="steps">
+  <li>Formula: <span class="mono">y = kx</span>.</li>
+  <li>Find k: <span class="mono">3 = k(2)</span> &rArr; <span class="mono">k = 3/2 = 1.5</span>.</li>
+  <li>Substitute: <span class="mono">y = 1.5 x 6 = 9</span>.</li>
+</ol>
+<div class="final-line">y = 9 when x = 6</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Inverse: y &prop; 1/x</h4>
+<p>y varies inversely as x. y = 4 when x = 3. Find y when x = 2.</p>
+<ol class="steps">
+  <li>Formula: <span class="mono">y = k/x</span>.</li>
+  <li>Find k: <span class="mono">4 = k/3</span> &rArr; <span class="mono">k = 12</span> (multiply both sides by 3).</li>
+  <li>Substitute: <span class="mono">y = 12/2 = 6</span>.</li>
+</ol>
+<div class="final-line">y = 6 when x = 2</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> treating an inverse relation as direct: &ldquo;y = 4 when x = 3, so y = 8 when x = 6&rdquo; (doubling x doubles y).<br>
+<span class="w-label">Wrong answer:</span> 8.<br>
+<strong>Why it is wrong:</strong> in inverse variation the PRODUCT xy is constant (here 12). When x
+doubles to 6, y must HALVE to 2, because 6 x 2 = 12. Ask: is the product or the ratio constant?
+Direct &rArr; ratio y/x constant. Inverse &rArr; product xy constant.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; direct or inverse?</div>
+  <p class="small">y &prop; x and y = 10 when x = 5. What is y when x = 8?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<div class="widget" id="w-direct">
+  <div class="widget-title">Try it: direct variation graph</div>
+  <label>k (constant): <span id="dv-k-val">1.5</span>
+    <input type="range" id="dv-k" min="0.5" max="5" step="0.5" value="1.5" style="width:55%;vertical-align:middle"></label>
+  <label>x: <span id="dv-x-val">6</span>
+    <input type="range" id="dv-x" min="1" max="10" step="1" value="6" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="dv-out">y = 1.5x -> at x = 6, y = 9</div>
+  <div class="widget-hint">The line y = kx always passes through the origin. Slide k to steepen or flatten it.</div>
+</div>
+
+<h2>2. Joint variation</h2>
+<p>&ldquo;z varies jointly as x and y&rdquo; means z varies directly as the PRODUCT xy:
+<span class="mono">z = kxy</span>. Both x and y pull z up together.</p>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Joint: z &prop; xy</h4>
+<p>z = 24 when x = 2 and y = 3. Find z when x = 3 and y = 4.</p>
+<ol class="steps">
+  <li>Formula: <span class="mono">z = kxy</span>.</li>
+  <li>Find k: <span class="mono">24 = k(2)(3) = 6k</span> &rArr; <span class="mono">k = 4</span>.</li>
+  <li>Substitute: <span class="mono">z = 4(3)(4) = 48</span>.</li>
+</ol>
+<div class="final-line">z = 48</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Inverse-square: F &prop; 1/d<sup>2</sup></h4>
+<p>F = 12 when d = 2. Find F when d = 4.</p>
+<ol class="steps">
+  <li>Formula: <span class="mono">F = k/d<sup>2</sup></span>.</li>
+  <li>Find k: <span class="mono">12 = k/4</span> &rArr; <span class="mono">k = 48</span>.</li>
+  <li>Substitute: <span class="mono">F = 48/16 = 3</span>.</li>
+</ol>
+<div class="final-line">F = 3 when d = 4 (doubling d cut F by 4, not 2 &mdash; the square matters)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> applying the inverse rule to a squared denominator as if linear: &ldquo;d doubled, so F halves&rdquo;.<br>
+<span class="w-label">Wrong answer:</span> F = 6.<br>
+<strong>Why it is wrong:</strong> with <span class="mono">F = k/d<sup>2</sup></span>, doubling d multiplies the
+denominator by 2<sup>2</sup> = 4, so F is divided by 4: 12 &rarr; 3. The power on x applies to the WHOLE
+scaling factor.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; joint variation</div>
+  <p class="small">z &prop; xy; z = 12 when x = 3, y = 2. Find z when x = 4, y = 5.</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Partial variation</h2>
+<p>&ldquo;p varies partially as a and b&rdquo; means p has a varying part PLUS a fixed constant:
+<span class="mono">p = kab + c</span>. Two data points give two equations &mdash; solve for k and c.</p>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Partial: p = ab + c</h4>
+<p>p = 10 when a = 2, b = 3; and p = 16 when a = 4, b = 3. Find p when a = 5, b = 2.</p>
+<ol class="steps">
+  <li>Equation 1: <span class="mono">10 = k(2)(3) + c = 6k + c</span>.</li>
+  <li>Equation 2: <span class="mono">16 = k(4)(3) + c = 12k + c</span>.</li>
+  <li>Subtract: <span class="mono">6 = 6k</span> &rArr; <span class="mono">k = 1</span>; then <span class="mono">c = 10 &minus; 6 = 4</span>.</li>
+  <li>Substitute: <span class="mono">p = (1)(5)(2) + 4 = 14</span>.</li>
+</ol>
+<div class="final-line">p = ab + 4, so p = 14 when a = 5, b = 2</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> ignoring the constant c and assuming pure joint variation p = kab.<br>
+<span class="w-label">Wrong answer:</span> from point 1 only: k = 10/6 &asymp; 1.667, then p = 1.667 x 10 &asymp; 16.67.<br>
+<strong>Why it is wrong:</strong> the two data points are inconsistent with p = kab (check: 16/12 &ne; 10/6),
+which is exactly how you KNOW a constant c is needed. With c: k = 1, c = 4, and both points fit perfectly.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; partial variation</div>
+  <p class="small">F = ma + b (partial). F = 20 when m = 4, a = 3. Find b.</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Physics cross-links (verify these relationships yourself in the referenced topics):</strong>
+Hooke&rsquo;s law F &prop; x (direct, Physics Topic 09); Ohm&rsquo;s law V &prop; I (direct, Physics Topic 18);
+gravitational force F &prop; 1/d<sup>2</sup> (inverse-square, Physics Topic 05); kinetic energy E &prop; v<sup>2</sup>
+(direct square, Physics Topic 08). Every one is a variation question wearing a physics costume.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> y &prop; x. y = 10 when x = 5. Find y when x = 8.
+<ul class="options"><li>A. 12</li><li>B. 16</li><li>C. 20</li><li>D. 40</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> y &prop; 1/x. y = 6 when x = 4. Find y when x = 3.
+<ul class="options"><li>A. 8</li><li>B. 2</li><li>C. 18</li><li>D. 32</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> y &prop; x<sup>2</sup>. y = 18 when x = 3. Find y when x = 5.
+<ul class="options"><li>A. 30</li><li>B. 40</li><li>C. 50</li><li>D. 90</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> z &prop; xy. z = 12 when x = 3, y = 2. Find z when x = 4, y = 5.
+<ul class="options"><li>A. 24</li><li>B. 30</li><li>C. 40</li><li>D. 60</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> p &prop; 1/q<sup>2</sup>. p = 9 when q = 2. Find p when q = 3.
+<ul class="options"><li>A. 4</li><li>B. 6</li><li>C. 12</li><li>D. 81</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> y &prop; x. y = 15 when x = 3. Find x when y = 25.
+<ul class="options"><li>A. 3</li><li>B. 5</li><li>C. 7</li><li>D. 15</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> If y &prop; x, then doubling x multiplies y by
+<ul class="options"><li>A. 2</li><li>B. 4</li><li>C. 1/2</li><li>D. leaves y unchanged</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> y &prop; 1/x. y = 8 when x = 0.5. Find y when x = 2.
+<ul class="options"><li>A. 2</li><li>B. 4</li><li>C. 16</li><li>D. 32</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> &ldquo;z varies jointly as x and y&rdquo; means
+<ul class="options"><li>A. z &prop; x/y</li><li>B. z &prop; xy</li><li>C. z &prop; x + y</li><li>D. z &prop; x<sup>2</sup>y</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> p = ab + c (partial). With a = 2, b = 3, c = 5, p is
+<ul class="options"><li>A. 11</li><li>B. 6</li><li>C. 16</li><li>D. 30</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> y &prop; x<sup>2</sup>. y = 8 when x = 2. Find y when x = 1.5.
+<ul class="options"><li>A. 4.5</li><li>B. 3</li><li>C. 12</li><li>D. 18</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> y &prop; 1/x. When x is tripled, y becomes
+<ul class="options"><li>A. 3y</li><li>B. y/3</li><li>C. 9y</li><li>D. y</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> z &prop; xy. z = 30 when x = 5, y = 2. Find z when x = 3, y = 4.
+<ul class="options"><li>A. 24</li><li>B. 30</li><li>C. 36</li><li>D. 45</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">14.</span> p &prop; q<sup>2</sup>. p = 49 when q = 7. Find q when p = 25.
+<ul class="options"><li>A. 5</li><li>B. 25</li><li>C. 12.5</li><li>D. 35</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> y &prop; x. y = 0.4 when x = 0.2. Find y when x = 0.5.
+<ul class="options"><li>A. 0.2</li><li>B. 1.0</li><li>C. 2.0</li><li>D. 0.5</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> y &prop; x. y = 21 when x = 7. Find (a) k and (b) y when x = 12.
+<div class="theory-final">[Final Answer: k = 3; y = 36]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> y &prop; 1/x. y = 5 when x = 8. Find y when x = 10.
+<div class="theory-final">[Final Answer: 4]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> z &prop; xy. z = 48 when x = 4, y = 3. Find z when x = 5, y = 6.
+<div class="theory-final">[Final Answer: 120]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> p &prop; q<sup>2</sup>. p = 100 when q = 10. Find p when q = 6.
+<div class="theory-final">[Final Answer: 36]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> F varies partially as m and a: F = ma + b. F = 20 when m = 4, a = 3; F = 32 when m = 8, a = 3. Find b, then find F when m = 5, a = 4. <em>(Multi-concept: two equations, two unknowns.)</em>
+<div class="theory-final">[Final Answer: b = 8; F = 28]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> y &prop; x<sup>2</sup>. If x is doubled, by what factor does y change?
+<div class="theory-final">[Final Answer: y is multiplied by 4]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> y &prop; 1/x. y = 12 when x = 1/3. Find (a) k and (b) y when x = 1/2.
+<div class="theory-final">[Final Answer: k = 4; y = 8]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> z &prop; x/y. z = 6 when x = 12, y = 2. Find z when x = 9, y = 3. <em>(Cross-topic: links to Physics Topic 02 &mdash; vector component ratios use the same x/y structure.)</em>
+<div class="theory-final">[Final Answer: 3]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (16).</strong> k = 10/5 = 2; y = 2 x 8 = 16.
+<span class="distractor-note">A (12) uses k = 1.5; C (20) is 10 + 8 + 2-style addition; D (40) multiplies by 5.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (8).</strong> k = xy = 24; y = 24/3 = 8.
+<span class="distractor-note">B (2) divides wrongly; C (18) is 6 x 3 (direct-variation habit); D (32) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. C (50).</strong> k = 18/9 = 2; y = 2 x 25 = 50.
+<span class="distractor-note">A (30) is 2 x 15 (forgot to square); B (40) is 2 x 20; D (90) is 18 x 5.</span>
+<span class="rel">Where to re-learn: Section 1, powers form y = kx<sup>2</sup>.</span></div>
+
+<div class="explanation"><strong>4. C (40).</strong> k = 12/(3x2) = 2; z = 2 x 4 x 5 = 40.
+<span class="distractor-note">A (24) is k x 4 x 3; B (30) is 12 x 5 / 2; D (60) forgets k.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>5. A (4).</strong> k = p q<sup>2</sup> = 9 x 4 = 36; p = 36/9 = 4.
+<span class="distractor-note">B (6) is 18/3 (linear-inverse habit); C (12) mis-scales; D (81) is 9<sup>2</sup>.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 (inverse-square).</span></div>
+
+<div class="explanation"><strong>6. B (5).</strong> k = 15/3 = 5; x = 25/5 = 5.
+<span class="distractor-note">A (3) is the original x; C (7) adds; D (15) is y&rsquo;s value.</span>
+<span class="rel">Where to re-learn: Section 1, step 3 (solving for x).</span></div>
+
+<div class="explanation"><strong>7. A (2).</strong> y = kx is linear through the origin: double x &rArr; double y.
+<span class="distractor-note">B (4) is the square-law answer; C (1/2) is inverse variation; D confuses with a constant.</span>
+<span class="rel">Where to re-learn: Section 1, direct-variation definition.</span></div>
+
+<div class="explanation"><strong>8. A (2).</strong> k = xy = 8 x 0.5 = 4; y = 4/2 = 2.
+<span class="distractor-note">B (4) is k itself; C (16) is 8 x 2 (direct habit); D (32) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; decimals behave identically.</span></div>
+
+<div class="explanation"><strong>9. B (z &prop; xy).</strong> &ldquo;Jointly&rdquo; = directly as the product of the named variables.
+<span class="distractor-note">A is inverse-in-y; C is a sum (never a variation form); D adds an unrequested square.</span>
+<span class="rel">Where to re-learn: Section 2, joint definition.</span></div>
+
+<div class="explanation"><strong>10. A (11).</strong> p = (2)(3) + 5 = 11.
+<span class="distractor-note">B (6) forgets c; C (16) adds wrongly; D (30) is 2x3x5.</span>
+<span class="rel">Where to re-learn: Section 3, partial formula.</span></div>
+
+<div class="explanation"><strong>11. A (4.5).</strong> k = 8/4 = 2; y = 2 x (1.5)<sup>2</sup> = 2 x 2.25 = 4.5.
+<span class="distractor-note">B (3) is 2 x 1.5 (forgot the square); C (12) and D (18) mis-scale upward.</span>
+<span class="rel">Where to re-learn: Section 1, y = kx<sup>2</sup>; fractional x behaves the same.</span></div>
+
+<div class="explanation"><strong>12. B (y/3).</strong> xy = k constant; x &rarr; 3x forces y &rarr; y/3.
+<span class="distractor-note">A (3y) is the direct-variation answer; C (9y) squares the factor; D ignores the change.</span>
+<span class="rel">Where to re-learn: Section 1, inverse-variation product rule; Worked Example 2 mistake box.</span></div>
+
+<div class="explanation"><strong>13. C (36).</strong> k = 30/10 = 3; z = 3 x 3 x 4 = 36.
+<span class="distractor-note">A (24) is 3 x 4 x 2; B (30) is the original z; D (45) is 3 x 3 x 5.</span>
+<span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>14. A (5).</strong> k = 49/49 = 1; q<sup>2</sup> = 25 &rArr; q = 5 (positive root in context).
+<span class="distractor-note">B (25) forgets the square root; C (12.5) halves; D (35) subtracts.</span>
+<span class="rel">Where to re-learn: Section 1, powers form; solving for the variable itself.</span></div>
+
+<div class="explanation"><strong>15. B (1.0).</strong> k = 0.4/0.2 = 2; y = 2 x 0.5 = 1.0.
+<span class="distractor-note">A (0.2) is the original x; C (2.0) is k; D (0.5) is the new x.</span>
+<span class="rel">Where to re-learn: Section 1; decimal variation is just fraction variation in disguise.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. k = 3; y = 36.</strong> k = y/x = 21/7 = 3; y = 3 x 12 = 36.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 4.</strong> k = xy = 40; y = 40/10 = 4.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T3. 120.</strong> k = 48/12 = 4; z = 4 x 5 x 6 = 120.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T4. 36.</strong> k = 100/100 = 1; p = 1 x 36 = 36.
+<span class="rel">Where to re-learn: Section 1, y = kx<sup>2</sup> form.</span></div>
+
+<div class="explanation"><strong>T5. b = 8; F = 28.</strong> The formula F = ma + b already has k = 1 built in. From the first point: 20 = (4)(3) + b = 12 + b &rArr; b = 8. Check with the second point: (8)(3) + 8 = 32 &#10003;. Then F = (5)(4) + 8 = 28.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 (two-point method).</span></div>
+
+<div class="explanation"><strong>T6. Multiplied by 4.</strong> y = kx<sup>2</sup>; x &rarr; 2x gives k(2x)<sup>2</sup> = 4kx<sup>2</sup>.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 mistake box (the square applies to the scale factor).</span></div>
+
+<div class="explanation"><strong>T7. k = 4; y = 8.</strong> k = xy = 12 x (1/3) = 4; y = 4/(1/2) = 8.
+<span class="distractor-note">Error: dividing by a fraction as if multiplying &mdash; 4/(1/2) = 8, not 2.</span>
+<span class="rel">Where to re-learn: Section 1; fraction denominators (Topic 02).</span></div>
+
+<div class="explanation"><strong>T8. 3.</strong> z = kx/y: 6 = k(12/2) = 6k &rArr; k = 1; z = 9/3 = 3.
+<span class="rel">Where to re-learn: Section 1 (combined forms); cross-reference Physics Topic 02 (resolving vectors into x/y components).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:11:29Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 06 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- direct variation graph widget ---- */
+  function dvRun() {
+    var k = parseFloat(document.getElementById("dv-k").value);
+    var x = parseFloat(document.getElementById("dv-x").value);
+    var kv = document.getElementById("dv-k-val"), xv = document.getElementById("dv-x-val");
+    var out = document.getElementById("dv-out");
+    if (kv) kv.textContent = k;
+    if (xv) xv.textContent = x;
+    out.textContent = "y = " + k + "x -> at x = " + x + ", y = " + (k * x);
+  }
+  ["dv-k", "dv-x"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", dvRun);
+  });
+  window.JAMB.onDefault(dvRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["12.5", "16", "20", "40"], 1,
+      ["That uses k = 1.25.",
+       "Correct: k = 10/5 = 2, so y = 2 x 8 = 16.",
+       "That adds instead of multiplying by k.",
+       "That multiplies by 5."]);
+    window.JAMB.mcq("mini-check-2",
+      ["24", "30", "40", "60"], 2,
+      ["That forgets k = 2.",
+       "That is 12 x 5 / 2.",
+       "Correct: k = 12/6 = 2, z = 2 x 4 x 5 = 40.",
+       "That drops k entirely."]);
+    window.JAMB.mcq("mini-check-3",
+      ["4", "8", "12", "2"], 1,
+      ["That confuses b with something else \u2014 recompute 20 \u2212 12.",
+       "Correct: 20 = 4x3 + b = 12 + b, so b = 8.",
+       "That is ma itself (12), not the constant.",
+       "That is 20/10 \u2014 unrelated to the formula."]);
+  }
+})();
+</script>
+</body>
+</html>

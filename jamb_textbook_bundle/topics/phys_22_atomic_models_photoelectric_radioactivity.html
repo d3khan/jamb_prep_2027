@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 22 &mdash; Atomic Models, Photoelectric Effect, X-Rays &amp; Radioactivity</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 23 - Jan 24, 2027</div>
+  <div class="kicker">Physics &middot; Topic 22 of 23</div>
+  <h1>Atomic Models, Photoelectric Effect, X-Rays &amp; Radioactivity</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The atomic models: Thomson&rsquo;s plum-pudding, Rutherford&rsquo;s nucleus, Bohr&rsquo;s orbits, the quantum cloud.</li>
+  <li>Atomic structure: protons, neutrons, electrons; atomic number Z, mass number A, and isotopes.</li>
+  <li>Line spectra and energy levels: E<sub>n</sub> = &minus;13.6/n&sup2; eV and the photons atoms emit and absorb.</li>
+  <li>The photoelectric effect: E = hf, KEmax = hf &minus; &phi;, threshold frequency and stopping potential.</li>
+  <li>X-rays: how fast electrons are stopped at a metal target to make them.</li>
+  <li>Radioactivity: alpha, beta, gamma; half-life N = N&#8320;(1/2)<sup>n</sup> and decay.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Constants and core formulas for this topic</h3>
+<pre>Photon:        E = hf = hc/&lambda;   (h = 6.63 &times; 10<sup>&minus;34</sup> J&middot;s;  c = 3.0 &times; 10<sup>8</sup> m/s)
+               1 eV = 1.6 &times; 10<sup>&minus;19</sup> J
+Photoelectric: KEmax = hf &minus; &phi; ;  threshold &phi; = hf<sub>0</sub> ;  stopping eV<sub>s</sub> = KEmax/e
+Hydrogen level: E<sub>n</sub> = &minus;13.6/n&sup2; eV
+Half-life:     N = N<sub>0</sub> &times; (1/2)^(t/t&#189;)</pre>
+<p>Why h is so tiny (6.63&times;10<sup>&minus;34</sup>): a single photon carries a minute amount of energy, so atomic and
+optical energies are conveniently quoted in electron-volts (1 eV = 1.6&times;10<sup>&minus;19</sup> J). Keeping joules
+and eV straight &mdash; and knowing which one a question wants &mdash; prevents most errors here.</p>
+</div>
+
+<h2>1. The atomic models</h2>
+<p>The picture of the atom changed dramatically as experiments probed inside it. Each model fixed the last one&rsquo;s
+failure:</p>
+
+<svg viewBox="0 0 480 220" role="img" aria-label="Rutherford alpha scattering" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/>
+    </marker>
+    <marker id="a2o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f78166"/>
+    </marker>
+    <marker id="a2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/>
+    </marker>
+  </defs>
+  <rect x="236" y="40" width="8" height="140" fill="#e3b341" opacity="0.25"/>
+  <circle cx="240" cy="110" r="9" fill="#f85149"/>
+  <line x1="40" y1="70" x2="435" y2="70" stroke="#3fb950" stroke-width="1.5" marker-end="url(#a2)"/>
+  <line x1="40" y1="150" x2="435" y2="150" stroke="#3fb950" stroke-width="1.5" marker-end="url(#a2)"/>
+  <path d="M40,110 L205,110 L435,78" fill="none" stroke="#f78166" stroke-width="1.5" marker-end="url(#a2o)"/>
+  <path d="M40,96 L214,96 L70,42" fill="none" stroke="#58a6ff" stroke-width="1.5" marker-end="url(#a2b)"/>
+  <text x="240" y="196" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">thin gold foil + tiny dense nucleus</text>
+  <text x="70" y="34" fill="#58a6ff" font-size="10" font-family="Consolas,monospace">very few bounce back</text>
+  <text x="300" y="60" fill="#3fb950" font-size="10" font-family="Consolas,monospace">most pass straight through</text>
+  <text x="240" y="22" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">Rutherford alpha-scattering</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: The Four Models and What Proved Each</h3>
+<pre>THOMSON   &ldquo;plum pudding&rdquo;: electrons scattered in a uniform positive sphere.
+RUTHERFORD (gold foil): most alpha passed through, a few deflected sharply,
+            VERY few bounced back -> atom is mostly EMPTY space with a tiny,
+            dense, POSITIVE nucleus.
+BOHR      electrons orbit only in allowed ENERGY LEVELS; they jump between them,
+            emitting/absorbing a photon of exact energy &Delta;E = hf.
+QUANTUM   electrons as probability clouds (orbitals), not neat orbits.</pre>
+<p>Why Rutherford&rsquo;s result was shocking: if the positive charge were spread out (Thomson), no alpha particle
+could bounce back. The rare large-angle scattering proved the positive mass is concentrated in a minute nucleus
+&mdash; like a pea at the centre of a stadium.</p>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> crediting the nucleus to Thomson, or Bohr&rsquo;s orbits to Rutherford.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Thomson discovered the nucleus&rdquo; or &ldquo;Rutherford proposed quantised energy levels.&rdquo;
+<br><strong>Why it is wrong:</strong> Thomson proposed the plum-pudding (no nucleus); RUTHERFORD&rsquo;s gold-foil experiment
+discovered the nucleus; BOHR introduced quantised energy levels/orbits. Match each idea to its scientist.
+</div>
+
+<h2>2. Atomic structure &amp; isotopes</h2>
+<p>An atom has a nucleus of PROTONS (charge +1, mass ~1 u) and NEUTRONS (charge 0, mass ~1 u), surrounded by
+ELECTRONS (charge &minus;1, mass ~1/1836 u). Two numbers label every nuclide:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Z, A and Isotopes</h3>
+<pre>Atomic number  Z = number of PROTONS (= electrons in a neutral atom)
+Mass number    A = protons + neutrons;   neutrons N = A &minus; Z
+ISOTOPES: same Z (same element), DIFFERENT A (different neutron count).
+           e.g. carbon-12 (6p,6n) and carbon-14 (6p,8n).
+Ion: atom that has gained/lost electrons (net charge), Z unchanged.</pre>
+<p>Why isotopes behave the same chemically but differ nuclearly: chemistry is governed by the ELECTRONS (set by Z),
+which isotopes share; the nucleus&rsquo;s extra neutrons change mass and stability, not chemical behaviour. That is
+why carbon-14 dating works &mdash; same chemistry, different neutron count and half-life.</p>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> swapping Z and A, or counting electrons instead of protons.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Sodium-23 has 23 protons&rdquo; (that is A, the mass number).
+<br><strong>Why it is wrong:</strong> the superscript (23) is the MASS number A = protons + neutrons. Sodium&rsquo;s
+atomic number Z = 11 (11 protons), so it has 23 &minus; 11 = 12 neutrons. Always: Z = protons, A = protons + neutrons.
+</div>
+
+<h2>3. Line spectra &amp; energy levels</h2>
+<p>Atoms emit and absorb light only at specific wavelengths &mdash; a LINE spectrum, not a rainbow. This proves the
+electron energies are QUANTISED. For hydrogen the level energies are E<sub>n</sub> = &minus;13.6/n&sup2; eV; an
+electron dropping from a higher to a lower level emits a photon of energy exactly equal to the gap:</p>
+
+<div class="rules-box">
+<h3>Key Rule: &Delta;E = E<sub>high</sub> &minus; E<sub>low</sub> = hf</h3>
+<pre>E&#8345; = &minus;13.6/n&sup2; eV    (n = 1, 2, 3, ...;  E&#8321; = &minus;13.6, E&#8322; = &minus;3.4, E&#8323; = &minus;1.51 eV ...)
+Emission (high &rarr; low):  photon energy = E<sub>high</sub> &minus; E<sub>low</sub> = hf
+Absorption (low &rarr; high): atom absorbs a photon of exactly that energy.
+Larger gap &rarr; higher f &rarr; shorter &lambda; (the lines crowd toward the ionisation limit).</pre>
+<p>Why the levels crowd together: E<sub>n</sub> &prop; &minus;1/n&sup2;, so the gaps shrink as n grows. The n = &infin;
+level is E = 0 (the electron has left &mdash; ionisation). Every element has its own unique line pattern, a
+&ldquo;fingerprint&rdquo; used to identify it in distant stars.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; photon from a hydrogen transition</h4>
+<ol class="steps">
+  <li>An electron falls from n = 4 to n = 2. Find the photon energy.</li>
+  <li><span class="mono">E&#8324; = &minus;13.6/4&sup2; = &minus;0.85 eV;  E&#8322; = &minus;13.6/2&sup2; = &minus;3.4 eV</span>.</li>
+  <li><span class="mono">&Delta;E = E&#8324; &minus; E&#8322; = &minus;0.85 &minus; (&minus;3.4) = 2.55 eV</span>.</li>
+</ol>
+<div class="final-line">&Delta;E = 2.55 eV emitted (the red H-&alpha; line of the Balmer series)</div>
+</div>
+
+<div class="widget" id="w-level">
+  <div class="widget-title">Try it: hydrogen energy levels (E&#8345; = &minus;13.6/n&sup2; eV)</div>
+  <label>From n: <span id="lv-ni-val">4</span>
+    <input type="range" id="lv-ni" min="2" max="6" step="1" value="4" style="width:30%;vertical-align:middle"></label>
+  <label>To n: <span id="lv-nf-val">2</span>
+    <input type="range" id="lv-nf" min="1" max="5" step="1" value="2" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="lv-out">&Delta;E = 2.55 eV emitted (n = 4 &rarr; n = 2)</div>
+  <div class="widget-hint">Higher n &rarr; lower n EMITS a photon; lower &rarr; higher ABSORBS one. &Delta;E = 13.6(1/n<sub>f</sub>&sup2; &minus; 1/n<sub>i</sub>&sup2;) eV.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; a transition&rsquo;s energy</div>
+  <p class="small">The photon emitted when an electron falls from n = 3 to n = 2 has energy&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>4. The photoelectric effect</h2>
+<p>Shine light on a clean metal surface and electrons can be ejected &mdash; the <strong>photoelectric effect</strong>.
+Classical wave theory FAILED to explain it: it predicted that any frequency would work given enough intensity, and
+that brighter light would give faster electrons. Experiment showed otherwise, and Einstein explained it with
+QUANTA &mdash; light arrives as packets (photons) of energy E = hf:</p>
+
+<svg viewBox="0 0 480 180" role="img" aria-label="Photoelectric effect: photon ejects electron" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="arE" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f78166"/>
+    </marker>
+  </defs>
+  <rect x="60" y="120" width="360" height="28" fill="#58a6ff" opacity="0.35"/>
+  <text x="240" y="139" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">metal surface (work function &phi;)</text>
+  <path d="M70,32 q8,-10 16,0 q8,10 16,0 q8,-10 16,0 L150,96" fill="none" stroke="#f78166" stroke-width="2" marker-end="url(#arP)"/>
+  <text x="60" y="24" fill="#f78166" font-size="11" font-family="Consolas,monospace">photon (E = hf)</text>
+  <circle cx="240" cy="118" r="5" fill="#3fb950"/>
+  <line x1="240" y1="112" x2="240" y2="50" stroke="#3fb950" stroke-width="2" marker-end="url(#arE)"/>
+  <text x="252" y="60" fill="#3fb950" font-size="11" font-family="Consolas,monospace">electron (KEmax = hf &minus; &phi;)</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: Einstein&rsquo;s Photoelectric Equation</h3>
+<pre>KEmax = hf &minus; &phi;          (&phi; = work function = minimum energy to free an electron)
+Threshold frequency:  f&#8320; = &phi;/h   (emission ONLY if f &gt; f&#8320;, whatever the intensity)
+Stopping potential:   eV<sub>s</sub> = KEmax   (the reverse voltage that just halts the current)
+INTENSITY (f &gt; f&#8320;): more photons &rarr; MORE electrons, but SAME KEmax.
+FREQUENCY: higher f &rarr; higher KEmax (a straight line of gradient h).</pre>
+<p>Why waves failed and quanta won: a wave spreads its energy thinly, so an electron should need time to soak up
+enough &mdash; yet emission is instantaneous, even in dim light, IF f &gt; f&#8320;. One photon transfers its whole
+energy hf to one electron in a single collision. Below f&#8320;, no single photon carries enough, so NOTHING is
+emitted no matter how bright the beam. That is the whole message of the effect: light is granular.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; photon energy</h4>
+<ol class="steps">
+  <li>Find the energy of a photon with f = 5.0&times;10<sup>14</sup> Hz.</li>
+  <li><span class="mono">E = hf = 6.63&times;10<sup>&minus;34</sup> &times; 5.0&times;10<sup>14</sup> = 3.315&times;10<sup>&minus;19</sup> J</span>.</li>
+  <li>In electron-volts: <span class="mono">E = 3.315&times;10<sup>&minus;19</sup> / 1.6&times;10<sup>&minus;19</sup> = 2.07 eV</span>.</li>
+</ol>
+<div class="final-line">E = 3.315&times;10<sup>&minus;19</sup> J = 2.07 eV</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; maximum kinetic energy</h4>
+<ol class="steps">
+  <li>Light of f = 1.0&times;10<sup>15</sup> Hz strikes a metal with &phi; = 3.0&times;10<sup>&minus;19</sup> J.</li>
+  <li><span class="mono">hf = 6.63&times;10<sup>&minus;34</sup> &times; 1.0&times;10<sup>15</sup> = 6.63&times;10<sup>&minus;19</sup> J</span>.</li>
+  <li><span class="mono">KEmax = hf &minus; &phi; = 6.63&times;10<sup>&minus;19</sup> &minus; 3.0&times;10<sup>&minus;19</sup> = 3.63&times;10<sup>&minus;19</sup> J</span> (= 2.27 eV).</li>
+</ol>
+<div class="final-line">KEmax = 3.63&times;10<sup>&minus;19</sup> J = 2.27 eV</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; threshold frequency</h4>
+<ol class="steps">
+  <li>A metal has work function &phi; = 3.0&times;10<sup>&minus;19</sup> J. Find its threshold frequency f&#8320;.</li>
+  <li><span class="mono">f&#8320; = &phi;/h = 3.0&times;10<sup>&minus;19</sup> / 6.63&times;10<sup>&minus;34</sup></span>.</li>
+</ol>
+<div class="final-line">f&#8320; = 4.52&times;10<sup>14</sup> Hz</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; wavelength of a photon</h4>
+<ol class="steps">
+  <li>Find the wavelength of light with f = 5.0&times;10<sup>14</sup> Hz.</li>
+  <li><span class="mono">&lambda; = c/f = 3.0&times;10<sup>8</sup> / 5.0&times;10<sup>14</sup> = 6.0&times;10<sup>&minus;7</sup> m</span>.</li>
+</ol>
+<div class="final-line">&lambda; = 600 nm (orange visible light)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; stopping potential</h4>
+<ol class="steps">
+  <li>The KEmax from Worked Example 3 is 3.63&times;10<sup>&minus;19</sup> J. Find the stopping potential V<sub>s</sub>.</li>
+  <li><span class="mono">eV<sub>s</sub> = KEmax &rarr; V<sub>s</sub> = KEmax/e = 3.63&times;10<sup>&minus;19</sup> / 1.6&times;10<sup>&minus;19</sup></span>.</li>
+</ol>
+<div class="final-line">V<sub>s</sub> = 2.27 V</div>
+</div>
+
+<div class="widget" id="w-pe22">
+  <div class="widget-title">Try it: photoelectric effect (KEmax = hf &minus; &phi;)</div>
+  <label>f: <span id="pe-f-val">10.0</span> &times;10<sup>14</sup> Hz
+    <input type="range" id="pe-f" min="1" max="30" step="1" value="10" style="width:30%;vertical-align:middle"></label>
+  <label>&phi;: <span id="pe-phi-val">2.0</span> eV
+    <input type="range" id="pe-phi" min="10" max="60" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="pe-out">E = hf = 4.14 eV; KEmax = 2.14 eV (electrons emitted)</div>
+  <div class="widget-hint">f = 10&times;10<sup>14</sup> = 1.0&times;10<sup>15</sup> Hz, &phi; = 2.0 eV. Slide f down below &phi;/h and emission stops &mdash; however bright the light.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> thinking brighter light ejects FASTER electrons.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Increase the intensity, so KEmax increases.&rdquo;
+<br><strong>Why it is wrong:</strong> intensity is the NUMBER of photons per second; each photon still carries only
+hf. More photons eject more electrons, but each electron&rsquo;s maximum energy depends only on f (KEmax = hf &minus; &phi;).
+Only raising the FREQUENCY (above f&#8320;) makes the electrons faster.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; intensity vs frequency</div>
+  <p class="small">In the photoelectric effect (with f already above f&#8320;), increasing the INTENSITY will&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>5. X-rays</h2>
+<p><strong>X-rays</strong are very high-energy electromagnetic waves produced when fast-moving electrons are
+suddenly decelerated at a heavy-metal target (they penetrate soft tissue but are absorbed by bone and metal):</p>
+
+<div class="rules-box">
+<h3>Key Rule: How X-rays Are Made and Used</h3>
+<pre>Production: high-speed electrons &rarr; hit a heavy metal target (tungsten)
+            &rarr; sudden deceleration emits X-ray photons (bremsstrahlung).
+Uses:       imaging (bones, security), crystallography, radiotherapy.
+Nature:     EM waves, travel at c, NO charge, unaffected by electric/magnetic fields.</pre>
+<p>Why X-rays pass through flesh but not bone: absorption rises sharply with the atomic number of the material.
+Soft tissue (low-Z carbon, oxygen, hydrogen) is fairly transparent; bone (calcium, higher Z) and metal absorb far
+more, casting the contrast on the film. The shorter the wavelength (higher energy), the more penetrating.</p>
+</div>
+
+<h2>6. Radioactivity &amp; half-life</h2>
+<p>Unstable nuclei <strong>decay spontaneously</strong>, emitting radiation. Three classic emissions differ in
+penetration and ionising power, and the rate of decay follows a precise exponential law:</p>
+
+<svg viewBox="0 0 480 180" role="img" aria-label="Alpha, beta and gamma emission from a nucleus" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="arA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/>
+    </marker>
+    <marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f78166"/>
+    </marker>
+  </defs>
+  <circle cx="110" cy="90" r="26" fill="#f85149"/>
+  <text x="110" y="95" text-anchor="middle" fill="#0d1117" font-size="11" font-family="Consolas,monospace">nucleus</text>
+  <line x1="132" y1="72" x2="228" y2="42" stroke="#58a6ff" stroke-width="2" marker-end="url(#arA)"/>
+  <text x="238" y="42" fill="#58a6ff" font-size="10" font-family="Consolas,monospace">&alpha; (helium nucleus)</text>
+  <line x1="136" y1="90" x2="228" y2="90" stroke="#3fb950" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="238" y="94" fill="#3fb950" font-size="10" font-family="Consolas,monospace">&beta; (electron)</text>
+  <path d="M132,108 q8,8 16,0 q8,-8 16,0 q8,8 16,0 q8,-8 16,0 L214,138" fill="none" stroke="#f78166" stroke-width="2" marker-end="url(#arG)"/>
+  <text x="238" y="142" fill="#f78166" font-size="10" font-family="Consolas,monospace">&gamma; (EM wave)</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Radiations and the Half-Life Law</h3>
+<pre>&alpha; (alpha): helium nucleus (+2); stopped by paper;     MOST ionising, least penetrating.
+&beta; (beta):  fast electron (&minus;1);  stopped by thin aluminium; medium both.
+&gamma; (gamma): EM wave (0);       stopped by thick lead/Concrete; LEAST ionising, MOST penetrating.
+HALF-LIFE:   N = N&#8320; (1/2)&#8319;,  where n = t/t&#189; is the number of half-lives elapsed.
+Decay is RANDOM and unaffected by temperature, pressure or chemical state.</pre>
+<p>Why half-life is fixed: decay is a nuclear, statistical process &mdash; each nucleus has a constant chance of
+decaying per second, independent of its neighbours or its environment. Heating, squeezing or reacting the sample
+cannot speed it up, which is why half-life is a reliable clock for radiometric dating.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; mass remaining after half-lives</h4>
+<ol class="steps">
+  <li>800 mg of a isotope with half-life 5 years is left for 20 years.</li>
+  <li><span class="mono">n = t/t&#189; = 20/5 = 4 half-lives</span>.</li>
+  <li><span class="mono">N = 800 &times; (1/2)&#8308; = 800/16 = 50 mg</span>.</li>
+</ol>
+<div class="final-line">N = 50 mg remaining</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; fraction after n half-lives</h4>
+<ol class="steps">
+  <li>What fraction of a sample remains after 3 half-lives?</li>
+  <li><span class="mono">fraction = (1/2)&sup3; = 1/8 = 0.125 = 12.5%</span>.</li>
+</ol>
+<div class="final-line">1/8 remains (12.5%)</div>
+</div>
+
+<div class="widget" id="w-half">
+  <div class="widget-title">Try it: radioactive half-life</div>
+  <label>Half-lives elapsed: <span id="hl-n-val">3</span>
+    <input type="range" id="hl-n" min="0" max="6" step="1" value="3" style="width:48%;vertical-align:middle"></label>
+  <div class="widget-out" id="hl-out">Fraction remaining = 1/8 = 12.5%</div>
+  <div class="widget-hint">N = N&#8320;(1/2)&#8319;. Each step halves whatever remains &mdash; it never reaches exactly zero.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> treating half-life as the time for the sample to VANISH.
+<br><span class="w-label">Wrong answer:</span> &ldquo;After two half-lives nothing is left.&rdquo;
+<br><strong>Why it is wrong:</strong> each half-life removes half of WHAT REMAINS, not half of the original. After
+two half-lives 1/4 remains (25% &rarr; 12.5% &rarr; ...), approaching zero but never quite reaching it. Always use
+N = N&#8320;(1/2)<sup>n</sup>.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; half-life fraction</div>
+  <p class="small">After TWO half-lives, the fraction of radioactive nuclei remaining is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The nuclear (planetary) model of the atom was proposed by
+<ul class="options"><li>A. Dalton</li><li>B. Thomson</li><li>C. Rutherford</li><li>D. Bohr</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Isotopes of an element have the same number of __ but different numbers of __
+<ul class="options"><li>A. neutrons, protons</li><li>B. protons, neutrons</li><li>C. electrons, neutrons</li><li>D. protons, electrons</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The SI unit of Planck&rsquo;s constant h is
+<ul class="options"><li>A. J&middot;s</li><li>B. J/s</li><li>C. J</li><li>D. eV</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The energy of a photon of frequency 6.0&times;10<sup>14</sup> Hz (h = 6.63&times;10<sup>&minus;34</sup>) is
+<ul class="options"><li>A. 6.63&times;10<sup>&minus;19</sup> J</li><li>B. 3.98&times;10<sup>&minus;19</sup> J</li><li>C. 1.10&times;10<sup>&minus;19</sup> J</li><li>D. 2.49&times;10<sup>&minus;19</sup> J</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Light of f = 1.0&times;10<sup>15</sup> Hz hits a metal with &phi; = 2.0&times;10<sup>&minus;19</sup> J. KEmax is
+<ul class="options"><li>A. 8.63&times;10<sup>&minus;19</sup> J</li><li>B. 6.63&times;10<sup>&minus;19</sup> J</li><li>C. 4.63&times;10<sup>&minus;19</sup> J</li><li>D. 2.0&times;10<sup>&minus;19</sup> J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The threshold frequency is given by
+<ul class="options"><li>A. h/&phi;</li><li>B. &phi;/h</li><li>C. &phi;h</li><li>D. &phi; + h</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> If the intensity of light (f &gt; f&#8320;) is doubled, then
+<ul class="options"><li>A. KEmax doubles and more electrons are emitted</li><li>B. KEmax is unchanged and more electrons are emitted</li><li>C. both KEmax and the number double</li><li>D. both are unchanged</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The energy of the n = 3 level of hydrogen (E<sub>n</sub> = &minus;13.6/n&sup2; eV) is
+<ul class="options"><li>A. &minus;3.4 eV</li><li>B. &minus;0.85 eV</li><li>C. &minus;1.51 eV</li><li>D. &minus;13.6 eV</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> An emission line spectrum is produced when electrons
+<ul class="options"><li>A. fall from higher to lower energy levels</li><li>B. absorb energy</li><li>C. are removed from the atom</li><li>D. collide with the nucleus</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A 400 g sample (half-life 3 days) left for 9 days has how much remaining?
+<ul class="options"><li>A. 200 g</li><li>B. 100 g</li><li>C. 50 g</li><li>D. 25 g</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">11.</span> An alpha particle is
+<ul class="options"><li>A. an electron</li><li>B. a helium nucleus</li><li>C. a photon</li><li>D. a neutron</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The most PENETRATING radiations are
+<ul class="options"><li>A. alpha</li><li>B. beta</li><li>C. gamma</li><li>D. protons</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The most IONISING radiation is
+<ul class="options"><li>A. gamma</li><li>B. beta</li><li>C. neutron</li><li>D. alpha</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">14.</span> X-rays are produced when
+<ul class="options"><li>A. fast electrons are suddenly decelerated at a metal target</li><li>B. nuclei fuse</li><li>C. electrons jump between orbits</li><li>D. atoms are heated gently</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The half-life of a radioactive isotope depends on
+<ul class="options"><li>A. temperature</li><li>B. pressure</li><li>C. chemical state</li><li>D. the nature of the isotope (not T, P or chemistry)</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the energy (in joules and eV) of a photon of frequency 5.0&times;10<sup>14</sup> Hz.
+<div class="theory-final">[Final Answer: 3.315&times;10<sup>&minus;19</sup> J = 2.07 eV]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Light of f = 1.0&times;10<sup>15</sup> Hz strikes a metal of work function &phi; = 3.0&times;10<sup>&minus;19</sup> J. Find the maximum kinetic energy of the ejected electrons.
+<div class="theory-final">[Final Answer: 3.63&times;10<sup>&minus;19</sup> J = 2.27 eV]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the threshold frequency of a metal with work function &phi; = 3.0&times;10<sup>&minus;19</sup> J.
+<div class="theory-final">[Final Answer: 4.52&times;10<sup>14</sup> Hz]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the energy of the photon emitted when a hydrogen electron falls from n = 4 to n = 2.
+<div class="theory-final">[Final Answer: 2.55 eV]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A 800 mg sample of an isotope with half-life 5 years is left for 20 years. Find the mass remaining.
+<div class="theory-final">[Final Answer: 50 mg]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the wavelength of light of frequency 5.0&times;10<sup>14</sup> Hz. <em>(Multi-concept: &lambda; = c/f, then identify the colour.)</em>
+<div class="theory-final">[Final Answer: 600 nm]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> The maximum kinetic energy of a photoelectron is 3.63&times;10<sup>&minus;19</sup> J. Find the stopping potential.
+<div class="theory-final">[Final Answer: 2.27 V]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Describe Rutherford&rsquo;s alpha-scattering experiment and explain how it led to the nuclear model of the atom. <em>(Cross-topic: links to Physics Topic 23 &mdash; the structure of matter underlying electronics.)</em>
+<div class="theory-final">[Final Answer: most alpha passed through (atom mostly empty), a few deflected and very few bounced back &rArr; a tiny, dense, positive nucleus]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (Rutherford).</strong> The gold-foil experiment showed a tiny dense nucleus, giving the nuclear model.
+<span class="distractor-note">A (Dalton) proposed indivisible atoms; B (Thomson) the plum-pudding; D (Bohr) quantised orbits.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. B (protons, neutrons).</strong> Isotopes share Z (protons) but differ in neutron count, hence A.
+<span class="distractor-note">A reverses them; C, D involve electrons, which do not change the isotope.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>3. A (J&middot;s).</strong> From E = hf, h = E/f = J/Hz = J&middot;s.
+<span class="distractor-note">B (J/s) is the watt; C (J) is energy; D (eV) is energy.</span>
+<span class="rel">Where to re-learn: Constants box.</span></div>
+
+<div class="explanation"><strong>4. B (3.98&times;10<sup>&minus;19</sup> J).</strong> E = hf = 6.63&times;10<sup>&minus;34</sup> &times; 6.0&times;10<sup>14</sup> = 3.98&times;10<sup>&minus;19</sup> J.
+<span class="distractor-note">A uses f = 10<sup>15</sup>; C mis-scales; D (2.49) is the eV value mistaken for joules.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>5. C (4.63&times;10<sup>&minus;19</sup> J).</strong> KEmax = hf &minus; &phi; = 6.63&times;10<sup>&minus;19</sup> &minus; 2.0&times;10<sup>&minus;19</sup> = 4.63&times;10<sup>&minus;19</sup> J.
+<span class="distractor-note">A ADDS &phi; (8.63); B is hf alone; D is &phi; alone.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>6. B (&phi;/h).</strong> At threshold, hf&#8320; = &phi;, so f&#8320; = &phi;/h.
+<span class="distractor-note">A inverts; C, D are dimensionally wrong.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>7. B (KEmax unchanged, more electrons).</strong> Intensity = photon COUNT; each photon still carries hf, so KEmax is fixed by frequency, but more photons free more electrons.
+<span class="distractor-note">A, C wrongly raise KEmax; D wrongly says nothing changes.</span>
+<span class="rel">Where to re-learn: Section 4, mistake box; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>8. C (&minus;1.51 eV).</strong> E&#8323; = &minus;13.6/3&sup2; = &minus;13.6/9 = &minus;1.51 eV.
+<span class="distractor-note">A is E&#8322; (&minus;3.4); B is E&#8324; (&minus;0.85); D is E&#8321; (&minus;13.6).</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. A (fall from higher to lower levels).</strong> Emission happens when an electron drops level, releasing a photon of energy &Delta;E = hf.
+<span class="distractor-note">B is absorption; C is ionisation; D is not how spectra form.</span>
+<span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>10. C (50 g).</strong> n = 9/3 = 3 half-lives; N = 400 &times; (1/2)&sup3; = 400/8 = 50 g.
+<span class="distractor-note">A is one half-life; B is two; D is four.</span>
+<span class="rel">Where to re-learn: Section 6, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>11. B (a helium nucleus).</strong> An alpha particle is 2 protons + 2 neutrons = a helium-4 nucleus.
+<span class="distractor-note">A is beta; C is gamma/photon; D is a neutron.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<div class="explanation"><strong>12. C (gamma).</strong> Gamma (uncharged EM waves) penetrates most &mdash; it needs lead or thick concrete.
+<span class="distractor-note">A (alpha) is the LEAST penetrating; B (beta) is middle; D is not a decay product here.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. D (alpha).</strong> Alpha is heavy and doubly charged, so it ionises most strongly (but penetrates least).
+<span class="distractor-note">A (gamma) ionises LEAST; B (beta) is middle; C (neutron) is not among the three.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<div class="explanation"><strong>14. A (fast electrons decelerated at a metal target).</strong> Sudden deceleration of high-speed electrons at tungsten emits X-ray photons.
+<span class="distractor-note">B is fusion; C describes line spectra; D is thermal emission.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>15. D (the nature of the isotope).</strong> Half-life is a fixed nuclear property, immune to temperature, pressure and chemistry.
+<span class="distractor-note">A, B, C are environmental factors that do NOT affect nuclear decay.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 3.315&times;10<sup>&minus;19</sup> J = 2.07 eV.</strong> E = hf = 6.63&times;10<sup>&minus;34</sup> &times; 5.0&times;10<sup>14</sup> = 3.315&times;10<sup>&minus;19</sup> J; &divide; 1.6&times;10<sup>&minus;19</sup> = 2.07 eV.
+<span class="rel">Where to re-learn: Section 4, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 3.63&times;10<sup>&minus;19</sup> J = 2.27 eV.</strong> hf = 6.63&times;10<sup>&minus;19</sup> J; KEmax = hf &minus; &phi; = 6.63&times;10<sup>&minus;19</sup> &minus; 3.0&times;10<sup>&minus;19</sup> = 3.63&times;10<sup>&minus;19</sup> J.
+<span class="rel">Where to re-learn: Section 4, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. 4.52&times;10<sup>14</sup> Hz.</strong> f&#8320; = &phi;/h = 3.0&times;10<sup>&minus;19</sup> / 6.63&times;10<sup>&minus;34</sup> = 4.52&times;10<sup>14</sup> Hz.
+<span class="rel">Where to re-learn: Section 4, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 2.55 eV.</strong> E&#8324; = &minus;0.85 eV, E&#8322; = &minus;3.4 eV; &Delta;E = E&#8324; &minus; E&#8322; = &minus;0.85 &minus; (&minus;3.4) = 2.55 eV emitted.
+<span class="rel">Where to re-learn: Section 3, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T5. 50 mg.</strong> n = 20/5 = 4; N = 800 &times; (1/2)&#8308; = 800/16 = 50 mg.
+<span class="rel">Where to re-learn: Section 6, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. 600 nm.</strong> &lambda; = c/f = 3.0&times;10<sup>8</sup> / 5.0&times;10<sup>14</sup> = 6.0&times;10<sup>&minus;7</sup> m = 600 nm (orange light).
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T7. 2.27 V.</strong> eV<sub>s</sub> = KEmax &rArr; V<sub>s</sub> = KEmax/e = 3.63&times;10<sup>&minus;19</sup> / 1.6&times;10<sup>&minus;19</sup> = 2.27 V.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Rutherford fired alpha particles at thin gold foil. Most passed straight through (the atom is mostly empty space), a few were deflected through small angles, and a very few bounced almost straight back. Only a tiny, dense, positively charged NUCUS could repel the heavy alphas so sharply &mdash; overturning Thomson&rsquo;s diffuse plum-pudding model.
+<span class="rel">Where to re-learn: Section 1, diagram and Key Rule.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T22:30:46Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 22 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var H = 6.63e-34, E_CH = 1.6e-19;
+
+  /* ---- hydrogen energy levels ---- */
+  function levelRun() {
+    var el = document.getElementById("lv-ni");
+    if (!el) return;
+    var ni = parseInt(el.value, 10);
+    var nf = parseInt(document.getElementById("lv-nf").value, 10);
+    var niv = document.getElementById("lv-ni-val"), nfv = document.getElementById("lv-nf-val"),
+        out = document.getElementById("lv-out");
+    if (niv) niv.textContent = ni;
+    if (nfv) nfv.textContent = nf;
+    if (isNaN(ni) || isNaN(nf)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var dE = 13.6 * (1/(nf*nf) - 1/(ni*ni));
+    var kind = ni > nf ? "emitted" : (ni < nf ? "absorbed" : "no transition");
+    if (out) out.textContent = "\u0394E = " + Math.abs(dE).toFixed(2) + " eV " + kind +
+      " (n = " + ni + " \u2192 n = " + nf + ")";
+  }
+  ["lv-ni", "lv-nf"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", levelRun);
+  });
+  window.JAMB.onDefault(levelRun);
+
+  /* ---- photoelectric effect ---- */
+  function pe22Run() {
+    var el = document.getElementById("pe-f");
+    if (!el) return;
+    var f14 = parseInt(el.value, 10);
+    var f = f14 * 1e14;
+    var phi = parseInt(document.getElementById("pe-phi").value, 10) / 10;
+    var fv = document.getElementById("pe-f-val"), pv = document.getElementById("pe-phi-val"),
+        out = document.getElementById("pe-out");
+    if (fv) fv.textContent = f14.toFixed(1);
+    if (pv) pv.textContent = phi.toFixed(1);
+    if (isNaN(f) || isNaN(phi)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var E = H * f / E_CH;
+    var ke = E - phi;
+    var msg = ke > 0 ? "electrons emitted" : "NO emission (f below threshold)";
+    if (out) out.textContent = "E = hf = " + E.toFixed(2) + " eV; KEmax = " + ke.toFixed(2) +
+      " eV (" + msg + ")";
+  }
+  ["pe-f", "pe-phi"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", pe22Run);
+  });
+  window.JAMB.onDefault(pe22Run);
+
+  /* ---- half-life ---- */
+  function halfRun() {
+    var el = document.getElementById("hl-n");
+    if (!el) return;
+    var n = parseInt(el.value, 10);
+    var nv = document.getElementById("hl-n-val"), out = document.getElementById("hl-out");
+    if (nv) nv.textContent = n;
+    if (isNaN(n)) { if (out) out.textContent = "Drag the slider."; return; }
+    var frac = Math.pow(0.5, n);
+    var denom = Math.pow(2, n);
+    if (out) out.textContent = "Fraction remaining = 1/" + denom + " = " + (frac*100).toFixed(1) + "%";
+  }
+  var hln = document.getElementById("hl-n");
+  if (hln) hln.addEventListener("input", halfRun);
+  window.JAMB.onDefault(halfRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["1.89 eV", "3.4 eV", "13.6 eV", "0.66 eV"], 0,
+      ["Correct: \u0394E = 13.6(1/4 \u2212 1/9) = 1.89 eV.",
+       "That is E\u2082, not the gap.",
+       "That is the ionisation energy from the ground state.",
+       "That is the n=4\u2192n=6 gap, reversed."]);
+    window.JAMB.mcq("mini-check-2",
+      ["increase KEmax", "increase the number of electrons, KEmax unchanged", "decrease the number of electrons", "lower the threshold frequency"], 1,
+      ["Intensity does not change KEmax \u2014 only frequency does.",
+       "Correct: more photons \u21D2 more electrons, each with the same KEmax = hf \u2212 \u03C6.",
+       "More intensity means MORE electrons, not fewer.",
+       "The threshold depends on the metal, not the light."]);
+    window.JAMB.mcq("mini-check-3",
+      ["1/2", "1/4", "1/8", "1/16"], 1,
+      ["That is after ONE half-life.",
+       "Correct: (1/2)\u00B2 = 1/4 remains after two half-lives.",
+       "That is after three half-lives.",
+       "That is after four half-lives."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../scripts/styles.css">
+</head>
+<body>
+
+<div class="banner">
+  <div class="subj">Mathematics &bull; UTME / JAMB 2027</div>
+  <h1><span class="tnum">Topic 01</span> &mdash; Number Bases &amp; Modular Arithmetic</h1>
+  <div class="objectives">
+    <b>LEARNING OBJECTIVES</b>
+    <ul>
+      <li>Explain the place-value (radix) principle and convert any numeral between base 2, base 5, base 8, base 10 and base 16.</li>
+      <li>Perform addition, subtraction and multiplication directly in non-decimal bases.</li>
+      <li>Convert fractional numbers between bases and simplify expressions given in different bases.</li>
+      <li>Solve congruences and remainder problems using modular ("clock") arithmetic.</li>
+      <li>Apply modular arithmetic to calendar/day-of-week and cyclic power problems.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="columns">
+
+<h2><span class="hash">#</span> 1.1 What Is a Number Base?</h2>
+
+<p>Every ordinary number you write is a <b>numeral</b> &mdash; a string of digits standing for a value. The value of each digit depends on two things: <b>the digit itself</b> and <b>its position</b>. The rule that ties position to value is called the <b>base</b> (or <b>radix</b>) of the number system.</p>
+
+<p>In the denary (base-ten) system we use, the digits are <code>0 1 2 3 4 5 6 7 8 9</code> &mdash; exactly ten of them &mdash; and each place is worth ten times the place to its right. The number 5034 therefore means</p>
+
+<p style="text-align:center"><code>5&times;10<sup>3</sup> + 0&times;10<sup>2</sup> + 3&times;10<sup>1</sup> + 4&times;10<sup>0</sup> = 5000 + 0 + 30 + 4</code></p>
+
+<p>The same idea works for <b>any</b> base <i>r</i>. A base-<i>r</i> system uses the digits <code>0, 1, 2, &hellip;, r&minus;1</code> (exactly <i>r</i> digits), and each place is worth <i>r</i> times the place to its right. A numeral <i>d<sub>n</sub>d<sub>n&minus;1</sub>&hellip;d<sub>1</sub>d<sub>0</sub></i> in base <i>r</i> has value</p>
+
+<div class="formula-box">
+  <div class="fb-title">The Master Formula</div>
+  <table>
+    <tr><td class="f">N = d<sub>n</sub>r<sup>n</sup> + d<sub>n&minus;1</sub>r<sup>n&minus;1</sup> + &hellip; + d<sub>1</sub>r<sup>1</sup> + d<sub>0</sub>r<sup>0</sup></td><td class="d">place-value expansion (any base r)</td></tr>
+    <tr><td class="f">0 &le; every digit &le; r &minus; 1</td><td class="d">digit rule: NO digit may equal or exceed the base</td></tr>
+    <tr><td class="f">r<sup>0</sup> = 1</td><td class="d">the units place is always worth 1, in every base</td></tr>
+  </table>
+</div>
+
+<figure>
+  <img src="../assets/math_01_base_ladder.png" alt="The value 90 written in four bases">
+  <figcaption>Fig 1.1 &mdash; One value (90), four wardrobes: bases 2, 8, 10 and 16</figcaption>
+</figure>
+
+<p>Four bases dominate JAMB questions. Learn their digit sets cold:</p>
+
+<table class="data">
+  <tr><th>Base</th><th>Name</th><th>Allowed digits</th><th>Typical JAMB use</th></tr>
+  <tr><td>2</td><td>Binary</td><td>0, 1</td><td>Computer number systems, logic</td></tr>
+  <tr><td>5</td><td>Quinary</td><td>0&ndash;4</td><td>Unknown-base puzzles</td></tr>
+  <tr><td>8</td><td>Octal</td><td>0&ndash;7</td><td>Grouping binary in 3s</td></tr>
+  <tr><td>10</td><td>Denary</td><td>0&ndash;9</td><td>Everyday arithmetic</td></tr>
+  <tr><td>16</td><td>Hexadecimal</td><td>0&ndash;9, A&ndash;F</td><td>A=10, B=11, C=12, D=13, E=14, F=15</td></tr>
+</table>
+
+<div class="trap-box">
+  <div class="fb-title">JAMB Traps &amp; Common Mistakes</div>
+  <ul>
+    <li><b>Digit rule:</b> a numeral containing the digit 7 can NEVER be base 6, base 7, or any base &le; 7. Questions love to hide this ("which of these CANNOT be the base of 5034?").</li>
+    <li><b>Subscript direction:</b> in 1101<sub>2</sub> the small 2 names the base of the whole numeral &mdash; it is NOT an exponent.</li>
+    <li><b>Hex letters are digits:</b> in 2AF<sub>16</sub>, "A" counts as 10 and "F" as 15. Reversing digits (2FA vs 2AF vs A2F) changes the value completely.</li>
+    <li><b>Base &#8800; number of digits:</b> 11111<sub>2</sub> (five ones) is 31, not "five" and not 11111.</li>
+  </ul>
+</div>
+
+<h2><span class="hash">#</span> 1.2 Converting From Any Base to Denary</h2>
+
+<p>Multiply each digit by its place value and add. This is pure expansion &mdash; no tricks.</p>
+
+<figure>
+  <img src="../assets/math_01_place_value.png" alt="Binary place-value expansion of 110101">
+  <figcaption>Fig 1.2 &mdash; Expanding 110101<sub>2</sub>: only the "1" digits contribute</figcaption>
+</figure>
+
+<p><b>Example.</b> 110101<sub>2</sub> = 1&times;2<sup>5</sup> + 1&times;2<sup>4</sup> + 0&times;2<sup>3</sup> + 1&times;2<sup>2</sup> + 0&times;2<sup>1</sup> + 1&times;2<sup>0</sup> = 32 + 16 + 4 + 1 = <b>53</b>.</p>
+
+<p>For hexadecimal, first replace letters: A&rarr;10, B&rarr;11, C&rarr;12, D&rarr;13, E&rarr;14, F&rarr;15. So 4E5<sub>16</sub> = 4&times;256 + 14&times;16 + 5 = 1024 + 224 + 5 = <b>1253</b>.</p>
+
+<h2><span class="hash">#</span> 1.3 Converting From Denary to Any Base</h2>
+
+<p>Divide repeatedly by the target base and collect the <b>remainders</b>. The FIRST remainder you obtain is the units digit (rightmost); the LAST quotient-remainder pair gives the most significant digit (leftmost). Read the remainders <b>bottom to top</b>.</p>
+
+<p><b>Example: 2025<sub>10</sub> to binary.</b></p>
+<table class="data">
+  <tr><th>Division</th><th>Quotient</th><th>Remainder</th></tr>
+  <tr><td>2025 &divide; 2</td><td>1012</td><td>1</td></tr>
+  <tr><td>1012 &divide; 2</td><td>506</td><td>0</td></tr>
+  <tr><td>506 &divide; 2</td><td>253</td><td>0</td></tr>
+  <tr><td>253 &divide; 2</td><td>126</td><td>1</td></tr>
+  <tr><td>126 &divide; 2</td><td>63</td><td>0</td></tr>
+  <tr><td>63 &divide; 2</td><td>31</td><td>1</td></tr>
+  <tr><td>31 &divide; 2</td><td>15</td><td>1</td></tr>
+  <tr><td>15 &divide; 2</td><td>7</td><td>1</td></tr>
+  <tr><td>7 &divide; 2</td><td>3</td><td>1</td></tr>
+  <tr><td>3 &divide; 2</td><td>1</td><td>1</td></tr>
+  <tr><td>1 &divide; 2</td><td>0</td><td>1</td></tr>
+</table>
+<p>Reading remainders bottom&ndash;to&ndash;top: <b>2025<sub>10</sub> = 11111101001<sub>2</sub></b> (11 bits).</p>
+
+<div class="formula-box">
+  <div class="fb-title">Shortcut Conversions (Binary &harr; Octal &harr; Hex)</div>
+  <table>
+    <tr><td class="f">3 binary bits = 1 octal digit</td><td class="d">e.g. 110 101<sub>2</sub> = 65<sub>8</sub></td></tr>
+    <tr><td class="f">4 binary bits = 1 hex digit</td><td class="d">e.g. 1011 0101<sub>2</sub> = B5<sub>16</sub></td></tr>
+    <tr><td class="f">2<sup>0</sup>&hellip;2<sup>10</sup> = 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024</td><td class="d">memorise these powers of two</td></tr>
+  </table>
+</div>
+
+<h2><span class="hash">#</span> 1.4 Arithmetic Directly in Other Bases</h2>
+
+<p>You may add, subtract and multiply in any base &mdash; the only change is the <b>carry threshold</b>. In base ten we carry when a column reaches 10; in base <i>r</i> we carry when a column reaches <i>r</i>.</p>
+
+<ul>
+  <li><b>Binary addition rules:</b> 0+0=0, 0+1=1, 1+1=10<sub>2</sub> (write 0, carry 1), 1+1+1=11<sub>2</sub> (write 1, carry 1).</li>
+  <li><b>Octal addition:</b> 7+1 = 10<sub>8</sub> (write 0, carry 1); 7+7 = 16<sub>8</sub>.</li>
+  <li><b>Hex addition:</b> F+1 = 10<sub>16</sub>; D+8 = 15<sub>16</sub>.</li>
+</ul>
+
+<p>A safe examination strategy: do the operation <b>in the given base</b> if you are confident, or convert to denary, compute, convert back &mdash; then cross-check the two answers agree.</p>
+
+<h2><span class="hash">#</span> 1.5 Fractions in Other Bases</h2>
+
+<p>The place-value chart extends to the right of the point with <b>negative</b> powers of the base: in binary the places after the point are &frac12;, &frac14;, &frac18;, &frac1/16; &hellip; (i.e. 2<sup>&minus;1</sup>, 2<sup>&minus;2</sup>, 2<sup>&minus;3</sup>, &hellip;).</p>
+
+<p><b>To convert a decimal fraction to binary:</b> multiply by 2 repeatedly; the integers that fall out, read top to bottom, are the binary digits. Example: 0.375 &times; 2 = 0.75 (digit 0); 0.75 &times; 2 = 1.5 (digit 1); 0.5 &times; 2 = 1.0 (digit 1). So <b>0.375<sub>10</sub> = 0.011<sub>2</sub></b> &mdash; check: &frac14; + &frac18; = &frac38; = 0.375. &#10003;</p>
+
+<h2><span class="hash">#</span> 1.6 Modular Arithmetic ("Clock Arithmetic")</h2>
+
+<p>Arithmetic modulo <i>m</i> keeps only the <b>remainder</b> after division by <i>m</i>. We write</p>
+
+<p style="text-align:center"><code>a &equiv; b (mod m)</code> &nbsp;&nbsp;meaning&nbsp;&nbsp; <i>m</i> divides (<i>a</i> &minus; <i>b</i>), &nbsp;i.e. <i>a</i> and <i>b</i> leave the same remainder on division by <i>m</i>.</p>
+
+<figure>
+  <img src="../assets/math_01_mod_clock.png" alt="Mod 7 clock showing 100 = 14x7 + 2, so 100 mod 7 = 2" style="max-width:62%">
+  <figcaption>Fig 1.3 &mdash; A mod-7 clock: 100 hours after "0" lands on 2</figcaption>
+</figure>
+
+<div class="formula-box">
+  <div class="fb-title">Modular Toolkit</div>
+  <table>
+    <tr><td class="f">a mod m &isin; {0, 1, &hellip;, m&minus;1}</td><td class="d">a remainder can NEVER equal m</td></tr>
+    <tr><td class="f">a &equiv; b, c &rArr; a&plusmn;c &equiv; b&plusmn;c; &nbsp; ac &equiv; bc (mod m)</td><td class="d">add/subtract/multiply congruences term-wise</td></tr>
+    <tr><td class="f">Powers cycle with a fixed period</td><td class="d">find the cycle, reduce the exponent mod period</td></tr>
+    <tr><td class="f">Days: 7-day cycle &rArr; work mod 7</td><td class="d">"n days after Wednesday" = (3 + n) mod 7 style shift</td></tr>
+  </table>
+</div>
+
+<p><b>Cyclic powers.</b> To find 2<sup>50</sup> mod 7, list powers of 2 mod 7: 2, 4, 1, 2, 4, 1, &hellip; &mdash; the cycle <code>{2, 4, 1}</code> has period 3. Since 50 = 3&times;16 + 2, the 50th term equals the 2nd term: <b>2<sup>50</sup> &equiv; 4 (mod 7)</b>.</p>
+
+<p><b>Linear congruences.</b> To solve 3x &equiv; 1 (mod 7), test x = 0,1,&hellip;,6: 3&times;5 = 15 = 2&times;7 + 1, so <b>x &equiv; 5 (mod 7)</b>. (Equivalently, 5 is the inverse of 3 mod 7.)</p>
+
+<div class="trap-box">
+  <div class="fb-title">JAMB Traps &amp; Common Mistakes</div>
+  <ul>
+    <li><b>"Remainder" vs "quotient":</b> 100 &divide; 7 gives quotient 14 <i>and</i> remainder 2. The question asks for the remainder &mdash; answer 2.</li>
+    <li><b>Off-by-one on calendars:</b> "200 days <i>after</i> Monday" means Monday counts as day 0. Compute 200 mod 7 = 4 and move 4 days forward: Tue, Wed, Thu, <b>Fri</b>.</li>
+    <li><b>Remainder cannot be the modulus:</b> an option like "7" for a mod-7 remainder is automatically wrong.</li>
+    <li><b>Cycle starting point:</b> for 3<sup>100</sup> mod 5 the cycle is 3, 4, 2, 1 (period 4). 100 is a multiple of 4, so the answer is the <b>last</b> element, 1 &mdash; not the first.</li>
+    <li><b>Mixed-base comparisons:</b> to find the smallest of 10110<sub>2</sub>, 27<sub>8</sub>, 11011<sub>2</sub>, 31<sub>4</sub>, convert ALL to denary first (26, 23, 27, 13).</li>
+  </ul>
+</div>
+
+<h2><span class="hash">#</span> 1.7 Worked Examples</h2>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 1 &mdash; Standard: base to denary</div>
+  <p class="step"><span class="sn">Step 1.</span> Write the place values of 11001<sub>2</sub>: 2<sup>4</sup>, 2<sup>3</sup>, 2<sup>2</sup>, 2<sup>1</sup>, 2<sup>0</sup> = 16, 8, 4, 2, 1.</p>
+  <p class="step"><span class="sn">Step 2.</span> Expand: 1&times;16 + 1&times;8 + 0&times;4 + 0&times;2 + 1&times;1.</p>
+  <p class="step"><span class="sn">Step 3.</span> Add: 16 + 8 + 0 + 0 + 1.</p>
+  <div class="ans">11001<sub>2</sub> = 25<sub>10</sub></div>
+</div>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 2 &mdash; Standard: seven-bit binary</div>
+  <p class="step"><span class="sn">Step 1.</span> Places for 1011011<sub>2</sub>: 64, 32, 16, 8, 4, 2, 1.</p>
+  <p class="step"><span class="sn">Step 2.</span> Keep only the positions holding a 1: 64 + 16 + 8 + 2 + 1.</p>
+  <p class="step"><span class="sn">Step 3.</span> Add: 64+16 = 80; 80+8 = 88; 88+2 = 90; 90+1 = 91.</p>
+  <div class="ans">1011011<sub>2</sub> = 91<sub>10</sub></div>
+</div>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 3 &mdash; Medium: denary to base 9, and back-check</div>
+  <p class="step"><span class="sn">Step 1.</span> 280 &divide; 9 = 31 remainder 1.</p>
+  <p class="step"><span class="sn">Step 2.</span> 31 &divide; 9 = 3 remainder 4.</p>
+  <p class="step"><span class="sn">Step 3.</span> 3 &divide; 9 = 0 remainder 3. Read remainders bottom&ndash;to&ndash;top: 3, 4, 1.</p>
+  <p class="step"><span class="sn">Step 4 (check).</span> 3&times;81 + 4&times;9 + 1 = 243 + 36 + 1 = 280. &#10003;</p>
+  <div class="ans">280<sub>10</sub> = 341<sub>9</sub></div>
+</div>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 4 &mdash; Tricky: addition inside base 8</div>
+  <p class="step"><span class="sn">Step 1.</span> Units column: 6 + 7 = 13<sub>10</sub>. In octal, 13 = 8 + 5 &rArr; write 5, carry 1.</p>
+  <p class="step"><span class="sn">Step 2.</span> Eights column: 5 + 5 + 1(carry) = 11<sub>10</sub> = 8 + 3 &rArr; write 3, carry 1.</p>
+  <p class="step"><span class="sn">Step 3.</span> Sixty-fours column: 4 + 3 + 1(carry) = 8<sub>10</sub> = 10<sub>8</sub> &rArr; write 0, carry 1.</p>
+  <p class="step"><span class="sn">Step 4.</span> Carry 1 becomes the next place: result 1035<sub>8</sub>.</p>
+  <p class="step"><span class="sn">Step 5 (check).</span> 456<sub>8</sub> = 302, 357<sub>8</sub> = 239; 302 + 239 = 541 = 1035<sub>8</sub>. &#10003;</p>
+  <div class="ans">456<sub>8</sub> + 357<sub>8</sub> = 1035<sub>8</sub></div>
+</div>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 5 &mdash; Tricky: find the unknown base</div>
+  <p class="step"><span class="sn">Step 1.</span> Suppose 121<sub>n</sub> = 81<sub>10</sub>. Expand: 1&times;n<sup>2</sup> + 2&times;n + 1 = 81.</p>
+  <p class="step"><span class="sn">Step 2.</span> Recognise n<sup>2</sup> + 2n + 1 = (n + 1)<sup>2</sup> = 81.</p>
+  <p class="step"><span class="sn">Step 3.</span> Take positive square root: n + 1 = 9 &rArr; n = 8.</p>
+  <p class="step"><span class="sn">Step 4.</span> Digit check: digits used are 1 and 2, both &lt; 8. Valid. &#10003;</p>
+  <div class="ans">n = 8 &nbsp;(since 121<sub>8</sub> = 64 + 16 + 1 = 81)</div>
+</div>
+
+<div class="worked">
+  <div class="w-title">EXAMPLE 6 &mdash; Tricky: huge power, tiny remainder</div>
+  <p class="step"><span class="sn">Step 1.</span> Find the cycle of 7<sup>k</sup> mod 9: 7<sup>1</sup>&equiv;7, 7<sup>2</sup>=49&equiv;4, 7<sup>3</sup>=343&equiv;1. Cycle {7, 4, 1}, period 3.</p>
+  <p class="step"><span class="sn">Step 2.</span> Reduce the exponent: 100 = 3&times;33 + 1, so 7<sup>100</sup> &equiv; 7<sup>1</sup> (mod 9).</p>
+  <div class="ans">Remainder when 7<sup>100</sup> is divided by 9 is <b>7</b></div>
+</div>
+
+<div class="section-divider">&#9679; &mdash; END OF TOPIC PRACTICE &mdash; &#9679;</div>
+
+<h2><span class="hash">#</span> Practice: 15 JAMB-Style Questions</h2>
+<p><i>Choose the correct option A&ndash;D. Work fast, watch the traps. Answers begin on the next page.</i></p>
+
+<div class="practice">
+
+<div class="q"><p class="qtext"><span class="qnum">1.</span> Evaluate 11001<sub>2</sub> in the denary system.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 23</span><span class="opt"><span class="ol">B.</span> 25</span><span class="opt"><span class="ol">C.</span> 27</span><span class="opt"><span class="ol">D.</span> 33</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">2.</span> Express 2025<sub>10</sub> in binary.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 11111101001<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 11111001001<sub>2</sub></span><span class="opt"><span class="ol">C.</span> 11110101001<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 11011101001<sub>2</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">3.</span> Convert 2AF<sub>16</sub> to a denary number.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 673</span><span class="opt"><span class="ol">B.</span> 687</span><span class="opt"><span class="ol">C.</span> 2607</span><span class="opt"><span class="ol">D.</span> 767</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">4.</span> Simplify 1101<sub>2</sub> + 1011<sub>2</sub>, leaving your answer in binary.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 10100<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 11000<sub>2</sub></span><span class="opt"><span class="ol">C.</span> 11001<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 10110<sub>2</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">5.</span> What is the remainder when 2<sup>50</sup> is divided by 7?</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 1</span><span class="opt"><span class="ol">B.</span> 2</span><span class="opt"><span class="ol">C.</span> 4</span><span class="opt"><span class="ol">D.</span> 0</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">6.</span> If today is Monday, what day of the week will it be 200 days from today?</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> Thursday</span><span class="opt"><span class="ol">B.</span> Friday</span><span class="opt"><span class="ol">C.</span> Saturday</span><span class="opt"><span class="ol">D.</span> Sunday</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">7.</span> When 11010<sub>2</sub> is converted to base five, the result is</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 101<sub>5</sub></span><span class="opt"><span class="ol">B.</span> 102<sub>5</sub></span><span class="opt"><span class="ol">C.</span> 110<sub>5</sub></span><span class="opt"><span class="ol">D.</span> 51<sub>5</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">8.</span> Express 280<sub>10</sub> correct to base nine.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 314<sub>9</sub></span><span class="opt"><span class="ol">B.</span> 341<sub>9</sub></span><span class="opt"><span class="ol">C.</span> 431<sub>9</sub></span><span class="opt"><span class="ol">D.</span> 342<sub>9</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">9.</span> Find the remainder when 3<sup>100</sup> is divided by 5.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 1</span><span class="opt"><span class="ol">B.</span> 2</span><span class="opt"><span class="ol">C.</span> 3</span><span class="opt"><span class="ol">D.</span> 4</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">10.</span> Evaluate 110<sub>2</sub> &times; 11<sub>2</sub>, giving your answer in binary.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 10110<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 10010<sub>2</sub></span><span class="opt"><span class="ol">C.</span> 11010<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 10000<sub>2</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">11.</span> 777<sub>8</sub> + 1 is equal to</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 778<sub>8</sub></span><span class="opt"><span class="ol">B.</span> 1000<sub>8</sub></span><span class="opt"><span class="ol">C.</span> 1001<sub>8</sub></span><span class="opt"><span class="ol">D.</span> 780<sub>8</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">12.</span> Convert 0.375<sub>10</sub> to binary.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 0.110<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 0.011<sub>2</sub></span><span class="opt"><span class="ol">C.</span> 0.0011<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 0.101<sub>2</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">13.</span> Which of the following CANNOT be a valid base for the numeral 5034?</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 4</span><span class="opt"><span class="ol">B.</span> 6</span><span class="opt"><span class="ol">C.</span> 8</span><span class="opt"><span class="ol">D.</span> 12</span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">14.</span> Express 1023<sub>10</sub> in binary.</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 111111111<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 1111111111<sub>2</sub></span><span class="opt"><span class="ol">C.</span> 11111111101<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 10000000000<sub>2</sub></span></span></div>
+
+<div class="q"><p class="qtext"><span class="qnum">15.</span> Which of the following is the LEAST in value?</p>
+<span class="opts"><span class="opt"><span class="ol">A.</span> 10110<sub>2</sub></span><span class="opt"><span class="ol">B.</span> 27<sub>8</sub></span><span class="opt"><span class="ol">C.</span> 11011<sub>2</sub></span><span class="opt"><span class="ol">D.</span> 31<sub>4</sub></span></span></div>
+
+</div>
+</div>
+
+<div class="answer-key-section">
+
+<h2><span class="hash">#</span> Answer Key &mdash; Number Bases &amp; Modular Arithmetic</h2>
+
+<div class="ak"><div class="ak-head">Q1. <span class="ak-ans">Answer: B (25)</span></div>
+<p>11001<sub>2</sub> = 16 + 8 + 0 + 0 + 1 = 25. The "1"s sit in the 16s, 8s and 1s places.</p>
+<p class="why"><b>Why not A/C/D:</b> 23, 27 and 33 come from mis-adding the place values (e.g. forgetting the units 1, or counting a 0 place as 1). Re-expand carefully.</p></div>
+
+<div class="ak"><div class="ak-head">Q2. <span class="ak-ans">Answer: A (11111101001<sub>2</sub>)</span></div>
+<p>Repeated division by 2 gives remainders (bottom&ndash;to&ndash;top) 11111101001. Check: 1024+512+256+128+64+32+8+1 = 2025. &#10003;</p>
+<p class="why"><b>Why not B:</b> 11111001001<sub>2</sub> = 1993 &mdash; a single dropped bit changes the value by 32. Option C/D are further bit transpositions. Always verify by re-expanding.</p></div>
+
+<div class="ak"><div class="ak-head">Q3. <span class="ak-ans">Answer: B (687)</span></div>
+<p>2AF<sub>16</sub> = 2&times;256 + A&times;16 + F&times;1 = 512 + 10&times;16 + 15 = 512 + 160 + 15 = 687.</p>
+<p class="why"><b>Why not C:</b> A2F<sub>16</sub> = 2607 &mdash; that is the digits in the WRONG order. <b>Why not A:</b> 673 = 2A1<sub>16</sub>, i.e. F mistaken for 1. Letters: A=10 &hellip; F=15.</p></div>
+
+<div class="ak"><div class="ak-head">Q4. <span class="ak-ans">Answer: B (11000<sub>2</sub>)</span></div>
+<p>1101<sub>2</sub> = 13 and 1011<sub>2</sub> = 11; 13 + 11 = 24 = 11000<sub>2</sub>. Column-wise: units 1+1 = 10<sub>2</sub> (write 0 carry 1), and the carries ripple to give 11000.</p>
+<p class="why"><b>Why not A:</b> 10100<sub>2</sub> = 20 &mdash; the classic result of forgetting one of the two carries. Count carries: two columns each generated one.</p></div>
+
+<div class="ak"><div class="ak-head">Q5. <span class="ak-ans">Answer: C (4)</span></div>
+<p>Powers of 2 mod 7 cycle {2, 4, 1} with period 3. 50 = 3&times;16 + 2, so 2<sup>50</sup> &equiv; 2<sup>2</sup> &equiv; 4 (mod 7).</p>
+<p class="why"><b>Why not B:</b> 2 is 2<sup>49</sup>&rsquo;s remainder (49 is 1 more than a multiple of 3 &mdash; exponent off by one). <b>Why not D:</b> a remainder of 0 would mean 7 | 2<sup>50</sup>, impossible since 7 is prime and does not divide 2.</p></div>
+
+<div class="ak"><div class="ak-head">Q6. <span class="ak-ans">Answer: B (Friday)</span></div>
+<p>200 = 7&times;28 + 4, so shift 4 days forward from Monday: Tue(1), Wed(2), Thu(3), <b>Fri(4)</b>.</p>
+<p class="why"><b>Why not A:</b> Thursday is 3 days after Monday &mdash; that happens if you compute 200 mod 7 = 3 (arithmetic slip) or count "200th day" instead of "200 days after". Recheck 7&times;28 = 196.</p></div>
+
+<div class="ak"><div class="ak-head">Q7. <span class="ak-ans">Answer: A (101<sub>5</sub>)</span></div>
+<p>11010<sub>2</sub> = 26<sub>10</sub>. Then 26 &divide; 5 = 5 r 1; 5 &divide; 5 = 1 r 0; 1 &divide; 5 = 0 r 1 &rArr; 101<sub>5</sub>. Check: 25 + 0 + 1 = 26. &#10003;</p>
+<p class="why"><b>Why not B:</b> 102<sub>5</sub> = 27 &mdash; one too many (that is 11011<sub>2</sub>). <b>Why not D:</b> "51<sub>5</sub>" contains the digit 5, which is illegal in base five.</p></div>
+
+<div class="ak"><div class="ak-head">Q8. <span class="ak-ans">Answer: B (341<sub>9</sub>)</span></div>
+<p>280 &divide; 9 = 31 r 1; 31 &divide; 9 = 3 r 4; 3 &divide; 9 = 0 r 3. Remainders bottom&ndash;to&ndash;top: 341<sub>9</sub>. Check: 3&times;81 + 4&times;9 + 1 = 280. &#10003;</p>
+<p class="why"><b>Why not A:</b> 314<sub>9</sub> = 252 &mdash; digits reversed mid-way. <b>Why not D:</b> 342<sub>9</sub> = 281 &mdash; last remainder written as 2 instead of 1. Read remainders in the correct order!</p></div>
+
+<div class="ak"><div class="ak-head">Q9. <span class="ak-ans">Answer: A (1)</span></div>
+<p>Powers of 3 mod 5 cycle {3, 4, 2, 1} with period 4. 100 = 4&times;25, a whole number of cycles, so 3<sup>100</sup> &equiv; the 4th (last) element = 1 (mod 5).</p>
+<p class="why"><b>Why not B:</b> 2 is the remainder for 3<sup>99</sup> (3 cycles + 3). When the exponent is an exact multiple of the period, take the LAST element of the cycle, not the first.</p></div>
+
+<div class="ak"><div class="ak-head">Q10. <span class="ak-ans">Answer: B (10010<sub>2</sub>)</span></div>
+<p>110<sub>2</sub> = 6, 11<sub>2</sub> = 3; 6 &times; 3 = 18 = 10010<sub>2</sub> (16 + 2). Binary multiplication: 110&times;1 = 110; 110&times;1 shifted = 1100; 110 + 1100 = 10010.</p>
+<p class="why"><b>Why not A:</b> 10110<sub>2</sub> = 22 &mdash; happens when both partial products are misaligned by one place. Check by converting to denary.</p></div>
+
+<div class="ak"><div class="ak-head">Q11. <span class="ak-ans">Answer: B (1000<sub>8</sub>)</span></div>
+<p>777<sub>8</sub> = 511<sub>10</sub>; 511 + 1 = 512 = 1000<sub>8</sub>. Column-wise: 7+1 = 10<sub>8</sub> in EVERY column, cascading carries to 1000<sub>8</sub>.</p>
+<p class="why"><b>Why not A/D:</b> 778<sub>8</sub> and 780<sub>8</sub> contain the illegal digit 8 in base eight &mdash; instant rejects. <b>Why not C:</b> 1001<sub>8</sub> = 513, one more than needed.</p></div>
+
+<div class="ak"><div class="ak-head">Q12. <span class="ak-ans">Answer: B (0.011<sub>2</sub>)</span></div>
+<p>0.375&times;2 = 0.75 &rarr; 0; 0.75&times;2 = 1.5 &rarr; 1; 0.5&times;2 = 1.0 &rarr; 1. Digits top-to-bottom: 011. Check: &frac14; + &frac18; = &frac38; = 0.375. &#10003;</p>
+<p class="why"><b>Why not A:</b> 0.110<sub>2</sub> = &frac12; + &frac14; = 0.75 &mdash; that is 0.75, not 0.375 (digits shifted one place left). Place value after the point: &frac12;, &frac14;, &frac18; &hellip;</p></div>
+
+<div class="ak"><div class="ak-head">Q13. <span class="ak-ans">Answer: A (4)</span></div>
+<p>A base-<i>r</i> numeral may only use digits 0 to <i>r</i>&minus;1. The numeral 5034 contains the digit 5, so the base must satisfy <i>r</i> &gt; 5, i.e. <i>r</i> &ge; 6. Bases 6, 8 and 12 all allow the digits 0&ndash;5, but base 4 (digits allowed only 0&ndash;3) cannot host a "4" or a "5".</p>
+<p class="why"><b>Why not B/C/D:</b> 6, 8 and 12 are all &ge; 6, so every digit of 5034 is legal there. Only base 4 breaks the digit rule &mdash; and note the rule is strict: the base must EXCEED the largest digit, not merely be close to it.</p></div>
+
+<div class="ak"><div class="ak-head">Q14. <span class="ak-ans">Answer: B (1111111111<sub>2</sub>)</span></div>
+<p>1023 = 1024 &minus; 1 = 2<sup>10</sup> &minus; 1, which in binary is ten 1s. Also 1+2+4+&hellip;+512 = 1023.</p>
+<p class="why"><b>Why not A:</b> nine 1s = 511. <b>Why not D:</b> 10000000000<sub>2</sub> = 1024 &mdash; one MORE than 1023. Count the bits: 2<sup>10</sup>&minus;1 needs exactly 10 ones.</p></div>
+
+<div class="ak"><div class="ak-head">Q15. <span class="ak-ans">Answer: D (31<sub>4</sub> = 13)</span></div>
+<p>Convert all: 10110<sub>2</sub> = 26; 27<sub>8</sub> = 23; 11011<sub>2</sub> = 27; 31<sub>4</sub> = 3&times;4 + 1 = 13. Least is 13.</p>
+<p class="why"><b>Why not B:</b> 27<sub>8</sub> = 23 looks "small" because 27 &lt; 31 numerically &mdash; but base-8 place values are bigger. NEVER compare mixed-base numerals by their face digits; convert first.</p></div>
+
+</div>
+
+</body>
+</html>

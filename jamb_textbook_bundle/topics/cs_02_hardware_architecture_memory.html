@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 02 &mdash; Computer Hardware, Architecture &amp; Memory</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 28, 2026</div>
+  <div class="kicker">Computer Studies &middot; Topic 02 of 7</div>
+  <h1>Computer Hardware, Architecture &amp; Memory</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The main hardware components &mdash; input, output, processing, and storage devices.</li>
+  <li>Computer architecture &mdash; CPU, ALU, control unit, registers, bus, and the fetch-decode-execute cycle.</li>
+  <li>Memory types &mdash; primary (RAM, ROM), secondary, and cache.</li>
+  <li>Memory units &mdash; bit, byte, KB, MB, GB, TB.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key ideas: hardware, architecture, memory</h3>
+<pre>HARDWARE     the physical parts of a computer (input / output / processing / storage)
+ARCHITECTURE how the parts are connected and work together (CPU, bus, fetch-decode-execute)
+MEMORY       where data is stored (primary = fast/volatile; secondary = slow/non-volatile)</pre>
+<p>JAMB hardware questions ask you to name devices, state their roles, and distinguish RAM from ROM and primary
+from secondary storage.</p>
+</div>
+
+<h2>1. Hardware components</h2>
+<p>A computer&rsquo;s hardware falls into four groups: <strong>input</strong> (data in), <strong>output</strong> (results
+out), <strong>processing</strong> (the CPU), and <strong>storage</strong> (data kept for later use).</p>
+
+<table class="phon">
+<tr><th>Group</th><th>Examples</th><th>Role</th></tr>
+<tr><td>Input</td><td>keyboard, mouse, scanner, microphone, webcam</td><td>send data and instructions into the computer</td></tr>
+<tr><td>Output</td><td>monitor, printer, projector, speakers</td><td>present processed results to the user</td></tr>
+<tr><td>Processing</td><td>CPU (Central Processing Unit)</td><td>process data and control the computer</td></tr>
+<tr><td>Storage</td><td>hard disk, SSD, flash drive, optical disk</td><td>store programs and data for later use</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: input vs output</h3>
+<pre>INPUT  = data goes INTO the computer (keyboard, mouse, scanner).
+OUTPUT = results come OUT of the computer (monitor, printer, speakers).
+A touchscreen is BOTH input and output.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 1 &mdash; hardware</h4>
+<p><strong>Question:</strong> Which of these is an OUTPUT device?</p>
+<ol class="steps">
+  <li>Options might be: keyboard (input), mouse (input), monitor (output), scanner (input).</li>
+  <li>The monitor displays results &mdash; it is output.</li>
+</ol>
+<div class="final-line">Answer: monitor</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; hardware</div>
+  <p class="small">Which is a storage device?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Computer architecture &amp; the CPU</h2>
+<p><strong>Computer architecture</strong> is how the parts connect and work together. At its heart is the
+<strong>CPU</strong> (Central Processing Unit), which processes data and controls the computer.</p>
+
+<table class="phon">
+<tr><th>CPU part</th><th>Role</th></tr>
+<tr><td>ALU (Arithmetic Logic Unit)</td><td>performs calculations and logical decisions</td></tr>
+<tr><td>Control Unit</td><td>directs the flow of data and instructions</td></tr>
+<tr><td>Registers</td><td>small, fast storage inside the CPU for data being used now</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: the fetch-decode-execute cycle</h3>
+<pre>The CPU repeats this cycle for every instruction:
+  FETCH     get the instruction from memory
+  DECODE    work out what the instruction means
+  EXECUTE   carry out the instruction</pre>
+<p>This is the basic rhythm of how any computer runs a program.</p>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: the bus</h3>
+<pre>The bus is a set of wires that carries data between components. It includes the
+address bus, data bus, and control bus.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 2 &mdash; architecture</h4>
+<p><strong>Question:</strong> Which part of the CPU performs calculations?</p>
+<ol class="steps">
+  <li>The ALU performs arithmetic and logical operations.</li>
+  <li>The Control Unit directs; registers store temporarily.</li>
+</ol>
+<div class="final-line">Answer: ALU (Arithmetic Logic Unit)</div>
+</div>
+
+<h2>3. Memory &amp; storage</h2>
+<p><strong>Primary memory</strong> is fast and directly accessible by the CPU: <strong>RAM</strong> (read/write,
+volatile &mdash; lost when power is off) and <strong>ROM</strong> (read-only, non-volatile &mdash; keeps data without
+power). <strong>Cache</strong> is very fast memory inside/near the CPU. <strong>Secondary storage</strong> (hard disk,
+SSD, optical disk, flash drive) is slower but keeps data permanently.</p>
+
+<table class="phon">
+<tr><th>Memory type</th><th>Volatile?</th><th>Read/Write?</th><th>Use</th></tr>
+<tr><td>RAM</td><td>Yes</td><td>Yes</td><td>data/programs in use now</td></tr>
+<tr><td>ROM</td><td>No</td><td>Read only</td><td>start-up instructions (booting)</td></tr>
+<tr><td>Cache</td><td>Yes</td><td>Yes</td><td>very fast CPU working data</td></tr>
+<tr><td>Hard disk / SSD</td><td>No</td><td>Yes</td><td>long-term storage</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: RAM vs ROM</h3>
+<pre>RAM: read AND write, volatile (lost when power off) &mdash; working memory.
+ROM: read only, non-volatile (kept without power) &mdash; boot instructions.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 3 &mdash; memory</h4>
+<p><strong>Question:</strong> Which memory keeps its contents when the power is switched off?</p>
+<ol class="steps">
+  <li>Non-volatile memory keeps data without power: ROM, hard disk, SSD.</li>
+  <li>RAM is volatile &mdash; it loses data when power goes off.</li>
+  <li>ROM is the standard answer for &ldquo;keeps contents without power&rdquo;.</li>
+</ol>
+<div class="final-line">Answer: ROM</div>
+</div>
+
+<h2>4. Memory units</h2>
+<table class="phon">
+<tr><th>Unit</th><th>Equals</th></tr>
+<tr><td>bit</td><td>0 or 1 (smallest unit)</td></tr>
+<tr><td>byte</td><td>8 bits</td></tr>
+<tr><td>KB (kilobyte)</td><td>1024 bytes</td></tr>
+<tr><td>MB (megabyte)</td><td>1024 KB</td></tr>
+<tr><td>GB (gigabyte)</td><td>1024 MB</td></tr>
+<tr><td>TB (terabyte)</td><td>1024 GB</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: memory-unit conversions</h3>
+<pre>Moving UP a unit: divide by 1024.  Moving DOWN a unit: multiply by 1024.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 4 &mdash; memory units</h4>
+<p><strong>Question:</strong> How many bytes in 1 KB?</p>
+<ol class="steps">
+  <li>1 KB = 1024 bytes.</li>
+</ol>
+<div class="final-line">Answer: 1024 bytes</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; memory</div>
+  <p class="small">Which memory is volatile?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Which is an INPUT device?
+<ul class="options"><li>A. monitor</li><li>B. printer</li><li>C. keyboard</li><li>D. speaker</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Which is an OUTPUT device?
+<ul class="options"><li>A. scanner</li><li>B. keyboard</li><li>C. monitor</li><li>D. mouse</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Which is a STORAGE device?
+<ul class="options"><li>A. monitor</li><li>B. keyboard</li><li>C. hard disk</li><li>D. mouse</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The CPU performs calculations in the:
+<ul class="options"><li>A. Control Unit</li><li>B. ALU</li><li>C. register</li><li>D. bus</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The &ldquo;fetch-decode-execute&rdquo; sequence is carried out by the:
+<ul class="options"><li>A. monitor</li><li>B. ALU only</li><li>C. CPU</li><li>D. hard disk</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Which memory is volatile?
+<ul class="options"><li>A. ROM</li><li>B. hard disk</li><li>C. RAM</li><li>D. SSD</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> ROM is:
+<ul class="options"><li>A. read/write and volatile</li><li>B. read-only and non-volatile</li><li>C. read/write and non-volatile</li><li>D. read-only and volatile</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Cache memory is:
+<ul class="options"><li>A. slow secondary storage</li><li>B. very fast CPU working memory</li><li>C. read-only boot memory</li><li>D. a printing device</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> 1 byte =:
+<ul class="options"><li>A. 1 bit</li><li>B. 8 bits</li><li>C. 1024 bits</li><li>D. 1024 bytes</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> 1 MB =:
+<ul class="options"><li>A. 1024 bytes</li><li>B. 1024 KB</li><li>C. 1024 MB</li><li>D. 1024 GB</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Moving DOWN a memory unit (KB &rarr; bytes):
+<ul class="options"><li>A. divide by 1024</li><li>B. multiply by 1024</li><li>C. add 1024</li><li>D. subtract 1024</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Secondary storage is:
+<ul class="options"><li>A. faster than RAM</li><li>B. slower than RAM but keeps data permanently</li><li>C. volatile</li><li>D. inside the CPU</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The bus carries data between:
+<ul class="options"><li>A. input devices only</li><li>B. components of the computer</li><li>C. the user and the monitor</li><li>D. the printer only</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A touchscreen is:
+<ul class="options"><li>A. input only</li><li>B. output only</li><li>C. both input and output</li><li>D. storage</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Booting instructions are stored in:
+<ul class="options"><li>A. RAM</li><li>B. ROM</li><li>C. cache</li><li>D. hard disk</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Name the four hardware groups and give one example of each.
+<div class="theory-final">[Final Answer: Input (keyboard), Output (monitor), Processing (CPU), Storage (hard disk).]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Describe the fetch-decode-execute cycle.
+<div class="theory-final">[Final Answer: The CPU fetches an instruction from memory, decodes it, then executes it; repeated for every instruction.]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Distinguish RAM from ROM.
+<div class="theory-final">[Final Answer: RAM = read/write, volatile (working memory). ROM = read-only, non-volatile (boot instructions).]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Distinguish primary memory from secondary storage.
+<div class="theory-final">[Final Answer: Primary (RAM/ROM/cache) is fast and CPU-direct; secondary (hard disk/SSD) is slower but keeps data permanently.]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Convert: 2 MB to KB; 512 KB to bytes.
+<div class="theory-final">[Final Answer: 2 MB = 2 &times; 1024 = 2048 KB; 512 KB = 512 &times; 1024 = 524,288 bytes.]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> State the role of the ALU, Control Unit, and registers.
+<div class="theory-final">[Final Answer: ALU = calculations/logic; Control Unit = directs data/instructions; registers = fast CPU storage for current data.]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Give two input devices and two output devices.
+<div class="theory-final">[Final Answer: Input: keyboard, mouse. Output: monitor, printer.]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Why is RAM called volatile memory?
+<div class="theory-final">[Final Answer: Because it loses its contents when the power is switched off.]</div></div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (keyboard).</strong> A keyboard sends data into the computer &mdash; input. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>2. C (monitor).</strong> A monitor presents results to the user &mdash; output. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>3. C (hard disk).</strong> A hard disk stores programs and data for later use &mdash; storage. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>4. B (ALU).</strong> The ALU performs arithmetic and logical operations. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>5. C (CPU).</strong> The CPU carries out the fetch-decode-execute cycle. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>6. C (RAM).</strong> RAM is volatile &mdash; it loses data when power is off. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>7. B (read-only and non-volatile).</strong> ROM keeps data without power and is read only. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>8. B (very fast CPU working memory).</strong> Cache is very fast memory inside/near the CPU. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>9. B (8 bits).</strong> 1 byte = 8 bits. <span class="rel">Where to re-learn: Section 4.</span></div>
+
+<div class="explanation"><strong>10. B (1024 KB).</strong> 1 MB = 1024 KB. <span class="rel">Where to re-learn: Section 4.</span></div>
+
+<div class="explanation"><strong>11. B (multiply by 1024).</strong> Moving down (KB to bytes) multiplies by 1024. <span class="rel">Where to re-learn: Section 4.</span></div>
+
+<div class="explanation"><strong>12. B (slower than RAM but keeps data permanently).</strong> Secondary storage is non-volatile but slower. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>13. B (components of the computer).</strong> The bus carries data between components. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>14. C (both input and output).</strong> A touchscreen takes input and shows output. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>15. B (ROM).</strong> Booting instructions are stored in ROM (non-volatile). <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1.</strong> Input (keyboard), Output (monitor), Processing (CPU), Storage (hard disk). <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T2.</strong> The CPU fetches an instruction from memory, decodes it, then executes it; repeated for every instruction. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T3.</strong> RAM = read/write, volatile (working memory). ROM = read-only, non-volatile (boot instructions). <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T4.</strong> Primary (RAM/ROM/cache) is fast and CPU-direct; secondary (hard disk/SSD) is slower but keeps data permanently. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T5.</strong> 2 MB = 2 &times; 1024 = 2048 KB; 512 KB = 512 &times; 1024 = 524,288 bytes. <span class="rel">Where to re-learn: Section 4.</span></div>
+
+<div class="explanation"><strong>T6.</strong> ALU = calculations/logic; Control Unit = directs data/instructions; registers = fast CPU storage for current data. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T7.</strong> Input: keyboard, mouse. Output: monitor, printer. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T8.</strong> RAM loses its contents when the power is switched off &mdash; that is volatile memory. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<h3>Mini-check answers</h3>
+
+<div class="explanation"><strong>Mini-check 1.</strong> hard disk &mdash; it stores programs and data for later use. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>Mini-check 2.</strong> RAM &mdash; it is volatile (loses data without power). <span class="rel">Where to re-learn: Section 3.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-28T02:00:13Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* CS 02 widgets &mdash; self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["keyboard", "monitor", "hard disk", "mouse"], 2,
+      ["keyboard = input.",
+       "monitor = output.",
+       "Correct: hard disk stores data for later use.",
+       "mouse = input."]);
+    window.JAMB.mcq("mini-check-2",
+      ["ROM", "hard disk", "RAM", "SSD"], 2,
+      ["ROM is non-volatile.",
+       "hard disk is non-volatile secondary storage.",
+       "Correct: RAM is volatile (loses data without power).",
+       "SSD is non-volatile secondary storage."]);
+    if (window.JAMB.onDefault) window.JAMB.onDefault();
+  }
+})();
+</script>
+</body>
+</html>

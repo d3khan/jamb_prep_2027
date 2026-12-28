@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 19 — Calculus: Limits &amp; Differentiation</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 17 - Jan 18, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 19 of 22</div>
+  <h1>Calculus: Limits &amp; Differentiation</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Limits: what a function APPROACHES, even when direct substitution fails (0/0).</li>
+  <li>The factorise-and-cancel trick for indeterminate forms, and the famous lim sin x / x = 1.</li>
+  <li>Differentiation from first principles (the &Delta;x &rarr; 0 definition) and the power rule shortcut.</li>
+  <li>Differentiating polynomials, sin/cos, e<sup>x</sup> and ln x; product, quotient and chain rules.</li>
+  <li>Tangents and normals; stationary points and the second-derivative test; velocity/acceleration.</li>
+</ul>
+
+<h2>1. Limits <span class="sub-date-badge" title="Study date: Jan 17, 2027">Jan 17</span></h2>
+<p>&ldquo;The limit of f(x) as x &rarr; a&rdquo; asks: what value does f(x) HEAD TOWARD as x gets closer
+and closer to a? Usually you just substitute &mdash; but when substitution gives 0/0, something
+is hiding, and you must simplify FIRST.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Limit Toolkit</h3>
+<pre>1. Try direct substitution: f(a). If it gives a number, that IS the limit.
+2. If it gives 0/0 (indeterminate): factorise and CANCEL the (x - a) factor,
+   then substitute again.
+3. Standard limit: lim(x->0) sin x / x = 1  (x in radians!)
+4. lim(x->a) c = c;  lim(x->a) x = a.</pre>
+<p>Why 0/0 is &ldquo;indeterminate&rdquo;: it means numerator and denominator share the hidden
+factor (x &minus; a). Cancelling it removes the hole and reveals the true approaching value.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Direct substitution works</h4>
+<p>Find lim(x&rarr;2) (x<sup>2</sup> &minus; 1)/(x &minus; 3).</p>
+<ol class="steps">
+  <li>Substitute: <span class="mono">(4 &minus; 1)/(2 &minus; 3) = 3/(&minus;1) = &minus;3</span>. No hole &mdash; done.</li>
+</ol>
+<div class="final-line">Limit = &minus;3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; The 0/0 hole: factorise</h4>
+<p>Find lim(x&rarr;3) (x<sup>2</sup> &minus; 9)/(x &minus; 3).</p>
+<ol class="steps">
+  <li>Substitute: (9 &minus; 9)/(3 &minus; 3) = 0/0 &mdash; indeterminate!</li>
+  <li>Factorise: <span class="mono">(x &minus; 3)(x + 3)/(x &minus; 3) = x + 3</span> (for x &ne; 3).</li>
+  <li>Now substitute: <span class="mono">3 + 3 = 6</span>.</li>
+  <li>Numeric check: at x = 3.01, (9.0601 &minus; 9)/0.01 = 6.01 &rarr; heading to 6. &#10003;</li>
+</ol>
+<div class="final-line">Limit = 6</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; The sine limit</h4>
+<p>Find lim(x&rarr;0) sin 3x / x.</p>
+<ol class="steps">
+  <li>Rewrite to match the standard form: <span class="mono">sin 3x / x = 3 x (sin 3x / 3x)</span>.</li>
+  <li>As x &rarr; 0, 3x &rarr; 0 too, so sin 3x / 3x &rarr; 1.</li>
+</ol>
+<div class="final-line">Limit = 3</div>
+</div>
+
+<div class="widget" id="w-limit">
+  <div class="widget-title">Try it: limit explorer (watch the hole fill)</div>
+  <label>x: <span id="lm-x-val">3.10</span>
+    <input type="range" id="lm-x" min="200" max="400" step="1" value="310" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="lm-out">f(x) = (x²−9)/(x−3) = x + 3 for x ≠ 3; as x → 3, f → 6</div>
+  <div class="widget-hint">Slide x toward 3: the raw 0/0 formula is undefined AT 3, but the values close in on 6 from both sides.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reporting 0/0 (or &ldquo;undefined&rdquo;) as the limit of (x<sup>2</sup>&minus;9)/(x&minus;3) at x=3.
+<br><span class="w-label">Wrong answer:</span> &ldquo;0/0, so no limit&rdquo;.
+<br><strong>Why it is wrong:</strong> 0/0 is a SIGNAL to factorise, not a dead end. The function has a
+removable HOLE at x = 3 but approaches 6 from every direction. Limits are about APPROACHING, not arriving.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; limit with a hole</div>
+  <p class="small">Find lim(x&rarr;1) (x<sup>2</sup> &minus; 1)/(x &minus; 1).</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Differentiation: the power rule family</h2>
+<p>The derivative f&prime;(x) measures the RATE OF CHANGE of f at x &mdash; the slope of the tangent.
+From first principles, f&prime;(x) = lim(&Delta;x&rarr;0) [f(x+&Delta;x) &minus; f(x)]/&Delta;x. For polynomials
+this collapses to the power rule:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Differentiation Rules</h3>
+<pre>Power rule:   d/dx (x^n) = n x^(n-1)
+Constants:    d/dx (c) = 0;   d/dx (cx^n) = c n x^(n-1)
+Sums:         differentiate term by term
+Trig:         d/dx sin x = cos x;   d/dx cos x = -sin x
+Exponent/log: d/dx e^x = e^x;       d/dx ln x = 1/x
+Chain rule:   d/dx f(g(x)) = f'(g(x)) x g'(x)
+Product:      (uv)' = u'v + uv'
+Quotient:     (u/v)' = (u'v - uv') / v^2</pre>
+<p>Why the power rule works: expand (x+&Delta;x)<sup>n</sup> with the binomial theorem; every term
+except n x<sup>n-1</sup>&Delta;x carries a &Delta;x&sup2; or higher, which vanishes in the limit.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Polynomials</h4>
+<ol class="steps">
+  <li>d/dx x<sup>3</sup> = <span class="mono">3x<sup>2</sup></span>; at x = 2 &rArr; <span class="mono">3(4) = 12</span>.</li>
+  <li>d/dx (3x<sup>2</sup> + 2x &minus; 5) = <span class="mono">6x + 2</span>; at x = 1 &rArr; <span class="mono">8</span>.</li>
+  <li>d/dx (7) = <span class="mono">0</span> (constants never change).</li>
+</ol>
+<div class="final-line">3x&sup2;; &nbsp;6x + 2; &nbsp;0</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Trig and exponential</h4>
+<ol class="steps">
+  <li>d/dx sin(2x) = <span class="mono">cos(2x) x 2 = 2cos 2x</span> (chain rule: inner derivative 2).</li>
+  <li>d/dx e<sup>2x</sup> = <span class="mono">2e<sup>2x</sup></span>.</li>
+  <li>d/dx cos x = <span class="mono">&minus;sin x</span> (the MINUS sign is the classic slip).</li>
+</ol>
+<div class="final-line">2cos 2x; &nbsp;2e<sup>2x</sup>; &nbsp;&minus;sin x</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Chain, product, quotient at a point</h4>
+<ol class="steps">
+  <li>Chain: d/dx (2x+1)<sup>5</sup> = 5(2x+1)<sup>4</sup> x 2; at x = 0 &rArr; <span class="mono">5 x 1 x 2 = 10</span>.</li>
+  <li>Product: d/dx (x sin x) = sin x + x cos x; at x = 0 &rArr; <span class="mono">0</span>.</li>
+  <li>Quotient: d/dx [x/(x+1)] = [(x+1) &minus; x]/(x+1)<sup>2</sup> = 1/(x+1)<sup>2</sup>; at x = 0 &rArr; <span class="mono">1</span>.</li>
+</ol>
+<div class="final-line">10; &nbsp;0; &nbsp;1</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> dropping the inner derivative in the chain rule: &ldquo;d/dx sin(2x) = cos(2x)&rdquo;.
+<br><span class="w-label">Wrong answer:</span> cos 2x (slope wrong by a factor of 2).
+<br><strong>Why it is wrong:</strong> the inside (2x) changes at rate 2, so the whole rate doubles:
+2cos 2x. Numerical check at x = 0.01: sin(0.02) &asymp; 0.02, and (0.02 &minus; 0)/0.01 = 2 &asymp; 2cos(0.02) &#10003;,
+while cos(0.02) &asymp; 1 is far off.
+</div>
+
+<div class="widget" id="w-deriv">
+  <div class="widget-title">Try it: derivative-at-a-point explorer (y = ax&sup3; + bx&sup2; + cx)</div>
+  <label>a: <span id="dv-a-val">1</span><input type="range" id="dv-a" min="-3" max="3" step="1" value="1" style="width:35%;vertical-align:middle"></label>
+  <label>b: <span id="dv-b-val">-3</span><input type="range" id="dv-b" min="-6" max="6" step="1" value="-3" style="width:35%;vertical-align:middle"></label>
+  <label>c: <span id="dv-c-val">0</span><input type="range" id="dv-c" min="-6" max="6" step="1" value="0" style="width:35%;vertical-align:middle"></label>
+  <label>x: <span id="dv-x-val">2</span><input type="range" id="dv-x" min="-5" max="5" step="1" value="2" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="dv-out">f(x) = x³ − 3x; f′(x) = 3x² − 3; f′(2) = 9</div>
+  <div class="widget-hint">Watch f′(x) rebuild as you change a, b, c; f′(x) = 0 marks the stationary points.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; power rule</div>
+  <p class="small">What is d/dx (5x<sup>2</sup>)?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Tangents, normals and stationary points <span class="sub-date-badge" title="Study date: Jan 18, 2027">Jan 18</span></h2>
+<p>The derivative AT a point IS the slope of the tangent there. Everything else follows:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Tangent, Normal, Stationary Points</h3>
+<pre>Tangent at (x1, y1):   slope m = f'(x1);  y - y1 = m(x - x1)
+Normal at (x1, y1):    slope = -1/m  (perpendicular to tangent)
+Stationary points:     f'(x) = 0  (turning points / flat tangent)
+Second-derivative test: f''(x) > 0 -> MINIMUM;  f''(x) < 0 -> MAXIMUM</pre>
+<p>Why the normal is &minus;1/m: perpendicular slopes multiply to &minus;1 (Topic 13), so the normal
+slope is the negative reciprocal of the tangent slope.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Tangent: y = x<sup>2</sup> at (1, 1)</h4>
+<ol class="steps">
+  <li><span class="mono">f&prime;(x) = 2x</span>; at x = 1 &rArr; <span class="mono">m = 2</span>.</li>
+  <li><span class="mono">y &minus; 1 = 2(x &minus; 1)</span> &rArr; <span class="mono">y = 2x &minus; 1</span>.</li>
+  <li>Check: at x = 2, tangent y = 3 while curve y = 4 &mdash; they touch at x = 1 and separate after. &#10003;</li>
+</ol>
+<div class="final-line">Tangent: y = 2x &minus; 1</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Normal: y = x<sup>2</sup> at (1, 1)</h4>
+<ol class="steps">
+  <li>Tangent slope 2 &rArr; normal slope <span class="mono">&minus;1/2</span>.</li>
+  <li><span class="mono">y &minus; 1 = &minus;&frac12;(x &minus; 1)</span> &rArr; <span class="mono">y = &minus;x/2 + 3/2</span>.</li>
+</ol>
+<div class="final-line">Normal: y = &minus;x/2 + 3/2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Stationary points: y = x<sup>3</sup> &minus; 3x</h4>
+<ol class="steps">
+  <li><span class="mono">y&prime; = 3x<sup>2</sup> &minus; 3 = 0</span> &rArr; <span class="mono">x<sup>2</sup> = 1</span> &rArr; <span class="mono">x = &plusmn;1</span>.</li>
+  <li><span class="mono">y&Prime; = 6x</span>: at x = &minus;1, y&Prime; = &minus;6 &lt; 0 &rArr; MAXIMUM, y = (&minus;1)<sup>3</sup> &minus; 3(&minus;1) = <span class="mono">2</span>.</li>
+  <li>At x = 1, y&Prime; = 6 &gt; 0 &rArr; MINIMUM, y = 1 &minus; 3 = <span class="mono">&minus;2</span>.</li>
+</ol>
+<div class="final-line">Max at (&minus;1, 2); min at (1, &minus;2)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Motion: s = t<sup>2</sup> + 2t</h4>
+<ol class="steps">
+  <li>Velocity <span class="mono">v = ds/dt = 2t + 2</span>; at t = 2 &rArr; <span class="mono">v = 6</span>.</li>
+  <li>Acceleration <span class="mono">a = dv/dt = 2</span> (constant).</li>
+</ol>
+<div class="final-line">v(2) = 6; &nbsp;a = 2 &nbsp;(differentiate twice: s &rarr; v &rArr; a)</div>
+</div>
+
+<div class="widget" id="w-tangent">
+  <div class="widget-title">Try it: tangent-line explorer (y = x&sup3; &minus; 3x)</div>
+  <label>Point x: <span id="tg-x-val">2</span>
+    <input type="range" id="tg-x" min="-25" max="25" step="1" value="20" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="tg-out">At x = 2.0: f = 2.0, f′ = 9, tangent y = 9x − 16</div>
+  <div class="widget-hint">Slide through x = &plusmn;1: the tangent goes FLAT exactly at the stationary points (f′ = 0).</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using f(x) instead of f&prime;(x) as the tangent slope, or forgetting the point must LIE on the curve.
+<br><span class="w-label">Wrong answer:</span> &ldquo;tangent to y = x<sup>2</sup> at (2, 4): slope = 4 (the y-value)&rdquo; &rArr; y = 4x &minus; 4 happens to work here only by coincidence (2x = 4 at x=2). Try y = x<sup>2</sup> + 5 at (2, 9): slope is 4, NOT 9.
+<br><strong>Why it is wrong:</strong> the slope ALWAYS comes from the DERIVATIVE evaluated at x&#8321;. And the tangent must pass through (x&#8321;, f(x&#8321;)) &mdash; compute f(x&#8321;) first, then use point-slope form.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; stationary points</div>
+  <p class="small">For y = x<sup>2</sup> &minus; 4x + 3, the stationary point is at x =&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 03 (projectiles) differentiates position to get
+velocity; Physics Topic 08 (work-energy) uses rates; Computer Studies Topic 07 (algorithms) mirrors
+the &ldquo;change by a small step&rdquo; idea of &Delta;x &rarr; 0. Derivatives are the language of
+anything that changes.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> lim(x&rarr;2) (x + 3) equals
+<ul class="options"><li>A. 5</li><li>B. 6</li><li>C. 1</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> d/dx x<sup>4</sup> equals
+<ul class="options"><li>A. 3x<sup>4</sup></li><li>B. 4x<sup>3</sup></li><li>C. x<sup>3</sup></li><li>D. 4x<sup>4</sup></li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> d/dx (5x<sup>2</sup>) equals
+<ul class="options"><li>A. 5x</li><li>B. 10x</li><li>C. 15x</li><li>D. 25x</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> d/dx (7) equals
+<ul class="options"><li>A. 7</li><li>B. 1</li><li>C. 0</li><li>D. 7x</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> d/dx cos x equals
+<ul class="options"><li>A. sin x</li><li>B. &minus;sin x</li><li>C. cos x</li><li>D. &minus;cos x</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> d/dx sin(2x) equals
+<ul class="options"><li>A. cos 2x</li><li>B. 2cos 2x</li><li>C. &minus;2sin 2x</li><li>D. 2sin 2x</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The slope of y = x<sup>2</sup> at x = 3 is
+<ul class="options"><li>A. 3</li><li>B. 6</li><li>C. 9</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> lim(x&rarr;1) (x<sup>2</sup> &minus; 1)/(x &minus; 1) equals
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. 2</li><li>D. undefined</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> d/dx e<sup>2x</sup> equals
+<ul class="options"><li>A. e<sup>2x</sup></li><li>B. 2e<sup>2x</sup></li><li>C. e<sup>2x</sup>/2</li><li>D. 2x e<sup>2x</sup></li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The stationary point of y = x<sup>2</sup> &minus; 4x + 3 is at x =
+<ul class="options"><li>A. 2</li><li>B. &minus;2</li><li>C. 4</li><li>D. 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The point x = 0 on y = x<sup>2</sup> is
+<ul class="options"><li>A. a maximum</li><li>B. a minimum</li><li>C. neither</li><li>D. an asymptote</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> d/dx (x<sup>3</sup> &minus; 2x) at x = 1 equals
+<ul class="options"><li>A. 1</li><li>B. 3</li><li>C. &minus;1</li><li>D. 5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The tangent to y = x<sup>2</sup> at (2, 4) is
+<ul class="options"><li>A. y = 4x &minus; 4</li><li>B. y = 4x + 4</li><li>C. y = 2x</li><li>D. y = x<sup>2</sup></li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> d/dx (3x<sup>2</sup> + 4x + 1) at x = 2 equals
+<ul class="options"><li>A. 16</li><li>B. 12</li><li>C. 20</li><li>D. 28</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> lim(x&rarr;4) (x<sup>2</sup> &minus; 16)/(x &minus; 4) equals
+<ul class="options"><li>A. 4</li><li>B. 8</li><li>C. 0</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find lim(x&rarr;2) (x<sup>2</sup> &minus; 4)/(x &minus; 2) by factorising.
+<div class="theory-final">[Final Answer: 4]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Differentiate 4x<sup>3</sup> &minus; 5x<sup>2</sup> + 6x &minus; 7, then evaluate at x = 1.
+<div class="theory-final">[Final Answer: 12x&sup2; &minus; 10x + 6; value 8]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Differentiate sin x + cos x and evaluate at x = 0.
+<div class="theory-final">[Final Answer: cos x &minus; sin x; value 1]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the stationary points of y = x<sup>3</sup> &minus; 12x and classify them. <em>(Multi-concept: first + second derivative.)</em>
+<div class="theory-final">[Final Answer: max at (&minus;2, 16); min at (2, &minus;16)]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the tangent to y = x<sup>2</sup> at (3, 9).
+<div class="theory-final">[Final Answer: y = 6x &minus; 9]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the NORMAL to y = x<sup>2</sup> at (1, 1).
+<div class="theory-final">[Final Answer: y = &minus;x/2 + 3/2]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A particle moves with s = 3t<sup>2</sup> + 2t. Find v at t = 2 and the acceleration. <em>(Cross-topic: links to Physics Topic 03 &mdash; motion graphs.)</em>
+<div class="theory-final">[Final Answer: v = 14; a = 6]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Differentiate ln x and evaluate at x = 2. Then differentiate ln(3x) using the chain rule &mdash; what do you notice?
+<div class="theory-final">[Final Answer: 1/x; at x = 2 it is 0.5; d/dx ln(3x) = 3/(3x) = 1/x (same!)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (5).</strong> Direct substitution: 2 + 3 = 5 (no hole in a polynomial).
+<span class="distractor-note">B (6) mis-adds; C (1) and D (4) are unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. B (4x&sup3;).</strong> Power rule: bring the 4 down, subtract 1 from the exponent.
+<span class="distractor-note">A (3x&#8308;) swaps the numbers; C (x&sup3;) drops the coefficient; D (4x&#8308;) forgets to reduce the exponent.</span>
+<span class="rel">Where to re-learn: Section 2, power rule.</span></div>
+
+<div class="explanation"><strong>3. B (10x).</strong> 5 x 2 x x<sup>1</sup> = 10x.
+<span class="distractor-note">A (5x) forgets to multiply by the exponent; C (15x) adds; D (25x) squares the 5.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>4. C (0).</strong> Constants do not change &rArr; derivative 0.
+<span class="distractor-note">A (7) copies; B (1) is the derivative of x... not of a constant; D (7x) integrates instead.</span>
+<span class="rel">Where to re-learn: Section 2, constants rule.</span></div>
+
+<div class="explanation"><strong>5. B (&minus;sin x).</strong> The standard result, MINUS included.
+<span class="distractor-note">A (sin x) drops the sign; C (cos x) is d/dx sin x; D (&minus;cos x) is the integral of sin x.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 and its sign warning.</span></div>
+
+<div class="explanation"><strong>6. B (2cos 2x).</strong> Chain rule: outer cos, inner derivative 2.
+<span class="distractor-note">A (cos 2x) forgets the inner 2 (the classic chain-rule slip); C (&minus;2sin 2x) differentiates as if it were sin; D (2sin 2x) keeps sin.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>7. B (6).</strong> f&prime;(x) = 2x; at x = 3 &rArr; 6.
+<span class="distractor-note">A (3) is f&prime;(1.5)... or x itself; C (9) is f(3) (the y-value, not the slope); D (2) is f&prime;(1).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7; the &ldquo;y-value vs slope&rdquo; mistake box.</span></div>
+
+<div class="explanation"><strong>8. C (2).</strong> Factorise: (x&minus;1)(x+1)/(x&minus;1) = x + 1 &rArr; 1 + 1 = 2.
+<span class="distractor-note">A (0) and D (undefined) fall for the 0/0 signal; B (1) substitutes wrongly after cancelling.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>9. B (2e<sup>2x</sup>).</strong> Chain rule with the exponential: inner derivative 2.
+<span class="distractor-note">A (e<sup>2x</sup>) forgets the 2; C divides; D multiplies by x as well.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>10. A (2).</strong> y&prime; = 2x &minus; 4 = 0 &rArr; x = 2.
+<span class="distractor-note">B (&minus;2) sign slip; C (4) is the constant; D (0) is the y-intercept location.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 9 pattern; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>11. B (minimum).</strong> y&Prime; = 2 &gt; 0 &rArr; concave up &rArr; minimum (the vertex of the U).
+<span class="distractor-note">A (maximum) is for y&Prime; &lt; 0; C ignores the test; D is a limits concept, not a point type.</span>
+<span class="rel">Where to re-learn: Section 3, second-derivative test.</span></div>
+
+<div class="explanation"><strong>12. A (1).</strong> f&prime;(x) = 3x&sup2; &minus; 2; at x = 1 &rArr; 3 &minus; 2 = 1.
+<span class="distractor-note">B (3) forgets the &minus;2; C (&minus;1) sign slip; D (5) adds.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>13. A (y = 4x &minus; 4).</strong> m = 2x = 4 at x = 2; y &minus; 4 = 4(x &minus; 2) &rArr; y = 4x &minus; 4.
+<span class="distractor-note">B (+4) sign slip in the expansion; C (2x) uses the wrong slope; D is the curve itself.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>14. A (16).</strong> f&prime;(x) = 6x + 4; at x = 2 &rArr; 12 + 4 = 16.
+<span class="distractor-note">B (12) forgets the +4; C (20) mis-multiplies; D (28) is f(2) + ... unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>15. B (8).</strong> Factorise: (x&minus;4)(x+4)/(x&minus;4) = x + 4 &rArr; 4 + 4 = 8.
+<span class="distractor-note">A (4) substitutes into x alone; C (0) falls for 0/0; D (16) is x&sup2;.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 4.</strong> (x&minus;2)(x+2)/(x&minus;2) = x + 2 &rArr; 2 + 2 = 4. Numeric check at x = 2.01: (4.0401&minus;4)/0.01 = 4.01 &#10003;.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 12x&sup2; &minus; 10x + 6; value 8.</strong> Term by term: 12x&sup2;, &minus;10x, +6, 0. At x = 1: 12 &minus; 10 + 6 = 8.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. cos x &minus; sin x; value 1.</strong> d/dx sin x = cos x; d/dx cos x = &minus;sin x. At 0: 1 &minus; 0 = 1.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T4. Max at (&minus;2, 16); min at (2, &minus;16).</strong> y&prime; = 3x&sup2; &minus; 12 = 0 &rArr; x = &plusmn;2. y&Prime; = 6x: at &minus;2 &rArr; &minus;12 &lt; 0 (max, y = &minus;8 + 24 = 16); at 2 &rArr; +12 &gt; 0 (min, y = 8 &minus; 24 = &minus;16).
+<span class="rel">Where to re-learn: Section 3, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>T5. y = 6x &minus; 9.</strong> m = 2(3) = 6; y &minus; 9 = 6(x &minus; 3) &rArr; y = 6x &minus; 18 + 9 = 6x &minus; 9. Check at x = 3: 18 &minus; 9 = 9 &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. y = &minus;x/2 + 3/2.</strong> Tangent slope 2 &rArr; normal &minus;1/2; y &minus; 1 = &minus;&frac12;(x &minus; 1) &rArr; y = &minus;x/2 + &frac12; + 1 = &minus;x/2 + 3/2.
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T7. v = 14; a = 6.</strong> v = ds/dt = 6t + 2; at t = 2 &rArr; 14. a = dv/dt = 6 (constant).
+<span class="rel">Where to re-learn: Section 3, Worked Example 10; cross-reference Physics Topic 03.</span></div>
+
+<div class="explanation"><strong>T8. 1/x; 0.5; and d/dx ln(3x) = 1/x too.</strong> d/dx ln x = 1/x &rArr; at 2: 0.5. Chain rule on ln(3x): (1/3x) x 3 = 1/x. The constant 3 cancels &mdash; ln(3x) = ln 3 + ln x, and ln 3 is a constant (derivative 0).
+<span class="rel">Where to re-learn: Section 2, log rule; Section 2, constants rule.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:55:37Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 19 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- limit explorer ---- */
+  function lmRun() {
+    var x = parseInt(document.getElementById("lm-x").value, 10) / 100;
+    var out = document.getElementById("lm-out");
+    var xv = document.getElementById("lm-x-val");
+    if (xv) xv.textContent = x.toFixed(2);
+    if (isNaN(x)) { out.textContent = "Drag the slider."; return; }
+    var msg;
+    if (Math.abs(x - 3) < 1e-9) {
+      msg = "At exactly x = 3: (9 − 9)/(3 − 3) = 0/0 — UNDEFINED (the hole). But the LIMIT is 6.";
+    } else {
+      var f = (x * x - 9) / (x - 3);
+      msg = "f(" + x.toFixed(2) + ") = (x²−9)/(x−3) = " + f.toFixed(4) +
+        "  (simplifies to x + 3 = " + (x + 3).toFixed(2) + ")  → as x → 3, f → 6";
+    }
+    out.textContent = msg;
+  }
+  var lmX = document.getElementById("lm-x");
+  if (lmX) lmX.addEventListener("input", lmRun);
+  window.JAMB.onDefault(lmRun);
+
+  /* ---- derivative explorer ---- */
+  function dvRun() {
+    var a = parseFloat(document.getElementById("dv-a").value);
+    var b = parseFloat(document.getElementById("dv-b").value);
+    var c = parseFloat(document.getElementById("dv-c").value);
+    var x = parseFloat(document.getElementById("dv-x").value);
+    var out = document.getElementById("dv-out");
+    ["dv-a", "dv-b", "dv-c", "dv-x"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [a, b, c, x][i];
+    });
+    function term(co, pow) {
+      if (co === 0) return "";
+      var s = co === 1 ? "" : (co === -1 ? "−" : String(co));
+      if (pow === 0) return s;
+      return s + "x" + (pow === 1 ? "" : "²" + (pow === 3 ? "³" : ""));
+    }
+    var f = a * x * x * x + b * x * x + c * x;
+    var fp = 3 * a * x * x + 2 * b * x + c;
+    var fexpr = (a !== 0 ? a + "x³ " : "") + (b !== 0 ? (b > 0 && a !== 0 ? "+ " : "") + b + "x² " : "") + (c !== 0 ? (c > 0 && (a !== 0 || b !== 0) ? "+ " : "") + c + "x" : "");
+    var fpexpr = (3 * a !== 0 ? 3 * a + "x² " : "") + (2 * b !== 0 ? (2 * b > 0 && 3 * a !== 0 ? "+ " : "") + 2 * b + "x " : "") + (c !== 0 ? (c > 0 && (3 * a !== 0 || 2 * b !== 0) ? "+ " : "") + c : "");
+    out.textContent = "f(x) = " + (fexpr || "0") + ";  f′(x) = " + (fpexpr || "0") +
+      ";  f(" + x + ") = " + f + ";  f′(" + x + ") = " + fp +
+      (fp === 0 ? "  (stationary point!)" : "");
+  }
+  ["dv-a", "dv-b", "dv-c", "dv-x"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", dvRun);
+  });
+  window.JAMB.onDefault(dvRun);
+
+  /* ---- tangent explorer (y = x³ − 3x) ---- */
+  function tgRun() {
+    var x = parseInt(document.getElementById("tg-x").value, 10) / 10;
+    var out = document.getElementById("tg-out");
+    var xv = document.getElementById("tg-x-val");
+    if (xv) xv.textContent = x.toFixed(1);
+    if (isNaN(x)) { out.textContent = "Drag the slider."; return; }
+    var f = x * x * x - 3 * x;
+    var fp = 3 * x * x - 3;
+    var intercept = f - fp * x;
+    var tstr = "y = " + fp.toFixed(2).replace(/\.?0+$/, "") + "x";
+    if (intercept !== 0) tstr += (intercept > 0 ? " + " : " − ") + Math.abs(intercept).toFixed(2).replace(/\.?0+$/, "");
+    out.textContent = "At x = " + x.toFixed(1) + ":  f = " + f.toFixed(2).replace(/\.?0+$/, "") +
+      ",  f′ = " + fp.toFixed(2).replace(/\.?0+$/, "") + ",  tangent " + tstr +
+      (fp === 0 ? "  (FLAT — stationary point at x = ±1)" : "");
+  }
+  var tgX = document.getElementById("tg-x");
+  if (tgX) tgX.addEventListener("input", tgRun);
+  window.JAMB.onDefault(tgRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["0", "1", "2", "undefined"], 2,
+      ["That falls for the 0/0 signal.",
+       "That substitutes x = 1 into x alone.",
+       "Correct: (x−1)(x+1)/(x−1) = x + 1 → 2.",
+       "The hole is removable — the limit exists."]);
+    window.JAMB.mcq("mini-check-2",
+      ["5x", "10x", "15x", "25x"], 1,
+      ["That forgets to multiply by the exponent.",
+       "Correct: 5 × 2 × x = 10x.",
+       "That adds 5 + 10... or triples wrongly.",
+       "That squares the coefficient."]);
+    window.JAMB.mcq("mini-check-3",
+      ["0", "2", "\u22122", "4"], 1,
+      ["That is the y-intercept location, not the stationary point.",
+       "Correct: y′ = 2x − 4 = 0 → x = 2.",
+       "Sign slip.",
+       "That is the constant term."]);
+  }
+})();
+</script>
+</body>
+</html>

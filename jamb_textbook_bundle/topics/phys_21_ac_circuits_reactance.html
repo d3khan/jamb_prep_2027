@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 21 &mdash; Simple A.C. Circuits &amp; Reactance</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 22, 2027</div>
+  <div class="kicker">Physics &middot; Topic 21 of 23</div>
+  <h1>Simple A.C. Circuits &amp; Reactance</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Alternating current vs direct current: frequency f, period T = 1/f, and the 50 Hz mains supply.</li>
+  <li>RMS (root-mean-square) values: I<sub>rms</sub> = I&#8320;/&radic;2 and why the meter reads RMS, not peak.</li>
+  <li>Reactance: inductive X<sub>L</sub> = 2&pi;fL and capacitive X<sub>C</sub> = 1/(2&pi;fC), and their phase effects.</li>
+  <li>Impedance Z = &radic;(R&sup2; + (X<sub>L</sub> &minus; X<sub>C</sub>)&sup2;) and the AC Ohm&rsquo;s law I = V/Z.</li>
+  <li>Resonance: X<sub>L</sub> = X<sub>C</sub> at f&#8320; = 1/(2&pi;&radic;(LC)) &mdash; minimum impedance, maximum current.</li>
+  <li>The transformer: Vs/Vp = Ns/Np, step-up and step-down, and why the grid uses it.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Constants and core formulas for this topic</h3>
+<pre>Period:        T = 1/f          (Nigerian mains: f = 50 Hz, so T = 0.02 s)
+RMS:           I_rms = I&#8320;/&radic;2 ,   V_rms = V&#8320;/&radic;2     (&radic;2 = 1.414)
+Inductive reactance:   X_L = 2&pi;fL          (ohms;  rises with f)
+Capacitive reactance:  X_C = 1/(2&pi;fC)      (ohms;  falls with f)
+Impedance (series):    Z = &radic;( R&sup2; + (X_L &minus; X_C)&sup2; )
+AC Ohm&rsquo;s law:  I = V/Z
+Resonance:      X_L = X_C ,   f&#8320; = 1/(2&pi;&radic;(LC))
+Transformer:    Vs/Vp = Ns/Np</pre>
+<p>Why RMS and not peak: the RMS value is the equivalent DIRECT current that would produce the same heating.
+A 240 V mains supply actually peaks at about 340 V, but it delivers the same power as 240 V DC &mdash; so every
+rated voltage and every meter reading is RMS unless stated otherwise.</p>
+</div>
+
+<h2>1. Alternating current: frequency &amp; period</h2>
+<p>Direct current (DC) flows one way at a fixed size (a battery). <strong>Alternating current (AC)</strong> reverses
+direction periodically and grows and shrinks in a sine wave (a mains supply). How fast it reverses is the
+<strong>frequency</strong> f (in hertz, cycles per second); the time for one full cycle is the <strong>period</strong>
+T = 1/f. Nigerian mains is 50 Hz, so each cycle takes 0.02 s:</p>
+
+<svg viewBox="0 0 480 210" role="img" aria-label="Sine wave showing peak, RMS and period" style="width:100%;height:auto;max-width:100%">
+  <line x1="30" y1="100" x2="455" y2="100" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="40" y1="20" x2="40" y2="185" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="40" y1="45" x2="450" y2="45" stroke="#f85149" stroke-width="1" stroke-dasharray="4 3"/>
+  <line x1="40" y1="61" x2="450" y2="61" stroke="#3fb950" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M40,100 C70,30 110,30 140,100 C170,170 210,170 240,100 C270,30 310,30 340,100 C370,170 410,170 440,100"
+        fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+  <text x="452" y="49" fill="#f85149" font-size="11" font-family="Consolas,monospace">peak I&#8320;</text>
+  <text x="452" y="65" fill="#3fb950" font-size="11" font-family="Consolas,monospace">I_rms</text>
+  <line x1="40" y1="192" x2="140" y2="192" stroke="#f78166" stroke-width="1.5"/>
+  <line x1="40" y1="188" x2="40" y2="196" stroke="#f78166" stroke-width="1.5"/>
+  <line x1="140" y1="188" x2="140" y2="196" stroke="#f78166" stroke-width="1.5"/>
+  <text x="90" y="206" text-anchor="middle" fill="#f78166" font-size="11" font-family="Consolas,monospace">T = 1/f (one cycle)</text>
+  <text x="240" y="16" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">alternating current (sine wave)</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: f, T and the Wave Numbers</h3>
+<pre>f = frequency (Hz) = cycles per second;   T = period = 1/f (seconds)
+Nigerian mains: f = 50 Hz  ->  T = 1/50 = 0.02 s
+peak (I&#8320;, V&#8320;) is the maximum;  RMS is the effective steady value = peak/&radic;2
+A DC of value I_rms heats a resistor exactly as strongly as this AC.</pre>
+<p>Why &radic;2: squaring the sine, averaging over a cycle, and taking the square root gives peak/&radic;2. That is
+the &ldquo;root-mean-square&rdquo;. It is the fair comparison to DC because heating depends on I&sup2;R, and the
+average of I&sup2; over a cycle is what RMS captures.</p>
+</div>
+
+<h2>2. RMS values</h2>
+<p>Because AC constantly changes, we quote its <strong>RMS</strong> value &mdash; the steady DC that would deliver
+the same power. For a sine wave the conversion is simple:</p>
+
+<div class="rules-box">
+<h3>Key Rule: I<sub>rms</sub> = I&#8320;/&radic;2 and V<sub>rms</sub> = V&#8320;/&radic;2</h3>
+<pre>I_rms = I&#8320; / &radic;2 = 0.707 &times; I&#8320;      V_rms = V&#8320; / &radic;2 = 0.707 &times; V&#8320;
+Reverse:  I&#8320; = &radic;2 &times; I_rms = 1.414 &times; I_rms
+Power:  P = V_rms &times; I_rms (for a resistive load)</pre>
+<p>Why &radic;2 both ways: dividing the peak by &radic;2 (0.707) gives RMS; multiplying RMS by &radic;2 (1.414)
+gives the peak. Mix the two directions and you are out by a factor of 2 &mdash; always ask whether the number
+given is a PEAK or an RMS value before computing.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; peak to RMS current</h4>
+<ol class="steps">
+  <li>The peak current in a circuit is I&#8320; = 10 A.</li>
+  <li><span class="mono">I_rms = I&#8320;/&radic;2 = 10/1.414 = 7.07 A</span>.</li>
+</ol>
+<div class="final-line">I<sub>rms</sub> = 7.07 A</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; peak to RMS voltage</h4>
+<ol class="steps">
+  <li>A sine-wave supply peaks at V&#8320; = 100 V.</li>
+  <li><span class="mono">V_rms = V&#8320;/&radic;2 = 100/1.414 = 70.7 V</span>.</li>
+</ol>
+<div class="final-line">V<sub>rms</sub> = 70.7 V</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; RMS current</div>
+  <p class="small">The peak current in an a.c. circuit is 10 A. Its RMS current is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>3. Reactance: X<sub>L</sub> and X<sub>C</sub></h2>
+<p>Inductors and capacitors oppose AC differently from resistors. Their opposition &mdash; <strong>reactance</strong>
+&mdash; depends on FREQUENCY, and each shifts the phase between voltage and current:</p>
+
+<div class="rules-box">
+<h3>Key Rule: X<sub>L</sub> = 2&pi;fL and X<sub>C</sub> = 1/(2&pi;fC)</h3>
+<pre>Inductor:  X_L = 2&pi;fL     (ohms)  &mdash; rises with frequency (chokes AC, passes DC)
+Capacitor: X_C = 1/(2&pi;fC) (ohms)  &mdash; falls with frequency (blocks DC, passes AC)
+PHASE:  in an INDUCTOR voltage LEADS current (&ldquo;ELI&rdquo;);
+        in a CAPACITOR current LEADS voltage (&ldquo;ICE&rdquo;).  Both by 90&deg;.</pre>
+<p>Why the frequency dependence: an inductor fights CHANGES in current, and faster changes (higher f) mean more
+opposition &mdash; X<sub>L</sub> &prop; f. A capacitor fights voltage by storing charge; at high f it charges and
+discharges so fast that barely any opposition builds &mdash; X<sub>C</sub> &prop; 1/f. At f = 0 (DC), X<sub>L</sub> = 0
+(a wire) but X<sub>C</sub> = &infin; (a break), which is why capacitors block DC.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; inductive reactance</h4>
+<ol class="steps">
+  <li>A 0.5 H inductor on a 50 Hz supply.</li>
+  <li><span class="mono">X_L = 2&pi;fL = 2&pi; &times; 50 &times; 0.5 = 157.1 &Omega;</span>.</li>
+</ol>
+<div class="final-line">X<sub>L</sub> = 157.1 &Omega;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; capacitive reactance</h4>
+<ol class="steps">
+  <li>A 10 &micro;F capacitor on a 50 Hz supply.</li>
+  <li><span class="mono">X_C = 1/(2&pi;fC) = 1/(2&pi; &times; 50 &times; 10&times;10<sup>&minus;6</sup>) = 318.3 &Omega;</span>.</li>
+</ol>
+<div class="final-line">X<sub>C</sub> = 318.3 &Omega;</div>
+</div>
+
+<div class="widget" id="w-react">
+  <div class="widget-title">Try it: reactance &amp; resonance explorer</div>
+  <label>f: <span id="rx-f-val">50</span> Hz
+    <input type="range" id="rx-f" min="1" max="1000" step="1" value="50" style="width:30%;vertical-align:middle"></label>
+  <label>L: <span id="rx-l-val">100</span> mH
+    <input type="range" id="rx-l" min="1" max="500" step="1" value="100" style="width:30%;vertical-align:middle"></label>
+  <label>C: <span id="rx-c-val">10</span> &micro;F
+    <input type="range" id="rx-c" min="1" max="100" step="1" value="10" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="rx-out">X_L = 31.4 &Omega;; X_C = 318.3 &Omega;; f&#8320; = 159.2 Hz</div>
+  <div class="widget-hint">Defaults: 50 Hz, 100 mH, 10 &micro;F. Slide f up toward f&#8320; and watch X_L climb to meet X_C &mdash; that crossing is resonance.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> swapping the X<sub>L</sub> and X<sub>C</sub> formulas (or their frequency trends).
+<br><span class="w-label">Wrong answer:</span> &ldquo;X_L = 1/(2&pi;fC) and X_C = 2&pi;fL&rdquo; &mdash; or saying an inductor blocks DC.
+<br><strong>Why it is wrong:</strong> the INDUCTOR uses L and gives X<sub>L</sub> = 2&pi;fL (grows with f, passes DC);
+the CAPACITOR uses C and gives X<sub>C</sub> = 1/(2&pi;fC) (shrinks with f, blocks DC). Mnemonic: &ldquo;L takes the
+top (2&pi;fL), C takes the bottom (1/(2&pi;fC))&rdquo; &mdash; just as L is on top in ELI.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; inductive reactance</div>
+  <p class="small">The reactance of a 0.1 H inductor at 50 Hz is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Impedance &amp; the AC Ohm&rsquo;s law</h2>
+<p>In a DC circuit the only opposition is resistance R. In an AC circuit the resistor AND the reactances all
+oppose current, but they do not add arithmetically &mdash; because X<sub>L</sub> and X<sub>C</sub> push current in
+OPPOSITE phase directions, they subtract, and the combination with R is a right-angled (Pythagorean) sum. The
+total opposition is the <strong>impedance</strong> Z:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Z = &radic;(R&sup2; + (X<sub>L</sub> &minus; X<sub>C</sub>)&sup2;) and I = V/Z</h3>
+<pre>Z = &radic;( R&sup2; + (X_L &minus; X_C)&sup2; )     (ohms)
+I_rms = V_rms / Z          (AC Ohm&rsquo;s law)
+X_L and X_C SUBTRACT (they are 180&deg; out of phase); R adds at right angles.
+Pure resistor: Z = R;  pure inductor/capacitor: Z = X_L or X_C.</pre>
+<p>Why Pythagoras and not simple addition: voltage across R is in phase with current, while voltage across L or
+C is 90&deg; out of phase. Adding quantities at right angles is vector addition &mdash; the resistance and the
+NET reactance (X<sub>L</sub> &minus; X<sub>C</sub>) form the two legs of a right triangle whose hypotenuse is Z.
+Adding R + X<sub>L</sub> directly is the classic wrong answer.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; impedance of a series RL circuit</h4>
+<ol class="steps">
+  <li>R = 30 &Omega; and X<sub>L</sub> = 40 &Omega; in series (no capacitor).</li>
+  <li><span class="mono">Z = &radic;(R&sup2; + X_L&sup2;) = &radic;(30&sup2; + 40&sup2;) = &radic;(900 + 1600) = &radic;2500</span>.</li>
+</ol>
+<div class="final-line">Z = 50 &Omega; (a 3&ndash;4&ndash;5 triangle)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; AC Ohm&rsquo;s law</h4>
+<ol class="steps">
+  <li>A 100 V (rms) supply drives the 50 &Omega; impedance of Worked Example 5.</li>
+  <li><span class="mono">I = V/Z = 100/50 = 2 A</span>.</li>
+</ol>
+<div class="final-line">I = 2 A</div>
+</div>
+
+<div class="widget" id="w-imp">
+  <div class="widget-title">Try it: impedance &amp; AC Ohm&rsquo;s law (V = 100 V)</div>
+  <label>R: <span id="im-r-val">30</span> &Omega;
+    <input type="range" id="im-r" min="0" max="200" step="1" value="30" style="width:30%;vertical-align:middle"></label>
+  <label>X<sub>L</sub>: <span id="im-xl-val">40</span> &Omega;
+    <input type="range" id="im-xl" min="0" max="500" step="1" value="40" style="width:30%;vertical-align:middle"></label>
+  <label>X<sub>C</sub>: <span id="im-xc-val">0</span> &Omega;
+    <input type="range" id="im-xc" min="0" max="500" step="1" value="0" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="im-out">Z = 50.0 &Omega;; I = V/Z = 2.00 A</div>
+  <div class="widget-hint">Defaults: R = 30 &Omega;, X<sub>L</sub> = 40 &Omega;, X<sub>C</sub> = 0 (pure RL). Set X<sub>C</sub> = X<sub>L</sub> to reach resonance &mdash; Z falls to R and I peaks.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding R and X arithmetically instead of by Pythagoras.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Z = R + X_L = 30 + 40 = 70 &Omega;&rdquo; (instead of &radic;(30&sup2;+40&sup2;) = 50 &Omega;).
+<br><strong>Why it is wrong:</strong> R and the NET reactance are 90&deg; out of phase, so they combine as the two
+legs of a right triangle. Always Z = &radic;(R&sup2; + (X<sub>L</sub> &minus; X<sub>C</sub>)&sup2;). Note also that
+X<sub>L</sub> and X<sub>C</sub> SUBTRACT from each other before squaring with R.
+</div>
+
+<h2>5. Resonance</h2>
+<p>In a series RLC circuit the net reactance is (X<sub>L</sub> &minus; X<sub>C</sub>). At one special frequency the
+two reactances are EQUAL and cancel exactly, leaving Z = R (the smallest possible) and therefore the LARGEST
+current. That frequency is the <strong>resonant frequency</strong> f&#8320;:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Resonance at X<sub>L</sub> = X<sub>C</sub></h3>
+<pre>Resonance condition:  X_L = X_C  ->  2&pi;f&#8320;L = 1/(2&pi;f&#8320;C)
+Resonant frequency:   f&#8320; = 1/(2&pi;&radic;(LC))
+At resonance:  Z = R (minimum),  I = V/R (maximum),  circuit is purely resistive.</pre>
+<p>Why f&#8320; = 1/(2&pi;&radic;(LC)): setting 2&pi;fL = 1/(2&pi;fC) and solving for f gives f&sup2; = 1/(4&pi;&sup2;LC),
+so f&#8320; = 1/(2&pi;&radic;(LC)). Bigger L or C means a slower oscillation and a lower f&#8320;. Radio tuners use
+this: adjusting C selects which station&rsquo;s f&#8320; matches, resonating it out of the signal.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; resonant frequency</h4>
+<ol class="steps">
+  <li>L = 0.1 H and C = 10 &micro;F in series.</li>
+  <li><span class="mono">LC = 0.1 &times; 10&times;10<sup>&minus;6</sup> = 1&times;10<sup>&minus;6</sup>; &radic;(LC) = 1&times;10<sup>&minus;3</sup></span>.</li>
+  <li><span class="mono">f&#8320; = 1/(2&pi; &times; 1&times;10<sup>&minus;3</sup>) = 159.2 Hz</span>.</li>
+</ol>
+<div class="final-line">f&#8320; = 159.2 Hz</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; impedance at resonance</div>
+  <p class="small">At resonance in a series RLC circuit, the impedance is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<h2>6. The transformer</h2>
+<p>Two coils wound on a shared iron core are linked by mutual induction. An ALTERNATING current in the primary
+creates a changing flux that induces an EMF in the secondary. The voltage ratio equals the turns ratio &mdash;
+the device that makes high-voltage (low-loss) transmission possible:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Vs/Vp = Ns/Np</h3>
+<pre>Transformer equation:  Vs/Vp = Ns/Np   (ideal, 100% efficient)
+Step-UP:  Ns &gt; Np  ->  Vs &gt; Vp  (voltage rises, current falls)
+Step-DOWN: Ns &lt; Np ->  Vs &lt; Vp  (voltage falls, current rises)
+Ideal power balance:  Vp&middot;Ip = Vs&middot;Is   (power in = power out)</pre>
+<p>Why transformers need AC: induction requires a CHANGING flux, and only alternating current keeps changing to
+induce a continuous EMF in the secondary. A steady DC would give a constant flux and ZERO induced voltage &mdash;
+which is exactly why the grid (and this whole topic) runs on AC, and why step-up transformers send power at
+high voltage to keep I&sup2;R losses tiny (Physics Topic 19).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; a step-down transformer</h4>
+<ol class="steps">
+  <li>Primary: Vp = 2000 V, Np = 1000 turns. Secondary: Ns = 200 turns.</li>
+  <li><span class="mono">Vs = Vp &times; Ns/Np = 2000 &times; 200/1000 = 400 V</span>.</li>
+</ol>
+<div class="final-line">Vs = 400 V (step-down, since Ns &lt; Np)</div>
+</div>
+
+<div class="widget" id="w-tf">
+  <div class="widget-title">Try it: transformer (Vs = Vp&middot;Ns/Np)</div>
+  <label>Vp: <span id="tf-vp-val">2000</span> V
+    <input type="range" id="tf-vp" min="100" max="5000" step="50" value="2000" style="width:30%;vertical-align:middle"></label>
+  <label>Np: <span id="tf-np-val">1000</span> turns
+    <input type="range" id="tf-np" min="50" max="2000" step="10" value="1000" style="width:30%;vertical-align:middle"></label>
+  <label>Ns: <span id="tf-ns-val">200</span> turns
+    <input type="range" id="tf-ns" min="50" max="2000" step="10" value="200" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="tf-out">Vs = 400 V (step-DOWN)</div>
+  <div class="widget-hint">Defaults: Vp = 2000 V, Np = 1000, Ns = 200. Push Ns above Np and the output climbs &mdash; that is a step-UP transformer.</div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The frequency of the Nigerian mains supply is
+<ul class="options"><li>A. 50 Hz</li><li>B. 60 Hz</li><li>C. 100 Hz</li><li>D. 25 Hz</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The period of a 50 Hz a.c. supply is
+<ul class="options"><li>A. 0.2 s</li><li>B. 50 s</li><li>C. 0.02 s</li><li>D. 2 s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> If the peak current is 10 A, the RMS current is
+<ul class="options"><li>A. 14.1 A</li><li>B. 10 A</li><li>C. 7.07 A</li><li>D. 5 A</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Reactance is measured in
+<ul class="options"><li>A. farads</li><li>B. henries</li><li>C. watts</li><li>D. ohms</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The inductive reactance of a 0.1 H inductor at 50 Hz is
+<ul class="options"><li>A. 15.7 &Omega;</li><li>B. 31.4 &Omega;</li><li>C. 62.8 &Omega;</li><li>D. 3.14 &Omega;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The capacitive reactance of a 20 &micro;F capacitor at 50 Hz is
+<ul class="options"><li>A. 159.2 &Omega;</li><li>B. 318.3 &Omega;</li><li>C. 79.6 &Omega;</li><li>D. 63.7 &Omega;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> In a pure inductor, the voltage
+<ul class="options"><li>A. leads the current by 90&deg;</li><li>B. lags the current by 90&deg;</li><li>C. is in phase with the current</li><li>D. is zero</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> In a pure capacitor, the current
+<ul class="options"><li>A. lags the voltage by 90&deg;</li><li>B. leads the voltage by 90&deg;</li><li>C. is in phase with the voltage</li><li>D. is zero</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The impedance of a series circuit with R = 6 &Omega; and X<sub>L</sub> = 8 &Omega; is
+<ul class="options"><li>A. 14 &Omega;</li><li>B. 7 &Omega;</li><li>C. 10 &Omega;</li><li>D. 48 &Omega;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">10.</span> At resonance in a series RLC circuit, X<sub>L</sub> is
+<ul class="options"><li>A. zero</li><li>B. equal to X<sub>C</sub></li><li>C. infinite</li><li>D. double X<sub>C</sub></li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The resonant frequency of L = 0.5 H and C = 5 &micro;F is
+<ul class="options"><li>A. 100.7 Hz</li><li>B. 50.3 Hz</li><li>C. 201 Hz</li><li>D. 159 Hz</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A transformer with Vp = 220 V, Np = 500 and Ns = 100 gives Vs =
+<ul class="options"><li>A. 440 V</li><li>B. 1100 V</li><li>C. 22 V</li><li>D. 44 V</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The frequency of direct current (DC) is
+<ul class="options"><li>A. 50 Hz</li><li>B. 60 Hz</li><li>C. 0 Hz</li><li>D. infinite</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The RMS current is the value of DC that would produce
+<ul class="options"><li>A. the same heating effect</li><li>B. the same peak</li><li>C. zero heating</li><li>D. double the heating</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A capacitor in a circuit blocks
+<ul class="options"><li>A. a.c.</li><li>B. both a.c. and d.c.</li><li>C. d.c.</li><li>D. neither</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> The peak current in an a.c. circuit is 14 A. Find the RMS current.
+<div class="theory-final">[Final Answer: 9.90 A]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the inductive reactance of a 0.3 H inductor at 50 Hz.
+<div class="theory-final">[Final Answer: 94.2 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the capacitive reactance of a 50 &micro;F capacitor at 50 Hz.
+<div class="theory-final">[Final Answer: 63.7 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A series RLC circuit has R = 3 &Omega;, X<sub>L</sub> = 8 &Omega;, X<sub>C</sub> = 4 &Omega;, driven by 10 V. Find Z and the current. <em>(Multi-concept: impedance then Ohm&rsquo;s law.)</em>
+<div class="theory-final">[Final Answer: Z = 5 &Omega;; I = 2 A]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the resonant frequency of L = 0.1 H and C = 20 &micro;F.
+<div class="theory-final">[Final Answer: 112.5 Hz]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A step-up transformer has Vp = 220 V, Np = 200 and Ns = 1000. Find Vs.
+<div class="theory-final">[Final Answer: 1100 V]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> An a.c. supply has frequency 100 Hz. Find its period.
+<div class="theory-final">[Final Answer: 0.01 s]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain resonance in a series RLC circuit: what happens to X<sub>L</sub>, X<sub>C</sub>, Z and the current at f&#8320;, and give f&#8320;. <em>(Cross-topic: links to Physics Topic 20 &mdash; induction in coils and capacitors.)</em>
+<div class="theory-final">[Final Answer: at f&#8320; = 1/(2&pi;&radic;(LC)), X_L = X_C so they cancel; Z = R (minimum) and I = V/R (maximum)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (50 Hz).</strong> The Nigerian mains supply runs at 50 Hz.
+<span class="distractor-note">B (60 Hz) is the American standard; C, D are wrong.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. C (0.02 s).</strong> T = 1/f = 1/50 = 0.02 s.
+<span class="distractor-note">A is 1/5; B confuses f with T; D doubles.</span>
+<span class="rel">Where to re-learn: Section 1, T = 1/f.</span></div>
+
+<div class="explanation"><strong>3. C (7.07 A).</strong> I<sub>rms</sub> = I&#8320;/&radic;2 = 10/1.414 = 7.07 A.
+<span class="distractor-note">A multiplies by &radic;2 (that is the PEAK direction); B is the peak; D halves.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 1; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>4. D (ohms).</strong> Reactance opposes current exactly as resistance does, so it is measured in ohms.
+<span class="distractor-note">A (farad) is capacitance; B (henry) is inductance; C (watt) is power.</span>
+<span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>5. B (31.4 &Omega;).</strong> X<sub>L</sub> = 2&pi;fL = 2&pi; &times; 50 &times; 0.1 = 31.4 &Omega;.
+<span class="distractor-note">A drops the factor 2; C doubles; D drops a decade.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>6. A (159.2 &Omega;).</strong> X<sub>C</sub> = 1/(2&pi;fC) = 1/(2&pi; &times; 50 &times; 20&times;10<sup>&minus;6</sup>) = 159.2 &Omega;.
+<span class="distractor-note">B is the 10 &micro;F answer; C doubles; D is the 50 &micro;F answer.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>7. A (leads the current by 90&deg;).</strong> In an inductor voltage leads current (&ldquo;ELI&rdquo;).
+<span class="distractor-note">B describes a capacitor (&ldquo;ICE&rdquo;); C is a resistor; D is false.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>8. B (leads the voltage by 90&deg;).</strong> In a capacitor the current leads the voltage (&ldquo;ICE&rdquo;).
+<span class="distractor-note">A describes an inductor; C is a resistor; D is false.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. C (10 &Omega;).</strong> Z = &radic;(6&sup2; + 8&sup2;) = &radic;100 = 10 &Omega; (a 6&ndash;8&ndash;10 triangle).
+<span class="distractor-note">A adds arithmetically (6+8); D multiplies (6&times;8); B is unrelated.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>10. B (equal to X<sub>C</sub>).</strong> Resonance is DEFINED by X<sub>L</sub> = X<sub>C</sub>.
+<span class="distractor-note">A, C, D contradict the resonance condition.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>11. A (100.7 Hz).</strong> f&#8320; = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(0.5 &times; 5&times;10<sup>&minus;6</sup>)) = 100.7 Hz.
+<span class="distractor-note">B halves; C doubles; D is a different LC pair.</span>
+<span class="rel">Where to re-learn: Section 5, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>12. D (44 V).</strong> Vs = Vp&times;Ns/Np = 220 &times; 100/500 = 44 V (step-down).
+<span class="distractor-note">A mis-scales; B (1100 V) inverts the turns ratio; C divides by 10.</span>
+<span class="rel">Where to re-learn: Section 6, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>13. C (0 Hz).</strong> DC does not alternate, so its frequency is zero.
+<span class="distractor-note">A, B are mains frequencies; D is unphysical.</span>
+<span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>14. A (the same heating effect).</strong> RMS is defined as the equivalent DC value for heating (P = I&sup2;R).
+<span class="distractor-note">B is the peak; C, D are false.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>15. C (d.c.).</strong> At f = 0, X<sub>C</sub> = 1/(2&pi;fC) &rarr; &infin;, so a capacitor blocks DC and passes AC.
+<span class="distractor-note">A is the opposite; B, D are false.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 9.90 A.</strong> I<sub>rms</sub> = 14/&radic;2 = 14/1.414 = 9.90 A.
+<span class="rel">Where to re-learn: Section 2, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 94.2 &Omega;.</strong> X<sub>L</sub> = 2&pi;fL = 2&pi; &times; 50 &times; 0.3 = 94.2 &Omega;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. 63.7 &Omega;.</strong> X<sub>C</sub> = 1/(2&pi;fC) = 1/(2&pi; &times; 50 &times; 50&times;10<sup>&minus;6</sup>) = 63.7 &Omega;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. Z = 5 &Omega;; I = 2 A.</strong> Z = &radic;(R&sup2; + (X<sub>L</sub> &minus; X<sub>C</sub>)&sup2;) = &radic;(3&sup2; + (8&minus;4)&sup2;) = &radic;(9+16) = 5 &Omega;; I = V/Z = 10/5 = 2 A.
+<span class="rel">Where to re-learn: Section 4, Worked Examples 5&ndash;6.</span></div>
+
+<div class="explanation"><strong>T5. 112.5 Hz.</strong> f&#8320; = 1/(2&pi;&radic;(LC)) = 1/(2&pi;&radic;(0.1 &times; 20&times;10<sup>&minus;6</sup>)) = 112.5 Hz.
+<span class="rel">Where to re-learn: Section 5, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. 1100 V.</strong> Vs = Vp&times;Ns/Np = 220 &times; 1000/200 = 1100 V (step-up, Ns &gt; Np).
+<span class="rel">Where to re-learn: Section 6, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T7. 0.01 s.</strong> T = 1/f = 1/100 = 0.01 s.
+<span class="rel">Where to re-learn: Section 1, T = 1/f.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> At the resonant frequency f&#8320; = 1/(2&pi;&radic;(LC)) the inductive and capacitive reactances are equal (X<sub>L</sub> = X<sub>C</sub>) and cancel, so the impedance falls to its minimum Z = R and the current rises to its maximum I = V/R; the circuit behaves as purely resistive.
+<span class="rel">Where to re-learn: Section 5, Key Rule and Worked Example 7.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T22:08:35Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 21 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- reactance & resonance explorer ---- */
+  function reactRun() {
+    var el = document.getElementById("rx-f");
+    if (!el) return;
+    var f = parseFloat(el.value);
+    var L = parseInt(document.getElementById("rx-l").value, 10) / 1000;
+    var C = parseInt(document.getElementById("rx-c").value, 10) * 1e-6;
+    var fv = document.getElementById("rx-f-val"), lv = document.getElementById("rx-l-val"),
+        cv = document.getElementById("rx-c-val"), out = document.getElementById("rx-out");
+    if (fv) fv.textContent = f;
+    if (lv) lv.textContent = Math.round(L * 1000);
+    if (cv) cv.textContent = Math.round(C * 1e6);
+    if ([f, L, C].some(isNaN) || f === 0 || L === 0 || C === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var XL = 2 * Math.PI * f * L;
+    var XC = 1 / (2 * Math.PI * f * C);
+    var f0 = 1 / (2 * Math.PI * Math.sqrt(L * C));
+    var note = Math.abs(XL - XC) / XL < 0.02 ? " \u2014 near RESONANCE (X_L \u2248 X_C)" : "";
+    if (out) out.textContent = "X_L = " + XL.toFixed(1) + " \u03A9; X_C = " + XC.toFixed(1) +
+      " \u03A9; f\u2080 = " + f0.toFixed(1) + " Hz" + note;
+  }
+  ["rx-f", "rx-l", "rx-c"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", reactRun);
+  });
+  window.JAMB.onDefault(reactRun);
+
+  /* ---- impedance & AC Ohm's law ---- */
+  function impRun() {
+    var el = document.getElementById("im-r");
+    if (!el) return;
+    var R = parseFloat(el.value);
+    var XL = parseFloat(document.getElementById("im-xl").value);
+    var XC = parseFloat(document.getElementById("im-xc").value);
+    var rv = document.getElementById("im-r-val"), xv = document.getElementById("im-xl-val"),
+        yv = document.getElementById("im-xc-val"), out = document.getElementById("im-out");
+    if (rv) rv.textContent = R;
+    if (xv) xv.textContent = XL;
+    if (yv) yv.textContent = XC;
+    if ([R, XL, XC].some(isNaN)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var Z = Math.sqrt(R * R + (XL - XC) * (XL - XC));
+    var I = Z > 0 ? 100 / Z : 0;
+    if (out) out.textContent = "Z = " + Z.toFixed(1) + " \u03A9; I = V/Z = " + I.toFixed(2) + " A";
+  }
+  ["im-r", "im-xl", "im-xc"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", impRun);
+  });
+  window.JAMB.onDefault(impRun);
+
+  /* ---- transformer ---- */
+  function tfRun() {
+    var el = document.getElementById("tf-vp");
+    if (!el) return;
+    var Vp = parseFloat(el.value);
+    var Np = parseFloat(document.getElementById("tf-np").value);
+    var Ns = parseFloat(document.getElementById("tf-ns").value);
+    var pv = document.getElementById("tf-vp-val"), npv = document.getElementById("tf-np-val"),
+        nsv = document.getElementById("tf-ns-val"), out = document.getElementById("tf-out");
+    if (pv) pv.textContent = Vp;
+    if (npv) npv.textContent = Np;
+    if (nsv) nsv.textContent = Ns;
+    if ([Vp, Np, Ns].some(isNaN) || Np === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var Vs = Vp * Ns / Np;
+    var kind = Ns > Np ? "step-UP" : (Ns < Np ? "step-DOWN" : "1:1 isolation");
+    if (out) out.textContent = "Vs = " + Vs.toFixed(0) + " V (" + kind + ")";
+  }
+  ["tf-vp", "tf-np", "tf-ns"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", tfRun);
+  });
+  window.JAMB.onDefault(tfRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["14.1 A", "10 A", "7.07 A", "5 A"], 2,
+      ["That multiplies by \u221A2 \u2014 the wrong direction.",
+       "That is the PEAK value.",
+       "Correct: I_rms = 10/\u221A2 = 7.07 A.",
+       "That halves instead of dividing by \u221A2."]);
+    window.JAMB.mcq("mini-check-2",
+      ["15.7 \u03A9", "31.4 \u03A9", "62.8 \u03A9", "3.14 \u03A9"], 1,
+      ["That drops the factor of 2 (\u03C0fL).",
+       "Correct: X_L = 2\u03C0fL = 2\u03C0 \u00D7 50 \u00D7 0.1 = 31.4 \u03A9.",
+       "That doubles.",
+       "That drops a decade."]);
+    window.JAMB.mcq("mini-check-3",
+      ["maximum", "minimum (equal to R)", "zero", "infinite"], 1,
+      ["That is the opposite \u2014 at resonance Z is smallest.",
+       "Correct: X_L = X_C cancel, so Z = R (minimum) and I = V/R (maximum).",
+       "Only if R itself were zero.",
+       "That is far from resonance behaviour."]);
+  }
+})();
+</script>
+</body>
+</html>

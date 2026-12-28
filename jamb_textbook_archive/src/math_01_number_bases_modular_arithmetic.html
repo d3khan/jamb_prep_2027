@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mathematics 01 — Number Bases &amp; Modular Arithmetic</title>
+<link rel="stylesheet" href="../scripts/styles.css">
+</head>
+<body>
+
+<div class="topic-banner">
+  <div class="kicker">Mathematics &middot; Topic 01 of 22</div>
+  <h1>Number Bases &amp; Modular Arithmetic</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<div class="columns">
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>What a "number base" really means, and why computers run on base 2.</li>
+  <li>Converting numbers between any bases (base&nbsp;&rarr;&nbsp;base&nbsp;10, base&nbsp;10&nbsp;&rarr;&nbsp;base, base&nbsp;&rarr;&nbsp;base).</li>
+  <li>Adding, subtracting and multiplying <em>inside</em> a non-ten base.</li>
+  <li>Modular ("clock") arithmetic: remainders, congruence, negative remainders, and solving simple modular equations.</li>
+  <li>The <strong>cycle method</strong> for huge powers like 2<sup>100</sup> &mdash; without a calculator, and without writing the number out.</li>
+</ul>
+
+<h2>1. What is a number base?</h2>
+<p>You write numbers every day in <strong>base 10</strong> (denary). "Base 10" means each
+position in a numeral is worth a power of 10. When we write <span class="mono">325</span>,
+we silently mean:</p>
+<pre>325 = 3 x 100 + 2 x 10 + 5 x 1
+    = 3 x 10^2 + 2 x 10^1 + 5 x 10^0</pre>
+<p>A <strong>base-<span class="math">b</span> system</strong> works exactly the same way,
+except each position is worth a power of <span class="math">b</span>. The rules are:</p>
+<ul>
+  <li>Only <span class="math">b</span> allowed digits: <span class="mono">0, 1, 2, ..., b-1</span>.
+      In base 5 you may <em>never</em> see the digit 5 or more.</li>
+  <li>The rightmost digit is worth <span class="math">b<sup>0</sup> = 1</span>, the next
+      <span class="math">b<sup>1</sup></span>, then <span class="math">b<sup>2</sup></span>, and so on, going left.</li>
+</ul>
+
+<figure>
+  <img src="../assets/math_01_place_value.png" alt="Place value ladder for 325 in base 7">
+  <figcaption>Figure 1 &mdash; Place-value ladder: reading 325<sub>7</sub> digit by digit.</figcaption>
+</figure>
+
+<div class="rules-box">
+<h3>Key Rule: Place Value Expansion</h3>
+<p>If <span class="math">N = d&#8321;d&#8322;...d&#8345;_b</span> (a <span class="math">k</span>-digit numeral in base
+<span class="math">b</span>), then</p>
+<pre>N = d1 x b^(k-1) + d2 x b^(k-2) + ... + dk x b^0</pre>
+<p>Example: <span class="mono">325_7 = 3x49 + 2x7 + 5x1 = 166_10</span>.</p>
+</div>
+
+<div class="traps-box">
+<h3>Traps &amp; Common Mistakes</h3>
+<ul>
+  <li><strong>Using an illegal digit.</strong> 849<sub>9</sub> is fine; 849<sub>8</sub> is impossible (digit 8 must be &lt; 8). If a question says "digit <span class="math">p</span> in base 8", remember <span class="math">0 &le; p &le; 7</span> &mdash; this kills wrong solution pairs.</li>
+  <li><strong>Reading the base as part of the value.</strong> 101<sub>2</sub> is <em>five</em>, not one-oh-one.</li>
+  <li><strong>Reversing digit order.</strong> The <em>leftmost</em> digit has the <em>largest</em> power.</li>
+</ul>
+</div>
+
+<h2>2. Converting INTO base 10 (expansion method)</h2>
+<p>Just expand with powers of the base (the rule above). Two fully worked examples:</p>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Binary to denary</h4>
+<p>Evaluate <span class="mono">11011<sub>2</sub></span> in base 10.</p>
+<ol class="steps">
+  <li>Write the powers of 2 under the digits (right to left): 16, 8, 4, 2, 1.</li>
+  <li>Multiply each digit by its power: <span class="mono">1x16 + 1x8 + 0x4 + 1x2 + 1x1</span>.</li>
+  <li>Add: <span class="mono">16 + 8 + 0 + 2 + 1 = 27</span>.</li>
+</ol>
+<div class="final-line">11011<sub>2</sub> = 27<sub>10</sub></div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Base 7 to denary</h4>
+<p>Convert <span class="mono">325<sub>7</sub></span> to base 10.</p>
+<ol class="steps">
+  <li>Powers of 7: 49, 7, 1.</li>
+  <li><span class="mono">3x49 = 147</span>, <span class="mono">2x7 = 14</span>, <span class="mono">5x1 = 5</span>.</li>
+  <li><span class="mono">147 + 14 + 5 = 166</span>.</li>
+</ol>
+<div class="final-line">325<sub>7</sub> = 166<sub>10</sub></div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Base 8 to denary</h4>
+<p>Convert <span class="mono">1730<sub>8</sub></span> to base 10.</p>
+<ol class="steps">
+  <li>Powers of 8: 512, 64, 8, 1.</li>
+  <li><span class="mono">1x512 + 7x64 + 3x8 + 0x1 = 512 + 448 + 24 + 0</span>.</li>
+  <li>Sum: <span class="mono">984</span>.</li>
+</ol>
+<div class="final-line">1730<sub>8</sub> = 984<sub>10</sub></div>
+</div>
+
+<h2>3. Converting OUT of base 10 (repeated division)</h2>
+<p>To write <span class="math">N</span> in base <span class="math">b</span>: keep dividing by
+<span class="math">b</span>, record each <strong>remainder</strong>, and then read the remainders
+<strong>backwards</strong> (last remainder first). The remainder at each step is always in
+<span class="mono">0 ... b-1</span>, which is exactly the legal digit set.</p>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Denary to base 5</h4>
+<p>Express <span class="mono">200<sub>10</sub></span> in base 5.</p>
+<ol class="steps">
+  <li><span class="mono">200 &divide; 5 = 40</span> remainder <span class="mono">0</span></li>
+  <li><span class="mono">40 &divide; 5 = 8</span> remainder <span class="mono">0</span></li>
+  <li><span class="mono">8 &divide; 5 = 1</span> remainder <span class="mono">3</span></li>
+  <li><span class="mono">1 &divide; 5 = 0</span> remainder <span class="mono">1</span> &mdash; stop.</li>
+  <li>Read remainders upwards: <span class="mono">1, 3, 0, 0</span>.</li>
+</ol>
+<div class="final-line">200<sub>10</sub> = 1300<sub>5</sub> &nbsp;(check: 1x125 + 3x25 = 125 + 75 = 200 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Denary to base 8</h4>
+<p>Express <span class="mono">456<sub>10</sub></span> in base 8.</p>
+<ol class="steps">
+  <li><span class="mono">456 &divide; 8 = 57</span> r <span class="mono">0</span></li>
+  <li><span class="mono">57 &divide; 8 = 7</span> r <span class="mono">1</span></li>
+  <li><span class="mono">7 &divide; 8 = 0</span> r <span class="mono">7</span> &mdash; stop.</li>
+  <li>Read upwards: <span class="mono">7, 1, 0</span>.</li>
+</ol>
+<div class="final-line">456<sub>10</sub> = 710<sub>8</sub> &nbsp;(check: 7x64 + 1x8 + 0 = 448 + 8 = 456 &#10003;)</div>
+</div>
+
+<div class="tip-box">
+<strong>Base &rarr; base shortcut:</strong> to go from base <span class="math">p</span> to base
+<span class="math">q</span>, always pass through base 10: expand to denary, then repeated-divide
+into base <span class="math">q</span>. (Bases 2, 8 and 16 also allow fast group-of-3/4-bit tricks,
+explored in Computer Studies 04.)
+</div>
+
+<h2>4. Arithmetic inside another base</h2>
+<p>Column addition and multiplication work the same as in base 10 &mdash; only the
+<strong>carry rule</strong> changes: you carry when a column reaches <span class="math">b</span>,
+not 10. A safe habit: do the arithmetic in base 10, convert the answer, and (for practice)
+also do it directly in the base.</p>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Addition in base 5</h4>
+<p>Add <span class="mono">34<sub>5</sub> + 23<sub>5</sub></span>.</p>
+<ol class="steps">
+  <li>Units: <span class="mono">4 + 3 = 7</span>. In base 5, <span class="mono">7 = 1x5 + 2</span>: write 2, carry 1.</li>
+  <li>Fives: <span class="mono">3 + 2 + 1(carry) = 6 = 1x5 + 1</span>: write 1, carry 1.</li>
+  <li>Final carry 1 goes down.</li>
+</ol>
+<div class="final-line">34<sub>5</sub> + 23<sub>5</sub> = 112<sub>5</sub> &nbsp;(check: 19 + 13 = 32 = 25 + 5 + 2 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Multiplication in base 5</h4>
+<p>Multiply <span class="mono">42<sub>5</sub> x 3<sub>5</sub></span>.</p>
+<ol class="steps">
+  <li>Convert: <span class="mono">42<sub>5</sub> = 22</span>, <span class="mono">3<sub>5</sub> = 3</span>, product <span class="mono">66</span>.</li>
+  <li>Back to base 5: <span class="mono">66 &divide; 5 = 13</span> r <span class="mono">1</span>; <span class="mono">13 &divide; 5 = 2</span> r <span class="mono">3</span>; <span class="mono">2 &divide; 5 = 0</span> r <span class="mono">2</span>.</li>
+  <li>Read upwards: <span class="mono">2, 3, 1</span>.</li>
+</ol>
+<div class="final-line">42<sub>5</sub> x 3<sub>5</sub> = 231<sub>5</sub> &nbsp;(check: 2x25 + 3x5 + 1 = 66 &#10003;)</div>
+</div>
+
+<div class="traps-box">
+<h3>Traps &amp; Common Mistakes (Arithmetic in Bases)</h3>
+<ul>
+  <li><strong>Carrying at 10 instead of at <span class="math">b</span>.</strong> In base 6, a column total of 11 becomes "15<sub>6</sub>", not "11".</li>
+  <li><strong>Memorising base-10 tables wrongly.</strong> In base 5: <span class="mono">4 x 3 = 12<sub>10</sub> = 22<sub>5</sub></span>, and <span class="mono">4 x 4 = 16<sub>10</sub> = 31<sub>5</sub></span>.</li>
+  <li><strong>Forgetting to check the answer's digits are legal</strong> in the target base.</li>
+</ul>
+</div>
+
+<h2>5. Modular arithmetic: the maths of clocks and cycles</h2>
+<p><strong>Modular arithmetic</strong> means "do arithmetic, then keep only the remainder".
+We write <span class="mono">a &equiv; r (mod m)</span> and say <em>"a is congruent to r modulo m"</em>
+when <span class="math">m</span> divides <span class="math">a - r</span> exactly &mdash; equivalently, when
+<span class="math">a</span> and <span class="math">r</span> leave the <strong>same remainder</strong> on division by <span class="math">m</span>.</p>
+<p>Think of a 7-hour clock: after 5 o'clock, 6 hours later is <em>not</em> "11 o'clock" but
+<span class="mono">11 - 7 = 4</span> o'clock, i.e. <span class="mono">5 + 6 &equiv; 4 (mod 7)</span>.
+The number "wrapped around" &mdash; that wrap-around <em>is</em> the modulus.</p>
+
+<figure>
+  <img src="../assets/math_01_mod_clock.png" alt="Mod 7 clock showing 5 plus 6 equals 4">
+  <figcaption>Figure 2 &mdash; A mod-7 clock: 5 + 6 wraps past 0 and lands on 4.</figcaption>
+</figure>
+
+<div class="rules-box">
+<h3>Rules of Modular Arithmetic</h3>
+<ul>
+  <li><strong>Addition:</strong> <span class="mono">a &equiv; r, b &equiv; s (mod m) &rArr; a + b &equiv; r + s (mod m)</span>.</li>
+  <li><strong>Multiplication:</strong> <span class="mono">a x b &equiv; r x s (mod m)</span>. Reduce <em>before</em> multiplying to keep numbers small.</li>
+  <li><strong>Negative remainders:</strong> keep adding <span class="math">m</span> until you are in <span class="mono">0 ... m-1</span>.
+      <span class="mono">-17 + 5x5 = 8</span>? No &mdash; simpler: <span class="mono">-17 + 20 = 3</span>, so <span class="mono">-17 &equiv; 3 (mod 5)</span>.</li>
+  <li><strong>Exact multiples:</strong> if <span class="math">m | a</span> then <span class="mono">a &equiv; 0 (mod m)</span>. Zero remainder is a perfectly good remainder &mdash; do not say "no remainder means undefined".</li>
+  <li><strong>Division is delicate:</strong> <span class="mono">ac &equiv; bc</span> lets you cancel <span class="math">c</span> only when <span class="math">gcd(c, m) = 1</span>.</li>
+</ul>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; A negative remainder</h4>
+<p>Find <span class="mono">-17 (mod 5)</span>.</p>
+<ol class="steps">
+  <li>Add multiples of 5 until the result lies in <span class="mono">0 ... 4</span>: <span class="mono">-17 + 5 = -12</span>, <span class="mono">-12 + 5 = -7</span>, <span class="mono">-7 + 5 = -2</span>, <span class="mono">-2 + 5 = 3</span>.</li>
+  <li>Check with the division algorithm: <span class="mono">-17 = (-4) x 5 + 3</span>, and the remainder 3 satisfies <span class="mono">0 &le; 3 &lt; 5</span>.</li>
+</ol>
+<div class="final-line">-17 &equiv; 3 (mod 5)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Solving a modular equation</h4>
+<p>Solve <span class="mono">3x &equiv; 4 (mod 7)</span>.</p>
+<ol class="steps">
+  <li>Find the <strong>inverse of 3 mod 7</strong>: a number that multiplies with 3 to give remainder 1. Test: <span class="mono">3x2 = 6</span>, <span class="mono">3x3 = 9 &equiv; 2</span>, <span class="mono">3x5 = 15 &equiv; 1</span> &#10003;. So the inverse is 5.</li>
+  <li>Multiply both sides by 5: <span class="mono">x &equiv; 5 x 4 = 20 &equiv; 6 (mod 7)</span>.</li>
+  <li>Verify: <span class="mono">3 x 6 = 18 = 2x7 + 4 &equiv; 4</span> &#10003;. And testing <span class="mono">x = 0...6</span> shows no other solution &mdash; solutions mod <span class="math">m</span> are unique when the inverse exists.</li>
+</ol>
+<div class="final-line">x &equiv; 6 (mod 7)</div>
+</div>
+
+<h2>6. Huge powers: the cycle (period) method</h2>
+<p>No one can compute <span class="mono">2<sup>100</sup></span> by hand &mdash; it has 31 digits.
+But we only need its <strong>remainder</strong> mod 7, and remainders of powers
+<strong>fall into a repeating cycle</strong>. This is the single most examined idea in modular
+arithmetic. Here is the full recipe:</p>
+
+<div class="rules-box">
+<h3>The Cycle Method for a<sup>N</sup> (mod m)</h3>
+<ol>
+  <li>Compute powers of <span class="math">a</span> mod <span class="math">m</span> one at a time, reducing each time, until the remainder <strong>1</strong> reappears (or a remainder repeats).</li>
+  <li>The length of the repeating block is the <strong>period</strong> <span class="math">p</span>.</li>
+  <li>Divide <span class="math">N</span> by <span class="math">p</span>: write <span class="math">N = qp + r</span>.</li>
+  <li><strong>If <span class="math">r &ne; 0</span>:</strong> <span class="mono">a^N &equiv; a^r (mod m)</span> &mdash; land on the <span class="math">r</span>-th entry of the cycle.</li>
+  <li><strong>If <span class="math">r = 0</span> (N is an exact multiple of the period):</strong> use the <strong>LAST</strong> entry of the cycle, <span class="mono">a^N &equiv; a^p</span>. Never use <span class="math">a<sup>0</sup></span> here unless the cycle genuinely starts at exponent 0!</li>
+</ol>
+</div>
+
+<figure>
+  <img src="../assets/math_01_power_cycle.png" alt="Cycle of powers of 3 modulo 7">
+  <figcaption>Figure 3 &mdash; The powers of 3 mod 7 repeat every 6 steps. Since 100 = 16x6 + 4, we read the 4th entry: 4.</figcaption>
+</figure>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; 2<sup>100</sup> mod 7</h4>
+<ol class="steps">
+  <li>Build the cycle: <span class="mono">2<sup>1</sup> &equiv; 2</span>, <span class="mono">2<sup>2</sup> &equiv; 4</span>, <span class="mono">2<sup>3</sup> = 8 &equiv; 1</span>. Cycle = (2, 4, 1), period <span class="math">p = 3</span>.</li>
+  <li><span class="mono">100 &divide; 3 = 33</span> remainder <span class="mono">1</span> &mdash; 33 <em>complete</em> cycles, then <strong>1 extra step</strong>.</li>
+  <li>Remainder 1 &rarr; take the 1st entry of the cycle: 2.</li>
+</ol>
+<div class="final-line">2<sup>100</sup> &equiv; 2 (mod 7)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 11 &mdash; A days-of-the-week problem</h4>
+<p>If today is Wednesday, what day of the week is it 10<sup>100</sup> days from today?</p>
+<ol class="steps">
+  <li>Days cycle with period 7, so we need <span class="mono">10<sup>100</sup> mod 7</span>.</li>
+  <li><span class="mono">10 &equiv; 3 (mod 7)</span>, so the question becomes <span class="mono">3<sup>100</sup> mod 7</span>.</li>
+  <li>Cycle of 3 mod 7: <span class="mono">3, 2, 6, 4, 5, 1</span> &mdash; period 6 (Figure 3).</li>
+  <li><span class="mono">100 = 16 x 6 + 4</span> &rarr; remainder 4 &rarr; 4th entry = <span class="mono">4</span>.</li>
+  <li>Wednesday is the 3rd day if Sunday = 0; <span class="mono">3 + 4 = 7 &equiv; 0</span> &rarr; Sunday.</li>
+</ol>
+<div class="final-line">The day is Sunday.</div>
+</div>
+
+<div class="traps-box">
+<h3>Traps &amp; Common Mistakes (Cycles)</h3>
+<ul>
+  <li><strong>The exact-multiple edge case.</strong> If <span class="math">N</span> is an exact multiple of the period, the answer is the <em>last</em> cycle entry (remainder 1), NOT <span class="math">a<sup>0</sup> = 1</span> by accident of thinking "remainder 0 means power 0".</li>
+  <li><strong>Off-by-one in reading the cycle.</strong> With remainder <span class="math">r</span>, read the <span class="math">r</span>-th entry counting the first power as entry 1.</li>
+  <li><strong>Forgetting to reduce the base first.</strong> Reduce <span class="math">a</span> mod <span class="math">m</span> before building the cycle (e.g. 17 &equiv; 3 mod 7).</li>
+  <li><strong>Periods are not always small.</strong> The period of <span class="math">a</span> mod <span class="math">m</span> divides &phi;(<span class="math">m</span>) but can be any divisor &mdash; always build the cycle, never guess it.</li>
+</ul>
+</div>
+
+<h2>7. Digit puzzles: unknown digits in a numeral</h2>
+<p>JAMB loves questions like "find the digits <span class="math">p, q</span>". Strategy: expand
+into base 10, get a linear equation, then use the <strong>digit constraints</strong>
+(<span class="math">0 &le; digit &le; b-1</span>, leading digit &ge; 1) to pin down the answer.</p>
+
+<div class="example">
+<h4>Worked Example 12 &mdash; Finding digits</h4>
+<p>If <span class="mono">1pq<sub>8</sub> = 73<sub>10</sub></span>, find <span class="math">p</span> and <span class="math">q</span>.</p>
+<ol class="steps">
+  <li>Expand: <span class="mono">1x64 + px8 + q = 73</span>, so <span class="mono">8p + q = 9</span>.</li>
+  <li>Constraints: <span class="math">0 &le; p, q &le; 7</span>.</li>
+  <li><span class="math">p = 0</span> gives <span class="math">q = 9</span> &mdash; illegal (9 &ge; 8). <span class="math">p = 1</span> gives <span class="math">q = 1</span> &#10003;. <span class="math">p &ge; 2</span> makes <span class="math">8p &ge; 16 &gt; 9</span> &mdash; impossible.</li>
+</ol>
+<div class="final-line">p = 1, q = 1 &nbsp;(so 111<sub>8</sub> = 73<sub>10</sub>; check: 64 + 8 + 1 = 73 &#10003;)</div>
+</div>
+
+<div class="keyfacts-box">
+<h3>Key Facts to Memorise</h3>
+<ul>
+  <li>Base-<span class="math">b</span> digits run <span class="mono">0</span> to <span class="math">b-1</span>; the leading digit of an <span class="math">n</span>-digit numeral is at least 1.</li>
+  <li>Conversion to base 10 = expand with powers; conversion from base 10 = repeated division, read remainders upwards.</li>
+  <li><span class="mono">a &equiv; r (mod m)</span> means <span class="math">m | (a - r)</span>; remainders always live in <span class="mono">0 ... m-1</span>.</li>
+  <li>A number is divisible by 9 iff its digit sum is (casting out nines &mdash; works in base 10 only!).</li>
+  <li>Units digit of <span class="math">a<sup>N</sup></span> = <span class="math">a<sup>N</sup> mod 10</span> &mdash; units digits cycle with period 1, 2, 4 or sometimes smaller.</li>
+  <li>Days of the week, months-of-cycle problems, and repeating-algorithm outputs are all period-<span class="math">k</span> cycle problems.</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>Practice Part A &mdash; Objective Questions (A&ndash;D)</h2>
+<p class="small">Choose the correct option. Each question ends with its answer tag; full worked
+explanations follow in the Answer Key section.</p>
+
+<div class="question"><span class="qtag">Q1.</span> Evaluate <span class="mono">10110<sub>2</sub></span> in base 10.
+<ul class="options"><li>A. 18</li><li>B. 22</li><li>C. 26</li><li>D. 30</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q2.</span> <span class="mono">243<sub>5</sub></span> expressed in base 10 is
+<ul class="options"><li>A. 63</li><li>B. 68</li><li>C. 73</li><li>D. 78</li></ul>
+<div class="final-line">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">Q3.</span> <span class="mono">358<sub>10</sub></span> in base 3 is
+<ul class="options"><li>A. 111021<sub>3</sub></li><li>B. 110121<sub>3</sub></li><li>C. 121011<sub>3</sub></li><li>D. 111210<sub>3</sub></li></ul>
+<div class="final-line">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">Q4.</span> <span class="mono">21<sub>5</sub></span> expressed in base 2 is
+<ul class="options"><li>A. 1001<sub>2</sub></li><li>B. 1011<sub>2</sub></li><li>C. 1101<sub>2</sub></li><li>D. 10101<sub>2</sub></li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q5.</span> The remainder when <span class="mono">2<sup>50</sup></span> is divided by 5 is
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 4</li></ul>
+<div class="final-line">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">Q6.</span> The units digit of <span class="mono">7<sup>2027</sup></span> is
+<ul class="options"><li>A. 1</li><li>B. 3</li><li>C. 7</li><li>D. 9</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q7.</span> If today is Thursday, the day of the week 10<sup>50</sup> days from today will be
+<ul class="options"><li>A. Friday</li><li>B. Saturday</li><li>C. Sunday</li><li>D. Monday</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q8.</span> <span class="mono">-23 (mod 8)</span> equals
+<ul class="options"><li>A. -7</li><li>B. -1</li><li>C. 1</li><li>D. 7</li></ul>
+<div class="final-line">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">Q9.</span> If <span class="mono">5x &equiv; 3 (mod 7)</span>, then <span class="math">x</span> is
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 6</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q10.</span> <span class="mono">64<sub>10</sub></span> is written as <span class="mono">1000000</span> in base
+<ul class="options"><li>A. 2</li><li>B. 4</li><li>C. 8</li><li>D. 10</li></ul>
+<div class="final-line">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">Q11.</span> If <span class="mono">25<sub>b</sub> = 23<sub>10</sub></span>, the value of <span class="math">b</span> is
+<ul class="options"><li>A. 7</li><li>B. 8</li><li>C. 9</li><li>D. 10</li></ul>
+<div class="final-line">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">Q12.</span> <span class="mono">45<sub>6</sub> + 34<sub>6</sub></span> equals
+<ul class="options"><li>A. 113<sub>6</sub></li><li>B. 123<sub>6</sub></li><li>C. 131<sub>6</sub></li><li>D. 213<sub>6</sub></li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q13.</span> <span class="mono">72<sub>8</sub> - 45<sub>8</sub></span> equals
+<ul class="options"><li>A. 25<sub>8</sub></li><li>B. 27<sub>8</sub></li><li>C. 35<sub>8</sub></li><li>D. 37<sub>8</sub></li></ul>
+<div class="final-line">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">Q14.</span> <span class="mono">23<sub>4</sub> x 2<sub>4</sub></span> equals
+<ul class="options"><li>A. 102<sub>4</sub></li><li>B. 112<sub>4</sub></li><li>C. 122<sub>4</sub></li><li>D. 212<sub>4</sub></li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q15.</span> The number of binary digits (bits) in the binary representation of <span class="mono">1000<sub>10</sub></span> is
+<ul class="options"><li>A. 9</li><li>B. 10</li><li>C. 11</li><li>D. 500</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">Q16.</span> <span class="mono">3<sup>100</sup> (mod 8)</span> equals
+<ul class="options"><li>A. 1</li><li>B. 3</li><li>C. 5</li><li>D. 7</li></ul>
+<div class="final-line">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">Q17.</span> The remainder when <span class="mono">123456</span> is divided by 9 is
+<ul class="options"><li>A. 0</li><li>B. 2</li><li>C. 3</li><li>D. 6</li></ul>
+<div class="final-line">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">Q18.</span> A computer program must store 40 different user codes as binary strings. The minimum number of bits needed is
+<ul class="options"><li>A. 5</li><li>B. 6</li><li>C. 8</li><li>D. 40</li></ul>
+<div class="final-line">[Answer: B]</div></div>
+
+<h2>Practice Part B &mdash; Theory Questions</h2>
+<p class="small">Work each question in full. A final-answer tag ends every question; complete
+step-by-step solutions are in the Answer Key.</p>
+
+<div class="question"><span class="qtag">T1.</span> (a) Convert <span class="mono">1101101<sub>2</sub></span> and <span class="mono">777<sub>8</sub></span> to base 10.
+(b) Express <span class="mono">365<sub>10</sub></span> in base 2 and in base 8.
+<div class="final-line">[Final Answer: (a) 109 and 511; (b) 365<sub>10</sub> = 101101101<sub>2</sub> = 555<sub>8</sub>]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Using the cycle method, find all values of <span class="math">x</span> with <span class="mono">1 &le; x &le; 12</span> satisfying <span class="mono">2<sup>x</sup> &equiv; 4 (mod 7)</span>, and state the general pattern.
+<div class="final-line">[Final Answer: x = 2, 5, 8, 11; general pattern x &equiv; 2 (mod 3)]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the remainder when <span class="mono">3<sup>2027</sup> + 7<sup>2027</sup></span> is divided by 5.
+<div class="final-line">[Final Answer: 0 (the sum is exactly divisible by 5)]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> January 1, 2027 is a Friday. Using modular arithmetic on the day-count, determine the day of the week of June 15, 2027. (2027 is not a leap year.)
+<div class="final-line">[Final Answer: Tuesday]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find all pairs of digits <span class="math">(a, b)</span> such that the two-digit base-9 numeral <span class="mono">ab<sub>9</sub></span> equals <span class="mono">47<sub>10</sub></span>. Justify that your answer is unique.
+<div class="final-line">[Final Answer: a = 5, b = 2, i.e. 52<sub>9</sub> = 47<sub>10</sub>; unique]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> State the division algorithm, then use it to find <span class="mono">-41 (mod 6)</span> and the corresponding quotient. Explain why the quotient is negative and why the remainder is positive.
+<div class="final-line">[Final Answer: -41 = (-7)x6 + 1, so -41 &equiv; 1 (mod 6) with quotient -7]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A number <span class="math">N</span> leaves remainder 3 when divided by 5 and remainder 2 when divided by 7. Find the smallest positive <span class="math">N</span>. (Integrative: modular equations + the cycle/inverse method of Section 5.)
+<div class="final-line">[Final Answer: N = 23]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> A program prints a sequence: the first term is 2, and every later term is the remainder when the square of the previous term is divided by 11.
+(a) List the first six terms. (b) Find the 2027th term. (c) Find the sum of the first 100 terms.
+<div class="final-line">[Final Answer: (a) 2, 4, 5, 3, 9, 4; (b) 5; (c) 518]</div></div>
+
+</div><!-- /columns -->
+
+<div class="answer-key-section">
+
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective Questions</h3>
+
+<div class="explanation"><strong>Q1 &mdash; B (22).</strong> Expand: <span class="mono">1x16 + 0x8 + 1x4 + 1x2 + 0x1 = 16 + 4 + 2 = 22</span>.
+<em>Why the distractors fail:</em> 18 comes from dropping the 4-place digit; 26 comes from reading it as 11010<sub>2</sub> (a digit-slip); 30 is 11110<sub>2</sub>.
+<span class="rel">Where to re-learn: Section 2 "Converting INTO base 10", Worked Example 1.</span></div>
+
+<div class="explanation"><strong>Q2 &mdash; C (73).</strong> <span class="mono">2x25 + 4x5 + 3 = 50 + 20 + 3 = 73</span>.
+<em>Distractors:</em> 63 = reversing digits as 342<sub>5</sub>-style errors; 68 and 78 come from mis-multiplying the middle digit.
+<span class="rel">Where to re-learn: Section 2, expansion rule box.</span></div>
+
+<div class="explanation"><strong>Q3 &mdash; A (111021<sub>3</sub>).</strong> Repeated division by 3: 358&rarr;119 r1; 119&rarr;39 r2; 39&rarr;13 r0; 13&rarr;4 r1; 4&rarr;1 r1; 1&rarr;0 r1. Read upwards: 111021. Check: 243+81+27+0+6+1 = 358 &#10003;.
+<em>Distractors:</em> B, C, D are digit-order scrambles (all expand to different numbers).
+<span class="rel">Where to re-learn: Section 3 "Converting OUT of base 10", Worked Example 4.</span></div>
+
+<div class="explanation"><strong>Q4 &mdash; B (1011<sub>2</sub>).</strong> Two steps: <span class="mono">21<sub>5</sub> = 2x5 + 1 = 11</span>, then <span class="mono">11 = 8 + 2 + 1 = 1011<sub>2</sub></span>.
+<em>Distractors:</em> 1001 = 9, 1101 = 13, 10101 = 21 &mdash; each corresponds to an off-by-value slip in one bit.
+<span class="rel">Where to re-learn: Sections 2&ndash;3 combined; the base&rarr;base tip box. Cross-link: Computer Studies 04 (number systems).</span></div>
+
+<div class="explanation"><strong>Q5 &mdash; D (4).</strong> Cycle of 2 mod 5: 2, 4, 3, 1 &mdash; period 4. <span class="mono">50 = 12x4 + 2</span>, remainder 2 &rarr; 2nd entry = 4.
+<em>Distractors:</em> 2 is the 1st entry, 3 the 3rd, 1 the 4th (or the "remainder 0 &rarr; answer 1" trap).
+<span class="rel">Where to re-learn: Section 6 "The Cycle Method", steps 3&ndash;5; Figure 3.</span></div>
+
+<div class="explanation"><strong>Q6 &mdash; B (3).</strong> Units digit = value mod 10. Cycle of 7 mod 10: 7, 9, 3, 1 &mdash; period 4. <span class="mono">2027 = 506x4 + 3</span>, remainder 3 &rarr; 3rd entry = 3.
+<em>Distractors:</em> 7 and 9 are the 1st and 2nd entries; 1 would be the answer for an exact multiple of 4.
+<span class="rel">Where to re-learn: Section 6 + Key Facts "units digit" bullet. Cross-link: Mathematics 08 (Progressions) for periodicity language.</span></div>
+
+<div class="explanation"><strong>Q7 &mdash; B (Saturday).</strong> <span class="mono">10<sup>50</sup> mod 7</span>: since <span class="mono">10 &equiv; 3</span>, use 3's cycle (period 6, Figure 3): <span class="mono">50 = 8x6 + 2</span> &rarr; 2nd entry = 2. Thursday + 2 days = Saturday.
+<em>Distractors:</em> Friday = adding 1 (misreading remainder), Sunday = adding 3, Monday = using the wrong cycle entry.
+<span class="rel">Where to re-learn: Worked Example 11 (same structure); Section 6.</span></div>
+
+<div class="explanation"><strong>Q8 &mdash; C (1).</strong> Add 8s: <span class="mono">-23 + 24 = 1</span>, and <span class="mono">0 &le; 1 &lt; 8</span>.
+<em>Distractors:</em> -7 and -1 are not valid remainders (remainders must be in 0...m-1); 7 is <span class="mono">-1 (mod 8)</span>'s cousin &mdash; a sign error.
+<span class="rel">Where to re-learn: Section 5 rules box "Negative remainders"; Worked Example 8.</span></div>
+
+<div class="explanation"><strong>Q9 &mdash; B (2).</strong> Inverse of 5 mod 7 is 3 (<span class="mono">5x3 = 15 &equiv; 1</span>). Then <span class="mono">x &equiv; 3x3 = 9 &equiv; 2</span>. Verify: <span class="mono">5x2 = 10 &equiv; 3</span> &#10003;.
+<em>Distractors:</em> 1 gives 5, 3 gives 1, 6 gives 2 &mdash; none equals 3.
+<span class="rel">Where to re-learn: Worked Example 9 (solve 3x &equiv; 4 mod 7), same inverse technique.</span></div>
+
+<div class="explanation"><strong>Q10 &mdash; A (2).</strong> <span class="mono">1000000<sub>2</sub> = 2<sup>6</sup> = 64</span>. In base 4 it would be 1000<sub>4</sub>; base 8 gives 100<sub>8</sub>; base 10 gives 64.
+<em>Distractors:</em> 4, 8 and 10 each give far fewer zeros (only 64 in base 10 has 7 digits among these options with all-zero tail... precisely: 64 has 2 digits in base 10, 3 in base 4/8 comparison shown).
+<span class="rel">Where to re-learn: Section 1 place-value rule; Figure 1. Cross-link: Computer Studies 02 (bits and bytes).</span></div>
+
+<div class="explanation"><strong>Q11 &mdash; C (9).</strong> <span class="mono">25<sub>b</sub> = 2b + 5 = 23 &rArr; 2b = 18 &rArr; b = 9</span>. Check: digits 2 and 5 are legal in base 9.
+<em>Distractors:</em> b = 7 gives 19, b = 8 gives 21, b = 10 gives 25 &mdash; none is 23.
+<span class="rel">Where to re-learn: Section 7 "Digit puzzles", same expand-and-solve strategy.</span></div>
+
+<div class="explanation"><strong>Q12 &mdash; B (123<sub>6</sub>).</strong> In base 10: <span class="mono">29 + 22 = 51</span>; <span class="mono">51 = 1x36 + 2x6 + 3 = 123<sub>6</sub></span>.
+<em>Distractors:</em> 113<sub>6</sub> = 49, 131<sub>6</sub> = 55, 213<sub>6</sub> = 87 &mdash; each is a conversion slip.
+<span class="rel">Where to re-learn: Section 4 "Arithmetic inside another base", Worked Example 6.</span></div>
+
+<div class="explanation"><strong>Q13 &mdash; A (25<sub>8</sub>).</strong> <span class="mono">58 - 37 = 21 = 2x8 + 5 = 25<sub>8</sub></span>.
+<em>Distractors:</em> 27<sub>8</sub> = 23, 35<sub>8</sub> = 29, 37<sub>8</sub> = 31 &mdash; all wrong values; note 37<sub>8</sub> tempts anyone who subtracts digits wrongly (7-5=2 becomes 7, 7-4=3).
+<span class="rel">Where to re-learn: Section 4, column subtraction with carry/borrow at b.</span></div>
+
+<div class="explanation"><strong>Q14 &mdash; B (112<sub>4</sub>).</strong> <span class="mono">11 x 2 = 22 = 1x16 + 1x4 + 2 = 112<sub>4</sub></span>.
+<em>Distractors:</em> 102<sub>4</sub> = 18, 122<sub>4</sub> = 26, 212<sub>4</sub> = 42 &mdash; each mismatched digit changes the value.
+<span class="rel">Where to re-learn: Worked Example 7 (multiplication via base 10, then convert back).</span></div>
+
+<div class="explanation"><strong>Q15 &mdash; B (10).</strong> A number needs <span class="math">n</span> bits iff <span class="mono">2<sup>n-1</sup> &le; N &lt; 2<sup>n</sup></span>. Since <span class="mono">512 = 2<sup>9</sup> &le; 1000 &lt; 1024 = 2<sup>10</sup></span>, it needs 10 bits. (1000<sub>10</sub> = 1111101000<sub>2</sub>, which indeed has 10 digits.)
+<em>Distractors:</em> 9 would need 1000 &lt; 512; 11 wastes a bit; 500 confuses halving with digit count.
+<span class="rel">Where to re-learn: Worked Example 5's division method applied repeatedly; Key Facts on bit counts. Cross-link: Computer Studies 02.</span></div>
+
+<div class="explanation"><strong>Q16 &mdash; A (1).</strong> <span class="mono">3<sup>1</sup> &equiv; 3</span>, <span class="mono">3<sup>2</sup> = 9 &equiv; 1 (mod 8)</span> &mdash; period 2. <span class="mono">100 = 50x2</span> exactly &rarr; exact multiple &rarr; take the LAST entry: 1.
+<em>Distractors:</em> 3 is the answer for odd exponents; 5 and 7 never appear in this cycle at all.
+<span class="rel">Where to re-learn: Section 6 traps box, "the exact-multiple edge case".</span></div>
+
+<div class="explanation"><strong>Q17 &mdash; C (3).</strong> Digit-sum rule: <span class="mono">1+2+3+4+5+6 = 21</span>, and <span class="mono">21 &divide; 9</span> leaves remainder 3, so <span class="mono">123456 &divide; 9</span> also leaves 3 (casting out nines).
+<em>Distractors:</em> 0 confuses "digit sum divisible" with the number; 2 is 21's digit sum again (double-reduction error); 6 is the last digit.
+<span class="rel">Where to re-learn: Key Facts "divisible by 9" bullet. (This rule is base-10 specific &mdash; see the trap note there.)</span></div>
+
+<div class="explanation"><strong>Q18 &mdash; B (6).</strong> <span class="math">n</span> bits encode <span class="mono">2<sup>n</sup></span> codes. <span class="mono">2<sup>5</sup> = 32 &lt; 40 &le; 64 = 2<sup>6</sup></span>, so 5 bits are not enough; 6 bits suffice.
+<em>Distractors:</em> 5 is the "closest below" trap; 8 wastes space; 40 confuses codes with bits.
+<span class="rel">Where to re-learn: Section 1 (base-2 counting); Section 6 cycle logic. Cross-link: Computer Studies 04 (data representation).</span></div>
+
+<h3>Theory Questions</h3>
+
+<div class="explanation"><strong>T1.</strong> (a) <span class="mono">1101101<sub>2</sub> = 64+32+0+8+0+4+0+1 = 109</span>; <span class="mono">777<sub>8</sub> = 7x64 + 7x8 + 7 = 448 + 56 + 7 = 511</span>.
+(b) 365 by repeated division by 2: remainders 1,0,1,1,0,1,1,0,1 read upwards = <span class="mono">101101101<sub>2</sub></span>. By repeated division by 8: 365&rarr;45 r5; 45&rarr;5 r5; 5&rarr;0 r5, giving <span class="mono">555<sub>8</sub></span>. Checks: 256+64+32+8+4+1 = 365 &#10003;; 5x64+5x8+5 = 365 &#10003;.
+<span class="rel">Where to re-learn: Sections 2 and 3; Worked Examples 1, 3, 4.</span></div>
+
+<div class="explanation"><strong>T2.</strong> Cycle of 2 mod 7: (2, 4, 1), period 3. The value 4 sits at exponent positions 2, 5, 8, 11, ... i.e. <span class="mono">x &equiv; 2 (mod 3)</span>. Within <span class="mono">1 &le; x &le; 12</span>: x = 2, 5, 8, 11.
+<em>Method note:</em> we did not test-and-guess blindly; the cycle tells us <em>which</em> exponents can ever give 4, and the pattern <span class="mono">x &equiv; 2 (mod 3)</span> is the complete answer.
+<span class="rel">Where to re-learn: Section 6 cycle method; Worked Example 10.</span></div>
+
+<div class="explanation"><strong>T3.</strong> Mod 5: cycle of 3 is (3, 4, 2, 1), period 4; <span class="mono">2027 = 506x4 + 3</span> &rarr; 3rd entry: <span class="mono">3<sup>2027</sup> &equiv; 2</span>. Cycle of 7 &equiv; 2 is the same (2, 4, 3, 1); <span class="mono">7<sup>2027</sup> &equiv; 2<sup>2027</sup> &equiv; 3</span>. Sum: <span class="mono">2 + 3 = 5 &equiv; 0 (mod 5)</span>. Remainder <strong>0</strong> &mdash; the sum is divisible by 5.
+<em>Trap avoided:</em> remainder 0 is a legitimate final answer; do not report "no remainder, so undefined".
+<span class="rel">Where to re-learn: Section 5 rules (exact multiples) + Section 6; Worked Examples 8, 10.</span></div>
+
+<div class="explanation"><strong>T4.</strong> Count days from Jan 1 to Jun 15: Jan 31 + Feb 28 + Mar 31 + Apr 30 + May 31 = 151 days to Jun 1... carefully: days elapsed = 31+28+31+30+31 = 151 gets us to May 31; Jun 15 is 151 + 15 = 166 days after Dec 31, i.e. 165 days after Jan 1. Then <span class="mono">165 = 23x7 + 4</span>, remainder 4: Friday + 4 days = Tuesday. (Verified against the real calendar: June 15, 2027 is indeed a Tuesday.)
+<span class="rel">Where to re-learn: Worked Example 11 (day-cycle structure); Section 6.</span></div>
+
+<div class="explanation"><strong>T5.</strong> <span class="mono">ab<sub>9</sub> = 9a + b = 47</span> with <span class="mono">1 &le; a &le; 8</span>, <span class="mono">0 &le; b &le; 8</span>. If <span class="math">a = 4</span>, <span class="math">b = 11</span> &mdash; illegal. If <span class="math">a = 5</span>, <span class="math">b = 2</span> &#10003;. If <span class="math">a = 6</span>, <span class="math">b = -7</span> &mdash; illegal. Since <span class="math">b</span> decreases by 1 each time <span class="math">a</span> increases by 1, and only one <span class="math">a</span> can land <span class="math">b</span> in range, the solution <span class="mono">52<sub>9</sub></span> is unique. Check: 45 + 2 = 47 &#10003;.
+<span class="rel">Where to re-learn: Section 7 digit puzzles; Worked Example 12; Section 1 digit-legality rule.</span></div>
+
+<div class="explanation"><strong>T6.</strong> <em>Division algorithm:</em> for integers <span class="math">a</span> and <span class="math">m &gt; 0</span> there exist unique integers <span class="math">q</span> (quotient) and <span class="math">r</span> (remainder) with <span class="mono">a = qm + r</span> and <span class="mono">0 &le; r &lt; m</span>. For <span class="math">a = -41</span>, <span class="math">m = 6</span>: take <span class="math">q = -7</span> because <span class="mono">-7x6 = -42</span> and <span class="mono">-41 - (-42) = 1</span>, with <span class="mono">0 &le; 1 &lt; 6</span> &#10003;. The quotient is negative because -41 lies <em>below</em> the multiple -42... precisely: -41 is between -42 (= -7x6) and -36 (= -6x6), and the algorithm floors the quotient to -7 so the remainder stays non-negative. A truncating calculator that reports <span class="mono">-41/6 &rarr; "6 r -5"</span> violates <span class="mono">0 &le; r</span> &mdash; that is the trap.
+<span class="rel">Where to re-learn: Section 5 (negative remainders), Worked Example 8; Key Facts.</span></div>
+
+<div class="explanation"><strong>T7.</strong> Write <span class="mono">N = 5k + 3</span>. Substitute into the second condition: <span class="mono">5k + 3 &equiv; 2 (mod 7) &rArr; 5k &equiv; -1 &equiv; 6 (mod 7)</span>. Inverse of 5 mod 7 is 3, so <span class="mono">k &equiv; 3x6 = 18 &equiv; 4 (mod 7)</span>. Smallest positive <span class="math">k</span> is 4, giving <span class="math">N = 5x4 + 3 = 23</span>. Check: 23 &divide; 5 &rarr; r 3 &#10003;; 23 &divide; 7 &rarr; r 2 &#10003;. Every solution differs by 35 = lcm(5,7): 23, 58, 93, ...
+<span class="rel">Where to re-learn: Worked Example 9 (modular inverses); Section 6. Integrative bridge: this same CRT-style reasoning returns in Mathematics 22 (Probability) counting arguments.</span></div>
+
+<div class="explanation"><strong>T8.</strong> (a) Terms: 2; <span class="mono">2<sup>2</sup> = 4</span>; <span class="mono">4<sup>2</sup> = 16 &equiv; 5</span>; <span class="mono">5<sup>2</sup> = 25 &equiv; 3</span>; <span class="mono">3<sup>2</sup> = 9</span>; <span class="mono">9<sup>2</sup> = 81 &equiv; 4</span>. So the first six terms are 2, 4, 5, 3, 9, 4. From the 2nd term onwards the sequence cycles <span class="mono">(4, 5, 3, 9)</span> with period 4 &mdash; the repeat of 4 proves the cycle has closed.
+(b) For <span class="math">n &ge; 2</span>, the cycle position is <span class="mono">(n - 2) mod 4</span> (0-based into 4,5,3,9). For <span class="math">n = 2027</span>: <span class="mono">(2027 - 2) mod 4 = 2025 mod 4 = 1</span> &rarr; 2nd entry = <strong>5</strong>.
+(c) First 100 terms = the 2, plus terms 2&ndash;100 = 99 cyclic terms = 24 full cycles + 3 extra: <span class="mono">24x(4+5+3+9) + (4+5+3) = 24x21 + 12 = 504 + 12 = 516</span>; add the leading 2 &rarr; <strong>518</strong>.
+<em>Edge-case note:</em> the cycle does not include the first term 2 &mdash; ignoring this "pre-period" term is the classic error (it would give 516 for (c) and a wrong (b)).
+<span class="rel">Where to re-learn: Section 6 cycle method + traps box (pre-period terms). Cross-links: Mathematics 08 (Progressions), Computer Studies 07 (algorithms with looping state).</span></div>
+
+</div><!-- /answer-key-section -->
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "textbook": "JAMB 2027 Complete Textbook - Programmer Edition",
+  "subjects": {
+    "math": {
+      "order": 1,
+      "prefix": "math",
+      "name": "MATHEMATICS",
+      "topics": [
+        {"num": 1,  "slug": "number_bases_modular_arithmetic",       "title": "Number Bases & Modular Arithmetic", "status": "done"},
+        {"num": 2,  "slug": "fractions_decimals_approx_percentages", "title": "Fractions, Decimals, Approximations & Percentages", "status": "pending"},
+        {"num": 3,  "slug": "indices_logarithms_surds",              "title": "Indices, Logarithms & Surds", "status": "pending"},
+        {"num": 4,  "slug": "sets_venn_diagrams",                    "title": "Sets & Venn Diagrams", "status": "pending"},
+        {"num": 5,  "slug": "polynomials_factor_remainder_theorems", "title": "Polynomials, Factor & Remainder Theorems", "status": "pending"},
+        {"num": 6,  "slug": "variation",                             "title": "Variation (Direct, Inverse, Joint & Partial)", "status": "pending"},
+        {"num": 7,  "slug": "linear_quadratic_inequalities",         "title": "Linear & Quadratic Inequalities", "status": "pending"},
+        {"num": 8,  "slug": "progressions_ap_gp",                    "title": "Progressions (A.P. & G.P.)", "status": "pending"},
+        {"num": 9,  "slug": "binary_operations",                     "title": "Binary Operations", "status": "pending"},
+        {"num": 10, "slug": "matrices_determinants",                 "title": "Matrices & Determinants", "status": "pending"},
+        {"num": 11, "slug": "quadratic_equations_roots",             "title": "Quadratic Equations & Roots", "status": "pending"},
+        {"num": 12, "slug": "simultaneous_equations",                "title": "Simultaneous Equations (Linear & Quadratic)", "status": "pending"},
+        {"num": 13, "slug": "coordinate_geometry",                   "title": "Coordinate Geometry: Straight Lines, Distance & Circles", "status": "pending"},
+        {"num": 14, "slug": "trigonometry",                          "title": "Trigonometry: Ratios, Special Angles, Identities & Equations", "status": "pending"},
+        {"num": 15, "slug": "mensuration",                           "title": "Mensuration: Perimeters, Areas & Volumes", "status": "pending"},
+        {"num": 16, "slug": "euclidean_geometry",                    "title": "Euclidean Geometry: Angles, Triangles & Polygons", "status": "pending"},
+        {"num": 17, "slug": "circle_geometry_theorems",              "title": "Circle Geometry Theorems", "status": "pending"},
+        {"num": 18, "slug": "bearings_elevation_depression",         "title": "Bearings & Angles of Elevation/Depression", "status": "pending"},
+        {"num": 19, "slug": "calculus_limits_differentiation",       "title": "Calculus: Limits & Differentiation", "status": "pending"},
+        {"num": 20, "slug": "calculus_integration_areas",            "title": "Calculus: Integration & Area Under Curves", "status": "pending"},
+        {"num": 21, "slug": "statistics_central_dispersion",         "title": "Statistics: Central Tendency & Dispersion", "status": "pending"},
+        {"num": 22, "slug": "probability_permutations_combinations", "title": "Probability, Permutations & Combinations", "status": "pending"}
+      ]
+    },
+    "phys": {
+      "order": 2,
+      "prefix": "phys",
+      "name": "PHYSICS",
+      "topics": [
+        {"num": 1,  "slug": "measurements_units_errors_dimensions",  "title": "Measurements, Units, Errors & Dimensions", "status": "pending"},
+        {"num": 2,  "slug": "scalars_vectors_resolution",            "title": "Scalars, Vectors & Vector Resolution", "status": "pending"},
+        {"num": 3,  "slug": "linear_motion_gravity_projectiles",     "title": "Linear Motion, Gravity & Projectiles", "status": "pending"},
+        {"num": 4,  "slug": "newtons_laws_impulse_momentum",         "title": "Newton's Laws, Impulse & Momentum", "status": "pending"},
+        {"num": 5,  "slug": "gravitational_field_satellites",        "title": "Gravitational Field & Satellites", "status": "pending"},
+        {"num": 6,  "slug": "equilibrium_forces_moments_cog",        "title": "Equilibrium of Forces, Moments & Centre of Gravity", "status": "pending"},
+        {"num": 7,  "slug": "friction_viscosity_terminal_velocity",  "title": "Friction, Viscosity & Terminal Velocity", "status": "pending"},
+        {"num": 8,  "slug": "work_energy_power_machines",            "title": "Work, Energy, Power & Simple Machines", "status": "pending"},
+        {"num": 9,  "slug": "elasticity_hooke_pressure",             "title": "Elasticity (Hooke's Law) & Pressure", "status": "pending"},
+        {"num": 10, "slug": "density_relative_density_upthrust",     "title": "Density, Relative Density & Upthrust", "status": "pending"},
+        {"num": 11, "slug": "temperature_thermometric_properties",   "title": "Temperature & Thermometric Properties", "status": "pending"},
+        {"num": 12, "slug": "thermal_expansion_gas_laws",            "title": "Thermal Expansion & Gas Laws", "status": "pending"},
+        {"num": 13, "slug": "heat_transfer_latent_heat_vapours",     "title": "Heat Transfer, Latent Heat & Vapours", "status": "pending"},
+        {"num": 14, "slug": "wave_motion_sound_resonance",           "title": "Wave Motion, Sound Waves & Resonance", "status": "pending"},
+        {"num": 15, "slug": "reflection_refraction_tir_lenses",      "title": "Reflection, Refraction, TIR & Lenses", "status": "pending"},
+        {"num": 16, "slug": "dispersion_colour_em_spectrum",         "title": "Dispersion, Colour & Electromagnetic Spectrum", "status": "pending"},
+        {"num": 17, "slug": "electrostatics_capacitors",             "title": "Electrostatics & Capacitors", "status": "pending"},
+        {"num": 18, "slug": "current_electricity_circuits",          "title": "Current Electricity, Circuits, Bridge & Potentiometer", "status": "pending"},
+        {"num": 19, "slug": "electrical_energy_power_wiring",        "title": "Electrical Energy, Power & House Wiring", "status": "pending"},
+        {"num": 20, "slug": "magnetism_em_induction",                "title": "Magnetism, Magnetic Fields & Electromagnetic Induction", "status": "pending"},
+        {"num": 21, "slug": "ac_circuits_reactance",                 "title": "Simple A.C. Circuits & Reactance", "status": "pending"},
+        {"num": 22, "slug": "atomic_models_photoelectric_radioactivity", "title": "Atomic Models, Photoelectric Effect, X-Rays & Radioactivity", "status": "pending"},
+        {"num": 23, "slug": "electronics_logic_gates",               "title": "Introductory Electronics & Logic Gates", "status": "pending"}
+      ]
+    },
+    "eng": {
+      "order": 3,
+      "prefix": "eng",
+      "name": "USE OF ENGLISH",
+      "topics": [
+        {"num": 1,  "slug": "lexis_synonyms_antonyms_context",  "title": "Lexis: Synonyms, Antonyms & Contextual Meaning", "status": "pending"},
+        {"num": 2,  "slug": "lexis_interpretation_idioms",      "title": "Lexis: Sentence Interpretation, Idioms & Phrasal Verbs", "status": "pending"},
+        {"num": 3,  "slug": "grammar_tenses_concord",           "title": "Grammar: Tenses, Concord & Verb Forms", "status": "pending"},
+        {"num": 4,  "slug": "grammar_clauses_pronouns_prep",    "title": "Grammar: Clauses, Pronouns, Prepositions & Modifiers", "status": "pending"},
+        {"num": 5,  "slug": "grammar_structure_punctuation",    "title": "Grammar: Sentence Structure, Punctuation & Error Spotting", "status": "pending"},
+        {"num": 6,  "slug": "oral_vowels_consonants",           "title": "Oral English: Vowel & Consonant Sounds", "status": "pending"},
+        {"num": 7,  "slug": "oral_stress_rhymes_phonetics",     "title": "Oral English: Word Stress, Emphatic Stress, Rhymes & Phonetics", "status": "pending"},
+        {"num": 8,  "slug": "comprehension_inference_summary",  "title": "Comprehension, Inference & Summary Skills", "status": "pending"},
+        {"num": 9,  "slug": "cloze_register",                   "title": "Cloze Passages & Register", "status": "pending"},
+        {"num": 10, "slug": "prescribed_novel_wounds_wings",    "title": "Prescribed 2027 Novel (Wounds to Wings): Study Notes, Themes & Practice Tips", "status": "pending"}
+      ]
+    },
+    "cs": {
+      "order": 4,
+      "prefix": "cs",
+      "name": "COMPUTER STUDIES",
+      "topics": [
+        {"num": 1,  "slug": "history_classification_evolution",  "title": "History, Classification & Evolution of Computers", "status": "pending"},
+        {"num": 2,  "slug": "hardware_architecture_memory",      "title": "Computer Hardware, Architecture & Memory", "status": "pending"},
+        {"num": 3,  "slug": "software_os_utilities",             "title": "Software, Operating Systems & Utilities", "status": "pending"},
+        {"num": 4,  "slug": "number_systems_data_logic",         "title": "Number Systems, Data Representation & Logic Gates", "status": "pending"},
+        {"num": 5,  "slug": "networking_internet_web",           "title": "Networking, Internet & Web Technologies", "status": "pending"},
+        {"num": 6,  "slug": "data_processing_databases_security","title": "Data Processing, Databases & Information Security", "status": "pending"},
+        {"num": 7,  "slug": "programming_algorithms_flowcharts", "title": "Basic Programming, Algorithms & Flowcharts", "status": "pending"}
+      ]
+    }
+  }
+}

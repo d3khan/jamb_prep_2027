@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 22 — Probability, Permutations &amp; Combinations</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 23 - Jan 24, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 22 of 22</div>
+  <h1>Probability, Permutations &amp; Combinations</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Classical probability: P = favourable / total, and the complement shortcut &ldquo;at least one&rdquo;.</li>
+  <li>The addition rule: OR with mutually exclusive events vs overlapping events.</li>
+  <li>The multiplication rule: AND with independent vs dependent events, and tree diagrams.</li>
+  <li>Permutations (ORDER matters) vs combinations (order does NOT matter) &mdash; and the repeated-letter trap.</li>
+  <li>Conditional probability in plain language: &ldquo;given that&hellip;&rdquo; shrinks the sample space.</li>
+</ul>
+
+<h2>1. The basics and the complement <span class="sub-date-badge" title="Study date: Jan 23, 2027">Jan 23</span></h2>
+<div class="rules-box">
+<h3>Key Rule: Probability Foundations</h3>
+<pre>P(event) = favourable outcomes / total equally-likely outcomes   (0 <= P <= 1)
+Complement:  P(not A) = 1 - P(A)
+"At least one" shortcut:  P(at least one) = 1 - P(none)</pre>
+<p>Why the complement shortcut: &ldquo;at least one head in 3 flips&rdquo; means 1, 2 OR 3 heads &mdash;
+three cases. Its complement &ldquo;NO heads&rdquo; is ONE case (TTT). Counting the easy side is
+usually faster: 1 &minus; (1/2)<sup>3</sup> = 7/8.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; A die and a complement</h4>
+<ol class="steps">
+  <li>P(even) on a fair die: favourable {2, 4, 6} = 3 of 6 &rArr; <span class="mono">1/2</span>.</li>
+  <li>P(not 6) = <span class="mono">1 &minus; 1/6 = 5/6</span> (or count 5 favourable outcomes directly).</li>
+</ol>
+<div class="final-line">1/2 and 5/6</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; At least one head in 3 flips</h4>
+<ol class="steps">
+  <li>Total outcomes: <span class="mono">2<sup>3</sup> = 8</span>.</li>
+  <li>P(no head) = P(TTT) = <span class="mono">1/8</span>.</li>
+  <li>P(at least one) = <span class="mono">1 &minus; 1/8 = 7/8</span>.</li>
+</ol>
+<div class="final-line">7/8 (one subtraction beats three case-counts)</div>
+</div>
+
+<h2>2. The addition rule (OR)</h2>
+<div class="rules-box">
+<h3>Key Rule: P(A or B)</h3>
+<pre>Mutually exclusive (cannot happen together):
+    P(A or B) = P(A) + P(B)
+Overlapping (can happen together):
+    P(A or B) = P(A) + P(B) - P(A and B)</pre>
+<p>Why subtract the overlap: adding P(A) + P(B) counts the &ldquo;both&rdquo; region TWICE. The
+subtraction removes the double count &mdash; the same inclusion&ndash;exclusion logic as the Venn
+diagram in Topic 04.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Mutually exclusive: 5 or 6 on a die</h4>
+<ol class="steps">
+  <li>A die cannot show 5 and 6 at once &rArr; exclusive.</li>
+  <li><span class="mono">P = 1/6 + 1/6 = 2/6 = 1/3</span>.</li>
+</ol>
+<div class="final-line">1/3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Overlapping: king OR heart from a deck</h4>
+<ol class="steps">
+  <li>Kings: 4; hearts: 13; the king of hearts is BOTH: 1.</li>
+  <li><span class="mono">P = (4 + 13 &minus; 1)/52 = 16/52 = 4/13</span>.</li>
+</ol>
+<div class="final-line">4/13 (forgetting the &minus;1 gives 17/52 &mdash; the classic double-count)</div>
+</div>
+
+<div class="widget" id="w-or">
+  <div class="widget-title">Try it: addition-rule explorer</div>
+  <label>P(A): <span id="or-a-val">0.40</span><input type="range" id="or-a" min="0" max="100" step="1" value="40" style="width:38%;vertical-align:middle"></label>
+  <label>P(B): <span id="or-b-val">0.30</span><input type="range" id="or-b" min="0" max="100" step="1" value="30" style="width:38%;vertical-align:middle"></label>
+  <label>P(A and B): <span id="or-c-val">0.10</span><input type="range" id="or-c" min="0" max="100" step="1" value="10" style="width:38%;vertical-align:middle"></label>
+  <div class="widget-out" id="or-out">P(A or B) = 0.40 + 0.30 − 0.10 = 0.60</div>
+  <div class="widget-hint">Set P(A and B) = 0 (exclusive) and watch the formula collapse to plain addition. Set the overlap too high and see the validator reject it.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding overlapping probabilities without subtracting the intersection.
+<br><span class="w-label">Wrong answer:</span> &ldquo;P(king or heart) = 4/52 + 13/52 = 17/52&rdquo;.
+<br><strong>Why it is wrong:</strong> the king of hearts sits in BOTH groups; 17/52 counts him twice.
+Sanity check: probabilities above a plausible ceiling (or &gt; 1 in general) scream double-count.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; complement</div>
+  <p class="small">P(no head in 3 coin flips) is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>3. The multiplication rule (AND) and trees <span class="sub-date-badge" title="Study date: Jan 23, 2027">Jan 23</span></h2>
+<div class="rules-box">
+<h3>Key Rule: P(A and B)</h3>
+<pre>Independent (B unaffected by A):
+    P(A and B) = P(A) x P(B)
+Dependent (B affected by A):
+    P(A and B) = P(A) x P(B given A)   -- update the totals after A happens!
+Tree diagrams: multiply ALONG branches, add ACROSS outcomes.</pre>
+<p>The &ldquo;without replacement&rdquo; signature: the second draw sees a SMALLER world.
+3 red, 2 blue: P(both red) = (3/5) x (2/4) = 3/10, NOT (3/5)<sup>2</sup> = 9/25 &mdash; because
+after removing one red, only 2 of the remaining 4 marbles are red.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Independent: two coins</h4>
+<ol class="steps">
+  <li>P(head) = 1/2 each flip; flips do not influence each other.</li>
+  <li>P(two heads) = <span class="mono">1/2 x 1/2 = 1/4</span>.</li>
+  <li>P(exactly one head) = HT + TH = <span class="mono">1/4 + 1/4 = 1/2</span> (two branches!).</li>
+</ol>
+<div class="final-line">1/4 and 1/2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Dependent: marbles without replacement</h4>
+<p>A bag has 3 red and 2 blue marbles. Two are drawn WITHOUT replacement.</p>
+<ol class="steps">
+  <li>P(first red) = <span class="mono">3/5</span>.</li>
+  <li>P(second red | first red) = <span class="mono">2/4</span> (one red gone, four marbles left).</li>
+  <li><span class="mono">P(both red) = 3/5 x 2/4 = 6/20 = 3/10</span>.</li>
+</ol>
+<div class="final-line">3/10</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Dependent: two aces from a deck</h4>
+<ol class="steps">
+  <li><span class="mono">P = (4/52) x (3/51) = 12/2652 = 1/221</span>.</li>
+</ol>
+<div class="final-line">1/221 &mdash; with replacement it would be (1/13)<sup>2</sup> = 1/169</div>
+</div>
+
+<div class="widget" id="w-tree">
+  <div class="widget-title">Try it: two-stage tree explorer (marbles, with/without replacement)</div>
+  <label>Red marbles: <span id="tr-r-val">3</span><input type="range" id="tr-r" min="0" max="8" step="1" value="3" style="width:35%;vertical-align:middle"></label>
+  <label>Blue marbles: <span id="tr-b-val">2</span><input type="range" id="tr-b" min="0" max="8" step="1" value="2" style="width:35%;vertical-align:middle"></label>
+  <label><input type="checkbox" id="tr-repl"> Replace the first marble?</label>
+  <div class="widget-out" id="tr-out">P(RR) = 3/5 × 2/4 = 0.300; P(RB) = 0.300; P(BR) = 0.200; P(BB) = 0.200</div>
+  <div class="widget-hint">Toggle replacement: watch the second-stage denominators change (4 vs 5) and the probabilities shift.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; dependent draws</div>
+  <p class="small">3 red, 2 blue; two drawn WITHOUT replacement. P(both red) is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Permutations and combinations <span class="sub-date-badge" title="Study date: Jan 24, 2027">Jan 24</span></h2>
+<p>The ONE question that picks the formula: <strong>does ORDER matter?</strong>
+Seating people (who sits WHERE) = permutations. Choosing a committee (who is IN) = combinations.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Two Counting Formulas</h3>
+<pre>Permutations:  nPr = n! / (n - r)!      (order matters)
+Combinations:  nCr = n! / [r! (n - r)!]  (order does NOT matter)
+Repeated letters: arrange n letters with duplicates: n! / (product of duplicate factorials)
+Relationship:  nPr = nCr x r!   (each combination can be ordered r! ways)</pre>
+<p>Why divide by r!: every unordered group of r items was counted r! times in nPr (once per
+ordering). Combinations undo that overcount.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Permutations: 5 people in a row</h4>
+<ol class="steps">
+  <li>All 5 arranged: <span class="mono">5! = 120</span> ways.</li>
+  <li>Arranging 2 of 5 in specific seats: <span class="mono">5P2 = 5 x 4 = 20</span>.</li>
+</ol>
+<div class="final-line">120 and 20</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Combinations: choosing a pair</h4>
+<ol class="steps">
+  <li>Choose 2 from 5: <span class="mono">5C2 = (5 x 4)/(2 x 1) = 10</span>.</li>
+  <li>Cross-check: 5P2 = 20 = 10 x 2! &#10003; (each pair ordered two ways).</li>
+</ol>
+<div class="final-line">10 pairs</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Repeated letters: the word BOOK</h4>
+<ol class="steps">
+  <li>4 letters, but O appears twice: <span class="mono">4!/2! = 24/2 = 12</span>.</li>
+  <li>Why: swapping the two O&rsquo;s produces the SAME word, so every arrangement was double-counted.</li>
+</ol>
+<div class="final-line">12 distinct arrangements</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 11 &mdash; A counting-probability pair</h4>
+<p>From 5 students (3 math, 2 science), choose 2 at random. P(both science)?</p>
+<ol class="steps">
+  <li>Total ways: <span class="mono">5C2 = 10</span>.</li>
+  <li>Favourable: <span class="mono">2C2 = 1</span>.</li>
+  <li><span class="mono">P = 1/10</span>.</li>
+</ol>
+<div class="final-line">1/10</div>
+</div>
+
+<div class="widget" id="w-count">
+  <div class="widget-title">Try it: permutation vs combination calculator</div>
+  <label>n: <span id="ct-n-val">6</span><input type="range" id="ct-n" min="1" max="20" step="1" value="6" style="width:40%;vertical-align:middle"></label>
+  <label>r: <span id="ct-r-val">2</span><input type="range" id="ct-r" min="0" max="20" step="1" value="2" style="width:40%;vertical-align:middle"></label>
+  <div class="widget-out" id="ct-out">6P2 = 30 (order matters); 6C2 = 15 (order does not); 6P2 / 2! = 15 ✓</div>
+  <div class="widget-hint">Watch nPr = nCr × r! hold for every pair — the relationship in one line.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using permutations where combinations belong: &ldquo;choose 2 from 6 = 6P2 = 30&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 30 committees (double-counting every pair twice: AB and BA are the SAME committee).
+<br><strong>Why it is wrong:</strong> a committee has no seats &mdash; order is meaningless. Ask &ldquo;would
+swapping two chosen members create a DIFFERENT outcome?&rdquo; No &rArr; combinations (6C2 = 15).
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; P or C?</div>
+  <p class="small">Choosing a 3-person committee from 8 people gives&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Topic 04 (Venn/inclusion&ndash;exclusion) IS the addition rule in
+picture form; Topic 21 (statistics) expected values are weighted probabilities; Physics Topic 22
+(radioactivity) uses half-life probabilities; CS Topic 06 (databases) relies on combinatorial
+key-space reasoning.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The probability of rolling an even number on a fair die is
+<ul class="options"><li>A. 1/6</li><li>B. 1/3</li><li>C. 1/2</li><li>D. 2/3</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> If P(A) = 0.25, then P(not A) is
+<ul class="options"><li>A. 0.25</li><li>B. 0.5</li><li>C. 0.75</li><li>D. 1.25</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The probability of rolling a 5 or a 6 on a fair die is
+<ul class="options"><li>A. 1/6</li><li>B. 1/3</li><li>C. 1/2</li><li>D. 2/3</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> 4! equals
+<ul class="options"><li>A. 12</li><li>B. 16</li><li>C. 24</li><li>D. 10</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> 6P2 equals
+<ul class="options"><li>A. 15</li><li>B. 30</li><li>C. 36</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> 6C2 equals
+<ul class="options"><li>A. 15</li><li>B. 30</li><li>C. 12</li><li>D. 36</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The probability of two heads when two fair coins are tossed is
+<ul class="options"><li>A. 1/2</li><li>B. 1/3</li><li>C. 1/4</li><li>D. 3/4</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The probability that two dice sum to 8 is
+<ul class="options"><li>A. 5/36</li><li>B. 1/6</li><li>C. 4/36</li><li>D. 7/36</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The probability of drawing an ace from a full deck is
+<ul class="options"><li>A. 1/52</li><li>B. 1/13</li><li>C. 4/13</li><li>D. 1/4</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The number of distinct arrangements of the letters of BOOK is
+<ul class="options"><li>A. 24</li><li>B. 12</li><li>C. 6</li><li>D. 48</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The probability of NO head in 3 coin flips is
+<ul class="options"><li>A. 1/8</li><li>B. 1/4</li><li>C. 3/8</li><li>D. 1/2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The probability of AT LEAST one head in 3 coin flips is
+<ul class="options"><li>A. 1/8</li><li>B. 3/8</li><li>C. 1/2</li><li>D. 7/8</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The number of ways to choose 2 items from 8 is
+<ul class="options"><li>A. 56</li><li>B. 28</li><li>C. 24</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A bag has 3 red and 2 blue marbles. Two are drawn WITHOUT replacement. P(both red) is
+<ul class="options"><li>A. 3/10</li><li>B. 9/25</li><li>C. 1/5</li><li>D. 2/5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The probability of drawing a king OR a heart from a deck is
+<ul class="options"><li>A. 4/13</li><li>B. 17/52</li><li>C. 1/13</li><li>D. 13/52</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Three fair coins are flipped. Find the probability of at least one head, using the complement.
+<div class="theory-final">[Final Answer: 7/8]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Six people are seated in a row at random. Find the probability that 3 specific people sit together. <em>(Multi-concept: block method + permutations.)</em>
+<div class="theory-final">[Final Answer: 144/720 = 1/5]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A card is drawn from a deck. Given that it is red, find the probability it is a heart. <em>(Cross-topic: conditional probability language.)</em>
+<div class="theory-final">[Final Answer: 13/26 = 1/2]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> How many ways can 2 items be chosen from 8?
+<div class="theory-final">[Final Answer: 28]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A batch has 20 items, 3 defective. Two are drawn WITHOUT replacement. Find P(both defective).
+<div class="theory-final">[Final Answer: 3/190]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A die is rolled. Find P(even OR greater than 4) using the addition rule.
+<div class="theory-final">[Final Answer: 2/3]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A bag has 5 red and 5 blue marbles. Two are drawn WITHOUT replacement. Find P(both red).
+<div class="theory-final">[Final Answer: 2/9]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Two cards are drawn WITHOUT replacement from a deck. Find P(both aces).
+<div class="theory-final">[Final Answer: 1/221]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (1/2).</strong> Evens {2,4,6} = 3 of 6 outcomes.
+<span class="distractor-note">A (1/6) is one face; B (1/3) is two faces; D (2/3) is four faces.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. C (0.75).</strong> Complement: 1 &minus; 0.25 = 0.75.
+<span class="distractor-note">A (0.25) copies P(A); B (0.5) halves; D (1.25) exceeds 1 &mdash; impossible for a probability.</span>
+<span class="rel">Where to re-learn: Section 1, complement rule.</span></div>
+
+<div class="explanation"><strong>3. B (1/3).</strong> Exclusive: 1/6 + 1/6 = 2/6 = 1/3.
+<span class="distractor-note">A (1/6) is one face; C (1/2) is three faces; D (2/3) is four faces.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>4. C (24).</strong> 4! = 4 x 3 x 2 x 1 = 24.
+<span class="distractor-note">A (12) is 4 x 3; B (16) is 4&sup2;; D (10) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>5. B (30).</strong> 6P2 = 6 x 5 = 30 (order matters: AB &ne; BA).
+<span class="distractor-note">A (15) is 6C2 (order forgotten); C (36) is 6&sup2;; D (12) is 6 x 2.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule; the P-vs-C mistake box.</span></div>
+
+<div class="explanation"><strong>6. A (15).</strong> 6C2 = (6 x 5)/(2 x 1) = 15.
+<span class="distractor-note">B (30) is 6P2 (double-counts order); C (12) and D (36) mis-multiply.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>7. C (1/4).</strong> Independent: 1/2 x 1/2 = 1/4.
+<span class="distractor-note">A (1/2) is &ldquo;exactly one head&rdquo;; B (1/3) mis-counts outcomes; D (3/4) is &ldquo;at least one&rdquo;.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>8. A (5/36).</strong> Pairs summing to 8: (2,6), (3,5), (4,4), (5,3), (6,2) = 5 of 36.
+<span class="distractor-note">B (1/6 = 6/36) is the SUM-7 count (one extra pair); C (4/36) misses (4,4); D (7/36) double-counts.</span>
+<span class="rel">Where to re-learn: Section 3 (enumerate the 36-outcome space carefully).</span></div>
+
+<div class="explanation"><strong>9. B (1/13).</strong> 4 aces of 52 = 1/13.
+<span class="distractor-note">A (1/52) is one specific card; C (4/13) mis-divides; D (1/4) is the suit probability.</span>
+<span class="rel">Where to re-learn: Section 1, classical probability.</span></div>
+
+<div class="explanation"><strong>10. B (12).</strong> 4!/2! = 24/2 = 12 (the two O&rsquo;s are indistinguishable).
+<span class="distractor-note">A (24) is 4! &mdash; the repeated-letter trap; C (6) is 3!; D (48) doubles.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 10.</span></div>
+
+<div class="explanation"><strong>11. A (1/8).</strong> (1/2)<sup>3</sup> = 1/8 (only TTT).
+<span class="distractor-note">B (1/4) is two flips; C (3/8) is three heads... no, that is 1/8; 3/8 is a mis-count; D (1/2) is one flip.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 pattern.</span></div>
+
+<div class="explanation"><strong>12. D (7/8).</strong> 1 &minus; P(no head) = 1 &minus; 1/8 = 7/8.
+<span class="distractor-note">A (1/8) is the complement itself; B (3/8) counts &ldquo;exactly one&rdquo;; C (1/2) mis-counts.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 (the at-least-one shortcut).</span></div>
+
+<div class="explanation"><strong>13. B (28).</strong> 8C2 = (8 x 7)/2 = 28.
+<span class="distractor-note">A (56) is 8P2 (order double-count); C (24) and D (16) mis-multiply.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>14. A (3/10).</strong> (3/5) x (2/4) = 6/20 = 3/10.
+<span class="distractor-note">B (9/25) assumes replacement (independence that does not exist); C (1/5) and D (2/5) mis-multiply.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>15. A (4/13).</strong> (4 + 13 &minus; 1)/52 = 16/52 = 4/13.
+<span class="distractor-note">B (17/52) is the double-count trap (king of hearts counted twice); C (1/13) is kings only; D (13/52) is hearts only.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 and its mistake box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 7/8.</strong> P(no head) = (1/2)<sup>3</sup> = 1/8; P(at least one) = 1 &minus; 1/8 = 7/8.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 1/5.</strong> Block method: glue the 3 into one unit &rArr; 4 units arranged 4! = 24 ways; internal orders 3! = 6; favourable = 144. Total = 6! = 720. P = 144/720 = 1/5.
+<span class="rel">Where to re-learn: Section 4 (permutations); the block method is standard JAMB technique.</span></div>
+
+<div class="explanation"><strong>T3. 1/2.</strong> &ldquo;Given red&rdquo; shrinks the world to 26 red cards, half of which are hearts: 13/26 = 1/2.
+<span class="distractor-note">Error: answering 13/52 (ignoring the given information) or 1/4.</span>
+<span class="rel">Where to re-learn: Section 3 (conditional = updated sample space).</span></div>
+
+<div class="explanation"><strong>T4. 28.</strong> 8C2 = (8 x 7)/(2 x 1) = 28.
+<span class="rel">Where to re-learn: Section 4, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>T5. 3/190.</strong> (3/20) x (2/19) = 6/380 = 3/190.
+<span class="distractor-note">Error: (3/20)<sup>2</sup> = 9/400 assumes replacement.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 (dependent draws).</span></div>
+
+<div class="explanation"><strong>T6. 2/3.</strong> Even = {2,4,6} (3/6); &gt;4 = {5,6} (2/6); both = {6} (1/6). P = 3/6 + 2/6 &minus; 1/6 = 4/6 = 2/3. Direct count: {2,4,5,6} = 4/6 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 (overlap subtraction).</span></div>
+
+<div class="explanation"><strong>T7. 2/9.</strong> (5/10) x (4/9) = 20/90 = 2/9.
+<span class="distractor-note">Error: (1/2)<sup>2</sup> = 1/4 assumes replacement.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T8. 1/221.</strong> (4/52) x (3/51) = 12/2652 = 1/221.
+<span class="distractor-note">Error: (1/13)<sup>2</sup> = 1/169 assumes replacement (the with-replacement answer).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:21:12Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 22 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+  function frac(n, d) {
+    if (d === 0) return "undefined";
+    var g = gcd(Math.abs(n), Math.abs(d)) || 1;
+    n /= g; d /= g;
+    return d === 1 ? String(n) : n + "/" + d;
+  }
+
+  /* ---- addition-rule explorer ---- */
+  function orRun() {
+    var a = parseInt(document.getElementById("or-a").value, 10) / 100;
+    var b = parseInt(document.getElementById("or-b").value, 10) / 100;
+    var c = parseInt(document.getElementById("or-c").value, 10) / 100;
+    var out = document.getElementById("or-out");
+    ["or-a", "or-b", "or-c"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [a, b, c][i].toFixed(2);
+    });
+    if (c > Math.min(a, b) || a + b - c > 1) {
+      out.textContent = "Invalid: P(A and B) must be ≤ min(P(A), P(B)) and P(A or B) = " +
+        (a + b - c).toFixed(2) + " must be ≤ 1. Lower the overlap.";
+      return;
+    }
+    var union = a + b - c;
+    out.textContent = "P(A or B) = " + a.toFixed(2) + " + " + b.toFixed(2) + " − " + c.toFixed(2) +
+      " = " + union.toFixed(2) +
+      (c === 0 ? "  (exclusive: the subtraction vanishes)" : "");
+  }
+  ["or-a", "or-b", "or-c"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", orRun);
+  });
+  window.JAMB.onDefault(orRun);
+
+  /* ---- tree explorer (marbles) ---- */
+  function trRun() {
+    var r = parseInt(document.getElementById("tr-r").value, 10);
+    var b = parseInt(document.getElementById("tr-b").value, 10);
+    var repl = document.getElementById("tr-repl").checked;
+    var out = document.getElementById("tr-out");
+    var rv = document.getElementById("tr-r-val"), bv = document.getElementById("tr-b-val");
+    if (rv) rv.textContent = r;
+    if (bv) bv.textContent = b;
+    var total = r + b;
+    if (total === 0) { out.textContent = "Add at least one marble."; return; }
+    var pR = r / total, pB = b / total;
+    var r2 = repl ? r : r - 1, b2 = repl ? b : b - 1;
+    var t2 = repl ? total : total - 1;
+    var RR = pR * (r2 / t2), RB = pR * (b2 / t2), BR = pB * (r2 / t2), BB = pB * (b2 / t2);
+    out.textContent = (repl ? "WITH replacement:  " : "WITHOUT replacement:  ") +
+      "P(RR) = " + frac(r, total) + "×" + frac(r2, t2) + " = " + RR.toFixed(3) +
+      ";  P(RB) = " + RB.toFixed(3) + ";  P(BR) = " + BR.toFixed(3) + ";  P(BB) = " + BB.toFixed(3) +
+      "  (sum = " + (RR + RB + BR + BB).toFixed(3) + ")";
+  }
+  ["tr-r", "tr-b", "tr-repl"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", trRun); el.addEventListener("change", trRun); }
+  });
+  window.JAMB.onDefault(trRun);
+
+  /* ---- permutation/combination calculator ---- */
+  function ctRun() {
+    var n = parseInt(document.getElementById("ct-n").value, 10);
+    var r = parseInt(document.getElementById("ct-r").value, 10);
+    var out = document.getElementById("ct-out");
+    var nv = document.getElementById("ct-n-val"), rv = document.getElementById("ct-r-val");
+    if (nv) nv.textContent = n;
+    if (rv) rv.textContent = r;
+    if (r > n) { out.textContent = "r must be ≤ n."; return; }
+    var npr = 1, ncr = 1, i;
+    for (i = 0; i < r; i++) { npr *= (n - i); ncr *= (n - i); }
+    var rf = 1;
+    for (i = 2; i <= r; i++) rf *= i;
+    ncr /= rf;
+    out.textContent = n + "P" + r + " = " + npr + " (order matters);  " + n + "C" + r + " = " +
+      ncr + " (order does not);  " + n + "P" + r + " / " + r + "! = " + (npr / rf) + " ✓";
+  }
+  ["ct-n", "ct-r"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", ctRun);
+  });
+  window.JAMB.onDefault(ctRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["1/8", "1/4", "3/8", "1/2"], 0,
+      ["Correct: only TTT \u2014 (1/2)\u00B3 = 1/8.",
+       "That is two flips.",
+       "That mis-counts the outcomes.",
+       "That is one flip."]);
+    window.JAMB.mcq("mini-check-2",
+      ["9/25", "3/10", "1/5", "2/5"], 1,
+      ["That assumes replacement \u2014 the world shrinks after the first draw.",
+       "Correct: (3/5) \u00D7 (2/4) = 6/20 = 3/10.",
+       "That mis-multiplies.",
+       "That is 2/5 \u2014 unrelated."]);
+    window.JAMB.mcq("mini-check-3",
+      ["8P3 = 336", "8C3 = 56", "8! = 40320", "3\u2078 = 6561"], 1,
+      ["That is the permutation (order double-counts committee membership).",
+       "Correct: a committee has no seats \u21D2 combinations: 8C3 = 56.",
+       "That arranges all 8.",
+       "That counts sequences, not selections."]);
+  }
+})();
+</script>
+</body>
+</html>

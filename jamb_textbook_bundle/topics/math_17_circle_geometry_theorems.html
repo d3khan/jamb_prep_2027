@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 17 — Circle Geometry Theorems</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 15, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 17 of 22</div>
+  <h1>Circle Geometry Theorems</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The angle theorems: angle at centre = 2 x angle at circumference; same-segment angles equal; angle in a semicircle = 90&deg;.</li>
+  <li>Chord theorems: the perpendicular from the centre bisects the chord; equal chords are equidistant from the centre.</li>
+  <li>Tangents: tangent &perp; radius at the point of contact; two tangents from one external point are equal.</li>
+  <li>Cyclic quadrilaterals: opposite angles sum to 180&deg;.</li>
+  <li>The alternate segment theorem (the &ldquo;hidden&rdquo; JAMB favourite).</li>
+</ul>
+
+<h2>1. The angle theorems</h2>
+<div class="rules-box">
+<h3>Key Rule: The Big Three</h3>
+<pre>1. Angle at CENTRE = 2 x angle at CIRCUMFERENCE (same arc)
+2. Angles in the SAME segment are EQUAL
+3. Angle in a SEMICIRCLE = 90&deg;  (special case of 1: diameter arc = 180&deg; at centre)</pre>
+<p>Why 1 is true: join the circumference point to the centre &mdash; you create two isosceles
+triangles (two radii each). Base angles are equal, and the exterior-angle theorem finishes the
+proof: the central angle equals the sum of the two base-angle pairs, which is exactly twice the
+circumference angle.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Centre vs circumference</h4>
+<p>An arc subtends 80&deg; at the centre. What does it subtend at the circumference?</p>
+<ol class="steps">
+  <li>Centre angle is DOUBLE: <span class="mono">circumference angle = 80/2 = 40&deg;</span>.</li>
+</ol>
+<div class="final-line">40&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Semicircle</h4>
+<p>AB is a diameter; C is on the circle. Find angle ACB.</p>
+<ol class="steps">
+  <li>AB is a diameter &rArr; the arc AB is 180&deg; at the centre &rArr; angle ACB = <span class="mono">180/2 = 90&deg;</span>.</li>
+</ol>
+<div class="final-line">Angle ACB = 90&deg; (the &ldquo;angle in a semicircle&rdquo; fact)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Isosceles radius triangle</h4>
+<p>O is the centre; A and B on the circle; angle AOB = 40&deg;. Find angle OAB.</p>
+<ol class="steps">
+  <li>OA = OB (radii) &rArr; triangle OAB is isosceles &rArr; base angles equal.</li>
+  <li><span class="mono">Each base = (180 &minus; 40)/2 = 70&deg;</span>.</li>
+</ol>
+<div class="final-line">Angle OAB = 70&deg;</div>
+</div>
+
+<div class="widget" id="w-circle-angle">
+  <div class="widget-title">Try it: angle-at-centre vs angle-at-circumference explorer</div>
+  <p class="small">Point P moves on the circle (drag the slider). Watch: the circumference angle stays
+  HALF the central angle wherever P sits on the major arc &mdash; that is the theorem, live.</p>
+  <label>P position: <span id="ca-p-val">120&deg;</span>
+    <input type="range" id="ca-p" min="10" max="350" step="5" value="120" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="ca-out">Central angle AOB = 160; circumference angle APB = 80</div>
+  <div class="widget-hint">Slide P all the way around: on the MAJOR arc the angle is always half; cross to the minor arc and it becomes 180 &minus; half.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; centre theorem</div>
+  <p class="small">An arc subtends 100&deg; at the centre. At the circumference it subtends&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Cyclic quadrilaterals</h2>
+<div class="rules-box">
+<h3>Key Rule: Cyclic Quadrilateral</h3>
+<p>A quadrilateral with all four vertices ON the circle: <strong>opposite angles sum to 180&deg;</strong>.</p>
+<p>Why: each opposite pair subtends arcs that together make the full 360&deg;; halving each via
+the centre theorem gives (arc1/2) + (arc2/2) = 360/2 = 180&deg;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Cyclic quadrilateral</h4>
+<p>In cyclic quadrilateral ABCD, angle A = 70&deg;. Find angle C.</p>
+<ol class="steps">
+  <li>Opposite angles sum to 180: <span class="mono">C = 180 &minus; 70 = 110&deg;</span>.</li>
+</ol>
+<div class="final-line">Angle C = 110&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Ratio version</h4>
+<p>Two opposite angles of a cyclic quadrilateral are in the ratio 3 : 1 (call them 3k and k).</p>
+<ol class="steps">
+  <li><span class="mono">3k + k = 180 &rArr; 4k = 180 &rArr; k = 45</span>.</li>
+  <li>Angles: <span class="mono">135&deg; and 45&deg;</span>. Check: 135 + 45 = 180 &#10003;.</li>
+</ol>
+<div class="final-line">45&deg; and 135&deg;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> making ADJACENT angles equal (or supplementary by habit) instead of OPPOSITE.
+<br><span class="w-label">Wrong answer:</span> &ldquo;angle B = angle A = 70&deg;&rdquo; in Worked Example 4 &mdash; adjacent angles of a cyclic quadrilateral are generally NOT equal (that is a parallelogram rule, not a circle rule).
+<br><strong>Why it is wrong:</strong> the 180&deg; rule pairs A&C and B&D &mdash; the angles FACING each other across the quadrilateral. Mark the opposite pairs before computing.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; cyclic quadrilateral</div>
+  <p class="small">One angle of a cyclic quadrilateral is 80&deg;. Its opposite angle is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Tangents and chords</h2>
+<div class="rules-box">
+<h3>Key Rule: Tangent and Chord Facts</h3>
+<pre>Tangent &perp; radius at the point of contact (90&deg;)
+Two tangents from the same external point: EQUAL lengths,
+   and the angle between them + the minor central angle = 180&deg;
+Perpendicular from centre to a chord: BISECTS the chord
+   (Pythagoras then links r, half-chord, and distance d:
+    r&sup2; = d&sup2; + (chord/2)&sup2;)
+Alternate segment theorem: angle between tangent and chord
+   = angle in the ALTERNATE segment</pre>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Tangent + radius (Pythagoras)</h4>
+<p>T is the point of contact; OT = 5 (radius); PT = 12 (tangent from external point P). Find OP.</p>
+<ol class="steps">
+  <li>Angle OTP = 90&deg; (tangent &perp; radius).</li>
+  <li><span class="mono">OP&sup2; = 5&sup2; + 12&sup2; = 25 + 144 = 169</span> &rArr; <span class="mono">OP = 13</span> (the 5-12-13 triangle).</li>
+</ol>
+<div class="final-line">OP = 13</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Chord distance</h4>
+<p>A chord of length 16 lies in a circle of radius 10. How far is the chord from the centre?</p>
+<ol class="steps">
+  <li>Perpendicular from centre bisects the chord: half-chord = 8.</li>
+  <li><span class="mono">d&sup2; = r&sup2; &minus; 8&sup2; = 100 &minus; 64 = 36</span> &rArr; <span class="mono">d = 6</span>.</li>
+</ol>
+<div class="final-line">Distance = 6 (the 6-8-10 triangle)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Angle between two tangents</h4>
+<p>Two tangents from P touch the circle at A and B; the minor angle AOB at the centre is 110&deg;. Find angle APB.</p>
+<ol class="steps">
+  <li>OAPB has angles 90&deg; at A and B (tangent &perp; radius), so the four angles sum to 360:</li>
+  <li><span class="mono">APB = 360 &minus; 90 &minus; 90 &minus; 110 = 70&deg;</span>.</li>
+</ol>
+<div class="final-line">Angle APB = 70&deg; (equivalently: 180 &minus; 110)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Alternate segment theorem</h4>
+<p>Tangent PT touches at T; chord TA makes 65&deg; with the tangent on one side. The angle in the alternate segment (subtended by TA)?</p>
+<ol class="steps">
+  <li>Alternate segment theorem: the tangent-chord angle EQUALS the angle in the alternate segment.</li>
+</ol>
+<div class="final-line">65&deg;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting the tangent-radius 90&deg; and trying to use the centre theorem on a tangent problem.
+<br><span class="w-label">Wrong answer:</span> treating OP as a diameter or halving angles that are not on the circumference.
+<br><strong>Why it is wrong:</strong> every tangent problem STARTS by marking the right angle at the point of contact &mdash; that is what unlocks Pythagoras. No right angle, no progress.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; tangent length</div>
+  <p class="small">Radius 5, external point 13 from the centre. The tangent length is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> An arc subtends 100&deg; at the centre. At the circumference it subtends
+<ul class="options"><li>A. 50&deg;</li><li>B. 100&deg;</li><li>C. 200&deg;</li><li>D. 25&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The angle in a semicircle is
+<ul class="options"><li>A. 45&deg;</li><li>B. 90&deg;</li><li>C. 180&deg;</li><li>D. 60&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> In a cyclic quadrilateral, one angle is 80&deg;. Its opposite angle is
+<ul class="options"><li>A. 80&deg;</li><li>B. 100&deg;</li><li>C. 90&deg;</li><li>D. 260&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The angle between a tangent and the radius at the point of contact is
+<ul class="options"><li>A. 45&deg;</li><li>B. 60&deg;</li><li>C. 90&deg;</li><li>D. 180&deg;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> An angle in a segment is 55&deg;. Another angle in the SAME segment subtended by the same arc is
+<ul class="options"><li>A. 55&deg;</li><li>B. 125&deg;</li><li>C. 35&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> O is the centre; A, B on the circle; angle AOB = 70&deg;. Angle OAB is
+<ul class="options"><li>A. 55&deg;</li><li>B. 70&deg;</li><li>C. 35&deg;</li><li>D. 110&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Two opposite angles of a cyclic quadrilateral are in ratio 3 : 1. They are
+<ul class="options"><li>A. 135&deg; and 45&deg;</li><li>B. 120&deg; and 60&deg;</li><li>C. 90&deg; and 90&deg;</li><li>D. 150&deg; and 30&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Two tangents from P touch at A and B; angle AOB = 120&deg;. Angle APB is
+<ul class="options"><li>A. 60&deg;</li><li>B. 120&deg;</li><li>C. 30&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A chord of length 12 lies in a circle of radius 10. Its distance from the centre is
+<ul class="options"><li>A. 8</li><li>B. 6</li><li>C. 5</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> An arc subtends 140&deg; at the centre. At the circumference it subtends
+<ul class="options"><li>A. 70&deg;</li><li>B. 140&deg;</li><li>C. 35&deg;</li><li>D. 280&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> In a cyclic quadrilateral, one angle is 105&deg;. Its opposite angle is
+<ul class="options"><li>A. 75&deg;</li><li>B. 105&deg;</li><li>C. 15&deg;</li><li>D. 255&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The tangent from external point P has length 12; the radius is 5. The distance OP is
+<ul class="options"><li>A. 13</li><li>B. 8</li><li>C. 18</li><li>D. 144</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> An angle in the minor segment is 40&deg;. An angle in the SAME segment... (careful: same arc, other side) &mdash; the angle subtended by the same arc in the major segment is
+<ul class="options"><li>A. 140&deg;</li><li>B. 40&deg;</li><li>C. 50&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The perpendicular from the centre to a chord of length 14 divides it into two parts of
+<ul class="options"><li>A. 7 each</li><li>B. 14 each</li><li>C. 3.5 each</li><li>D. 28 each</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> By the alternate segment theorem, the angle between a tangent and a chord equals
+<ul class="options"><li>A. the angle in the alternate segment</li><li>B. the angle at the centre always</li><li>C. 90&deg;</li><li>D. half the chord length</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> An arc subtends 130&deg; at the centre. Find the angle it subtends at the circumference.
+<div class="theory-final">[Final Answer: 65&deg;]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Two opposite angles of a cyclic quadrilateral are in the ratio 2 : 3. Find both angles. <em>(Multi-concept: ratio + supplementary.)</em>
+<div class="theory-final">[Final Answer: 72&deg; and 108&deg;]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A tangent from P touches the circle at T; OT = 6 and OP = 10. Find PT.
+<div class="theory-final">[Final Answer: 8]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A chord of length 24 lies in a circle of radius 13. Find its distance from the centre.
+<div class="theory-final">[Final Answer: 5]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> AB is a diameter and C is on the circle. If angle CAB = 35&deg;, find angle ABC.
+<div class="theory-final">[Final Answer: 55&deg;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> In triangle OAB (O centre, A and B on the circle), each base angle is 65&deg;. Find the central angle AOB.
+<div class="theory-final">[Final Answer: 50&deg;]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Two tangents from P meet at an angle of 40&deg;. Find the minor central angle AOB.
+<div class="theory-final">[Final Answer: 140&deg;]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Two opposite angles of a cyclic quadrilateral are in ratio 2 : 7. Find both. <em>(Cross-topic: links to Topic 07 &mdash; ratio equations.)</em>
+<div class="theory-final">[Final Answer: 40&deg; and 140&deg;]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (50&deg;).</strong> Centre angle is double: 100/2 = 50.
+<span class="distractor-note">B (100) copies the centre angle; C (200) doubles the wrong way; D (25) quarters it.</span>
+<span class="rel">Where to re-learn: Section 1, Big Three, theorem 1.</span></div>
+
+<div class="explanation"><strong>2. B (90&deg;).</strong> The diameter arc is 180&deg; at the centre &rArr; half is 90&deg;.
+<span class="distractor-note">A (45) halves twice; C (180) is the arc itself; D (60) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. B (100&deg;).</strong> Opposite angles sum to 180: 180 &minus; 80 = 100.
+<span class="distractor-note">A (80) is the &ldquo;equal&rdquo; trap (that is a parallelogram rule); C (90) invents a right angle; D (260) adds 180.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule and its mistake box.</span></div>
+
+<div class="explanation"><strong>4. C (90&deg;).</strong> Tangent is perpendicular to the radius at the point of contact.
+<span class="distractor-note">A, B, D are arbitrary &mdash; this one is a definition-level fact worth memorising.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. A (55&deg;).</strong> Same segment &rArr; equal angles.
+<span class="distractor-note">B (125) is the cyclic-quadrilateral partner (OPPOSITE segment); C (35) halves; D (90) is the semicircle fact misapplied.</span>
+<span class="rel">Where to re-learn: Section 1, theorem 2; contrast Section 2 (opposite segments DO supplement).</span></div>
+
+<div class="explanation"><strong>6. A (55&deg;).</strong> OA = OB (radii) &rArr; isosceles &rArr; base = (180 &minus; 70)/2 = 55.
+<span class="distractor-note">B (70) assumes equilateral; C (35) halves the apex only; D (110) is 180 &minus; 70.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>7. A (135&deg; and 45&deg;).</strong> 3k + k = 180 &rArr; k = 45 &rArr; 135 and 45.
+<span class="distractor-note">B (120, 60) is ratio 2:1; C (90, 90) is ratio 1:1; D (150, 30) is ratio 5:1.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>8. A (60&deg;).</strong> Quadrilateral OAPB: 90 + 90 + 120 + APB = 360 &rArr; APB = 60.
+<span class="distractor-note">B (120) copies the central angle; C (30) halves wrongly; D (90) assumes the tangent angle.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>9. A (8).</strong> Half-chord = 6; d = &radic;(100 &minus; 36) = &radic;64 = 8 (6-8-10 triangle).
+<span class="distractor-note">B (6) is the half-chord; C (5) and D (4) mis-apply Pythagoras.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>10. A (70&deg;).</strong> 140/2 = 70.
+<span class="distractor-note">B (140) copies; C (35) quarters; D (280) doubles.</span>
+<span class="rel">Where to re-learn: Section 1, theorem 1.</span></div>
+
+<div class="explanation"><strong>11. A (75&deg;).</strong> 180 &minus; 105 = 75.
+<span class="distractor-note">B (105) is the equal trap; C (15) mis-subtracts; D (255) adds 180 + 75-style.</span>
+<span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>12. A (13).</strong> Right angle at T: OP = &radic;(5&sup2; + 12&sup2;) = &radic;169 = 13 (5-12-13).
+<span class="distractor-note">B (8) is 13 &minus; 5; C (18) is 13 + 5; D (144) is 12&sup2; (forgets the root and the 25).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>13. A (140&deg;).</strong> Minor-segment angle 40&deg; &hArr; its arc is 80&deg; at the centre... careful: the angle in the MINOR segment subtends the MAJOR arc. Major-arc angle = 180 &minus; 40 = 140&deg; (opposite-segment angles of a cyclic quadrilateral supplement).
+<span class="distractor-note">B (40) is the same-segment rule misapplied across segments; C (50) halves; D (90) is the semicircle fact.</span>
+<span class="rel">Where to re-learn: Section 1 theorem 2 vs Section 2: SAME segment equal, OPPOSITE segments supplementary.</span></div>
+
+<div class="explanation"><strong>14. A (7 each).</strong> The perpendicular from the centre BISECTS the chord: 14/2 = 7.
+<span class="distractor-note">B (14) keeps the whole chord; C (3.5) quarters; D (28) doubles.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule (chord bisection).</span></div>
+
+<div class="explanation"><strong>15. A.</strong> That is the statement of the alternate segment theorem itself.
+<span class="distractor-note">B over-generalises (it is the angle in the ALTERNATE segment, not &ldquo;always the centre&rdquo;); C is the tangent-radius fact; D mixes in lengths.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 9.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 65&deg;.</strong> 130/2 = 65.
+<span class="rel">Where to re-learn: Section 1, theorem 1.</span></div>
+
+<div class="explanation"><strong>T2. 72&deg; and 108&deg;.</strong> 2k + 3k = 180 &rArr; 5k = 180 &rArr; k = 36 &rArr; 72 and 108. Check: 72 + 108 = 180 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. 8.</strong> Right angle at T: PT = &radic;(10&sup2; &minus; 6&sup2;) = &radic;64 = 8 (6-8-10).
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. 5.</strong> Half-chord = 12; d = &radic;(13&sup2; &minus; 12&sup2;) = &radic;(169 &minus; 144) = &radic;25 = 5 (5-12-13).
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T5. 55&deg;.</strong> Angle ACB = 90 (semicircle); so angle ABC = 180 &minus; 90 &minus; 35 = 55.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 + triangle sum.</span></div>
+
+<div class="explanation"><strong>T6. 50&deg;.</strong> Base angles 65 each &rArr; apex AOB = 180 &minus; 130 = 50.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (isosceles radius triangle).</span></div>
+
+<div class="explanation"><strong>T7. 140&deg;.</strong> OAPB angles: 90 + 90 + 40 + AOB = 360 &rArr; AOB = 140. (Equivalently 180 &minus; 40.)
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T8. 40&deg; and 140&deg;.</strong> 2k + 7k = 180 &rArr; 9k = 180 &rArr; k = 20 &rArr; 40 and 140. Check: 40 + 140 = 180 &#10003;.
+<span class="rel">Where to re-learn: Section 2; cross-reference Topic 07 (ratio equations).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:41:53Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 17 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- angle-at-centre vs circumference explorer (SVG, draggable point) ---- */
+  function caRun() {
+    var p = parseFloat(document.getElementById("ca-p").value);
+    var out = document.getElementById("ca-out");
+    var pv = document.getElementById("ca-p-val");
+    if (pv) pv.textContent = p + "\u00B0";
+    if (isNaN(p)) { out.textContent = "Drag the slider."; return; }
+    /* Fixed arc: A at 200°, B at 40° on a unit circle (centre 150,150 in a 300x300 viewBox).
+       P moves; compute the inscribed angle APB via vectors, and the central angle AOB. */
+    var cx = 150, cy = 150, R = 110;
+    function pt(deg) {
+      var r = deg * Math.PI / 180;
+      return [cx + R * Math.cos(r), cy - R * Math.sin(r)];
+    }
+    var A = pt(200), B = pt(40), P = pt(p);
+    function vec(u, v) { return [u[0] - v[0], u[1] - v[1]]; }
+    function dot(u, v) { return u[0] * v[0] + u[1] * v[1]; }
+    function norm(u) { return Math.hypot(u[0], u[1]); }
+    var va = vec(A, P), vb = vec(B, P);
+    var cosang = dot(va, vb) / (norm(va) * norm(vb));
+    cosang = Math.max(-1, Math.min(1, cosang));
+    var inscribed = Math.acos(cosang) * 180 / Math.PI;
+    var central = 160; /* arc A(200) to B(40) going the short way = 160° */
+    var onMajor = (p > 40 && p < 200);
+    out.textContent = "P at " + p + "\u00B0 (" + (onMajor ? "major" : "minor") + " arc): " +
+      "central angle AOB = " + central + "\u00B0; inscribed angle APB = " +
+      inscribed.toFixed(1) + "\u00B0" +
+      (onMajor ? "  (= half the central angle \u2014 the theorem!)" :
+       "  (opposite segment: 180 \u2212 half = " + (180 - central / 2) + "\u00B0)");
+  }
+  var caP = document.getElementById("ca-p");
+  if (caP) caP.addEventListener("input", caRun);
+  window.JAMB.onDefault(caRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["50\u00B0", "100\u00B0", "200\u00B0", "25\u00B0"], 0,
+      ["Correct: the circumference angle is half the centre angle: 100/2 = 50\u00B0.",
+       "That copies the centre angle.",
+       "That doubles the wrong way.",
+       "That quarters it."]);
+    window.JAMB.mcq("mini-check-2",
+      ["80\u00B0", "100\u00B0", "90\u00B0", "260\u00B0"], 1,
+      ["That is the parallelogram rule, not the circle rule.",
+       "Correct: opposite angles of a cyclic quadrilateral sum to 180\u00B0: 180 \u2212 80 = 100\u00B0.",
+       "That invents a right angle.",
+       "That adds 180 instead of subtracting."]);
+    window.JAMB.mcq("mini-check-3",
+      ["12", "8", "18", "144"], 0,
+      ["Correct: right angle at the contact point \u21D2 \u221A(13\u00B2 \u2212 5\u00B2) = \u221A144 = 12 (5-12-13).",
+       "That subtracts 13 \u2212 5.",
+       "That adds 13 + 5.",
+       "That is 12\u00B2 \u2014 the tangent length squared, not the distance."]);
+  }
+})();
+</script>
+</body>
+</html>

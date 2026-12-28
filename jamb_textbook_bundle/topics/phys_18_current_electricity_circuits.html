@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 18 &mdash; Current Electricity, Circuits, Bridge &amp; Potentiometer</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 17 - Jan 18, 2027</div>
+  <div class="kicker">Physics &middot; Topic 18 of 23</div>
+  <h1>Current Electricity, Circuits, Bridge &amp; Potentiometer</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Current as flowing charge: I = Q/t, and counting electrons with n = Q/e.</li>
+  <li>Ohm&rsquo;s law (V &prop; I), resistance R = V/I, and resistivity R = &rho;L/A.</li>
+  <li>Combining resistors: series adds, parallel takes the reciprocal sum &mdash; and why.</li>
+  <li>EMF versus terminal voltage: E = I(R + r) and the &ldquo;lost volts&rdquo; Ir inside every real cell.</li>
+  <li>The Wheatstone bridge: the balance condition P/Q = R/S that measures resistance precisely.</li>
+  <li>The potentiometer: comparing EMFs with NO current drawn &mdash; the ideal voltmeter in principle.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Constants and core formulas for this topic</h3>
+<pre>Charge:            Q = I t        (1 coulomb = 1 ampere-second)
+Electron count:    n = Q / e ,   e = 1.6 &times; 10<sup>&minus;19</sup> C
+Ohm&rsquo;s law:        V = I R      (at constant temperature)
+Resistivity:       R = &rho;L/A    (&rho; copper = 1.7 &times; 10<sup>&minus;8</sup> &Omega;&middot;m)
+Series:            R = R&#8321; + R&#8322;            Parallel: 1/R = 1/R&#8321; + 1/R&#8322;
+Cell:              E = I(R + r) ,  terminal V = E &minus; Ir = IR
+Bridge balance:    P/Q = R/S      Potentiometer: E&#8321;/E&#8322; = l&#8321;/l&#8322;</pre>
+<p>Why every unit here interlocks: the ampere is defined as one coulomb per second, the ohm as one volt per
+ampere, and resistivity in ohm-metres. If a question mixes minutes with seconds or cm&sup2; with m&sup2;, the
+answer silently drifts by powers of ten &mdash; convert FIRST, always.</p>
+</div>
+
+<h2>1. Current and charge: counting the electrons</h2>
+<p>Electric current is the RATE OF FLOW OF CHARGE. A current of 1 ampere means 1 coulomb of charge passes
+any cross-section of the conductor every second. Since charge is carried by electrons, the current also tells
+you how many electrons per second are flowing:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Q = It and n = Q/e</h3>
+<pre>Q = I &times; t      Q in coulombs, I in amperes, t in SECONDS
+n = Q / e      e = 1.6 &times; 10<sup>&minus;19</sup> C (charge of ONE electron)
+1 A = 1 C/s = 6.25 &times; 10<sup>18</sup> electrons per second</pre>
+<p>Why current is a RATE: asking &ldquo;how much current flows?&rdquo; is like asking &ldquo;how much flow per second?&rdquo;
+A 2 A current for 5 minutes moves 2 &times; 300 = 600 C &mdash; about 3.75&times;10<sup>21</sup> electrons. The
+conversion minute &rarr; second (multiply by 60) is the most common slip in this topic.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; charge and electron count</h4>
+<ol class="steps">
+  <li>A current of 2 A flows for 5 minutes. Find the charge and the number of electrons.</li>
+  <li><span class="mono">t = 5 &times; 60 = 300 s; Q = It = 2 &times; 300 = 600 C</span>.</li>
+  <li><span class="mono">n = Q/e = 600 / 1.6&times;10<sup>&minus;19</sup> = 3.75&times;10<sup>21</sup> electrons</span>.</li>
+</ol>
+<div class="final-line">Q = 600 C; n = 3.75&times;10<sup>21</sup> electrons</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> leaving time in minutes (or hours) inside Q = It.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Q = 2 A &times; 5 min = 10 C&rdquo; instead of 2 &times; 300 = 600 C.
+<br><strong>Why it is wrong:</strong> the ampere is defined per SECOND. 5 min = 300 s, so the charge is 60&times;
+bigger than the naive answer. Convert every time to seconds before multiplying.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; Q = It</div>
+  <p class="small">A 2 A current flows for 3 s. The charge transferred is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Ohm&rsquo;s law, resistance &amp; resistivity</h2>
+<p><strong>Ohm&rsquo;s law</strong> states that at constant temperature, the current through a conductor is
+directly proportional to the potential difference across it: V &prop; I. The constant of proportionality is
+the RESISTANCE R. A graph of V against I is a straight line through the origin for an <em>ohmic</em> conductor
+(a metal at fixed temperature); curvature means the resistance is changing (as in a filament lamp that heats up).</p>
+
+<div class="rules-box">
+<h3>Key Rule: V = IR and R = &rho;L/A</h3>
+<pre>R = V/I          1 ohm = 1 volt per ampere
+R = &rho;L/A        &rho; = resistivity (material property, &Omega;&middot;m)
+                 L = length (m), A = cross-sectional area (m&sup2;)
+So R &prop; L (longer = more resistance) and R &prop; 1/A (fatter = less resistance)</pre>
+<p>Why &rho;L/A has this shape: a long wire is a longer obstacle course for electrons (more collisions), while a
+thick wire is a wider highway (more parallel paths). Resistivity &rho; is the material&rsquo;s own &ldquo;stubbornness&rdquo;
+&mdash; copper 1.7&times;10<sup>&minus;8</sup> &Omega;&middot;m, nichrome &asymp; 1.1&times;10<sup>&minus;6</sup> &Omega;&middot;m
+(about 65&times; copper, which is why heating elements use nichrome, not copper).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Ohm&rsquo;s law</h4>
+<ol class="steps">
+  <li>A 12 V supply is connected across a 4 &Omega; resistor.</li>
+  <li><span class="mono">I = V/R = 12/4 = 3 A</span>.</li>
+</ol>
+<div class="final-line">I = 3 A</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; resistance from resistivity</h4>
+<ol class="steps">
+  <li>A copper wire (&rho; = 1.7&times;10<sup>&minus;8</sup> &Omega;&middot;m), L = 2 m, A = 1&times;10<sup>&minus;6</sup> m&sup2;.</li>
+  <li><span class="mono">R = &rho;L/A = (1.7&times;10<sup>&minus;8</sup> &times; 2) / 1&times;10<sup>&minus;6</sup> = 3.4&times;10<sup>&minus;8</sup>/10<sup>&minus;6</sup></span>.</li>
+</ol>
+<div class="final-line">R = 0.034 &Omega;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> confusing resistivity &rho; with resistance R.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Copper has a resistance of 1.7&times;10<sup>&minus;8</sup> &Omega;&rdquo; (quoting &rho; as R).
+<br><strong>Why it is wrong:</strong> &rho; is a MATERIAL property (ohm-metres); R depends on the actual piece of
+material (ohms) through R = &rho;L/A. A copper wire&rsquo;s R changes if you cut it or stretch it; its &rho; never does.
+</div>
+
+<h2>3. Combining resistors: series &amp; parallel</h2>
+<p>Real circuits chain resistors together. Two rules cover everything, and both come straight from the
+conservation of charge and energy (Kirchhoff&rsquo;s laws, in disguise):</p>
+
+<div class="rules-box">
+<h3>Key Rule: Series Adds, Parallel Reciprocates</h3>
+<pre>SERIES  (same CURRENT through each):  R = R&#8321; + R&#8322; + ...
+        voltages add: V = V&#8321; + V&#8322;
+PARALLEL (same VOLTAGE across each):  1/R = 1/R&#8321; + 1/R&#8322; + ...
+        currents add: I = I&#8321; + I&#8322;
+        for TWO resistors: R = R&#8321;R&#8322;/(R&#8321; + R&#8322;)</pre>
+<p>Why series adds: the same charge must fight through each obstacle in turn &mdash; resistances stack.
+Why parallel reciprocates: each extra branch is a NEW path for charge, so total conductance (1/R) adds and
+the equivalent resistance always ends up SMALLER than the smallest branch. Two 6 &Omega; resistors in
+parallel give 3 &Omega;, never 12 &Omega;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; resistors in series</h4>
+<ol class="steps">
+  <li>3 &Omega; and 6 &Omega; in series.</li>
+  <li><span class="mono">R = R&#8321; + R&#8322; = 3 + 6 = 9 &Omega;</span> &mdash; bigger than the larger resistor.</li>
+</ol>
+<div class="final-line">R = 9 &Omega;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; resistors in parallel</h4>
+<ol class="steps">
+  <li>6 &Omega; and 3 &Omega; in parallel.</li>
+  <li><span class="mono">R = R&#8321;R&#8322;/(R&#8321; + R&#8322;) = (6 &times; 3)/(6 + 3) = 18/9 = 2 &Omega;</span> &mdash; smaller than the smaller resistor (3 &Omega;).</li>
+</ol>
+<div class="final-line">R = 2 &Omega;</div>
+</div>
+
+<div class="widget" id="w-comb">
+  <div class="widget-title">Try it: resistor combiner (series &amp; parallel)</div>
+  <label>Connection:
+    <select id="cb-mode">
+      <option value="series">Series (R = R&#8321; + R&#8322;)</option>
+      <option value="parallel" selected>Parallel (1/R = 1/R&#8321; + 1/R&#8322;)</option>
+    </select>
+  </label>
+  <label>R&#8321;: <span id="cb-r1-val">6</span> &Omega;
+    <input type="range" id="cb-r1" min="1" max="20" step="1" value="6" style="width:30%;vertical-align:middle"></label>
+  <label>R&#8322;: <span id="cb-r2-val">3</span> &Omega;
+    <input type="range" id="cb-r2" min="1" max="20" step="1" value="3" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="cb-out">Parallel: R = 2.00 &Omega; &mdash; smaller than the smaller resistor.</div>
+  <div class="widget-hint">Switch to Series and watch the same two resistors add instead. Series &gt; largest; parallel &lt; smallest &mdash; every time.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding resistances in parallel (series habit).
+<br><span class="w-label">Wrong answer:</span> &ldquo;6 &Omega; + 3 &Omega; in parallel = 9 &Omega;&rdquo; (instead of 2 &Omega;).
+<br><strong>Why it is wrong:</strong> parallel branches give charge EXTRA paths, so resistance must FALL below the
+smallest branch. Sanity-check every parallel answer: if it isn&rsquo;t smaller than the smallest resistor, redo it.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; parallel sanity check</div>
+  <p class="small">Two 4 &Omega; resistors in parallel give&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. EMF, internal resistance &amp; terminal voltage</h2>
+<p>No real cell is ideal: it has INTERNAL resistance r. Part of the EMF is &ldquo;lost&rdquo; pushing current
+through the cell itself, so the voltage available at the terminals (terminal voltage) is always less than the
+EMF whenever current flows:</p>
+
+<div class="rules-box">
+<h3>Key Rule: E = I(R + r) and V = E &minus; Ir</h3>
+<pre>E = electromotive force (total energy per coulomb supplied by the cell)
+r = internal resistance;  Ir = &ldquo;lost volts&rdquo; inside the cell
+Current:  I = E/(R + r)
+Terminal voltage:  V = IR = E &minus; Ir
+Open circuit (I = 0):  V = E exactly</pre>
+<p>Why terminal V sags under load: the bigger the current, the more volts drop across r. An old weak cell has
+large r, so its terminal voltage collapses when you connect a load &mdash; the reason car headlights dim when
+the starter motor turns. Only at zero current (open circuit, or potentiometer balance) does V equal E.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; a real cell</h4>
+<ol class="steps">
+  <li>Cell: E = 1.5 V, r = 0.5 &Omega;, external R = 4 &Omega;.</li>
+  <li><span class="mono">I = E/(R + r) = 1.5/4.5 = 0.333 A</span>.</li>
+  <li><span class="mono">V = IR = 0.333 &times; 4 = 1.333 V</span>; check: <span class="mono">E &minus; Ir = 1.5 &minus; 0.333&times;0.5 = 1.333 V</span> &check;</li>
+</ol>
+<div class="final-line">I = 0.333 A; terminal V = 1.333 V (0.167 V lost inside)</div>
+</div>
+
+<div class="widget" id="w-emf">
+  <div class="widget-title">Try it: cell with internal resistance</div>
+  <label>E: <span id="em-e-val">1.5</span> V
+    <input type="range" id="em-e" min="1" max="30" step="1" value="15" style="width:30%;vertical-align:middle"></label>
+  <label>r: <span id="em-r-val">0.5</span> &Omega;
+    <input type="range" id="em-r" min="0" max="50" step="1" value="5" style="width:30%;vertical-align:middle"></label>
+  <label>R: <span id="em-R-val">4.0</span> &Omega;
+    <input type="range" id="em-R" min="1" max="50" step="1" value="40" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="em-out">I = 0.333 A; terminal V = 1.333 V (lost volts Ir = 0.167 V)</div>
+  <div class="widget-hint">Crank r up and watch the terminal voltage collapse even though E stays fixed &mdash; that is a weak battery.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using EMF as if it were the terminal voltage.
+<br><span class="w-label">Wrong answer:</span> &ldquo;I = E/R = 1.5/4 = 0.375 A&rdquo; (ignoring r).
+<br><strong>Why it is wrong:</strong> the current is set by the TOTAL resistance in the loop, R + r. Dropping r
+overestimates I and overestimates V. Ask: &ldquo;does the question mention internal resistance?&rdquo; If yes, it goes
+in the denominator.
+</div>
+
+<h2>5. The Wheatstone bridge</h2>
+<p>The Wheatstone bridge measures an UNKNOWN resistance by COMPARISON, nulling the galvanometer instead of
+reading meters. Four resistors form a diamond; the bridge is &ldquo;balanced&rdquo; when the two mid-points sit at
+the SAME potential, so no current flows through the galvanometer:</p>
+
+<svg viewBox="0 0 460 250" role="img" aria-label="Wheatstone bridge circuit diagram" style="width:100%;height:auto;max-width:100%">
+  <line x1="60" y1="100" x2="60" y2="50" stroke="#8b949e" stroke-width="2"/>
+  <line x1="60" y1="50" x2="100" y2="50" stroke="#8b949e" stroke-width="2"/>
+  <rect x="100" y="42" width="60" height="16" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <text x="130" y="34" text-anchor="middle" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">P</text>
+  <line x1="160" y1="50" x2="300" y2="50" stroke="#8b949e" stroke-width="2"/>
+  <rect x="300" y="42" width="60" height="16" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <text x="330" y="34" text-anchor="middle" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">Q</text>
+  <line x1="360" y1="50" x2="400" y2="50" stroke="#8b949e" stroke-width="2"/>
+  <line x1="400" y1="50" x2="400" y2="100" stroke="#8b949e" stroke-width="2"/>
+  <line x1="60" y1="100" x2="60" y2="150" stroke="#8b949e" stroke-width="2"/>
+  <line x1="60" y1="150" x2="100" y2="150" stroke="#8b949e" stroke-width="2"/>
+  <rect x="100" y="142" width="60" height="16" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <text x="130" y="178" text-anchor="middle" fill="#f78166" font-size="13" font-family="Consolas,monospace">R</text>
+  <line x1="160" y1="150" x2="300" y2="150" stroke="#8b949e" stroke-width="2"/>
+  <rect x="300" y="142" width="60" height="16" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <text x="330" y="178" text-anchor="middle" fill="#f78166" font-size="13" font-family="Consolas,monospace">S</text>
+  <line x1="360" y1="150" x2="400" y2="150" stroke="#8b949e" stroke-width="2"/>
+  <line x1="400" y1="150" x2="400" y2="100" stroke="#8b949e" stroke-width="2"/>
+  <line x1="230" y1="50" x2="230" y2="88" stroke="#3fb950" stroke-width="2"/>
+  <circle cx="230" cy="100" r="12" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <text x="230" y="105" text-anchor="middle" fill="#3fb950" font-size="12" font-family="Consolas,monospace">G</text>
+  <line x1="230" y1="112" x2="230" y2="150" stroke="#3fb950" stroke-width="2"/>
+  <line x1="60" y1="100" x2="60" y2="215" stroke="#8b949e" stroke-width="2"/>
+  <line x1="60" y1="215" x2="195" y2="215" stroke="#8b949e" stroke-width="2"/>
+  <line x1="195" y1="205" x2="195" y2="225" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="205" y1="210" x2="205" y2="220" stroke="#e6edf3" stroke-width="4"/>
+  <line x1="225" y1="205" x2="225" y2="225" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="235" y1="210" x2="235" y2="220" stroke="#e6edf3" stroke-width="4"/>
+  <line x1="235" y1="215" x2="400" y2="215" stroke="#8b949e" stroke-width="2"/>
+  <line x1="400" y1="215" x2="400" y2="150" stroke="#8b949e" stroke-width="2"/>
+  <text x="215" y="242" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">cell + key</text>
+  <circle cx="60" cy="100" r="4" fill="#e6edf3"/>
+  <text x="44" y="104" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">A</text>
+  <circle cx="400" cy="100" r="4" fill="#e6edf3"/>
+  <text x="418" y="104" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">C</text>
+  <circle cx="230" cy="50" r="4" fill="#e6edf3"/>
+  <text x="230" y="72" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">B</text>
+  <circle cx="230" cy="150" r="4" fill="#e6edf3"/>
+  <text x="230" y="196" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">D</text>
+  <text x="252" y="104" fill="#3fb950" font-size="10" font-family="Consolas,monospace">I&#8342; = 0 at balance</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: The Balance Condition P/Q = R/S</h3>
+<pre>Balance: no current through G &rArr; B and D at the SAME potential
+P/Q = R/S   (P, Q top arms;  R, S bottom arms)
+Solve for the unknown:  S = Q&middot;R/P
+At balance the result is INDEPENDENT of the cell&rsquo;s EMF and of r.</pre>
+<p>Why nulling beats meter-reading: at balance NO current flows through the galvanometer branch, so no
+internal-resistance or meter-resistance errors creep in. You are comparing ratios, not measuring deflections
+&mdash; that is why the bridge is precise. Adjust S until G reads zero, then compute.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; balancing the bridge</h4>
+<ol class="steps">
+  <li>P = 4 &Omega;, Q = 2 &Omega;, R = 6 &Omega;. Find S for balance.</li>
+  <li><span class="mono">P/Q = R/S &rArr; 4/2 = 6/S &rArr; S = 6&times;2/4</span>.</li>
+</ol>
+<div class="final-line">S = 3 &Omega; (check: P/Q = 2 = R/S = 6/3 &check;)</div>
+</div>
+
+<div class="widget" id="w-bridge">
+  <div class="widget-title">Try it: Wheatstone bridge balance</div>
+  <label>P: <span id="wb-p-val">4</span> &Omega;
+    <input type="range" id="wb-p" min="1" max="20" step="1" value="4" style="width:30%;vertical-align:middle"></label>
+  <label>Q: <span id="wb-q-val">2</span> &Omega;
+    <input type="range" id="wb-q" min="1" max="20" step="1" value="2" style="width:30%;vertical-align:middle"></label>
+  <label>R: <span id="wb-r-val">6</span> &Omega;
+    <input type="range" id="wb-r" min="1" max="20" step="1" value="6" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="wb-out">Balance needs S = Q&middot;R/P = 3.00 &Omega; (P/Q = 2 = R/S &check;)</div>
+  <div class="widget-hint">Move any slider: the widget solves the balance condition S = Q&middot;R/P live.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; bridge balance</div>
+  <p class="small">P = 2 &Omega;, Q = 4 &Omega;, R = 3 &Omega;. The balanced S is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<h2>6. The potentiometer</h2>
+<p>A potentiometer compares EMFs (or measures p.d.) using a UNIFORM wire carrying a constant current. The
+potential drop along the wire is proportional to length. At the balance point, the cell under test drives NO
+current &mdash; so you measure its TRUE EMF, not a sagged terminal voltage:</p>
+
+<svg viewBox="0 0 460 235" role="img" aria-label="Potentiometer circuit diagram" style="width:100%;height:auto;max-width:100%">
+  <line x1="50" y1="60" x2="430" y2="60" stroke="#8b949e" stroke-width="3"/>
+  <text x="38" y="52" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">X</text>
+  <text x="442" y="52" text-anchor="middle" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Y</text>
+  <line x1="270" y1="25" x2="270" y2="50" stroke="#3fb950" stroke-width="2"/>
+  <polygon points="270,60 264,46 276,46" fill="#3fb950"/>
+  <circle cx="270" cy="21" r="4" fill="#3fb950"/>
+  <text x="284" y="25" fill="#3fb950" font-size="11" font-family="Consolas,monospace">jockey</text>
+  <line x1="50" y1="85" x2="270" y2="85" stroke="#58a6ff" stroke-width="1.5"/>
+  <polygon points="50,85 59,81 59,89" fill="#58a6ff"/>
+  <polygon points="270,85 261,81 261,89" fill="#58a6ff"/>
+  <text x="160" y="102" text-anchor="middle" fill="#58a6ff" font-size="11" font-family="Consolas,monospace">balance length l</text>
+  <line x1="50" y1="60" x2="50" y2="130" stroke="#f78166" stroke-width="2"/>
+  <line x1="50" y1="130" x2="115" y2="130" stroke="#f78166" stroke-width="2"/>
+  <line x1="115" y1="120" x2="115" y2="140" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="124" y1="125" x2="124" y2="135" stroke="#e6edf3" stroke-width="4"/>
+  <line x1="124" y1="130" x2="175" y2="130" stroke="#f78166" stroke-width="2"/>
+  <circle cx="190" cy="130" r="12" fill="#0d1117" stroke="#f78166" stroke-width="2"/>
+  <text x="190" y="135" text-anchor="middle" fill="#f78166" font-size="11" font-family="Consolas,monospace">G</text>
+  <line x1="202" y1="130" x2="270" y2="130" stroke="#f78166" stroke-width="2"/>
+  <line x1="270" y1="130" x2="270" y2="62" stroke="#f78166" stroke-width="2"/>
+  <text x="95" y="150" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">cell under test</text>
+  <line x1="50" y1="60" x2="50" y2="195" stroke="#8b949e" stroke-width="2"/>
+  <line x1="50" y1="195" x2="110" y2="195" stroke="#8b949e" stroke-width="2"/>
+  <line x1="110" y1="185" x2="110" y2="205" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="119" y1="190" x2="119" y2="200" stroke="#e6edf3" stroke-width="4"/>
+  <line x1="119" y1="195" x2="170" y2="195" stroke="#8b949e" stroke-width="2"/>
+  <circle cx="175" cy="195" r="2.5" fill="#8b949e"/>
+  <line x1="178" y1="193" x2="196" y2="188" stroke="#8b949e" stroke-width="2"/>
+  <circle cx="200" cy="195" r="2.5" fill="#8b949e"/>
+  <line x1="202" y1="195" x2="240" y2="195" stroke="#8b949e" stroke-width="2"/>
+  <rect x="240" y="187" width="50" height="16" fill="#1c2333" stroke="#9db1c4" stroke-width="2"/>
+  <line x1="240" y1="178" x2="290" y2="178" stroke="#9db1c4" stroke-width="1.5"/>
+  <line x1="265" y1="178" x2="265" y2="187" stroke="#9db1c4" stroke-width="1.5"/>
+  <line x1="290" y1="195" x2="430" y2="195" stroke="#8b949e" stroke-width="2"/>
+  <line x1="430" y1="195" x2="430" y2="60" stroke="#8b949e" stroke-width="2"/>
+  <text x="240" y="220" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">driver cell + key + rheostat (steady current)</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: E &prop; l at Balance</h3>
+<pre>Uniform wire, steady current &rArr; potential gradient k = V/L is constant
+At balance:  E = k&middot;l   (NO current through G &rArr; true EMF, no &ldquo;lost volts&rdquo;)
+Comparing two cells:  E&#8321;/E&#8322; = l&#8321;/l&#8322;</pre>
+<p>Why a voltmeter can&rsquo;t do this: every real voltmeter draws a little current, so it reads E &minus; Ir &mdash;
+slightly less than the true EMF, and slightly less for a weaker cell. The potentiometer at balance draws ZERO
+current, so it reads E exactly. That is why it is the standard cell for comparing EMFs.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; comparing EMFs</h4>
+<ol class="steps">
+  <li>Cell 1 (E&#8321; = 1.5 V) balances at l&#8321; = 100 cm. Cell 2 balances at l&#8322; = 40 cm.</li>
+  <li><span class="mono">E&#8322; = E&#8321; &times; l&#8322;/l&#8321; = 1.5 &times; 40/100</span>.</li>
+</ol>
+<div class="final-line">E&#8322; = 0.6 V</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> inverting the length ratio.
+<br><span class="w-label">Wrong answer:</span> &ldquo;E&#8322; = 1.5 &times; 100/40 = 3.75 V&rdquo; (bigger than any cell here).
+<br><strong>Why it is wrong:</strong> E &prop; l &mdash; a SHORTER balance length means a SMALLER EMF. l&#8322; &lt; l&#8321;
+must give E&#8322; &lt; E&#8321;. Sanity-check: your answer must shrink when the length shrinks.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The SI unit of electric current is
+<ul class="options"><li>A. coulomb</li><li>B. volt</li><li>C. ampere</li><li>D. ohm</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The charge carried by a 3 A current in 10 s is
+<ul class="options"><li>A. 30 C</li><li>B. 0.3 C</li><li>C. 3 C</li><li>D. 300 C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> According to Ohm&rsquo;s law, at constant temperature the potential difference V is proportional to
+<ul class="options"><li>A. 1/I</li><li>B. I</li><li>C. I&sup2;</li><li>D. independent of I</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> A 6 V supply is connected across a 2 &Omega; resistor. The current is
+<ul class="options"><li>A. 12 A</li><li>B. 8 A</li><li>C. 0.33 A</li><li>D. 3 A</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The SI unit of resistivity is
+<ul class="options"><li>A. &Omega;/m</li><li>B. S&middot;m</li><li>C. &Omega;&middot;m</li><li>D. &Omega;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> 2 &Omega; and 3 &Omega; in series give
+<ul class="options"><li>A. 5 &Omega;</li><li>B. 1.2 &Omega;</li><li>C. 6 &Omega;</li><li>D. 0.2 &Omega;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> 6 &Omega; and 3 &Omega; in parallel give
+<ul class="options"><li>A. 4.5 &Omega;</li><li>B. 0.5 &Omega;</li><li>C. 9 &Omega;</li><li>D. 2 &Omega;</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">8.</span> One ohm is equal to
+<ul class="options"><li>A. A/V</li><li>B. V/A</li><li>C. V&middot;A</li><li>D. V/A&sup2;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The number of electrons in a charge of 1.6 C is
+<ul class="options"><li>A. 1&times;10<sup>&minus;19</sup></li><li>B. 1.6&times;10<sup>19</sup></li><li>C. 1&times;10<sup>18</sup></li><li>D. 1&times;10<sup>19</sup></li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The terminal voltage of a discharging cell equals
+<ul class="options"><li>A. Ir</li><li>B. E + Ir</li><li>C. E &minus; Ir</li><li>D. E/R</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">11.</span> At balance, the current through the galvanometer of a Wheatstone bridge is
+<ul class="options"><li>A. zero</li><li>B. maximum</li><li>C. half the main current</li><li>D. equal to E/R</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A potentiometer measures true EMF because at balance
+<ul class="options"><li>A. it draws maximum current</li><li>B. no current is drawn from the cell</li><li>C. it has zero resistance</li><li>D. it heats the cell</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> If the length of a wire is doubled (same material and area), its resistance
+<ul class="options"><li>A. quadruples</li><li>B. stays the same</li><li>C. doubles</li><li>D. halves</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A 220 V supply is connected across a 44 &Omega; heater. The current is
+<ul class="options"><li>A. 5 A</li><li>B. 0.2 A</li><li>C. 50 A</li><li>D. 9680 A</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The resistance of a wire is directly proportional to
+<ul class="options"><li>A. 1/length only</li><li>B. area only</li><li>C. length and 1/area</li><li>D. material only</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A current of 4 A flows for 2 minutes. Find the charge transferred and the number of electrons (e = 1.6&times;10<sup>&minus;19</sup> C).
+<div class="theory-final">[Final Answer: Q = 480 C; n = 3&times;10<sup>21</sup> electrons]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> 4 &Omega; and 6 &Omega; are connected in SERIES across a 20 V supply. Find the equivalent resistance and the current.
+<div class="theory-final">[Final Answer: R = 10 &Omega;; I = 2 A]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A cell of EMF 2.0 V and internal resistance 0.5 &Omega; is connected across 3.5 &Omega;. Find the current and the terminal voltage.
+<div class="theory-final">[Final Answer: I = 0.5 A; V = 1.75 V]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A copper wire (&rho; = 1.7&times;10<sup>&minus;8</sup> &Omega;&middot;m) has length 5 m and cross-sectional area 2&times;10<sup>&minus;6</sup> m&sup2;. Find its resistance.
+<div class="theory-final">[Final Answer: 0.0425 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> In a Wheatstone bridge, P = 10 &Omega;, Q = 20 &Omega;, R = 30 &Omega;. Find S for balance.
+<div class="theory-final">[Final Answer: 60 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A potentiometer balances a 1.4 V cell at 70 cm. A second cell balances at 42 cm. Find its EMF.
+<div class="theory-final">[Final Answer: 0.84 V]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A 6 &Omega; resistor is in series with the PARALLEL combination of 12 &Omega; and 4 &Omega;. The combination is across 18 V. Find the total resistance and the main current. <em>(Multi-concept: reduce parallel first, then add.)</em>
+<div class="theory-final">[Final Answer: R = 9 &Omega;; I = 2 A]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the equivalent resistance of 2 &Omega;, 3 &Omega; and 6 &Omega; in parallel. <em>(Cross-topic: links to Physics Topic 19 &mdash; electrical energy and house wiring, where such combinations are everywhere.)</em>
+<div class="theory-final">[Final Answer: 1 &Omega;]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (ampere).</strong> Current is charge per second: 1 A = 1 C/s.
+<span class="distractor-note">A (coulomb) measures charge; B (volt) p.d.; D (ohm) resistance.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. A (30 C).</strong> Q = It = 3 &times; 10 = 30 C.
+<span class="distractor-note">B drops two decades; C drops one; D gains one.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. B (I).</strong> Ohm&rsquo;s law: V &prop; I at constant temperature &mdash; a straight line through the origin.
+<span class="distractor-note">A inverts; C squares; D denies the law.</span>
+<span class="rel">Where to re-learn: Section 2, intro.</span></div>
+
+<div class="explanation"><strong>4. D (3 A).</strong> I = V/R = 6/2 = 3 A.
+<span class="distractor-note">A multiplies (6&times;2); B adds (6+2); C inverts (2/6).</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>5. C (&Omega;&middot;m).</strong> From R = &rho;L/A: &rho; = RA/L &rarr; &Omega;&middot;m&sup2;/m = &Omega;&middot;m.
+<span class="distractor-note">A is inverse-length; B uses siemens (conductance); D is plain resistance.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>6. A (5 &Omega;).</strong> Series adds: 2 + 3 = 5.
+<span class="distractor-note">B (1.2) is the PARALLEL answer (6/5); C keeps one resistor; D is scrambled.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>7. D (2 &Omega;).</strong> R = R&#8321;R&#8322;/(R&#8321;+R&#8322;) = 18/9 = 2 &mdash; smaller than the smaller branch (3 &Omega;).
+<span class="distractor-note">C (9) is the series answer; A, B are arithmetic slips.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>8. B (V/A).</strong> R = V/I, so the ohm is volt per ampere.
+<span class="distractor-note">A (A/V) is the siemens (conductance); C (V&middot;A) is the watt; D squares.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. D (1&times;10<sup>19</sup>).</strong> n = Q/e = 1.6 / 1.6&times;10<sup>&minus;19</sup> = 1&times;10<sup>19</sup>.
+<span class="distractor-note">A is e itself (wrong direction); B mis-scales; C mis-scales.</span>
+<span class="rel">Where to re-learn: Section 1, n = Q/e.</span></div>
+
+<div class="explanation"><strong>10. C (E &minus; Ir).</strong> Some volts are lost inside the cell, so terminals deliver less than the EMF.
+<span class="distractor-note">A is only the lost volts; B ADDS the loss (charging sign error); D is Ohm&rsquo;s law for R alone.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule; Mini-check via Worked Example 6.</span></div>
+
+<div class="explanation"><strong>11. A (zero).</strong> Balance is a NULL method: B and D at equal potential &rArr; no current through G.
+<span class="distractor-note">B is the opposite; C, D are invented.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>12. B (no current is drawn).</strong> At balance the cell under test supplies zero current, so there are no &ldquo;lost volts&rdquo; &mdash; the true EMF is measured.
+<span class="distractor-note">A is the opposite; C is false (the wire has resistance); D is irrelevant.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. C (doubles).</strong> R &prop; L: a longer wire is a longer obstacle course.
+<span class="distractor-note">A quadruples (that would need L&sup2;); B ignores length; D inverts.</span>
+<span class="rel">Where to re-learn: Section 2, R = &rho;L/A.</span></div>
+
+<div class="explanation"><strong>14. A (5 A).</strong> I = V/R = 220/44 = 5 A.
+<span class="distractor-note">B inverts (44/220); C mis-scales; D multiplies (220&times;44).</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 2 style.</span></div>
+
+<div class="explanation"><strong>15. C (length and 1/area).</strong> R = &rho;L/A: proportional to L, inversely proportional to A.
+<span class="distractor-note">A, B, D each capture only one factor (or none).</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. Q = 480 C; n = 3&times;10<sup>21</sup>.</strong> t = 2 min = 120 s; Q = It = 4 &times; 120 = 480 C; n = 480/1.6&times;10<sup>&minus;19</sup> = 3&times;10<sup>21</sup>.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 (convert minutes first!).</span></div>
+
+<div class="explanation"><strong>T2. R = 10 &Omega;; I = 2 A.</strong> Series: R = 4 + 6 = 10 &Omega;; I = V/R = 20/10 = 2 A.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. I = 0.5 A; V = 1.75 V.</strong> I = E/(R+r) = 2.0/(3.5+0.5) = 0.5 A; V = IR = 0.5 &times; 3.5 = 1.75 V; check E &minus; Ir = 2.0 &minus; 0.25 = 1.75 V &check;.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. R = 0.0425 &Omega;.</strong> R = &rho;L/A = (1.7&times;10<sup>&minus;8</sup> &times; 5)/(2&times;10<sup>&minus;6</sup>) = 8.5&times;10<sup>&minus;8</sup>/2&times;10<sup>&minus;6</sup> = 0.0425.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T5. S = 60 &Omega;.</strong> Balance: P/Q = R/S &rArr; S = QR/P = (20 &times; 30)/10 = 60. Check: 10/20 = 0.5 = 30/60 &check;.
+<span class="rel">Where to re-learn: Section 5, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. E&#8322; = 0.84 V.</strong> E&#8322; = E&#8321;&times;l&#8322;/l&#8321; = 1.4 &times; 42/70 = 0.84 V (shorter length &rArr; smaller EMF, as it must be).
+<span class="rel">Where to re-learn: Section 6, Worked Example 8 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T7. R = 9 &Omega;; I = 2 A.</strong> Parallel part: (12&times;4)/(12+4) = 48/16 = 3 &Omega;; total = 6 + 3 = 9 &Omega;; I = 18/9 = 2 A.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 (reduce parallel FIRST, then add series).</span></div>
+
+<div class="explanation"><strong>T8. R = 1 &Omega;.</strong> 1/R = 1/2 + 1/3 + 1/6 = 3/6 + 2/6 + 1/6 = 6/6 = 1 &rArr; R = 1 &Omega; &mdash; smaller than the smallest branch (2 &Omega;), as the sanity check demands.
+<span class="rel">Where to re-learn: Section 3, Key Rule and Mini-check 2.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T21:19:38Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 18 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- resistor combiner ---- */
+  function combRun() {
+    var modeEl = document.getElementById("cb-mode");
+    if (!modeEl) return;
+    var mode = modeEl.value;
+    var r1 = parseFloat(document.getElementById("cb-r1").value);
+    var r2 = parseFloat(document.getElementById("cb-r2").value);
+    var v1 = document.getElementById("cb-r1-val"), v2 = document.getElementById("cb-r2-val"),
+        out = document.getElementById("cb-out");
+    if (v1) v1.textContent = r1;
+    if (v2) v2.textContent = r2;
+    if (!out || isNaN(r1) || isNaN(r2)) return;
+    if (mode === "series") {
+      out.textContent = "Series: R = R\u2081 + R\u2082 = " + (r1 + r2).toFixed(2) +
+        " \u03A9 \u2014 bigger than the largest (" + Math.max(r1, r2) + " \u03A9).";
+    } else {
+      var req = (r1 * r2) / (r1 + r2);
+      out.textContent = "Parallel: R = R\u2081R\u2082/(R\u2081+R\u2082) = " + req.toFixed(2) +
+        " \u03A9 \u2014 smaller than the smallest (" + Math.min(r1, r2) + " \u03A9).";
+    }
+  }
+  ["cb-mode", "cb-r1", "cb-r2"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", combRun); el.addEventListener("change", combRun); }
+  });
+  window.JAMB.onDefault(combRun);
+
+  /* ---- cell with internal resistance ---- */
+  function emfRun() {
+    var el = document.getElementById("em-e");
+    if (!el) return;
+    var E = parseInt(el.value, 10) / 10;
+    var r = parseInt(document.getElementById("em-r").value, 10) / 10;
+    var R = parseInt(document.getElementById("em-R").value, 10) / 10;
+    var ev = document.getElementById("em-e-val"), rv = document.getElementById("em-r-val"),
+        Rv = document.getElementById("em-R-val"), out = document.getElementById("em-out");
+    if (ev) ev.textContent = E.toFixed(1);
+    if (rv) rv.textContent = r.toFixed(1);
+    if (Rv) Rv.textContent = R.toFixed(1);
+    if ([E, r, R].some(isNaN) || (R + r) === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var I = E / (R + r);
+    var V = I * R;
+    if (out) out.textContent = "I = E/(R+r) = " + I.toFixed(3) + " A; terminal V = IR = " +
+      V.toFixed(3) + " V (lost volts Ir = " + (I * r).toFixed(3) + " V)";
+  }
+  ["em-e", "em-r", "em-R"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", emfRun);
+  });
+  window.JAMB.onDefault(emfRun);
+
+  /* ---- Wheatstone bridge balance ---- */
+  function wbRun() {
+    var el = document.getElementById("wb-p");
+    if (!el) return;
+    var P = parseFloat(el.value);
+    var Q = parseFloat(document.getElementById("wb-q").value);
+    var R = parseFloat(document.getElementById("wb-r").value);
+    var pv = document.getElementById("wb-p-val"), qv = document.getElementById("wb-q-val"),
+        rv = document.getElementById("wb-r-val"), out = document.getElementById("wb-out");
+    if (pv) pv.textContent = P;
+    if (qv) qv.textContent = Q;
+    if (rv) rv.textContent = R;
+    if ([P, Q, R].some(isNaN) || P === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var S = Q * R / P;
+    if (out) out.textContent = "Balance needs S = Q\u00B7R/P = " + S.toFixed(2) +
+      " \u03A9 (check: P/Q = " + (P / Q).toFixed(2) + " = R/S = " + (R / S).toFixed(2) + " \u2713)";
+  }
+  ["wb-p", "wb-q", "wb-r"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", wbRun);
+  });
+  window.JAMB.onDefault(wbRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["0.67 C", "1.5 C", "5 C", "6 C"], 3,
+      ["That divides instead of multiplying.",
+       "That is 3/2 \u2014 the ratio is backwards.",
+       "That is unrelated to Q = It.",
+       "Correct: Q = It = 2 \u00D7 3 = 6 C."]);
+    window.JAMB.mcq("mini-check-2",
+      ["8 \u03A9", "4 \u03A9", "2 \u03A9", "0.5 \u03A9"], 2,
+      ["That is the SERIES answer (4 + 4).",
+       "That ignores the second resistor.",
+       "Correct: equal resistors in parallel halve \u21D2 (4\u00D74)/(4+4) = 2 \u03A9.",
+       "That inverts the product rule."]);
+    window.JAMB.mcq("mini-check-3",
+      ["1.5 \u03A9", "6 \u03A9", "8 \u03A9", "2 \u03A9"], 1,
+      ["That is P\u00B7R/Q \u2014 the ratio is upside down.",
+       "Correct: S = Q\u00B7R/P = 4\u00D73/2 = 6 \u03A9 (check 2/4 = 3/6 \u2713).",
+       "That is P\u00D7Q = 8, not the balance condition.",
+       "That is just P itself; balance needs S = Q\u00B7R/P."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 06 &mdash; Data Processing, Databases &amp; Information Security</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 2, 2027</div>
+  <div class="kicker">Computer Studies &middot; Topic 06 of 7</div>
+  <h1>Data Processing, Databases &amp; Information Security</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Data processing &mdash; data vs information, and the processing cycle.</li>
+  <li>Databases &mdash; database, DBMS, tables, records, fields, primary key.</li>
+  <li>Information security &mdash; threats (virus, hacking, phishing) and protection (passwords, encryption, backup).</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key ideas: data processing, databases, security</h3>
+<pre>DATA          raw facts &mdash; numbers, words, measurements (no meaning by itself)
+INFORMATION   processed data &mdash; data that has meaning
+DATA PROCESSING input &rarr; process &rarr; output &rarr; storage (the processing cycle)
+DATABASE      an organised collection of data
+DBMS          software that manages a database (MySQL, Oracle, MS Access)
+PRIMARY KEY   a field that uniquely identifies each record</pre>
+<p>JAMB questions ask about the processing cycle, database terms, and security threats/protections.</p>
+</div>
+
+<h2>1. Data processing</h2>
+<p><strong>Data</strong> is raw, unprocessed facts (e.g. &ldquo;25, John, 80&rdquo;). <strong>Information</strong> is data that has
+been processed to be meaningful (e.g. &ldquo;John, age 25, scored 80&rdquo;).</p>
+
+<div class="rules-box">
+<h3>Key Rule: the data-processing cycle</h3>
+<pre>INPUT    data is entered (keyboard, mouse, scanner)
+PROCESS  the CPU manipulates the data
+OUTPUT   results are shown (monitor, printer)
+STORAGE  results are saved for later (hard disk, SSD)</pre>
+</div>
+
+<table class="phon">
+<tr><th>Data (raw)</th><th>Information (processed)</th></tr>
+<tr><td>80, 70, 90 (scores)</td><td>&ldquo;The average score is 80.&rdquo;</td></tr>
+<tr><td>25/12/2026 (a date)</td><td>&ldquo;Christmas Day 2026.&rdquo;</td></tr>
+</table>
+
+<div class="example">
+<h4>Model Question 1 &mdash; data processing</h4>
+<p><strong>Question:</strong> Which is INFORMATION rather than data?</p>
+<ol class="steps">
+  <li>Data is raw; information is processed/meaningful.</li>
+  <li>&ldquo;The average score is 80&rdquo; is processed from raw scores &mdash; information.</li>
+</ol>
+<div class="final-line">Answer: &ldquo;The average score is 80&rdquo;</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; data processing</div>
+  <p class="small">Which stage comes AFTER processing in the cycle?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Databases</h2>
+<p>A <strong>database</strong> is an organised collection of data. A <strong>DBMS</strong> (Database Management System) is the
+software used to create and manage databases (e.g. MySQL, Oracle, MS Access, SQLite).</p>
+
+<table class="phon">
+<tr><th>Database term</th><th>Meaning</th></tr>
+<tr><td>Table</td><td>data arranged in rows and columns</td></tr>
+<tr><td>Record</td><td>one row &mdash; all data about one item/person</td></tr>
+<tr><td>Field</td><td>one column &mdash; one kind of data (e.g. &ldquo;Name&rdquo;)</td></tr>
+<tr><td>Primary key</td><td>a field that uniquely identifies each record</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: primary key</h3>
+<pre>Every record must be uniquely identifiable. A primary key (e.g. an admission number
+or ID) guarantees no two records are the same.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 2 &mdash; databases</h4>
+<p><strong>Question:</strong> What is a primary key?</p>
+<ol class="steps">
+  <li>A field whose value is unique for every record.</li>
+  <li>Example: an admission number identifies each student uniquely.</li>
+</ol>
+<div class="final-line">Answer: a field that uniquely identifies each record</div>
+</div>
+
+<h2>3. Information security</h2>
+<p><strong>Information security</strong> protects data from unauthorised access, theft, damage, or loss.</p>
+
+<table class="phon">
+<tr><th>Threat</th><th>What it does</th><th>Protection</th></tr>
+<tr><td>Virus / malware</td><td>damages or steals data</td><td>antivirus software</td></tr>
+<tr><td>Hacking</td><td>unauthorised access to systems</td><td>firewall, strong passwords</td></tr>
+<tr><td>Phishing</td><td>tricks users into revealing passwords</td><td>user education, do not click unknown links</td></tr>
+<tr><td>Data loss</td><td>files deleted or hardware fails</td><td>regular backup</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: layered protection</h3>
+<pre>Protect data in layers: antivirus + firewall + strong passwords + encryption +
+regular backups. No single measure is enough.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 3 &mdash; security</h4>
+<p><strong>Question:</strong> Which is the best protection against data loss from hardware failure?</p>
+<ol class="steps">
+  <li>Backups let you restore files if hardware fails.</li>
+  <li>Antivirus stops viruses but does not recover deleted files.</li>
+</ol>
+<div class="final-line">Answer: regular backup</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; databases</div>
+  <p class="small">Which is a field in a database table?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Data is:
+<ul class="options"><li>A. processed and meaningful</li><li>B. raw, unprocessed facts</li><li>C. stored on a hard disk only</li><li>D. always numbers</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Information is:
+<ul class="options"><li>A. raw facts</li><li>B. processed data with meaning</li><li>C. a keyboard input</li><li>D. a printed document</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Which stage comes FIRST in the processing cycle?
+<ul class="options"><li>A. output</li><li>B. process</li><li>C. input</li><li>D. storage</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> A database is:
+<ul class="options"><li>A. a single document</li><li>B. an organised collection of data</li><li>C. a printer</li><li>D. an antivirus</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A DBMS is:
+<ul class="options"><li>A. hardware</li><li>B. software that manages a database</li><li>C. a network</li><li>D. a web page</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> A record is:
+<ul class="options"><li>A. one column</li><li>B. one row</li><li>C. one table</li><li>D. one database</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A field is:
+<ul class="options"><li>A. one row</li><li>B. one column</li><li>C. one table</li><li>D. one database</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> A primary key:
+<ul class="options"><li>A. is a printed report</li><li>B. uniquely identifies each record</li><li>C. deletes data</li><li>D. prints forms</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Which is NOT a DBMS?
+<ul class="options"><li>A. MySQL</li><li>B. Oracle</li><li>C. MS Access</li><li>D. Microsoft Word</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A computer virus:
+<ul class="options"><li>A. improves speed</li><li>B. damages or steals data</li><li>C. backs up files</li><li>D. prints documents</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Phishing:
+<ul class="options"><li>A. repairs hardware</li><li>B. tricks users into revealing passwords</li><li>C. compresses files</li><li>D. scans documents</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The best protection against data loss from hardware failure is:
+<ul class="options"><li>A. antivirus</li><li>B. strong password</li><li>C. regular backup</li><li>D. firewall</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Encryption:
+<ul class="options"><li>A. deletes files</li><li>B. scrambles data so only authorised users can read it</li><li>C. prints documents</li><li>D. browses the web</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A firewall:
+<ul class="options"><li>A. prints documents</li><li>B. blocks unauthorised network access</li><li>C. compresses files</li><li>D. creates databases</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Strong passwords protect against:
+<ul class="options"><li>A. hardware failure</li><li>B. unauthorised access</li><li>C. virus damage to files</li><li>D. printer errors</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Distinguish data from information.
+<div class="theory-final">[Final Answer: Data = raw facts; Information = processed data that has meaning.]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Describe the data-processing cycle.
+<div class="theory-final">[Final Answer: Input → Process → Output → Storage.]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Define database, DBMS, table, record, field, primary key.
+<div class="theory-final">[Final Answer: Database = organised collection of data; DBMS = software to manage it; table = rows/columns; record = row; field = column; primary key = field uniquely identifying each record.]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Give two DBMS examples.
+<div class="theory-final">[Final Answer: MySQL, Oracle (also MS Access, SQLite).]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Name three security threats and one protection for each.
+<div class="theory-final">[Final Answer: Virus → antivirus; Hacking → firewall/strong password; Phishing → user education; Data loss → backup.]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> What is a primary key and why is it needed?
+<div class="theory-final">[Final Answer: A field that uniquely identifies each record; needed so every record can be told apart.]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Explain the difference between hacking and phishing.
+<div class="theory-final">[Final Answer: Hacking = unauthorised access to systems; Phishing = tricking users into revealing passwords.]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Give two ways to protect against data loss.
+<div class="theory-final">[Final Answer: Regular backups; use reliable storage / antivirus to prevent corruption.]</div></div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (raw, unprocessed facts).</strong> Data = raw facts; information = processed data. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>2. B (processed data with meaning).</strong> Information is data processed to be meaningful. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>3. C (input).</strong> The cycle starts with input: data is entered. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>4. B (an organised collection of data).</strong> Database = organised collection of data. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>5. B (software that manages a database).</strong> DBMS = Database Management System. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>6. B (one row).</strong> A record is one row in a table. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>7. B (one column).</strong> A field is one column in a table. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>8. B (uniquely identifies each record).</strong> A primary key makes each record unique. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>9. D (Microsoft Word).</strong> Word is application software, not a DBMS. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>10. B (damages or steals data).</strong> A virus damages or steals data. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>11. B (tricks users into revealing passwords).</strong> Phishing tricks users. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>12. C (regular backup).</strong> Backups let you restore files after hardware failure. <span class="rel">Where to re-learn: Model Question 3.</span></div>
+
+<div class="explanation"><strong>13. B (scrambles data so only authorised users can read it).</strong> Encryption protects data confidentiality. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>14. B (blocks unauthorised network access).</strong> A firewall blocks unauthorised access. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>15. B (unauthorised access).</strong> Strong passwords stop unauthorised access. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1.</strong> Data = raw facts; Information = processed data that has meaning. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T2.</strong> Input &rarr; Process &rarr; Output &rarr; Storage. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T3.</strong> Database = organised collection of data; DBMS = software to manage it; table = rows/columns; record = row; field = column; primary key = field uniquely identifying each record. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T4.</strong> MySQL, Oracle (also MS Access, SQLite). <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T5.</strong> Virus &rarr; antivirus; Hacking &rarr; firewall/strong password; Phishing &rarr; user education; Data loss &rarr; backup. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T6.</strong> A field that uniquely identifies each record; needed so every record can be told apart. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T7.</strong> Hacking = unauthorised access to systems; Phishing = tricking users into revealing passwords. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T8.</strong> Regular backups; use reliable storage / antivirus to prevent corruption. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<h3>Mini-check answers</h3>
+
+<div class="explanation"><strong>Mini-check 1.</strong> output &mdash; after processing, results are shown. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>Mini-check 2.</strong> one column &mdash; a field is one column in a database table. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-28T02:14:25Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* CS 06 widgets &mdash; self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["input", "process", "output", "storage"], 2,
+      ["input = data enters first.",
+       "process = the CPU manipulates data.",
+       "Correct: output shows results after processing.",
+       "storage = results are saved last."]);
+    window.JAMB.mcq("mini-check-2",
+      ["one row", "one column", "one table", "one database"], 1,
+      ["one row = a record.",
+       "Correct: one column = a field.",
+       "one table = many fields/records.",
+       "one database = many tables."]);
+    if (window.JAMB.onDefault) window.JAMB.onDefault();
+  }
+})();
+</script>
+</body>
+</html>

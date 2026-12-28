@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 17 — Electrostatics &amp; Capacitors</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 16, 2027</div>
+  <div class="kicker">Physics &middot; Topic 17 of 23</div>
+  <h1>Electrostatics &amp; Capacitors</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Coulomb&rsquo;s law: F = kq&#8321;q&#8322;/r&sup2; &mdash; the inverse-square force between charges, and its sign rules.</li>
+  <li>Electric fields: E = F/q and E = kQ/r&sup2;, field direction, and superposition.</li>
+  <li>Capacitance: C = Q/V, the farad, and parallel-plate geometry C = &epsilon;&#8320;A/d.</li>
+  <li>Combinations: series (reciprocal sum) vs parallel (direct sum) &mdash; and why they invert.</li>
+  <li>Stored energy U = &frac12;CV&sup2; = &frac12;QV = Q&sup2;/2C, and the dielectric boost.</li>
+</ul>
+
+<h2>1. Coulomb&rsquo;s law</h2>
+<p>Charges push or pull by a force that obeys the SAME inverse-square geometry as gravity &mdash;
+but unlike gravity, it can be attractive OR repulsive, and it is vastly stronger.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Coulomb&rsquo;s Law</h3>
+<pre>F = k q&#8321; q&#8322; / r&sup2;      k = 9&times;10&#9; N&middot;m&sup2;/C&sup2;  (1/k&epsilon;&#8320;, &epsilon;&#8320; = 8.85&times;10<sup>&minus;12</sup> F/m)
+Sign rule:  like charges (+/+ or &minus;/&minus;) REPEL; unlike (+/&minus;) ATTRACT
+Double r  ->  F/4;   triple r  ->  F/9;   double a charge -> F doubles
+r is centre-to-centre between the charges (point charges)</pre>
+<p>Why inverse-square: the field lines spread over a sphere of area 4&pi;r&sup2;, so density (and force)
+falls as 1/r&sup2; &mdash; identical geometry to Newton gravity and to light intensity.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Force between two charges</h4>
+<ol class="steps">
+  <li>q&#8321; = q&#8322; = 1&micro;C = 1&times;10<sup>&minus;6</sup> C, r = 0.5 m.</li>
+  <li><span class="mono">F = 9&times;10&#9; &times; (1&times;10<sup>&minus;6</sup>)(1&times;10<sup>&minus;6</sup>) / (0.5)&sup2; = 9&times;10&#9; &times; 1&times;10<sup>&minus;12</sup> / 0.25</span>.</li>
+  <li><span class="mono">F = 9&times;10<sup>&minus;3</sup> / 0.25 = 0.036 N</span> (repulsive if both same sign).</li>
+</ol>
+<div class="final-line">F = 0.036 N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Scaling with distance</h4>
+<ol class="steps">
+  <li>Triple the separation: F&prime; = F/3&sup2; = <span class="mono">F/9</span>.</li>
+  <li>Halve one charge AND double r: F&prime; = (&frac12)(1/4)F = <span class="mono">F/8</span>.</li>
+</ol>
+<div class="final-line">Scale factors multiply: charge ratios &times; (1/r&sup2;) ratio</div>
+</div>
+
+<div class="widget" id="w-coulomb">
+  <div class="widget-title">Try it: Coulomb force explorer</div>
+  <label>q&#8321;: <span id="cl-q1-val">1.0</span> &micro;C
+    <input type="range" id="cl-q1" min="1" max="100" step="1" value="10" style="width:32%;vertical-align:middle"></label>
+  <label>q&#8322;: <span id="cl-q2-val">1.0</span> &micro;C
+    <input type="range" id="cl-q2" min="1" max="100" step="1" value="10" style="width:32%;vertical-align:middle"></label>
+  <label>r: <span id="cl-r-val">0.50</span> m
+    <input type="range" id="cl-r" min="1" max="30" step="1" value="5" style="width:32%;vertical-align:middle"></label>
+  <label><input type="checkbox" id="cl-sign"> Opposite signs (attractive)?</label>
+  <div class="widget-out" id="cl-out">F = 0.036 N (repulsive)</div>
+  <div class="widget-hint">Drag r: the force falls as 1/r&sup2; (watch it collapse). Toggle signs to flip repulsion to attraction.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; inverse square</div>
+  <p class="small">If the distance between two charges is TRIPLED, the force becomes&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Electric fields</h2>
+<p>A charge modifies the space around it; another charge placed there feels a force. The FIELD
+strength is force per unit positive test charge:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Electric Field</h3>
+<pre>E = F / q          (N/C or V/m; force per unit positive charge)
+Point-charge field:  E = kQ / r&sup2;   (directed AWAY from +, TOWARD &minus;)
+Superposition:  fields from several charges ADD as VECTORS</pre>
+<p>Why &ldquo;per unit positive charge&rdquo;: it standardises the field so the source charge Q alone
+defines it &mdash; the test charge q cancels out of E = F/q, leaving a property of the SOURCE alone
+(exactly like g = F/m in gravity).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Field from a point charge</h4>
+<ol class="steps">
+  <li>Q = 1&micro;C at r = 0.5 m: <span class="mono">E = 9&times;10&#9; &times; 1&times;10<sup>&minus;6</sup> / 0.25 = 36,000 N/C</span>.</li>
+  <li>Cross-check via Worked Example 1: a 1&micro;C test charge there feels F = qE = 1&times;10<sup>&minus;6</sup> &times; 36,000 = 0.036 N. &#10003;</li>
+</ol>
+<div class="final-line">E = 36,000 N/C (away from the + charge)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> treating electric force like gravity &ldquo;always attractive&rdquo;.
+<br><span class="w-label">Wrong answer:</span> &ldquo;two negative charges attract because opposite charges attract&rdquo;.
+<br><strong>Why it is wrong:</strong> the sign rule is about the PRODUCT q&#8321;q&#8322;: two negatives give a
+POSITIVE product &rArr; repulsion. Only a positive times a negative (negative product) attracts.
+Gravity has one sign (mass only); electricity has two.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; field direction</div>
+  <p class="small">The electric field near a positive point charge points&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Capacitors</h2>
+<p>A <strong>capacitor</strong> stores charge (and energy in the electric field between its plates).
+Capacitance measures how much charge a device holds per volt:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Capacitance and Combinations</h3>
+<pre>Definition:     C = Q / V          (farad, F = C/V; 1 &micro;F = 10<sup>&minus;6</sup> F, 1 pF = 10<sup>&minus;12</sup> F)
+Parallel plate:  C = &epsilon;&#8320;A / d   (&epsilon;&#8320; = 8.85&times;10<sup>&minus;12</sup> F/m; A = plate area, d = separation)
+Dielectric:      C = k&epsilon;&#8320;A/d  (k = relative permittivity; inserting a dielectric MULTIPLIES C)
+Parallel:        C_eq = C&#8321; + C&#8322; + ...        (direct sum — like resistors in SERIES)
+Series:          1/C_eq = 1/C&#8321; + 1/C&#8322; + ...  (reciprocal sum — WEAKER than the smallest)
+Stored energy:   U = &frac12;CV&sup2; = &frac12;QV = Q&sup2;/(2C)</pre>
+<p>Why the combinations invert vs resistors: capacitors in PARALLEL share the same V but add
+their plate areas (bigger A &rArr; bigger C); in SERIES the same Q passes through but effective
+separation grows (bigger d &rArr; smaller C). Resistors do the opposite because their combination
+rules track resistance-to-flow, not storage-per-volt.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Capacitance from Q and V</h4>
+<ol class="steps">
+  <li>A capacitor holds 2&micro;C at 12 V.</li>
+  <li><span class="mono">C = Q/V = 2&times;10<sup>&minus;6</sup> / 12 = 1.67&times;10<sup>&minus;7</sup> F &asymp; 0.167 &micro;F</span>.</li>
+</ol>
+<div class="final-line">C &asymp; 0.167 &micro;F</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Series and parallel</h4>
+<ol class="steps">
+  <li>Two 2&micro;F in PARALLEL: <span class="mono">C = 2 + 2 = 4 &micro;F</span> (areas add).</li>
+  <li>Two 2&micro;F in SERIES: <span class="mono">1/C = 1/2 + 1/2 = 1</span> &rArr; <span class="mono">C = 1 &micro;F</span> (weaker than either).</li>
+</ol>
+<div class="final-line">Parallel 4&micro;F; series 1&micro;F</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Stored energy</h4>
+<ol class="steps">
+  <li>C = 1&micro;F = 1&times;10<sup>&minus;6</sup> F charged to V = 10 V.</li>
+  <li><span class="mono">U = &frac12;CV&sup2; = &frac12; &times; 1&times;10<sup>&minus;6</sup> &times; (10)&sup2; = &frac12; &times; 1&times;10<sup>&minus;6</sup> &times; 100</span>.</li>
+  <li><span class="mono">U = 5&times;10<sup>&minus;5</sup> J</span> (machine-checked: 0.5 &times; 1e-6 &times; 100 = 5e-5).</li>
+</ol>
+<div class="final-line">U = 5&times;10<sup>&minus;5</sup> J (energy lives in the field between the plates)</div>
+</div>
+
+<div class="widget" id="w-cap">
+  <div class="widget-title">Try it: capacitor calculator (series / parallel / energy)</div>
+  <label>Mode:
+    <select id="cp-mode">
+      <option value="parallel">Parallel (C₁+C₂)</option>
+      <option value="series">Series (reciprocal sum)</option>
+      <option value="energy">Energy (U = ½CV²)</option>
+    </select>
+  </label>
+  <label>C₁: <span id="cp-c1-val">2</span> &micro;F<input type="range" id="cp-c1" min="1" max="50" step="1" value="2" style="width:28%;vertical-align:middle"></label>
+  <label>C₂: <span id="cp-c2-val">2</span> &micro;F<input type="range" id="cp-c2" min="1" max="50" step="1" value="2" style="width:28%;vertical-align:middle"></label>
+  <label id="cp-v-l">V: <span id="cp-v-val">10</span> V<input type="range" id="cp-v" min="1" max="100" step="1" value="10" style="width:28%;vertical-align:middle"></label>
+  <div class="widget-out" id="cp-out">C_parallel = 4 µF</div>
+  <div class="widget-hint">Parallel adds areas (bigger C); series weakens (smaller C). Energy mode: U scales as V² — double the voltage, quadruple the energy.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding capacitors in series as if they were parallel (or vice versa).
+<br><span class="w-label">Wrong answer:</span> &ldquo;two 2&micro;F in series = 4&micro;F&rdquo; (that is the PARALLEL answer).
+<br><strong>Why it is wrong:</strong> series capacitors stack their separations &rArr; effective d grows
+&rArr; C SHRINKS (1/C adds). Parallel stacks plate areas &rArr; C grows. Memory hook: capacitors
+combine OPPOSITE to resistors &mdash; series is the reciprocal (weakening) case for capacitors.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; series vs parallel</div>
+  <p class="small">Two 3&micro;F capacitors in SERIES give a combined capacitance of&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 17 (current electricity: capacitors smooth ripple
+in circuits); Topic 18 (RC time constants); Topic 19 (energy: U = &frac12;CV&sup2; is stored electrical
+energy). Coulomb&rsquo;s 1/r&sup2; mirrors gravity (Topic 05) and light intensity (Topic 15) &mdash;
+one geometry, three phenomena.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The Coulomb force between two charges is proportional to
+<ul class="options"><li>A. r</li><li>B. 1/r</li><li>C. r&sup2;</li><li>D. 1/r&sup2;</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Two 2&micro;C charges 1 m apart exert a force of
+<ul class="options"><li>A. 0.036 N</li><li>B. 0.018 N</li><li>C. 0.072 N</li><li>D. 3.6 N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Electric field strength is defined as
+<ul class="options"><li>A. F/q</li><li>B. q/F</li><li>C. Fq</li><li>D. q/F&sup2;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The unit of capacitance is the
+<ul class="options"><li>A. coulomb</li><li>B. volt</li><li>C. farad</li><li>D. joule</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A capacitor holds 4&micro;C at 2 V. Its capacitance is
+<ul class="options"><li>A. 2 &micro;F</li><li>B. 8 &micro;F</li><li>C. 0.5 &micro;F</li><li>D. 2 F</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Two 3&micro;F capacitors in PARALLEL give
+<ul class="options"><li>A. 1.5 &micro;F</li><li>B. 3 &micro;F</li><li>C. 6 &micro;F</li><li>D. 9 &micro;F</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Two 6&micro;F capacitors in SERIES give
+<ul class="options"><li>A. 12 &micro;F</li><li>B. 6 &micro;F</li><li>C. 3 &micro;F</li><li>D. 1.5 &micro;F</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Two like (same-sign) charges
+<ul class="options"><li>A. attract</li><li>B. repel</li><li>C. are neutral</li><li>D. explode</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The field 2 m from a 4&micro;C charge is (k = 9&times;10&#9;)
+<ul class="options"><li>A. 9000 N/C</li><li>B. 18000 N/C</li><li>C. 4500 N/C</li><li>D. 36000 N/C</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A capacitor stores energy in
+<ul class="options"><li>A. charge only</li><li>B. the electric field between its plates</li><li>C. current</li><li>D. a magnetic field</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The energy stored in a 2&micro;F capacitor at 5 V is
+<ul class="options"><li>A. 2.5&times;10<sup>&minus;5</sup> J</li><li>B. 5&times;10<sup>&minus;5</sup> J</li><li>C. 1&times;10<sup>&minus;5</sup> J</li><li>D. 1&times;10&#8315;&#8308; J</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Inserting a dielectric between the plates makes C
+<ul class="options"><li>A. decrease</li><li>B. increase</li><li>C. stay the same</li><li>D. become zero</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> If the separation between two charges is tripled, the force becomes
+<ul class="options"><li>A. F/3</li><li>B. F/9</li><li>C. 9F</li><li>D. F</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> For a parallel-plate capacitor, C is proportional to
+<ul class="options"><li>A. d</li><li>B. 1/d</li><li>C. d&sup2;</li><li>D. 1/d&sup2;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The unit of electric field strength is
+<ul class="options"><li>A. N/C</li><li>B. N</li><li>C. C</li><li>D. V</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the force between charges of 3&micro;C and 2&micro;C separated by 0.3 m.
+<div class="theory-final">[Final Answer: 0.6 N]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the electric field 0.2 m from a 5&micro;C charge.
+<div class="theory-final">[Final Answer: 1.125&times;10<sup>&minus;6</sup> N/C]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A capacitor holds 1&times;10<sup>&minus;5</sup> C at 50 V. Find its capacitance.
+<div class="theory-final">[Final Answer: 2&times;10<sup>&minus;7</sup> F = 0.2 &micro;F]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the combined capacitance of 4&micro;F and 6&micro;F in SERIES. <em>(Multi-concept: reciprocal sum.)</em>
+<div class="theory-final">[Final Answer: 2.4 &micro;F]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the combined capacitance of 4&micro;F and 6&micro;F in PARALLEL.
+<div class="theory-final">[Final Answer: 10 &micro;F]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the energy stored in a 5&micro;F capacitor charged to 100 V.
+<div class="theory-final">[Final Answer: 0.025 J]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A parallel-plate capacitor has A = 0.02 m&sup2; and d = 0.002 m. Find C (&epsilon;&#8320; = 8.85&times;10<sup>&minus;12</sup> F/m).
+<div class="theory-final">[Final Answer: 8.85&times;10<sup>&minus;11</sup> F]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the charge on a 2&micro;F capacitor connected to 6 V. <em>(Cross-topic: links to Physics Topic 17 &mdash; current and charge flow; and Topic 18 &mdash; RC circuits.)</em>
+<div class="theory-final">[Final Answer: 1.2&times;10<sup>&minus;5</sup> C = 12 &micro;C]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. D (1/r&sup2;).</strong> Inverse-square, like gravity and light.
+<span class="distractor-note">A (r) and C (r&sup2;) grow with distance &mdash; backwards; B (1/r) is the wrong power.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>2. A (0.036 N).</strong> F = 9&times;10&#9; &times; (2&times;10<sup>&minus;6</sup>)(2&times;10<sup>&minus;6</sup>) / 1&sup2; = 9&times;10&#9; &times; 4&times;10<sup>&minus;12</sup> = 0.036 N.
+<span class="distractor-note">B (0.018) halves; C (0.072) doubles; D (3.6) mis-places the decimal by 100.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (F/q).</strong> Field = force per unit positive test charge.
+<span class="distractor-note">B (q/F) inverts; C (Fq) multiplies; D (q/F&sup2;) is dimensionally wrong.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>4. C (farad).</strong> 1 F = 1 C/V.
+<span class="distractor-note">A (C) is charge; B (V) is potential; D (J) is energy.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. A (2 &micro;F).</strong> C = Q/V = 4&micro;C / 2 V = 2 &micro;F.
+<span class="distractor-note">B (8) multiplies; C (0.5) inverts; D (2 F) mis-places the micro.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>6. C (6 &micro;F).</strong> Parallel: C = 3 + 3 = 6 (areas add).
+<span class="distractor-note">A (1.5) is the series answer; B (3) is one capacitor; D (9) triples.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>7. C (3 &micro;F).</strong> Series: 1/C = 1/6 + 1/6 = 2/6 &rArr; C = 3.
+<span class="distractor-note">A (12) adds (parallel habit); B (6) ignores the second; D (1.5) quarters.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>8. B (repel).</strong> Like charges repel; the product q&#8321;q&#8322; is positive.
+<span class="distractor-note">A (attract) is for unlike charges; C, D are unphysical.</span>
+<span class="rel">Where to re-learn: Section 1, sign rule; mistake box.</span></div>
+
+<div class="explanation"><strong>9. A (9000 N/C).</strong> E = kQ/r&sup2; = 9&times;10&#9; &times; 4&times;10<sup>&minus;6</sup> / 2&sup2; = 36000/4 = 9000 N/C.
+<span class="distractor-note">B (18000) doubles; C (4500) halves; D (36000) is the 0.5 m case.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>10. B (electric field).</strong> U = &frac12;CV&sup2; is field energy between the plates.
+<span class="distractor-note">A (charge) is stored ON plates but energy lives in the field; C (current) is flow, not storage; D (magnetic) is inductors.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>11. A (2.5&times;10<sup>&minus;5</sup> J).</strong> U = &frac12;CV&sup2; = &frac12; &times; 2&times;10<sup>&minus;6</sup> &times; 25 = 2.5&times;10<sup>&minus;5</sup> J.
+<span class="distractor-note">B (5&times;10<sup>&minus;5</sup>) forgets the &frac12;; C (1&times;10<sup>&minus;5</sup>) mis-multiplies; D (1&times;10&#8315;&#8308;) mis-scales.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>12. B (increase).</strong> C = k&epsilon;&#8320;A/d with k &gt; 1 &rArr; C multiplies by k.
+<span class="distractor-note">A (decrease) is the vacuum/air baseline; C (same) ignores the dielectric; D (zero) is unphysical.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule (dielectric row).</span></div>
+
+<div class="explanation"><strong>13. B (F/9).</strong> Inverse square: 3&sup2; = 9.
+<span class="distractor-note">A (F/3) is the 1/r habit; C (9F) inverts; D (F) ignores distance.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>14. B (1/d).</strong> C = &epsilon;&#8320;A/d &rArr; C &prop; 1/d (wider gap, weaker storage).
+<span class="distractor-note">A (d) inverts; C, D square the relationship.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule (parallel-plate row).</span></div>
+
+<div class="explanation"><strong>15. A (N/C).</strong> E = F/q &rArr; N/C (equivalently V/m).
+<span class="distractor-note">B (N) is force; C (C) is charge; D (V) is potential.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 0.6 N.</strong> F = 9&times;10&#9; &times; 3&times;10<sup>&minus;6</sup> &times; 2&times;10<sup>&minus;6</sup> / (0.3)&sup2; = 9&times;10&#9; &times; 6&times;10<sup>&minus;12</sup> / 0.09 = 0.054/0.09 = 0.6 N.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 1.125&times;10<sup>6</sup> N/C.</strong> E = kQ/r&sup2; = 9&times;10&#9; &times; 5&times;10<sup>&minus;6</sup> / (0.2)&sup2; = 45000/0.04 = 1,125,000 = 1.125&times;10<sup>6</sup> N/C.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. 0.2 &micro;F.</strong> C = Q/V = 1&times;10<sup>&minus;5</sup> / 50 = 2&times;10<sup>&minus;7</sup> F = 0.2 &micro;F.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 2.4 &micro;F.</strong> 1/C = 1/4 + 1/6 = 3/12 + 2/12 = 5/12 &rArr; C = 12/5 = 2.4 &micro;F (less than the smaller 4 &micro;F &mdash; the series signature).
+<span class="rel">Where to re-learn: Section 3, Worked Example 5; mistake box.</span></div>
+
+<div class="explanation"><strong>T5. 10 &micro;F.</strong> Parallel: C = 4 + 6 = 10 &micro;F (bigger than either &mdash; areas add).
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T6. 0.025 J.</strong> U = &frac12;CV&sup2; = &frac12; &times; 5&times;10<sup>&minus;6</sup> &times; (100)&sup2; = &frac12; &times; 5&times;10<sup>&minus;6</sup> &times; 10&#8308; = 2.5&times;10<sup>&minus;2</sup> = 0.025 J.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T7. 8.85&times;10<sup>&minus;11</sup> F.</strong> C = &epsilon;&#8320;A/d = 8.85&times;10<sup>&minus;12</sup> &times; 0.02 / 0.002 = 8.85&times;10<sup>&minus;12</sup> &times; 10 = 8.85&times;10<sup>&minus;11</sup> F.
+<span class="rel">Where to re-learn: Section 3, Key Rule (parallel-plate).</span></div>
+
+<div class="explanation"><strong>T8. 12 &micro;C.</strong> Q = CV = 2&times;10<sup>&minus;6</sup> &times; 6 = 1.2&times;10<sup>&minus;5</sup> C = 12 &micro;C.
+<span class="rel">Where to re-learn: Section 3, C = Q/V rearranged; cross-reference Physics Topic 17 (charge flow = current).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T23:17:02Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 16 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var K = 9e9;
+
+  /* ---- Coulomb force explorer ---- */
+  function clRun() {
+    var q1 = parseInt(document.getElementById("cl-q1").value, 10) / 10; /* µC */
+    var q2 = parseInt(document.getElementById("cl-q2").value, 10) / 10;
+    var r = parseInt(document.getElementById("cl-r").value, 10) / 10;   /* m */
+    var sign = document.getElementById("cl-sign").checked;
+    var out = document.getElementById("cl-out");
+    var q1v = document.getElementById("cl-q1-val"), q2v = document.getElementById("cl-q2-val"), rv = document.getElementById("cl-r-val");
+    if (q1v) q1v.textContent = q1.toFixed(1);
+    if (q2v) q2v.textContent = q2.toFixed(1);
+    if (rv) rv.textContent = r.toFixed(2);
+    if ([q1, q2, r].some(isNaN) || r <= 0) { out.textContent = "Set valid charges and r > 0."; return; }
+    var F = K * (q1 * 1e-6) * (q2 * 1e-6) / (r * r);
+    out.textContent = "F = " + F.toFixed(4) + " N (" + (sign ? "attractive — opposite signs" : "repulsive — like signs") + ")";
+  }
+  ["cl-q1", "cl-q2", "cl-r", "cl-sign"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", clRun); el.addEventListener("change", clRun); }
+  });
+  window.JAMB.onDefault(clRun);
+
+  /* ---- capacitor calculator ---- */
+  function cpRun() {
+    var mode = document.getElementById("cp-mode").value;
+    var c1 = parseInt(document.getElementById("cp-c1").value, 10);
+    var c2 = parseInt(document.getElementById("cp-c2").value, 10);
+    var v = parseInt(document.getElementById("cp-v").value, 10);
+    var out = document.getElementById("cp-out");
+    var c1v = document.getElementById("cp-c1-val"), c2v = document.getElementById("cp-c2-val"), vv = document.getElementById("cp-v-val");
+    if (c1v) c1v.textContent = c1;
+    if (c2v) c2v.textContent = c2;
+    if (vv) vv.textContent = v;
+    document.getElementById("cp-v-l").style.display = mode === "energy" ? "" : "none";
+    if ([c1, c2, v].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    if (mode === "parallel") {
+      out.textContent = "C_parallel = C\u2081 + C\u2082 = " + c1 + " + " + c2 + " = " + (c1 + c2) + " \u00B5F (bigger than either)";
+    } else if (mode === "series") {
+      var cs = 1 / (1 / c1 + 1 / c2);
+      out.textContent = "C_series = 1/(1/" + c1 + " + 1/" + c2 + ") = " + cs.toFixed(2) + " \u00B5F (smaller than the smallest)";
+    } else {
+      var c = mode === "energy" ? c1 : c1; /* energy uses C1 */
+      var U = 0.5 * (c * 1e-6) * v * v;
+      out.textContent = "U = \u00BDCV\u00B2 = \u00BD \u00D7 " + c + "\u00B5F \u00D7 " + v + "\u00B2 = " + U.toExponential(2) + " J (scales as V\u00B2)";
+    }
+  }
+  ["cp-mode", "cp-c1", "cp-c2", "cp-v"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", cpRun); el.addEventListener("change", cpRun); }
+  });
+  window.JAMB.onDefault(cpRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["F/3", "F/9", "9F", "F"], 1,
+      ["That uses 1/r, not 1/r\u00B2.",
+       "Correct: inverse square \u21D2 3\u00B2 = 9 \u21D2 F/9.",
+       "That inverts the direction.",
+       "That ignores distance."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Toward the charge", "Away from the charge", "Circular", "Zero"], 1,
+      ["That is the direction for a NEGATIVE source.",
+       "Correct: field points away from +, toward \u2212 (E = F/q on a positive test charge).",
+       "Fields from point charges are radial, not circular.",
+       "The field is strongest near the charge, not zero."]);
+    window.JAMB.mcq("mini-check-3",
+      ["6 \u00B5F", "1.5 \u00B5F", "3 \u00B5F", "9 \u00B5F"], 1,
+      ["That is the PARALLEL answer.",
+       "Correct: series \u21D2 1/C = 1/3 + 1/3 = 2/3 \u21D2 C = 1.5 \u00B5F (weaker than either).",
+       "That is one capacitor alone.",
+       "That adds (parallel habit)."]);
+  }
+})();
+</script>
+</body>
+</html>

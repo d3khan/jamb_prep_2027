@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 05 — Polynomials, Factor &amp; Remainder Theorems</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 31, 2026</div>
+  <div class="kicker">Mathematics &middot; Topic 05 of 22</div>
+  <h1>Polynomials, Factor &amp; Remainder Theorems</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Polynomial language: degree, coefficients, roots &mdash; and evaluating P(x) without mistakes.</li>
+  <li>The <strong>Factor Theorem</strong>: (x &minus; a) is a factor &hArr; P(a) = 0. Why the equivalence runs both ways.</li>
+  <li>The <strong>Remainder Theorem</strong>: dividing by (x &minus; a) leaves remainder P(a) &mdash; no long division needed.</li>
+  <li>Sum and product of roots: why x<sup>2</sup> + px + q = 0 has roots summing to &minus;p and multiplying to q.</li>
+  <li>Building a polynomial from its roots, and synthetic division.</li>
+</ul>
+
+<h2>1. Polynomials and evaluating P(x)</h2>
+<p>A <strong>polynomial</strong> is an expression like <span class="mono">P(x) = 2x<sup>3</sup> &minus; 5x<sup>2</sup> &minus; 4x + 3</span>.
+Its <strong>degree</strong> is the highest power of x (here, 3). <strong>Evaluating</strong> P(x) at a value
+means substituting and computing carefully &mdash; sign errors are the top JAMB killer here.</p>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Evaluate P(x) = 2x<sup>3</sup> &minus; 5x<sup>2</sup> &minus; 4x + 3 at x = 2</h4>
+<ol class="steps">
+  <li><span class="mono">2(2)<sup>3</sup> = 2 x 8 = 16</span>.</li>
+  <li><span class="mono">&minus;5(2)<sup>2</sup> = &minus;5 x 4 = &minus;20</span>.</li>
+  <li><span class="mono">&minus;4(2) = &minus;8</span>; plus the constant <span class="mono">+3</span>.</li>
+  <li>Sum: <span class="mono">16 &minus; 20 &minus; 8 + 3 = &minus;9</span>.</li>
+</ol>
+<div class="final-line">P(2) = &minus;9</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> sign slips on negative coefficients &mdash; reading &ldquo;&minus;5x<sup>2</sup>&rdquo; at x = 2 as &minus;5 x 2 = &minus;10 (forgetting the square) or +20.<br>
+<span class="w-label">Wrong answer:</span> 16 &minus; 10 &minus; 8 + 3 = 1, or 16 + 20 &minus; 8 + 3 = 31.<br>
+<strong>Why it is wrong:</strong> the exponent applies BEFORE the coefficient: (2)<sup>2</sup> = 4, then &minus;5 x 4 = &minus;20. Always square first, multiply second, keep the sign attached to the coefficient.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; evaluate</div>
+  <p class="small">If <span class="mono">P(x) = x<sup>2</sup> + 3x &minus; 4</span>, what is <span class="mono">P(2)</span>?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. The Factor Theorem</h2>
+<div class="rules-box">
+<h3>Key Rule: Factor Theorem</h3>
+<p><span class="mono">(x &minus; a)</span> is a factor of P(x) &nbsp;<strong>if and only if</strong>&nbsp;
+<span class="mono">P(a) = 0</span>.</p>
+<p>Why? The Division Algorithm says <span class="mono">P(x) = (x &minus; a)Q(x) + R</span> where R is a
+constant. Put <span class="math">x = a</span>: <span class="mono">P(a) = 0 x Q(a) + R = R</span>.
+So the remainder IS P(a). If P(a) = 0 the division is exact &mdash; (x &minus; a) divides perfectly,
+i.e. it is a factor. That single identity is both theorems.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Factoring a cubic completely</h4>
+<p>Factor <span class="mono">x<sup>3</sup> &minus; 6x<sup>2</sup> + 11x &minus; 6</span> fully.</p>
+<ol class="steps">
+  <li>Test small values: <span class="mono">P(1) = 1 &minus; 6 + 11 &minus; 6 = 0</span> &rArr; (x &minus; 1) is a factor.</li>
+  <li>Divide (synthetic, Section 5): quotient <span class="mono">x<sup>2</sup> &minus; 5x + 6</span>.</li>
+  <li>Factor the quadratic: <span class="mono">x<sup>2</sup> &minus; 5x + 6 = (x &minus; 2)(x &minus; 3)</span>.</li>
+  <li>Check by re-multiplying: <span class="mono">(x&minus;1)(x&minus;2)(x&minus;3) = x<sup>3</sup>&minus;6x<sup>2</sup>+11x&minus;6</span>. &#10003;</li>
+</ol>
+<div class="final-line">x<sup>3</sup> &minus; 6x<sup>2</sup> + 11x &minus; 6 = (x &minus; 1)(x &minus; 2)(x &minus; 3); roots are 1, 2, 3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Is (x &minus; 3) a factor?</h4>
+<p>Test <span class="mono">P(x) = x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6</span> at x = 3.</p>
+<ol class="steps">
+  <li><span class="mono">P(3) = 27 &minus; 18 &minus; 15 + 6 = 0</span>.</li>
+</ol>
+<div class="final-line">P(3) = 0 &rArr; (x &minus; 3) IS a factor</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> testing the wrong value: for &ldquo;is (x + 1) a factor?&rdquo; evaluating P(1) instead of P(&minus;1).<br>
+<span class="w-label">Wrong answer:</span> any conclusion drawn from P(1).<br>
+<strong>Why it is wrong:</strong> the factor is (x &minus; a) with a = &minus;1 here, so you must substitute
+x = &minus;1. The sign inside the bracket flips: (x + 1) = (x &minus; (&minus;1)).
+</div>
+
+<h2>3. The Remainder Theorem</h2>
+<div class="rules-box">
+<h3>Key Rule: Remainder Theorem</h3>
+<p>The remainder when P(x) is divided by <span class="mono">(x &minus; a)</span> is exactly
+<span class="mono">P(a)</span>. For <span class="mono">(x + a)</span>, the remainder is
+<span class="mono">P(&minus;a)</span>.</p>
+<p>Same proof as above: <span class="mono">P(x) = (x &minus; a)Q(x) + R</span>, set <span class="math">x = a</span>
+&rArr; <span class="mono">R = P(a)</span>. You never need long division to get a remainder.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Remainder by (x &minus; 2)</h4>
+<p>Find the remainder when <span class="mono">P(x) = x<sup>3</sup> + 2x<sup>2</sup> &minus; 5x + 7</span> is divided by <span class="mono">(x &minus; 2)</span>.</p>
+<ol class="steps">
+  <li><span class="mono">P(2) = 8 + 8 &minus; 10 + 7 = 13</span>.</li>
+</ol>
+<div class="final-line">Remainder = 13 (no division performed)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Remainder by (x + 3)</h4>
+<p>Same polynomial, divided by <span class="mono">(x + 3)</span>.</p>
+<ol class="steps">
+  <li>(x + 3) = (x &minus; (&minus;3)), so evaluate at x = &minus;3.</li>
+  <li><span class="mono">P(&minus;3) = &minus;27 + 18 + 15 + 7 = 13</span>.</li>
+</ol>
+<div class="final-line">Remainder = 13</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> dividing by (x + 3) but substituting +3.<br>
+<span class="w-label">Wrong answer:</span> P(3) = 27 + 18 &minus; 15 + 7 = 37 instead of 13.<br>
+<strong>Why it is wrong:</strong> the root of (x + 3) is x = &minus;3. The theorem substitutes the ROOT
+of the divisor, not the number written in the bracket.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; remainder fast</div>
+  <p class="small">What is the remainder when <span class="mono">x<sup>4</sup> &minus; 3x<sup>2</sup> + 5</span> is divided by <span class="mono">(x &minus; 1)</span>?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Roots and coefficients (sum &amp; product)</h2>
+<p>For <span class="mono">ax<sup>2</sup> + bx + c = 0</span> with roots &alpha; and &beta;:</p>
+<div class="rules-box">
+<h3>Key Rule: Sum and Product of Roots</h3>
+<pre>&alpha; + &beta; = -b/a        (sum = minus b over a)
+&alpha; x &beta; =  c/a        (product = c over a)</pre>
+<p>Why? Factored form: <span class="mono">a(x &minus; &alpha;)(x &minus; &beta;) = ax<sup>2</sup> &minus; a(&alpha;+&beta;)x + a&alpha;&beta;</span>.
+Match coefficients: <span class="mono">b = &minus;a(&alpha;+&beta;)</span> and <span class="mono">c = a&alpha;&beta;</span>. Divide to get the formulas.</p>
+<p>For a cubic <span class="mono">x<sup>3</sup> + px<sup>2</sup> + qx + r</span> with roots &alpha;, &beta;, &gamma;:
+sum = &minus;p, sum of pairs = q, product = &minus;r.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Sum and product: 2x<sup>2</sup> &minus; 5x &minus; 3 = 0</h4>
+<ol class="steps">
+  <li>Sum = &minus;b/a = &minus;(&minus;5)/2 = <span class="mono">5/2 = 2.5</span>.</li>
+  <li>Product = c/a = &minus;3/2 = <span class="mono">&minus;1.5</span>.</li>
+  <li>Check by finding the roots: x = 3 and x = &minus;1/2. Sum = 3 &minus; 0.5 = 2.5 &#10003;; product = 3 x (&minus;0.5) = &minus;1.5 &#10003;.</li>
+</ol>
+<div class="final-line">Sum = 5/2, Product = &minus;3/2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Building an equation from roots</h4>
+<p>Form the cubic equation with roots 1, 2 and 3.</p>
+<ol class="steps">
+  <li>Write the factors: <span class="mono">(x &minus; 1)(x &minus; 2)(x &minus; 3)</span>.</li>
+  <li>Multiply the first two: <span class="mono">x<sup>2</sup> &minus; 3x + 2</span>.</li>
+  <li>Multiply by the third: <span class="mono">x<sup>3</sup> &minus; 6x<sup>2</sup> + 11x &minus; 6</span>.</li>
+</ol>
+<div class="final-line">x<sup>3</sup> &minus; 6x<sup>2</sup> + 11x &minus; 6 = 0</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> sign error on the sum: reporting &alpha; + &beta; = +b/a.<br>
+<span class="w-label">Wrong answer:</span> for 2x<sup>2</sup> &minus; 5x &minus; 3, &ldquo;sum = 5/2 with the wrong sign logic&rdquo; often becomes &ldquo;&minus;5/2&rdquo; when b is already negative.<br>
+<strong>Why it is wrong:</strong> the formula is &minus;b/a. Here b = &minus;5, so &minus;b = +5 and the sum is +5/2. Two negatives make a positive &mdash; write &minus;(&minus;5) explicitly to avoid the slip.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; roots shortcut</div>
+  <p class="small">What is the sum of the roots of <span class="mono">x<sup>2</sup> &minus; 7x + 12 = 0</span>?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<h2>5. Synthetic division (the fast division)</h2>
+<p>Dividing <span class="mono">x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6</span> by <span class="mono">(x &minus; 1)</span>
+by long division works but is slow. Synthetic division uses only the coefficients and the root a = 1:</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 460 150" width="460" role="img" aria-label="Synthetic division table for dividing by x minus 1">
+  <text x="20" y="30" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">1 |</text>
+  <g font-family="Consolas,monospace" font-size="14" text-anchor="middle">
+    <rect x="50" y="14" width="60" height="30" fill="#1c2333" stroke="#30363d"/><text x="80" y="34" fill="#e6edf3">1</text>
+    <rect x="115" y="14" width="60" height="30" fill="#1c2333" stroke="#30363d"/><text x="145" y="34" fill="#e6edf3">&minus;2</text>
+    <rect x="180" y="14" width="60" height="30" fill="#1c2333" stroke="#30363d"/><text x="210" y="34" fill="#e6edf3">&minus;5</text>
+    <rect x="245" y="14" width="60" height="30" fill="#1c2333" stroke="#30363d"/><text x="275" y="34" fill="#e6edf3">+6</text>
+    <text x="345" y="34" fill="#9db1c4" font-size="12">| 1</text>
+    <text x="80" y="70" fill="#3fb950">bring down 1</text>
+    <text x="145" y="70" fill="#f78166">x1: +1</text>
+    <text x="210" y="70" fill="#f78166">x1: &minus;1</text>
+    <text x="275" y="70" fill="#f78166">x1: &minus;6</text>
+    <rect x="50" y="84" width="60" height="30" fill="#161b22" stroke="#3fb950"/><text x="80" y="104" fill="#3fb950">1</text>
+    <rect x="115" y="84" width="60" height="30" fill="#161b22" stroke="#3fb950"/><text x="145" y="104" fill="#3fb950">&minus;1</text>
+    <rect x="180" y="84" width="60" height="30" fill="#161b22" stroke="#3fb950"/><text x="210" y="104" fill="#3fb950">&minus;6</text>
+    <rect x="245" y="84" width="60" height="30" fill="#161b22" stroke="#f78166"/><text x="275" y="104" fill="#f78166">0</text>
+  </g>
+  <text x="145" y="138" fill="#9db1c4" font-size="11" text-anchor="middle" font-family="Consolas,monospace">quotient: x^2 - x - 6</text>
+  <text x="330" y="138" fill="#f78166" font-size="11" text-anchor="middle" font-family="Consolas,monospace">remainder = 0</text>
+</svg>
+<figcaption>Figure 1 &mdash; Synthetic division by (x &minus; 1): bring down, multiply by the root, add. The last number is the remainder (= P(1) = 0, confirming the factor).</figcaption>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Synthetic division: (x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6) &divide; (x &minus; 1)</h4>
+<ol class="steps">
+  <li>Coefficients: 1, &minus;2, &minus;5, +6. Root: a = 1.</li>
+  <li>Bring down 1. Multiply 1 x 1 = 1; add to &minus;2 &rArr; &minus;1.</li>
+  <li>Multiply &minus;1 x 1 = &minus;1; add to &minus;5 &rArr; &minus;6.</li>
+  <li>Multiply &minus;6 x 1 = &minus;6; add to +6 &rArr; 0 (the remainder).</li>
+</ol>
+<div class="final-line">Quotient: x<sup>2</sup> &minus; x &minus; 6; Remainder: 0 &mdash; so (x &minus; 1) is a factor (and x<sup>2</sup>&minus;x&minus;6 = (x&minus;3)(x+2))</div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> If <span class="mono">P(x) = x<sup>2</sup> + 3x &minus; 4</span>, then <span class="mono">P(2)</span> is
+<ul class="options"><li>A. 2</li><li>B. 6</li><li>C. 10</li><li>D. &minus;6</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Which of these is a factor of <span class="mono">x<sup>2</sup> &minus; 5x + 6</span>?
+<ul class="options"><li>A. (x &minus; 2)</li><li>B. (x + 2)</li><li>C. (x &minus; 6)</li><li>D. (x + 3)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The remainder when <span class="mono">x<sup>3</sup> &minus; 2x<sup>2</sup> + 3x &minus; 5</span> is divided by <span class="mono">(x + 2)</span> is
+<ul class="options"><li>A. &minus;27</li><li>B. &minus;13</li><li>C. 13</li><li>D. 27</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The sum of the roots of <span class="mono">x<sup>2</sup> &minus; 7x + 12 = 0</span> is
+<ul class="options"><li>A. &minus;7</li><li>B. 7</li><li>C. 12</li><li>D. &minus;12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The product of the roots of <span class="mono">3x<sup>2</sup> + 5x &minus; 2 = 0</span> is
+<ul class="options"><li>A. 2/3</li><li>B. &minus;2/3</li><li>C. &minus;5/3</li><li>D. 5/3</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> If <span class="mono">(x + 1)</span> is a factor of <span class="mono">x<sup>3</sup> + 2x<sup>2</sup> &minus; x + k</span>, then k is
+<ul class="options"><li>A. &minus;2</li><li>B. 2</li><li>C. 0</li><li>D. &minus;1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Factorise <span class="mono">x<sup>2</sup> + x &minus; 6</span>.
+<ul class="options"><li>A. (x + 3)(x &minus; 2)</li><li>B. (x &minus; 3)(x + 2)</li><li>C. (x + 6)(x &minus; 1)</li><li>D. (x + 1)(x &minus; 6)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The remainder when <span class="mono">x<sup>4</sup> &minus; 3x<sup>2</sup> + 5</span> is divided by <span class="mono">(x &minus; 1)</span> is
+<ul class="options"><li>A. 3</li><li>B. &minus;3</li><li>C. 9</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> If 2 is a root of <span class="mono">x<sup>3</sup> &minus; 3x<sup>2</sup> + px + 2 = 0</span>, then p is
+<ul class="options"><li>A. 1</li><li>B. &minus;1</li><li>C. 2</li><li>D. &minus;2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The product of the roots of <span class="mono">x<sup>2</sup> &minus; 4x + 1 = 0</span> is
+<ul class="options"><li>A. &minus;4</li><li>B. 1</li><li>C. 4</li><li>D. &minus;1</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> <span class="mono">(x<sup>3</sup> &minus; 8) &divide; (x &minus; 2)</span> gives the quotient
+<ul class="options"><li>A. x<sup>2</sup> + 2x + 4</li><li>B. x<sup>2</sup> &minus; 2x + 4</li><li>C. x<sup>2</sup> + 4</li><li>D. x<sup>2</sup> &minus; 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The remainder when <span class="mono">x<sup>3</sup> + x<sup>2</sup> &minus; 4x + 4</span> is divided by <span class="mono">(x &minus; 1)</span> is
+<ul class="options"><li>A. 2</li><li>B. &minus;2</li><li>C. 0</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Which polynomial has roots &minus;2, 1 and 3?
+<ul class="options"><li>A. x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6</li><li>B. x<sup>3</sup> + 2x<sup>2</sup> &minus; 5x &minus; 6</li><li>C. x<sup>3</sup> &minus; 2x<sup>2</sup> + 5x + 6</li><li>D. x<sup>3</sup> + 2x<sup>2</sup> + 5x &minus; 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The sum of the roots of <span class="mono">2x<sup>2</sup> + 3x &minus; 5 = 0</span> is
+<ul class="options"><li>A. 3/2</li><li>B. &minus;3/2</li><li>C. &minus;5/2</li><li>D. 5/2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> If <span class="mono">x<sup>2</sup> + px + q</span> has roots 2 and &minus;5, then
+<ul class="options"><li>A. p = &minus;3, q = &minus;10</li><li>B. p = 3, q = &minus;10</li><li>C. p = &minus;3, q = 10</li><li>D. p = 7, q = &minus;10</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the value of k so that <span class="mono">(x &minus; 2)</span> is a factor of <span class="mono">x<sup>3</sup> + kx<sup>2</sup> &minus; 5x &minus; 2</span>.
+<div class="theory-final">[Final Answer: k = 1]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Given <span class="mono">P(x) = x<sup>3</sup> &minus; 4x<sup>2</sup> + 5x + 2</span>, find P(1) and P(&minus;1). <em>(Multi-concept: two evaluations, sign discipline.)</em>
+<div class="theory-final">[Final Answer: P(1) = 4; P(&minus;1) = &minus;8]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the roots of <span class="mono">x<sup>2</sup> &minus; 5x + 6 = 0</span> and verify their sum and product against the coefficient formulas.
+<div class="theory-final">[Final Answer: roots 2 and 3; sum = 5, product = 6]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Form the cubic equation whose roots are &minus;1, 2 and 4.
+<div class="theory-final">[Final Answer: x<sup>3</sup> &minus; 5x<sup>2</sup> + 2x + 8 = 0]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the remainder when <span class="mono">x<sup>4</sup> &minus; 2x<sup>3</sup> + 3x &minus; 5</span> is divided by <span class="mono">(x + 1)</span>.
+<div class="theory-final">[Final Answer: &minus;5]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Without solving, find the sum of the SQUARES of the roots of <span class="mono">x<sup>2</sup> &minus; 6x + 4 = 0</span>. <em>(Multi-concept: identity &alpha;<sup>2</sup>+&beta;<sup>2</sup> = (&alpha;+&beta;)<sup>2</sup> &minus; 2&alpha;&beta;.)</em>
+<div class="theory-final">[Final Answer: 28]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Use synthetic division to divide <span class="mono">x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6</span> by <span class="mono">(x &minus; 1)</span>, stating quotient and remainder.
+<div class="theory-final">[Final Answer: quotient x<sup>2</sup> &minus; x &minus; 6, remainder 0]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Given that one root of <span class="mono">x<sup>2</sup> + kx + 15 = 0</span> is 3, find k and the other root. <em>(Cross-topic: links to Topic 11 &mdash; quadratic equations and roots.)</em>
+<div class="theory-final">[Final Answer: k = &minus;8; other root = 5]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (6).</strong> P(2) = 4 + 6 &minus; 4 = 6.
+<span class="distractor-note">A (2) mis-adds; C (10) uses +4 instead of &minus;4 or forgets a term; D (&minus;6) sign-flips the constant.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (x &minus; 2).</strong> P(2) = 4 &minus; 10 + 6 = 0, so (x &minus; 2) is a factor. (Indeed x<sup>2</sup>&minus;5x+6 = (x&minus;2)(x&minus;3).)
+<span class="distractor-note">B: P(&minus;2) = 4 + 10 + 6 = 20 &ne; 0; C: P(6) = 36&minus;30+6 = 12 &ne; 0; D: P(&minus;3) = 9+15+6 = 30 &ne; 0.</span>
+<span class="rel">Where to re-learn: Section 2, Factor Theorem.</span></div>
+
+<div class="explanation"><strong>3. A (&minus;27).</strong> Divisor (x + 2) &rArr; substitute x = &minus;2: &minus;8 &minus; 8 &minus; 6 &minus; 5 = &minus;27.
+<span class="distractor-note">B (&minus;13) mis-combines signs; C (13) flips the final sign; D (27) substitutes +2 instead of &minus;2.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>4. B (7).</strong> Sum = &minus;b/a = &minus;(&minus;7)/1 = 7. (Roots are 3 and 4; 3 + 4 = 7.)
+<span class="distractor-note">A (&minus;7) drops the formula&rsquo;s minus sign; C (12) is the product; D (&minus;12) both wrong.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>5. B (&minus;2/3).</strong> Product = c/a = &minus;2/3.
+<span class="distractor-note">A (2/3) sign slip; C (&minus;5/3) uses b instead of c; D (5/3) both wrong.</span>
+<span class="rel">Where to re-learn: Section 4, product formula.</span></div>
+
+<div class="explanation"><strong>6. A (&minus;2).</strong> (x + 1) &rArr; P(&minus;1) = &minus;1 + 2 + 1 + k = 2 + k = 0 &rArr; k = &minus;2.
+<span class="distractor-note">B (2) solves 2 + k... sign slip on (&minus;1)<sup>3</sup>; C (0) forgets k; D (&minus;1) mis-adds the constants.</span>
+<span class="rel">Where to re-learn: Section 2, factor-theorem substitution; mistake box on (x + a).</span></div>
+
+<div class="explanation"><strong>7. A ((x + 3)(x &minus; 2)).</strong> Expand: x<sup>2</sup> &minus; 2x + 3x &minus; 6 = x<sup>2</sup> + x &minus; 6. &#10003;
+<span class="distractor-note">B gives x<sup>2</sup> &minus; x &minus; 6 (wrong middle sign); C gives x<sup>2</sup>+5x&minus;6; D gives x<sup>2</sup>&minus;5x&minus;6.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 2 style.</span></div>
+
+<div class="explanation"><strong>8. A (3).</strong> P(1) = 1 &minus; 3 + 5 = 3.
+<span class="distractor-note">B (&minus;3) sign slip; C (9) mis-squares; D (1) is P at... a partial evaluation.</span>
+<span class="rel">Where to re-learn: Section 3, Remainder Theorem.</span></div>
+
+<div class="explanation"><strong>9. A (1).</strong> P(2) = 8 &minus; 12 + 2p + 2 = &minus;2 + 2p = 0 &rArr; p = 1.
+<span class="distractor-note">B (&minus;1) sign slip on 2p; C (2) forgets to divide by 2; D (&minus;2) mis-adds constants.</span>
+<span class="rel">Where to re-learn: Section 2, factor theorem as equation solver.</span></div>
+
+<div class="explanation"><strong>10. B (1).</strong> Product = c/a = 1/1 = 1.
+<span class="distractor-note">A (&minus;4) is the sum&rsquo;s magnitude; C (4) uses &minus;b wrongly; D (&minus;1) sign slip.</span>
+<span class="rel">Where to re-learn: Section 4, product formula.</span></div>
+
+<div class="explanation"><strong>11. A (x<sup>2</sup> + 2x + 4).</strong> Difference of cubes: x<sup>3</sup> &minus; 8 = (x &minus; 2)(x<sup>2</sup> + 2x + 4). Check: expand to confirm.
+<span class="distractor-note">B is the sum-of-cubes pattern (x<sup>3</sup> + 8); C and D drop the middle term &mdash; a classic &ldquo;too neat&rdquo; trap.</span>
+<span class="rel">Where to re-learn: Section 5, synthetic division as verification.</span></div>
+
+<div class="explanation"><strong>12. A (2).</strong> P(1) = 1 + 1 &minus; 4 + 4 = 2.
+<span class="distractor-note">B (&minus;2) sign slip; C (0) assumes (x&minus;1) is a factor without checking; D (4) is the constant term alone.</span>
+<span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>13. A.</strong> (x + 2)(x &minus; 1)(x &minus; 3): first two give x<sup>2</sup> + x &minus; 2; times (x &minus; 3) gives x<sup>3</sup> &minus; 2x<sup>2</sup> &minus; 5x + 6.
+<span class="distractor-note">B, C, D each flip one sign in the expansion &mdash; always re-multiply to check.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>14. B (&minus;3/2).</strong> Sum = &minus;b/a = &minus;3/2.
+<span class="distractor-note">A (3/2) drops the minus; C (&minus;5/2) uses c; D (5/2) both wrong.</span>
+<span class="rel">Where to re-learn: Section 4, sum formula; Worked Example 6 check style.</span></div>
+
+<div class="explanation"><strong>15. B (p = 3, q = &minus;10).</strong> Roots 2 and &minus;5: (x &minus; 2)(x + 5) = x<sup>2</sup> + 3x &minus; 10. So p = 3, q = &minus;10.
+Equivalently: sum = 2 + (&minus;5) = &minus;3 = &minus;p &rArr; p = 3; product = &minus;10 = q.
+<span class="distractor-note">A (p = &minus;3) forgets that sum = &minus;p, not p; C flips q; D (p = 7) adds the root magnitudes.</span>
+<span class="rel">Where to re-learn: Section 4, both formulas; this is the #1 sign trap of the topic.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. k = 1.</strong> (x &minus; 2) factor &rArr; P(2) = 0: 8 + 4k &minus; 10 &minus; 2 = 0 &rArr; 4k &minus; 4 = 0 &rArr; k = 1. Check: x<sup>3</sup>+x<sup>2</sup>&minus;5x&minus;2 at 2 = 8+4&minus;10&minus;2 = 0. &#10003;
+<span class="rel">Where to re-learn: Section 2, factor theorem.</span></div>
+
+<div class="explanation"><strong>T2. P(1) = 4; P(&minus;1) = &minus;8.</strong> P(1) = 1 &minus; 4 + 5 + 2 = 4. P(&minus;1) = &minus;1 &minus; 4 &minus; 5 + 2 = &minus;8 (remember (&minus;1)<sup>2</sup> = +1, (&minus;1)<sup>3</sup> = &minus;1).
+<span class="rel">Where to re-learn: Section 1, sign discipline.</span></div>
+
+<div class="explanation"><strong>T3. Roots 2 and 3; sum 5, product 6.</strong> x<sup>2</sup>&minus;5x+6 = (x&minus;2)(x&minus;3). Sum = &minus;(&minus;5)/1 = 5 = 2+3 &#10003;; product = 6/1 = 6 = 2x3 &#10003;.
+<span class="rel">Where to re-learn: Section 4.</span></div>
+
+<div class="explanation"><strong>T4. x<sup>3</sup> &minus; 5x<sup>2</sup> + 2x + 8 = 0.</strong> (x + 1)(x &minus; 2)(x &minus; 4): first two = x<sup>2</sup> &minus; x &minus; 2; times (x &minus; 4) = x<sup>3</sup> &minus; 5x<sup>2</sup> + 2x + 8.
+<span class="rel">Where to re-learn: Section 4, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T5. &minus;5.</strong> (x + 1) &rArr; x = &minus;1: P(&minus;1) = 1 + 2 + 0 &minus; 3 &minus; 5... carefully: (&minus;1)<sup>4</sup> = 1; &minus;2(&minus;1)<sup>3</sup> = &minus;2(&minus;1) = +2; 3(&minus;1) = &minus;3; &minus;5. Total: 1 + 2 &minus; 3 &minus; 5 = &minus;5.
+<span class="distractor-note">Common error: treating &minus;2x<sup>3</sup> at x=&minus;1 as &minus;2 (forgetting the cube of &minus;1 is &minus;1, and &minus;2 x &minus;1 = +2).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T6. 28.</strong> &alpha;+&beta; = 6, &alpha;&beta; = 4. &alpha;<sup>2</sup>+&beta;<sup>2</sup> = (&alpha;+&beta;)<sup>2</sup> &minus; 2&alpha;&beta; = 36 &minus; 8 = 28.
+<span class="rel">Where to re-learn: Section 4, sum/product formulas plus the square identity.</span></div>
+
+<div class="explanation"><strong>T7. Quotient x<sup>2</sup> &minus; x &minus; 6, remainder 0.</strong> Synthetic division with a = 1 on coefficients 1, &minus;2, &minus;5, +6 (see Figure 1). Remainder 0 also re-confirms (x &minus; 1) is a factor.
+<span class="rel">Where to re-learn: Section 5.</span></div>
+
+<div class="explanation"><strong>T8. k = &minus;8; other root = 5.</strong> 3 is a root: 9 + 3k + 15 = 0 &rArr; 3k = &minus;24 &rArr; k = &minus;8. Product of roots = 15/1 = 15, so other root = 15/3 = 5. Check: 25 &minus; 40 + 15 = 0. &#10003;
+<span class="rel">Where to re-learn: Sections 2 and 4; cross-reference Topic 11 (quadratic equations).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:04:05Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 05 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- in-between mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["2", "6", "10", "\u22126"], 1,
+      ["That mis-adds the terms.",
+       "Correct: 4 + 6 \u2212 4 = 6.",
+       "That uses +4 instead of \u22124, or skips a term.",
+       "That sign-flips the constant."]);
+    window.JAMB.mcq("mini-check-2",
+      ["1", "3", "9", "\u22123"], 1,
+      ["That is the constant of the x^0 term only.",
+       "Correct: P(1) = 1 \u2212 3 + 5 = 3.",
+       "That mis-squares somewhere.",
+       "That sign-flips the \u22123x^2 term."]);
+    window.JAMB.mcq("mini-check-3",
+      ["\u22127", "7", "12", "\u221212"], 1,
+      ["That drops the formula's minus sign (b is already \u22127).",
+       "Correct: sum = \u2212b/a = \u2212(\u22127)/1 = 7 (roots 3 and 4).",
+       "That is the product of the roots.",
+       "That is the negative product."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 06 — Equilibrium of Forces, Moments &amp; Centre of Gravity</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 2, 2027</div>
+  <div class="kicker">Physics &middot; Topic 06 of 23</div>
+  <h1>Equilibrium of Forces, Moments &amp; Centre of Gravity</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The TWO conditions of equilibrium: zero net force AND zero net moment.</li>
+  <li>Moment (torque) = force x perpendicular distance; the principle of moments.</li>
+  <li>Couples: pure turning with no resultant force.</li>
+  <li>Centre of gravity: rod, triangle (1/3 from base), circle, and composite bodies.</li>
+  <li>Balancing problems: seesaws, beams, hanging bodies &mdash; the standard JAMB mechanics setup.</li>
+</ul>
+
+<h2>1. Equilibrium and moments</h2>
+<p>A body is in <strong>complete equilibrium</strong> when it neither accelerates linearly NOR
+rotates. That takes TWO conditions &mdash; students who remember only the first lose the
+rotation questions.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Two Equilibrium Conditions</h3>
+<pre>1. &Sigma;F = 0   (net force zero: no linear acceleration)
+2. &Sigma;&tau; = 0 (net moment zero about ANY point: no rotation)
+
+Moment (torque):  &tau; = F x d
+   d = PERPENDICULAR distance from the pivot to the force's line of action
+   unit: N m (NOT joules — it is not energy!)
+Principle of moments (in equilibrium):
+   sum of CLOCKWISE moments = sum of ANTICLOCKWISE moments</pre>
+<p>Why perpendicular distance: only the force component PERPENDICULAR to the lever turns the body;
+the component along the lever just pulls/pushes the pivot. For a force at angle &theta; to the lever:
+&tau; = F sin&theta; x d.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; A basic moment</h4>
+<ol class="steps">
+  <li>A 10 N force acts perpendicular to a lever at 2 m from the pivot.</li>
+  <li><span class="mono">&tau; = 10 x 2 = 20 N m</span>.</li>
+</ol>
+<div class="final-line">&tau; = 20 N m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Principle of moments (seesaw)</h4>
+<p>A 30 kg child sits 1 m from the pivot. Where must a 20 kg child sit to balance?</p>
+<ol class="steps">
+  <li>CW moment = ACW moment: <span class="mono">30(1) = 20(x)</span> (g cancels on both sides).</li>
+  <li><span class="mono">x = 30/20 = 1.5 m</span>.</li>
+</ol>
+<div class="final-line">x = 1.5 m from the pivot (opposite side)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Angled force</h4>
+<p>A 50 N force acts at 30&deg; to a 2 m lever.</p>
+<ol class="steps">
+  <li>Perpendicular component: <span class="mono">50 sin 30&deg; = 25 N</span>.</li>
+  <li><span class="mono">&tau; = 25 x 2 = 50 N m</span>.</li>
+</ol>
+<div class="final-line">&tau; = 50 N m (the cos component contributes NOTHING to turning)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Couple</h4>
+<p>Two 5 N forces, opposite directions, 0.4 m apart (a steering wheel).</p>
+<ol class="steps">
+  <li>Net force = 5 &minus; 5 = <span class="mono">0</span> (no translation).</li>
+  <li>Torque = <span class="mono">5 x 0.4 = 2 N m</span> (pure rotation; same about EVERY point).</li>
+</ol>
+<div class="final-line">Couple: &tau; = F x d, independent of the pivot chosen</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using the distance ALONG the lever when the force is angled, without taking the perpendicular component.
+<br><span class="w-label">Wrong answer:</span> &ldquo;&tau; = 50 x 2 = 100 N m&rdquo; for Worked Example 3.
+<br><strong>Why it is wrong:</strong> only F sin&theta; turns the body. The 50 cos 30&deg; component points
+along the lever and is absorbed by the pivot. Halve the force (sin 30 = &frac12;) and you halve the moment.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; moment unit</div>
+  <p class="small">The unit of moment (torque) is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Centre of gravity</h2>
+<p>The <strong>centre of gravity (CG)</strong> is the single point where the whole weight can be
+treated as acting. For symmetric, uniform bodies it sits at the geometric centre; for composites,
+take weighted averages of positions.</p>
+
+<div class="rules-box">
+<h3>Key Rule: CG Locations and the Composite Formula</h3>
+<pre>Uniform rod:        midpoint
+Circular disc/sphere: centre
+Triangle (lamina):   centroid = 1/3 of the height above the base
+                       (medians meet there)
+Composite bodies:   x_cg = &Sigma;(m x x) / &Sigma;m   (moments about a reference line)
+Hanging body at equilibrium: CG hangs VERTICALLY BELOW the pivot</pre>
+<p>Why the hanging rule: at equilibrium the weight (through CG) and the pivot reaction are collinear
+&mdash; otherwise there would be a leftover turning moment. That is the plumb-line method for finding
+an irregular lamina&rsquo;s CG.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Two-particle CG</h4>
+<p>A 5 kg mass at 0 m and a 3 kg mass at 4 m on a light rod. Find the CG.</p>
+<ol class="steps">
+  <li><span class="mono">x_cg = (5x0 + 3x4)/(5+3) = 12/8 = 1.5 m</span>.</li>
+  <li>Sanity: closer to the heavier mass. &#10003;</li>
+</ol>
+<div class="final-line">CG at 1.5 m from the 5 kg mass</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Beam with its own weight</h4>
+<p>A uniform 4 m beam weighing 20 N is supported at 1 m from its left end. Where and how heavy must a hanging weight W be (placed 3 m to the LEFT of the support) to balance? Take moments about the support.</p>
+<ol class="steps">
+  <li>The beam&rsquo;s CG is at its midpoint (2 m from the left end), i.e. <span class="mono">1 m RIGHT of the support</span>: moment <span class="mono">20 x 1 = 20 N m</span> (clockwise).</li>
+  <li>W hangs 3 m to the LEFT: moment <span class="mono">W x 3</span> (anticlockwise).</li>
+  <li>Balance: <span class="mono">3W = 20</span> &rArr; <span class="mono">W = 6.67 N</span>.</li>
+</ol>
+<div class="final-line">W = 6.67 N, hung 3 m left of the support (opposite side from the beam&rsquo;s CG)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Cut-out lamina</h4>
+<p>A 2 m x 2 m square lamina (area 4, CG at its centre) has a 1 m x 1 m corner square removed (area 1, CG at 0.5 m, 0.5 m from the corner). Find the remaining CG&rsquo;s distance from the removed corner along the diagonal direction.</p>
+<ol class="steps">
+  <li>Treat the hole as NEGATIVE mass: <span class="mono">x = (4x1 &minus; 1x0.5)/(4&minus;1) = 3.5/3</span>.</li>
+  <li><span class="mono">x &asymp; 1.17 m</span> from the corner axis &mdash; shifted AWAY from the hole, as expected.</li>
+</ol>
+<div class="final-line">CG moves away from the cut-out (1.17 m, not 1.00 m)</div>
+</div>
+
+<div class="widget" id="w-beam">
+  <div class="widget-title">Try it: beam balance explorer</div>
+  <label>Left force F&#8321;: <span id="bm-f1-val">10</span> N at <span id="bm-d1-val">2</span> m
+    <input type="range" id="bm-f1" min="0" max="30" step="1" value="10" style="width:28%;vertical-align:middle">
+    <input type="range" id="bm-d1" min="1" max="5" step="1" value="2" style="width:28%;vertical-align:middle"></label>
+  <label style="display:block;margin-top:4px">Right force F&#8322;: <span id="bm-f2-val">5</span> N at <span id="bm-d2-val">4</span> m
+    <input type="range" id="bm-f2" min="0" max="30" step="1" value="5" style="width:28%;vertical-align:middle">
+    <input type="range" id="bm-d2" min="1" max="5" step="1" value="4" style="width:28%;vertical-align:middle"></label>
+  <div class="widget-out" id="bm-out">CW moment = 20 N·m, ACW moment = 20 N·m — BALANCED</div>
+  <div class="widget-hint">Drag the four sliders: the beam tilts toward the bigger moment. Equal moments = balanced (principle of moments, live).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; triangle CG</div>
+  <p class="small">The centre of gravity of a uniform triangular lamina lies&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; equilibrium conditions</div>
+  <p class="small">Complete equilibrium requires&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The unit of moment (torque) is
+<ul class="options"><li>A. newton</li><li>B. N&middot;m</li><li>C. joule</li><li>D. N/m</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The moment of a 5 N force at perpendicular distance 3 m is
+<ul class="options"><li>A. 1.67 N&middot;m</li><li>B. 8 N&middot;m</li><li>C. 15 N&middot;m</li><li>D. 0.6 N&middot;m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> For a body in equilibrium, the net force is
+<ul class="options"><li>A. zero</li><li>B. maximum</li><li>C. 1 N</li><li>D. infinite</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The centre of gravity of a uniform rod is at its
+<ul class="options"><li>A. end</li><li>B. midpoint</li><li>C. quarter point</li><li>D. two-thirds point</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The centre of gravity of a uniform triangular lamina is at
+<ul class="options"><li>A. the centroid, 1/3 of the height above the base</li><li>B. the geometric centre of the bounding rectangle</li><li>C. a vertex</li><li>D. the midpoint of the base</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> A couple produces
+<ul class="options"><li>A. translation only</li><li>B. rotation only (no net force)</li><li>C. both translation and rotation</li><li>D. nothing</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A 20 kg mass at 2 m and a 10 kg mass balance about a pivot when the 10 kg sits at
+<ul class="options"><li>A. 2 m</li><li>B. 3 m</li><li>C. 4 m</li><li>D. 5 m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The principle of moments states that in equilibrium
+<ul class="options"><li>A. all forces are equal</li><li>B. clockwise moments = anticlockwise moments</li><li>C. all distances are equal</li><li>D. all masses are equal</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The resultant of 3 N and 4 N acting at right angles is
+<ul class="options"><li>A. 7 N</li><li>B. 5 N</li><li>C. 12 N</li><li>D. 1 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The centre of gravity of a uniform circular disc is at its
+<ul class="options"><li>A. edge</li><li>B. centre</li><li>C. quarter radius</li><li>D. outside the disc</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The moment arm (perpendicular distance) is measured
+<ul class="options"><li>A. along the force</li><li>B. perpendicular from the pivot to the force&rsquo;s line of action</li><li>C. at any convenient distance</li><li>D. vertically only</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A 6 m beam pivoted at its centre carries 20 N at 1 m left of the pivot. A weight W at 2 m right balances it when W is
+<ul class="options"><li>A. 5 N</li><li>B. 10 N</li><li>C. 20 N</li><li>D. 40 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A body in COMPLETE equilibrium has
+<ul class="options"><li>A. no motion at all</li><li>B. zero net force AND zero net moment</li><li>C. constant speed only</li><li>D. no gravity acting</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A 4 kg mass at 1 m and a 6 kg mass balance about a pivot when the 6 kg sits at
+<ul class="options"><li>A. 2/3 m</li><li>B. 1.5 m</li><li>C. 1 m</li><li>D. 0.6 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A body hanging at rest from a point is in equilibrium when its centre of gravity is
+<ul class="options"><li>A. above the pivot</li><li>B. vertically below the pivot</li><li>C. at the pivot</li><li>D. horizontally level with the pivot</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A uniform beam 5 m long is pivoted at its left end. A 30 N weight hangs 1 m from the pivot. What weight at the right end balances it?
+<div class="theory-final">[Final Answer: 7.5 N]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the centre of gravity of a 6 kg mass at 0 m and a 4 kg mass at 3 m on a light rod.
+<div class="theory-final">[Final Answer: 1.2 m from the 6 kg mass]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the moment of a 40 N force acting at 60&deg; to a 0.5 m lever. <em>(Multi-concept: perpendicular component first.)</em>
+<div class="theory-final">[Final Answer: 17.32 N&middot;m]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A non-uniform rod 2 m long has its CG 0.5 m from the left end. It is supported at its midpoint. What weight ratio at the two ends balances it? (Hint: moments about the support.)
+<div class="theory-final">[Final Answer: the end weights must be in ratio W:left : W:right = 1 : 1 with the rod&rsquo;s 0.5 m offset... concretely: rod moment 0.5W (left of support) balanced by right-end weight M g x 1 m &rArr; Mg = W/2]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> On a seesaw, a 40 kg child sits 1.5 m left of the pivot. Where must a 30 kg child sit to balance?
+<div class="theory-final">[Final Answer: 2 m right of the pivot]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A 2 m x 2 m square lamina has a 1 m x 1 m corner removed. Find the distance of the remaining CG from the removed corner&rsquo;s axis. <em>(Cross-topic: links to Maths Topic 04 &mdash; weighted averages; and Topic 21 &mdash; mean as a balance point.)</em>
+<div class="theory-final">[Final Answer: 3.5/3 &asymp; 1.17 m (shifted away from the hole)]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Three concurrent forces of 6 N east, 8 N north and an equilibrant hold a body in equilibrium. Find the resultant of the first two and the equilibrant.
+<div class="theory-final">[Final Answer: resultant 10 N; equilibrant 10 N opposite]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> A uniform rod 8 m long weighs 40 N (CG at its midpoint). It is pivoted 1 m from the left end. Find the moment of the rod&rsquo;s weight about the pivot.
+<div class="theory-final">[Final Answer: 120 N&middot;m]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (N&middot;m).</strong> Moment = force x distance = N x m.
+<span class="distractor-note">A (N) is force alone; C (J) is energy &mdash; dimensionally N&middot;m but conceptually DIFFERENT (moment is a vector torque, energy a scalar); D (N/m) is a stiffness unit.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (unit note).</span></div>
+
+<div class="explanation"><strong>2. C (15 N&middot;m).</strong> &tau; = 5 x 3 = 15.
+<span class="distractor-note">A (1.67) divides; B (8) adds; D (0.6) inverts.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (zero).</strong> &Sigma;F = 0 is the first equilibrium condition.
+<span class="distractor-note">B, C, D contradict &ldquo;equilibrium&rdquo;.</span>
+<span class="rel">Where to re-learn: Section 1, two conditions.</span></div>
+
+<div class="explanation"><strong>4. B (midpoint).</strong> Symmetry places the CG at the centre of a uniform rod.
+<span class="distractor-note">A, C, D break the symmetry that defines a uniform rod.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. A (centroid, 1/3 above base).</strong> The medians&rsquo; intersection; for a lamina it sits one-third of the way up from the base.
+<span class="distractor-note">B is the bounding-box centre; C and D are extreme points, not balances.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>6. B (rotation only).</strong> A couple has equal, opposite forces &rArr; zero net force, nonzero torque.
+<span class="distractor-note">A is single-force translation; C needs a net force; D is false.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>7. C (4 m).</strong> 20(2) = 10(x) &rArr; 40 = 10x &rArr; x = 4.
+<span class="distractor-note">A, B, D mis-balance the moments.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>8. B.</strong> That IS the principle of moments.
+<span class="distractor-note">A, C, D confuse forces/distances/masses with MOMENTS.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. B (5 N).</strong> &radic;(9 + 16) = 5 (3-4-5, Physics Topic 02).
+<span class="distractor-note">A (7) is scalar addition; C (12) multiplies; D (1) is the difference.</span>
+<span class="rel">Where to re-learn: Physics Topic 02, perpendicular vectors.</span></div>
+
+<div class="explanation"><strong>10. B (centre).</strong> Full rotational symmetry &rArr; CG at the centre.
+<span class="distractor-note">A, C, D break symmetry.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>11. B.</strong> Perpendicular from pivot to the force&rsquo;S LINE of action &mdash; that is the definition of the moment arm.
+<span class="distractor-note">A measures along the force (wrong component); C is arbitrary; D is only correct for vertical forces.</span>
+<span class="rel">Where to re-learn: Section 1, &ldquo;why perpendicular&rdquo; paragraph; Worked Example 3.</span></div>
+
+<div class="explanation"><strong>12. B (10 N).</strong> 20(1) = W(2) &rArr; W = 10.
+<span class="distractor-note">A (5) halves; C (20) copies; D (40) doubles.</span>
+<span class="rel">Where to re-learn: Section 1, principle of moments.</span></div>
+
+<div class="explanation"><strong>13. B.</strong> Both conditions: &Sigma;F = 0 AND &Sigma;&tau; = 0.
+<span class="distractor-note">A (no motion) describes rest, but equilibrium also allows CONSTANT VELOCITY; C is one condition only; D is false.</span>
+<span class="rel">Where to re-learn: Section 1, two conditions; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>14. A (2/3 m).</strong> 4(1) = 6(x) &rArr; x = 4/6 = 2/3.
+<span class="distractor-note">B (1.5) is 6/4 (inverted); C (1) copies; D (0.6) is a decimal mis-round of 0.667.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 pattern.</span></div>
+
+<div class="explanation"><strong>15. B (vertically below).</strong> The hanging rule: weight and pivot reaction must be collinear or a turning moment remains.
+<span class="distractor-note">A (above) is unstable equilibrium at best; C (at pivot) means no lever at all; D would spin the body.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;why the hanging rule&rdquo;.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 7.5 N.</strong> 30(1) = W(4) &rArr; W = 30/4 = 7.5 N.
+<span class="rel">Where to re-learn: Section 1, principle of moments.</span></div>
+
+<div class="explanation"><strong>T2. 1.2 m.</strong> x = (6x0 + 4x3)/10 = 12/10 = 1.2 m from the 6 kg mass (closer to the heavier one &#10003;).
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. 17.32 N&middot;m.</strong> Perpendicular component = 40 sin 60&deg; = 34.64 N; &tau; = 34.64 x 0.5 = 17.32 N&middot;m.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T4. Mg = W/2 (ratio 2:1).</strong> About the midpoint support: the rod&rsquo;s CG (0.5 m from left end) sits 0.5 m LEFT of the support &rArr; rod moment = W x 0.5. A right-end weight Mg sits 1 m RIGHT &rArr; moment = Mg x 1. Balance: 0.5W = Mg &rArr; Mg = W/2.
+<span class="distractor-note">Error: placing the rod&rsquo;s CG AT the support (it is not &mdash; the rod is non-uniform).</span>
+<span class="rel">Where to re-learn: Section 2, composite/offset CG logic; Worked Example 6 method.</span></div>
+
+<div class="explanation"><strong>T5. 2 m.</strong> 40(1.5) = 30(x) &rArr; 60 = 30x &rArr; x = 2 m (right side).
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T6. &asymp; 1.17 m.</strong> Negative-mass method: x = (4x1 &minus; 1x0.5)/(4&minus;1) = 3.5/3 &asymp; 1.17 m from the corner axis &mdash; shifted AWAY from the removed square.
+<span class="rel">Where to re-learn: Section 2, Worked Example 7; cross-reference Maths Topic 21 (mean as balance point).</span></div>
+
+<div class="explanation"><strong>T7. Resultant 10 N; equilibrant 10 N opposite.</strong> 6 east + 8 north &rArr; &radic;(36+64) = 10 N at atan(8/6) = 53.13&deg; north of east. The equilibrant is equal and opposite (10 N at 233.13&deg;).
+<span class="rel">Where to re-learn: Physics Topic 02 (vector addition); Section 1 (equilibrium of concurrent forces).</span></div>
+
+<div class="explanation"><strong>T8. 120 N&middot;m.</strong> CG at midpoint = 4 m from left end; pivot at 1 m &rArr; lever arm = 3 m; &tau; = 40 x 3 = 120 N&middot;m.
+<span class="rel">Where to re-learn: Section 2 (CG location) + Section 1 (moment = F x d).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:27:18Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 06 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- beam balance explorer ---- */
+  function bmRun() {
+    var f1 = parseFloat(document.getElementById("bm-f1").value);
+    var d1 = parseFloat(document.getElementById("bm-d1").value);
+    var f2 = parseFloat(document.getElementById("bm-f2").value);
+    var d2 = parseFloat(document.getElementById("bm-d2").value);
+    var out = document.getElementById("bm-out");
+    ["bm-f1", "bm-d1", "bm-f2", "bm-d2"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [f1, d1, f2, d2][i];
+    });
+    if ([f1, d1, f2, d2].some(isNaN)) { out.textContent = "Set valid forces and distances."; return; }
+    var cw = f1 * d1, acw = f2 * d2;
+    var diff = cw - acw;
+    var state = Math.abs(diff) < 1e-9 ? "BALANCED" :
+      (diff > 0 ? "tilts LEFT (CW bigger)" : "tilts RIGHT (ACW bigger)");
+    out.textContent = "CW moment = " + cw + " N\u00B7m, ACW moment = " + acw +
+      " N\u00B7m \u2014 " + state +
+      (Math.abs(diff) >= 1e-9 ? " (net " + Math.abs(diff) + " N\u00B7m)" : "");
+  }
+  ["bm-f1", "bm-d1", "bm-f2", "bm-d2"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", bmRun);
+  });
+  window.JAMB.onDefault(bmRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["N", "N\u00B7m", "J", "N/m"], 1,
+      ["That is force alone.",
+       "Correct: moment = force \u00D7 perpendicular distance = N\u00B7m.",
+       "Joule is also N\u00B7m but measures ENERGY, not torque \u2014 different concept.",
+       "That is a stiffness/spring unit."]);
+    window.JAMB.mcq("mini-check-2",
+      ["At the centroid, 1/3 of the height above the base", "At the top vertex", "At the base midpoint", "At the circumcentre"], 0,
+      ["Correct: the medians meet 1/3 of the way up from the base.",
+       "That is a vertex, not a balance point.",
+       "That is the base midpoint.",
+       "The circumcentre is a different centre entirely."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Zero net force only", "Zero net moment only", "Zero net force AND zero net moment", "No gravity"], 2,
+      ["That prevents linear acceleration but allows SPIN.",
+       "That prevents spin but allows acceleration.",
+       "Correct: complete equilibrium needs BOTH conditions.",
+       "Gravity can act and the body still be in equilibrium (supported)."]);
+  }
+})();
+</script>
+</body>
+</html>

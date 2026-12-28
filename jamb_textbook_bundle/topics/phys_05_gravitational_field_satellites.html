@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 05 — Gravitational Field &amp; Satellites</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 1, 2027</div>
+  <div class="kicker">Physics &middot; Topic 05 of 23</div>
+  <h1>Gravitational Field &amp; Satellites</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Newton&rsquo;s law of gravitation: F = Gm&#8321;m&#8322;/r&sup2; &mdash; and the inverse-square consequences.</li>
+  <li>Gravitational field strength g = GM/r&sup2;, and why g weakens with height exactly like r&sup2;.</li>
+  <li>Weight vs mass: what changes on the Moon (weight) and what never changes (mass).</li>
+  <li>Satellites: orbital speed v = &radic;(GM/r), period, and why LOW orbits are FAST.</li>
+  <li>Kepler&rsquo;s third law, geostationary orbits, and escape velocity v = &radic;(2GM/R).</li>
+</ul>
+
+<h2>1. Newton&rsquo;s law of gravitation</h2>
+<p>EVERY mass attracts every other mass. The force is tiny (G is tiny) but universal &mdash; and
+always attractive, along the line joining the centres.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Law and Its Shadows</h3>
+<pre>F = G m&#8321; m&#8322; / r&sup2;        G = 6.67 x 10&#8315;&#185; N m&sup2;/kg&sup2;
+r is centre-to-CENTRE distance (not surface-to-surface!)
+Double either mass  -> F doubles
+Double the distance -> F drops to F/4   (inverse square)
+Triple the distance -> F/9
+
+Field strength:  g = GM/r&sup2;   (force per kg; = acceleration of free fall)
+At Earth's surface:  g = GM/R&sup2; &asymp; 9.8 (JAMB: 10) m/s&sup2;
+At height h:     g' = GM/(R+h)&sup2;;  at h = R: g' = g/4</pre>
+<p>Why centre-to-centre: a uniform sphere attracts EXACTLY as if all its mass sat at its centre
+(the shell theorem) &mdash; so standing on the surface, r = R, the Earth&rsquo;s full radius.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; A tiny force</h4>
+<p>Find F between two 100 kg masses 2 m apart.</p>
+<ol class="steps">
+  <li><span class="mono">F = 6.67x10&#8315;&#185; x 100 x 100 / 2&sup2; = 6.67x10&#8315;&#185; x 10&#8308; / 4</span>.</li>
+  <li><span class="mono">F = 1.67 x 10&#8315;&#749; N</span> &mdash; about the weight of a grain of sand. Gravity only matters at planetary scale.</li>
+</ol>
+<div class="final-line">F &asymp; 1.67 x 10&#8315;&#749; N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Inverse-square reasoning</h4>
+<ol class="steps">
+  <li>Distance tripled: <span class="mono">F&prime; = F/3&sup2; = F/9</span>.</li>
+  <li>One mass doubled, distance doubled: <span class="mono">F&prime; = (2 x 1/4) F = F/2</span>.</li>
+</ol>
+<div class="final-line">Scale factors multiply: mass ratios x (1/r&sup2;) ratio</div>
+</div>
+
+<div class="widget" id="w-grav">
+  <div class="widget-title">Try it: gravitational force explorer</div>
+  <label>m&#8321;: <span id="gv-m1-val">100</span> kg<input type="range" id="gv-m1" min="1" max="1000" step="1" value="100" style="width:30%;vertical-align:middle"></label>
+  <label>m&#8322;: <span id="gv-m2-val">100</span> kg<input type="range" id="gv-m2" min="1" max="1000" step="1" value="100" style="width:30%;vertical-align:middle"></label>
+  <label>r: <span id="gv-r-val">2</span> m<input type="range" id="gv-r" min="1" max="20" step="1" value="2" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="gv-out">F = 1.67e-07 N</div>
+  <div class="widget-hint">Drag r: doubling it quarters F (inverse square). The readout stays in scientific notation because gravity is tiny.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; inverse square</div>
+  <p class="small">If the distance between two masses is TRIPLED, the gravitational force becomes&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Weight, mass and field strength</h2>
+<p><strong>Mass</strong> (kg) is the amount of matter &mdash; it never changes with location.
+<strong>Weight</strong> (N) is the gravitational FORCE on that mass: W = mg. Change g (Moon,
+orbit, altitude) and weight changes; mass does not.</p>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Earth vs Moon</h4>
+<ol class="steps">
+  <li>A 60 kg person: weight on Earth = <span class="mono">60 x 10 = 600 N</span>.</li>
+  <li>On the Moon (g &asymp; 1.6): weight = <span class="mono">60 x 1.6 = 96 N</span>; MASS is still <span class="mono">60 kg</span>.</li>
+</ol>
+<div class="final-line">Weight 600 N &rarr; 96 N; mass 60 kg everywhere</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; g at height</h4>
+<ol class="steps">
+  <li>At one Earth-radius ABOVE the surface (h = R), r = 2R.</li>
+  <li><span class="mono">g&prime; = GM/(2R)&sup2; = g/4 &asymp; 2.5 m/s&sup2;</span> (JAMB convention).</li>
+  <li>An 80 kg person weighs <span class="mono">80 x 2.5 = 200 N</span> there.</li>
+</ol>
+<div class="final-line">g&prime; = g/4 at h = R</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> saying &ldquo;my mass is 600 N on Earth and 96 N on the Moon&rdquo;.
+<br><span class="w-label">Wrong answer:</span> mass in newtons.
+<br><strong>Why it is wrong:</strong> newtons measure FORCE (weight). Mass is kilograms &mdash; the
+same 60 kg everywhere. Units are physics: N for weight, kg for mass.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; weight vs mass</div>
+  <p class="small">An astronaut&rsquo;s mass on the Moon (g = 1.6 m/s&sup2;) is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Satellites and orbits</h2>
+<p>A satellite is in FREE FALL &mdash; gravity supplies exactly the centripetal force needed to curve
+its path around the Earth. Setting GMm/r&sup2; = mv&sup2;/r and cancelling m:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Orbital Mechanics</h3>
+<pre>Orbital speed:   v = &radic;(GM/r)      (independent of satellite mass!)
+                 LOW orbit = FAST;  HIGH orbit = SLOW
+Period:          T = 2&pi;r/v
+Kepler III:      T&sup2; &prop; r&sup3;   (T&sup2; = 4&pi;&sup2;r&sup3;/(GM))
+Geostationary:   T = 24 h, above the equator, r &asymp; 4.2 x 10&#8311; m
+Escape velocity: v_esc = &radic;(2GM/R) = &radic;(2gR) &asymp; 11.2 km/s
+                 (from energy: &frac12;mv&sup2; = GMm/R)</pre>
+<p>Why v is mass-independent: m cancels on both sides &mdash; a bowling ball and a marble orbit at
+the same altitude at the same speed. Why low orbits are fast: v &prop; 1/&radic;r, so smaller r means
+larger v. (Counter-intuitive but true: in circular orbits, speed and altitude are inversely linked.)</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; A low Earth orbit</h4>
+<p>A satellite orbits 400 km above the surface (r = 6.4x10&#8306; + 4x10&#8305; = 6.8x10&#8306; m).</p>
+<ol class="steps">
+  <li><span class="mono">v = &radic;(GM/r) = &radic;(6.67x10&#8315;&#185; x 6x10&#8324; / 6.8x10&#8306;) &asymp; 7670 m/s &asymp; 7.7 km/s</span>.</li>
+  <li><span class="mono">T = 2&pi;r/v = 2&pi;(6.8x10&#8306;)/7670 &asymp; 5570 s &asymp; 93 min</span> &mdash; the ISS does about 15.5 orbits a day.</li>
+</ol>
+<div class="final-line">v &asymp; 7.7 km/s; T &asymp; 93 min</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Kepler&rsquo;s third law in action</h4>
+<ol class="steps">
+  <li>Orbit radius doubled: <span class="mono">T&prime; = T x 2^(3/2) = T x 2.83</span>.</li>
+  <li>Geostationary check: T = 24 h &rArr; r = (GMT&sup2;/4&pi;&sup2;)^(1/3) &asymp; 4.2x10&#8311; m &rArr; altitude &asymp; 3.6x10&#8311; m &asymp; 36,000 km &mdash; the real geostationary belt.</li>
+</ol>
+<div class="final-line">T&sup2; &prop; r&sup3;; geostationary r &asymp; 42,000 km from the centre</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Escape velocity</h4>
+<ol class="steps">
+  <li>Energy condition: <span class="mono">&frac12;mv&sup2; = GMm/R</span> (just reach infinity with zero speed).</li>
+  <li><span class="mono">v = &radic;(2GM/R) = &radic;(2gR) = &radic;(2 x 9.8 x 6.4x10&#8306;) &asymp; 11,200 m/s = 11.2 km/s</span>.</li>
+  <li>Note: &radic;2 x first cosmic speed (7.9 km/s) &mdash; escape is &radic;2 times orbital speed AT THE SURFACE.</li>
+</ol>
+<div class="final-line">v_esc &asymp; 11.2 km/s (independent of the object&rsquo;s mass &mdash; m cancels)</div>
+</div>
+
+<div class="widget" id="w-orbit">
+  <div class="widget-title">Try it: orbit explorer</div>
+  <label>Orbit radius (x Earth radii): <span id="ob-r-val">1.0</span>
+    <input type="range" id="ob-r" min="10" max="100" step="1" value="10" style="width:50%;vertical-align:middle"></label>
+  <div class="svgwrap" id="ob-svgwrap"></div>
+  <div class="widget-out" id="ob-out">v = 7.91 km/s; T = 84.5 min</div>
+  <div class="widget-hint">Drag outward: speed DROPS and period GROWS (Kepler III). At r &asymp; 6.6 Earth radii you reach the geostationary period of 24 h.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using the surface radius when the question says &ldquo;height h above the surface&rdquo;.
+<br><span class="w-label">Wrong answer:</span> r = R instead of r = R + h for a satellite at 400 km altitude.
+<br><strong>Why it is wrong:</strong> r in every formula is CENTRE-to-satellite. 400 km sounds small
+but R = 6400 km, so r = 6800 km &mdash; a 6% difference that changes v and T measurably.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; orbits</div>
+  <p class="small">A satellite in a HIGHER circular orbit has&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> If the distance between two masses is tripled, the gravitational force becomes
+<ul class="options"><li>A. F/3</li><li>B. F/9</li><li>C. 9F</li><li>D. F</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The weight of a 70 kg person (g = 10 m/s&sup2;) is
+<ul class="options"><li>A. 7 N</li><li>B. 70 N</li><li>C. 700 N</li><li>D. 7000 N</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The SI unit of the gravitational constant G is
+<ul class="options"><li>A. N&middot;m&sup2;/kg&sup2;</li><li>B. N&middot;m&sup2;/kg</li><li>C. N/kg&sup2;</li><li>D. J&middot;s&sup2;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> As orbital radius increases, orbital speed
+<ul class="options"><li>A. increases</li><li>B. decreases</li><li>C. stays constant</li><li>D. becomes zero</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A geostationary satellite has a period of
+<ul class="options"><li>A. 12 h</li><li>B. 24 h</li><li>C. 48 h</li><li>D. 1 h</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The escape velocity from Earth is approximately
+<ul class="options"><li>A. 7.9 km/s</li><li>B. 11.2 km/s</li><li>C. 16.6 km/s</li><li>D. 3 km/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Kepler&rsquo;s third law states T&sup2; &prop;
+<ul class="options"><li>A. r</li><li>B. r&sup2;</li><li>C. r&sup3;</li><li>D. 1/r</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Gravitational potential energy (zero at infinity) is
+<ul class="options"><li>A. positive</li><li>B. negative</li><li>C. zero</li><li>D. undefined</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The weight of a 50 kg object on the Moon (g = 1.6 m/s&sup2;) is
+<ul class="options"><li>A. 50 N</li><li>B. 80 N</li><li>C. 500 N</li><li>D. 31.25 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> That object&rsquo;s MASS on the Moon is
+<ul class="options"><li>A. 8 kg</li><li>B. 50 kg</li><li>C. 0 kg</li><li>D. 312 kg</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> If one mass is doubled and the distance stays the same, the force becomes
+<ul class="options"><li>A. F</li><li>B. 2F</li><li>C. 4F</li><li>D. F/2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> At a height of one Earth-radius above the surface, g is
+<ul class="options"><li>A. g/2</li><li>B. g/4</li><li>C. g/8</li><li>D. 4g</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The orbital speed of a satellite is given by
+<ul class="options"><li>A. &radic;(GM/r)</li><li>B. &radic;(r/GM)</li><li>C. GM/r</li><li>D. &radic;(Gmr)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A satellite in a circular orbit is best described as being in
+<ul class="options"><li>A. equilibrium</li><li>B. continuous free fall (weightlessness)</li><li>C. rest</li><li>D. friction-dominated motion</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The value of G is approximately
+<ul class="options"><li>A. 9.8</li><li>B. 6.67 x 10&#8315;&sup1;&sup1;</li><li>C. 3 x 10&#8308;</li><li>D. 6.02 x 10&sup23;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the gravitational force between the Earth (6 x 10&sup24; kg) and the Moon (7.3 x 10&sup22; kg) at 3.84 x 10&#8311; m. (G = 6.67 x 10&#8315;&sup1;&sup1; N&middot;m&sup2;/kg&sup2;.)
+<div class="theory-final">[Final Answer: &asymp; 1.98 x 10&sup2;&sup0; N]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A satellite has a period of 6 hours. Find its orbital radius and speed. (GM&subE; &asymp; 4 x 10&sup1;&#8309; m&sup3;/s&sup2;.) <em>(Multi-concept: Kepler III rearranged.)</em>
+<div class="theory-final">[Final Answer: r &asymp; 1.68 x 10&#8311; m; v &asymp; 4.9 km/s]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Derive the escape velocity formula from energy conservation and compute it for Earth (g = 9.8, R = 6.4 x 10&#8306;).
+<div class="theory-final">[Final Answer: v = &radic;(2gR) &asymp; 11.2 km/s]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the weight of an 80 kg person at a height of one Earth-radius (g = 10 convention).
+<div class="theory-final">[Final Answer: 200 N]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Explain why orbital speed does not depend on the satellite&rsquo;s mass, and compute the surface-skimming orbital speed (first cosmic velocity) for Earth.
+<div class="theory-final">[Final Answer: m cancels; v = &radic;(gR) &asymp; 7.9 km/s]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the altitude of a geostationary orbit (T = 24 h, r &asymp; 4.2 x 10&#8311; m, R = 6.4 x 10&#8306;).
+<div class="theory-final">[Final Answer: &asymp; 3.6 x 10&#8311; m &asymp; 36,000 km]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A planet has twice Earth&rsquo;s mass and twice its radius. Compare its surface gravity with Earth&rsquo;s.
+<div class="theory-final">[Final Answer: g&prime; = g/2]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the energy needed to launch 1 kg from Earth&rsquo;s surface to infinity (escape energy per kg). <em>(Cross-topic: links to Physics Topic 08 &mdash; work and energy; and Topic 20 &mdash; integration of a 1/r&sup2; force.)</em>
+<div class="theory-final">[Final Answer: GM/R = gR &asymp; 6.3 x 10&#8311; J]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (F/9).</strong> Inverse square: 3&sup2; = 9.
+<span class="distractor-note">A (F/3) uses the inverse LAW not square; C (9F) inverts; D ignores distance.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Worked Example 2.</span></div>
+
+<div class="explanation"><strong>2. C (700 N).</strong> W = mg = 70 x 10 = 700.
+<span class="distractor-note">A (7) divides by 10; B (70) copies the mass; D (7000) multiplies by 100.</span>
+<span class="rel">Where to re-learn: Section 2, W = mg.</span></div>
+
+<div class="explanation"><strong>3. A (N&middot;m&sup2;/kg&sup2;).</strong> Rearrange F = Gm&#8321;m&#8322;/r&sup2; &rArr; G = Fr&sup2;/(m&#8321;m&#8322;) &rArr; N&middot;m&sup2;/kg&sup2;.
+<span class="distractor-note">B, C, D mis-arrange the units.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (unit check).</span></div>
+
+<div class="explanation"><strong>4. B (decreases).</strong> v = &radic;(GM/r) &prop; 1/&radic;r.
+<span class="distractor-note">A is the &ldquo;higher = faster&rdquo; intuition trap (true for rockets CLIMBING, false for circular orbits); C and D are wrong.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule and orbit explorer.</span></div>
+
+<div class="explanation"><strong>5. B (24 h).</strong> Geostationary = matches Earth&rsquo;s rotation = 24 h (one sidereal day aside, JAMB uses 24 h).
+<span class="distractor-note">A (12) and C (48) are arbitrary; D (1) is a low-orbit scale.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>6. B (11.2 km/s).</strong> v_esc = &radic;(2gR) &asymp; 11.2 km/s.
+<span class="distractor-note">A (7.9) is the ORBITAL (first cosmic) speed; C (16.6) is unrelated; D (3) is too small.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>7. C (r&sup3;).</strong> T&sup2; = 4&pi;&sup2;r&sup3;/(GM).
+<span class="distractor-note">A, B, D mis-state the exponent.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>8. B (negative).</strong> U = &minus;GMm/r with zero at infinity: bound systems have negative energy (you must ADD energy to free them).
+<span class="distractor-note">A (positive) would mean spontaneous escape; C (zero) means already free; D is false.</span>
+<span class="rel">Where to re-learn: Section 3 (escape energy logic); Physics Topic 08 (energy).</span></div>
+
+<div class="explanation"><strong>9. B (80 N).</strong> W = 50 x 1.6 = 80.
+<span class="distractor-note">A (50) copies the mass; C (500) uses Earth g; D (31.25) divides.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>10. B (50 kg).</strong> Mass is location-independent.
+<span class="distractor-note">A (8) divides by... 6.25? unrelated; C (0) confuses weightlessness with masslessness; D (312) multiplies.</span>
+<span class="rel">Where to re-learn: Section 2, mass vs mass and its mistake box.</span></div>
+
+<div class="explanation"><strong>11. B (2F).</strong> F &prop; m&#8321;m&#8322;: doubling one mass doubles F.
+<span class="distractor-note">A ignores the change; C (4F) squares the mass ratio; D halves.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>12. B (g/4).</strong> r = 2R &rArr; g&prime; = GM/(2R)&sup2; = g/4.
+<span class="distractor-note">A (g/2) uses 1/r not 1/r&sup2;; C (g/8) cubes; D (4g) inverts.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>13. A (&radic;(GM/r)).</strong> From GMm/r&sup2; = mv&sup2;/r &rArr; v&sup2; = GM/r.
+<span class="distractor-note">B inverts; C forgets the root; D keeps the satellite mass m (which cancels).</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule derivation.</span></div>
+
+<div class="explanation"><strong>14. B (free fall / weightlessness).</strong> Gravity is the ONLY force &mdash; it continuously curves the path; occupants feel no support force.
+<span class="distractor-note">A (equilibrium) would mean no acceleration &mdash; but there IS centripetal acceleration; C (rest) is false; D is irrelevant in vacuum.</span>
+<span class="rel">Where to re-learn: Section 3, opening paragraph.</span></div>
+
+<div class="explanation"><strong>15. B (6.67 x 10&#8315;&#185;).</strong> The universal constant&rsquo;s measured value.
+<span class="distractor-note">A (9.8) is g; C (3 x 10&#8308;) is light speed&rsquo;s power-of-ten cousin; D (6.02 x 10&sup23;) is Avogadro&rsquo;s number.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. &asymp; 1.98 x 10&sup2;&sup0; N.</strong> F = 6.67x10&#8315;&sup1;&sup1; x 6x10&sup24; x 7.3x10&sup22; / (3.84x10&#8311;)&sup2;. Coefficients: 6.67 x 6 x 7.3 = 292.1; exponents: &minus;11 + 24 + 22 = 35 &rArr; numerator 2.921x10&sup3;&sup6;. Denominator: (3.84)&sup2; x 10&sup2&sup2; = 1.475x10&sup2&sup2;. Divide: 2.921/1.475 = 1.98; 10&sup3;&sup6; / 10&sup2&sup2; = 10&sup2;&sup0;. Result: 1.98 x 10&sup2;&sup0; N.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 (scientific-notation discipline).</span></div>
+
+<div class="explanation"><strong>T2. r &asymp; 1.68 x 10&#8311; m; v &asymp; 4.9 km/s.</strong> r = (GMT&sup2;/4&pi;&sup2;)^(1/3) with T = 21600 s; v = &radic;(GM/r).
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 (Kepler III rearranged).</span></div>
+
+<div class="explanation"><strong>T3. v = &radic;(2gR) &asymp; 11.2 km/s.</strong> &frac12;mv&sup2; = GMm/R &rArr; v&sup2; = 2GM/R = 2gR (since g = GM/R&sup2;). &radic;(2x9.8x6.4x10&#8306;) = &radic;(1.254x10&#8310;) &asymp; 11,200 m/s.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T4. 200 N.</strong> g&prime; = g/4 = 2.5; W = 80 x 2.5 = 200 N.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T5. m cancels; v &asymp; 7.9 km/s.</strong> GMm/r&sup2; = mv&sup2;/r &rArr; v = &radic;(GM/r); the satellite mass appears on both sides and cancels. Surface-skimming: v = &radic;(gR) = &radic;(9.8 x 6.4x10&#8306;) &asymp; 7900 m/s.
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>T6. &asymp; 3.6 x 10&#8311; m (36,000 km).</strong> Altitude = r &minus; R = 4.2x10&#8311; &minus; 0.64x10&#8311; = 3.56x10&#8311; m.
+<span class="distractor-note">Error: reporting r (42,000 km) as the ALTITUDE &mdash; altitude excludes the Earth&rsquo;s radius.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; the r-vs-h mistake box.</span></div>
+
+<div class="explanation"><strong>T7. g&prime; = g/2.</strong> g&prime; = G(2M)/(2R)&sup2; = 2GM/4R&sup2; = g/2. Doubling mass doubles g; doubling radius quarters it; net half.
+<span class="rel">Where to re-learn: Section 1, Key Rule (scale factors multiply); Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T8. &asymp; 6.3 x 10&#8311; J per kg.</strong> E = GMm/R = gR (per kg) = 9.8 x 6.4x10&#8306; = 6.27x10&#8311; J. (This is &frac12;mv_esc&sup2; &mdash; the same energy, seen twice.)
+<span class="rel">Where to re-learn: Section 3, Worked Example 7; cross-reference Physics Topic 08 (energy) and Topic 20 (integrating an inverse-square force).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:19:00Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 05 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var G = 6.67e-11, ME = 6.0e24, RE = 6.4e6;
+
+  /* ---- gravitational force explorer ---- */
+  function gvRun() {
+    var m1 = parseFloat(document.getElementById("gv-m1").value);
+    var m2 = parseFloat(document.getElementById("gv-m2").value);
+    var r = parseFloat(document.getElementById("gv-r").value);
+    var out = document.getElementById("gv-out");
+    ["gv-m1", "gv-m2", "gv-r"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [m1, m2, r][i];
+    });
+    if ([m1, m2, r].some(isNaN) || r <= 0) { out.textContent = "Set valid masses and r > 0."; return; }
+    var F = G * m1 * m2 / (r * r);
+    out.textContent = "F = " + F.toExponential(3) + " N" +
+      (r === 2 && m1 === 100 && m2 === 100 ? "  (the Worked Example 1 case)" :
+       r % 2 === 0 ? "  (r even: compare with r/2 — F scales by 4)" : "");
+  }
+  ["gv-m1", "gv-m2", "gv-r"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", gvRun);
+  });
+  window.JAMB.onDefault(gvRun);
+
+  /* ---- orbit explorer ---- */
+  function obRun() {
+    var rmul = parseInt(document.getElementById("ob-r").value, 10) / 10;
+    var out = document.getElementById("ob-out");
+    var wrap = document.getElementById("ob-svgwrap");
+    var rv = document.getElementById("ob-r-val");
+    if (rv) rv.textContent = rmul.toFixed(1);
+    if (isNaN(rmul)) { out.textContent = "Drag the slider."; return; }
+    var r = rmul * RE;
+    var v = Math.sqrt(G * ME / r);
+    var T = 2 * Math.PI * r / v;
+    out.textContent = "v = " + (v / 1000).toFixed(2) + " km/s;  T = " + (T / 60).toFixed(1) +
+      " min (" + (T / 3600).toFixed(2) + " h)" +
+      (Math.abs(T / 3600 - 24) < 1.5 ? "  \u2248 GEOSTATIONARY!" : "");
+    if (wrap) {
+      var W = 420, Ht = 200, cx = 90, cy = 100;
+      var earthR = 34;
+      var orbR = Math.min(earthR * rmul, 150);
+      wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" width="' + W + '" role="img" aria-label="Orbit diagram">' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + earthR + '" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>' +
+        '<text x="' + cx + '" y="' + (cy + 4) + '" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">Earth</text>' +
+        '<circle cx="' + cx + '" cy="' + cy + '" r="' + orbR.toFixed(1) + '" fill="none" stroke="#f78166" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+        '<circle cx="' + (cx + orbR).toFixed(1) + '" cy="' + cy + '" r="4" fill="#3fb950"/>' +
+        '<text x="' + (cx + orbR).toFixed(1) + '" y="' + (cy - 10).toFixed(1) + '" fill="#3fb950" font-size="10" text-anchor="middle" font-family="Consolas,monospace">satellite</text>' +
+        '<text x="' + (cx + orbR / 2).toFixed(1) + '" y="' + (cy + orbR + 16).toFixed(1) + '" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">r = ' + rmul.toFixed(1) + ' R' +
+        '</text></svg>';
+    }
+  }
+  var obR = document.getElementById("ob-r");
+  if (obR) obR.addEventListener("input", obRun);
+  window.JAMB.onDefault(obRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["F/3", "F/9", "9F", "F"], 1,
+      ["That uses the inverse law, not the inverse SQUARE.",
+       "Correct: 3\u00B2 = 9 \u21D2 F/9.",
+       "That inverts the direction.",
+       "That ignores distance entirely."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Zero", "The same as on Earth", "1.6 times the Earth value", "1/1.6 of the Earth value"], 1,
+      ["Weightless FEELING does not mean massless \u2014 mass is amount of matter.",
+       "Correct: mass never changes with location; only WEIGHT (mg) does.",
+       "That confuses weight scaling.",
+       "That inverts the ratio."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Higher speed and shorter period", "Lower speed and longer period", "Same speed, longer period", "Lower speed and shorter period"], 1,
+      ["That is the LOW-orbit behaviour.",
+       "Correct: v \u221D 1/\u221Ar (slower) and T \u221D r\u00B2/\u221Ar... Kepler III: T \u221D r\u00B2 (longer).",
+       "Speed definitely changes.",
+       "Period grows with radius, it does not shrink."]);
+  }
+})();
+</script>
+</body>
+</html>

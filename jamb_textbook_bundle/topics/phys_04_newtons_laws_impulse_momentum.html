@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 04 — Newton's Laws, Impulse &amp; Momentum</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 31, 2026</div>
+  <div class="kicker">Physics &middot; Topic 04 of 23</div>
+  <h1>Newton&rsquo;s Laws, Impulse &amp; Momentum</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The three laws in plain language &mdash; and the one-sentence test that separates them.</li>
+  <li>F = ma: net force, mass, and why &ldquo;net&rdquo; is the word that decides wrong answers.</li>
+  <li>Momentum p = mv and impulse J = Ft = &Delta;p &mdash; the same quantity seen twice.</li>
+  <li>Conservation of momentum: recoil, collisions (elastic vs inelastic), and when it applies.</li>
+  <li>Weight vs mass, action&ndash;reaction pairs, and the F&ndash;t graph area.</li>
+</ul>
+
+<h2>1. Newton&rsquo;s three laws</h2>
+<div class="rules-box">
+<h3>Key Rule: The Three Laws</h3>
+<pre>1st (INERTIA):     a body keeps its velocity unless a NET external force acts.
+2nd (F = ma):      net force = mass x acceleration; acceleration is along the net force.
+3rd (ACTION-REACTION): every force comes in a pair: equal magnitude, OPPOSITE direction,
+                      acting on DIFFERENT bodies (never cancelling on one body).</pre>
+<p>Why the 3rd-law pairs never cancel: the two forces of a pair act on TWO DIFFERENT objects.
+You push the wall (force on wall); the wall pushes you (force on you). Each force lives on a
+different body, so neither is &ldquo;balanced away&rdquo;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Net force and acceleration</h4>
+<p>Forces of 10 N right and 4 N left act on a 5 kg body.</p>
+<ol class="steps">
+  <li>Net force = <span class="mono">10 &minus; 4 = 6 N</span> (right).</li>
+  <li><span class="mono">a = F/m = 6/5 = 1.2 m/s&sup2;</span> to the right.</li>
+</ol>
+<div class="final-line">a = 1.2 m/s&sup2;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Weight vs mass</h4>
+<ol class="steps">
+  <li>Mass 10 kg: weight <span class="mono">W = mg = 10 x 10 = 100 N</span> (g = 10 m/s&sup2;).</li>
+  <li>On the Moon (g &asymp; 1.6): mass is STILL 10 kg, but weight &asymp; 16 N. Mass never changes with location.</li>
+</ol>
+<div class="final-line">W = 100 N on Earth; mass unchanged at 10 kg anywhere</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using ONE force instead of the NET force in F = ma.
+<br><span class="w-label">Wrong answer:</span> &ldquo;a = 10/5 = 2 m/s&sup2;&rdquo; for Worked Example 1 (ignoring the 4 N opposing force).
+<br><strong>Why it is wrong:</strong> the second law responds to the RESULTANT. List every force, add
+them as vectors (Topic 02), THEN divide by mass.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; law identification</div>
+  <p class="small">&ldquo;A passenger lurches forward when a bus brakes&rdquo; illustrates&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Momentum and impulse</h2>
+<p><strong>Momentum</strong> p = mv is &ldquo;quantity of motion&rdquo; &mdash; hard-to-stop-ness.
+<strong>Impulse</strong> J = F t is what changes it. The impulse&ndash;momentum theorem says they
+are the same thing measured twice:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Impulse&ndash;Momentum Theorem</h3>
+<pre>p = mv                (unit: kg m/s = N s)
+J = F t = &Delta;p = m(v &minus; u)   (unit: N s)
+F = &Delta;p / &Delta;t = dp/dt   (Newton's 2nd law in its original form)
+F-t graph: AREA under the graph = impulse</pre>
+<p>Why a bouncing ball needs MORE impulse than a stopping one: stopping changes p from +mv to 0
+(change mv); bouncing reverses it to &minus;mv (change 2mv). Direction matters &mdash; momentum is a
+vector (Topic 02).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Impulse equals momentum change</h4>
+<p>A 10 N force acts for 4 s on a body at rest.</p>
+<ol class="steps">
+  <li>J = <span class="mono">10 x 4 = 40 N s</span>.</li>
+  <li>&Delta;p = 40 &rArr; for a 5 kg body: <span class="mono">v = 40/5 = 8 m/s</span>.</li>
+</ol>
+<div class="final-line">J = 40 N s = &Delta;p; v = 8 m/s</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Stopping force</h4>
+<p>A 500 kg car at 20 m/s stops in 10 s.</p>
+<ol class="steps">
+  <li>&Delta;p = <span class="mono">500 x (0 &minus; 20) = &minus;10,000 kg m/s</span>.</li>
+  <li><span class="mono">F = &Delta;p/t = &minus;10,000/10 = &minus;1000 N</span> (1000 N of braking force).</li>
+</ol>
+<div class="final-line">F = 1000 N opposing motion</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Reversal doubles the impulse</h4>
+<p>A 0.5 kg ball hits a wall at 10 m/s and rebounds at 10 m/s.</p>
+<ol class="steps">
+  <li>Take right as positive: &Delta;p = <span class="mono">0.5(&minus;10) &minus; 0.5(10) = &minus;10 N s</span>.</li>
+  <li>Magnitude <span class="mono">10 N s</span> &mdash; TWICE the 5 N s needed just to stop it.</li>
+</ol>
+<div class="final-line">|J| = 10 N s (reversal costs double)</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; impulse</div>
+  <p class="small">A 2 kg body moving at 3 m/s is brought to rest. The impulse magnitude is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Conservation of momentum</h2>
+<div class="rules-box">
+<h3>Key Rule: When and How</h3>
+<pre>If NO external net force acts (e.g. collisions, explosions, recoil):
+    total momentum BEFORE = total momentum AFTER
+    &Sigma;m u = &Sigma;m v
+Elastic collision:   momentum AND kinetic energy conserved
+Inelastic:           momentum conserved; KE lost (bodies may stick: &Sigma;m u = (M+m) v)
+Explosion/recoil:    start from rest &rArr; parts move oppositely with equal |p|</pre>
+<p>Why momentum is conserved: Newton&rsquo;s 3rd law. In a collision the two bodies push each other
+with equal, opposite forces for the SAME time &rArr; equal, opposite impulses &rArr; the total change
+cancels.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Gun recoil</h4>
+<p>A 4 kg rifle fires a 0.02 kg bullet at 100 m/s. Find the recoil speed.</p>
+<ol class="steps">
+  <li>Total momentum before = 0 (both at rest).</li>
+  <li>Bullet momentum = <span class="mono">0.02 x 100 = 2 kg m/s</span>.</li>
+  <li>Rifle: <span class="mono">4v = 2</span> &rArr; <span class="mono">v = 0.5 m/s</span> backwards.</li>
+</ol>
+<div class="final-line">Recoil = 0.5 m/s (opposite to the bullet)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Perfectly inelastic collision</h4>
+<p>A 2 kg body at 3 m/s strikes a stationary 1 kg body and they stick together.</p>
+<ol class="steps">
+  <li><span class="mono">2(3) + 1(0) = (2+1)v</span> &rArr; <span class="mono">6 = 3v</span> &rArr; <span class="mono">v = 2 m/s</span>.</li>
+  <li>KE check: before 9 J, after &frac12;(3)(4) = 6 J &mdash; 3 J lost to heat/deformation (allowed in inelastic).</li>
+</ol>
+<div class="final-line">v = 2 m/s; momentum conserved, KE not</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Elastic collision: equal masses swap</h4>
+<p>Two equal masses, one at 4 m/s, one at rest, collide elastically.</p>
+<ol class="steps">
+  <li>They SWAP velocities: the moving one stops, the resting one moves at 4 m/s.</li>
+  <li>Momentum: 2(4) = 8 before; 2(4) = 8 after &#10003;. KE: 16 J before; 16 J after &#10003;.</li>
+</ol>
+<div class="final-line">Velocities swap &mdash; the signature of equal-mass elastic collisions</div>
+</div>
+
+<div class="widget" id="w-collide">
+  <div class="widget-title">Try it: collision lab (momentum conservation)</div>
+  <label>m&#8321;: <span id="cl-m1-val">2</span> kg<input type="range" id="cl-m1" min="1" max="10" step="1" value="2" style="width:30%;vertical-align:middle"></label>
+  <label>u&#8321;: <span id="cl-u1-val">3</span> m/s<input type="range" id="cl-u1" min="-10" max="10" step="1" value="3" style="width:30%;vertical-align:middle"></label>
+  <label>m&#8322;: <span id="cl-m2-val">1</span> kg<input type="range" id="cl-m2" min="1" max="10" step="1" value="1" style="width:30%;vertical-align:middle"></label>
+  <label>u&#8322;: <span id="cl-u2-val">0</span> m/s<input type="range" id="cl-u2" min="-10" max="10" step="1" value="0" style="width:30%;vertical-align:middle"></label>
+  <label><input type="checkbox" id="cl-stick"> Perfectly inelastic (stick together)?</label>
+  <div class="widget-out" id="cl-out">Inelastic: v = 2.00 m/s; KE before 9.0 J, after 6.0 J (3.0 J lost)</div>
+  <div class="widget-hint">Uncheck &ldquo;stick&rdquo; for the elastic case (equal masses swap velocities; KE is conserved). Try negative u&#8322; for head-on collisions.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> applying conservation of momentum when a large external force acts (e.g. friction over a long time, or a wall bolted to the ground).
+<br><span class="w-label">Wrong answer:</span> &ldquo;a ball bouncing off the WALL: momentum of the ball alone is conserved&rdquo; &mdash; it is not; the wall+Earth absorbed the change.
+<br><strong>Why it is wrong:</strong> the law needs ZERO external net force on the SYSTEM. Include every
+interacting body in the system (ball + wall + Earth) and momentum IS conserved &mdash; it just spreads
+into enormous, unnoticeable masses.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; collisions</div>
+  <p class="small">In a perfectly INELASTIC collision, which quantity is conserved?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The SI unit of force, the newton, equals
+<ul class="options"><li>A. kg&middot;m/s</li><li>B. kg&middot;m&sup2;/s&sup2;</li><li>C. kg&middot;m/s&sup2;</li><li>D. N&middot;s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The momentum of a 3 kg body at 4 m/s is
+<ul class="options"><li>A. 7 kg m/s</li><li>B. 12 kg m/s</li><li>C. 0.75 kg m/s</li><li>D. 1.33 kg m/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> A 10 kg mass accelerating at 5 m/s&sup2; experiences a net force of
+<ul class="options"><li>A. 2 N</li><li>B. 15 N</li><li>C. 50 N</li><li>D. 55 N</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The unit of impulse is
+<ul class="options"><li>A. newton</li><li>B. joule</li><li>C. N&middot;s</li><li>D. watt</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Newton&rsquo;s FIRST law is also known as the
+<ul class="options"><li>A. second law</li><li>B. law of inertia</li><li>C. third law</li><li>D. law of gravity</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The weight of a 5 kg mass (g = 10 m/s&sup2;) is
+<ul class="options"><li>A. 0.5 N</li><li>B. 5 N</li><li>C. 50 N</li><li>D. 500 N</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Action&ndash;reaction force pairs act on
+<ul class="options"><li>A. the same body</li><li>B. different bodies</li><li>C. the Earth only</li><li>D. nothing physical</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> A 2 kg body at 3 m/s is brought to rest. The impulse magnitude is
+<ul class="options"><li>A. 0 N&middot;s</li><li>B. 3 N&middot;s</li><li>C. 6 N&middot;s</li><li>D. 12 N&middot;s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Momentum is conserved in a collision when
+<ul class="options"><li>A. friction is large</li><li>B. no external net force acts</li><li>C. only gravity acts vertically</li><li>D. the collision is head-on</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The momentum of a 0.5 kg ball at 10 m/s is
+<ul class="options"><li>A. 0.05 kg m/s</li><li>B. 5 kg m/s</li><li>C. 20 kg m/s</li><li>D. 50 kg m/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> An ELASTIC collision conserves
+<ul class="options"><li>A. momentum only</li><li>B. kinetic energy only</li><li>C. both momentum and kinetic energy</li><li>D. neither</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">12.</span> An INELASTIC collision conserves
+<ul class="options"><li>A. kinetic energy</li><li>B. momentum</li><li>C. both</li><li>D. neither</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A 1000 kg car decelerates from 20 m/s to rest in 5 s. The braking force is
+<ul class="options"><li>A. 400 N</li><li>B. 2000 N</li><li>C. 4000 N</li><li>D. 10000 N</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Which is NOT a direct consequence of Newton&rsquo;s laws?
+<ul class="options"><li>A. Inertia</li><li>B. F = ma</li><li>C. Action&ndash;reaction</li><li>D. Conservation of energy</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A 4 kg body at 5 m/s collides with a stationary 6 kg body and they stick together. The common velocity is
+<ul class="options"><li>A. 2 m/s</li><li>B. 3 m/s</li><li>C. 1.2 m/s</li><li>D. 5 m/s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> An 8 kg body at 3 m/s is stopped in 2 s. Find the stopping force.
+<div class="theory-final">[Final Answer: 12 N]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A 0.01 kg bullet at 200 m/s embeds in a stationary 2 kg block. Find the common velocity. <em>(Multi-concept: inelastic collision.)</em>
+<div class="theory-final">[Final Answer: &asymp; 0.995 m/s]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A rocket expels gas at 50 kg/s at 500 m/s exhaust speed. Find the thrust.
+<div class="theory-final">[Final Answer: 25000 N]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A 60 kg person stands in an elevator accelerating upward at 2 m/s (g = 10). Find the normal (apparent) force.
+<div class="theory-final">[Final Answer: 720 N]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A 0.2 kg ball at 15 m/s is caught in 0.1 s. Find the average force on the hands.
+<div class="theory-final">[Final Answer: 30 N]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A 3 kg and a 2 kg body push each other apart with 5 N forces. Find each acceleration and explain why the forces are equal.
+<div class="theory-final">[Final Answer: 5/3 &asymp; 1.67 m/s² and 2.5 m/s²; Newton's third law]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A 1000 kg car at 30 m/s brakes to rest in 6 s. Find the braking force.
+<div class="theory-final">[Final Answer: 5000 N]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> State Newton&rsquo;s second law as F = &Delta;p/&Delta;t, and use it to find the force on a 4 kg body whose velocity changes from 0 to 8 m/s in 2 s. <em>(Cross-topic: links to Maths Topic 19 &mdash; differentiation of momentum.)</em>
+<div class="theory-final">[Final Answer: F = dp/dt; 16 N]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (kg&middot;m/s&sup2;).</strong> F = ma &rArr; kg x m/s&sup2;.
+<span class="distractor-note">A (kg&middot;m/s) is momentum; B (kg&middot;m&sup2;/s&sup2;) is energy/joule; D (N&middot;s) is impulse.</span>
+<span class="rel">Where to re-learn: Section 1, F = ma; Physics Topic 01 (derived units).</span></div>
+
+<div class="explanation"><strong>2. B (12 kg m/s).</strong> p = mv = 3 x 4 = 12.
+<span class="distractor-note">A (7) adds; C (0.75) divides; D (1.33) is 4/3.</span>
+<span class="rel">Where to re-learn: Section 2, p = mv.</span></div>
+
+<div class="explanation"><strong>3. C (50 N).</strong> F = ma = 10 x 5 = 50.
+<span class="distractor-note">A (2) divides; B (15) adds; D (55) adds 5.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>4. C (N&middot;s).</strong> J = F t &rArr; N x s; equivalently kg m/s (same as momentum).
+<span class="distractor-note">A (N) is force; B (J) is energy &mdash; the classic N vs J confusion; D (W) is power.</span>
+<span class="rel">Where to re-learn: Section 2, impulse units.</span></div>
+
+<div class="explanation"><strong>5. B (law of inertia).</strong> The first law describes resistance to change in motion &mdash; inertia.
+<span class="distractor-note">A and C name other laws; D is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, first law.</span></div>
+
+<div class="explanation"><strong>6. C (50 N).</strong> W = mg = 5 x 10 = 50.
+<span class="distractor-note">A (0.5) divides; B (5) copies the mass; D (500) multiplies by 100.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>7. B (different bodies).</strong> That is WHY pairs never cancel on a single object.
+<span class="distractor-note">A (same body) describes BALANCED forces, not action&ndash;reaction; C and D are wrong.</span>
+<span class="rel">Where to re-learn: Section 1, third law and its &ldquo;why&rdquo;.</span></div>
+
+<div class="explanation"><strong>8. C (6 N&middot;s).</strong> |&Delta;p| = |0 &minus; 2x3| = 6.
+<span class="distractor-note">A (0) confuses &ldquo;at rest&rdquo; with &ldquo;no change&rdquo;; B (3) is mv/2; D (12) is mv x 2.</span>
+<span class="rel">Where to re-learn: Section 2, J = &Delta;p.</span></div>
+
+<div class="explanation"><strong>9. B.</strong> Conservation requires zero EXTERNAL net force on the system.
+<span class="distractor-note">A (friction) is an external force that BREAKS conservation; C gravity alone can be external; D head-on-ness is irrelevant.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule and its mistake box.</span></div>
+
+<div class="explanation"><strong>10. B (5 kg m/s).</strong> p = 0.5 x 10 = 5.
+<span class="distractor-note">A (0.05) divides; C (20) adds 0.5+10... no, doubles wrongly; D (50) is 5x10 again.</span>
+<span class="rel">Where to re-learn: Section 2, p = mv.</span></div>
+
+<div class="explanation"><strong>11. C (both).</strong> Elastic = momentum AND kinetic energy conserved (that is the definition).
+<span class="distractor-note">A and B each keep only one; D describes nothing physical.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>12. B (momentum).</strong> Inelastic: momentum conserved, KE lost to heat/sound/deformation.
+<span class="distractor-note">A (KE) is the elastic property; C is elastic; D is false.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>13. C (4000 N).</strong> F = m&Delta;v/t = 1000 x 20/5 = 4000.
+<span class="distractor-note">A (400) divides by 50; B (2000) forgets... 1000x20/10; D (10000) is m x v.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>14. D (energy conservation).</strong> Energy conservation is a SEPARATE principle (first law of thermodynamics territory), not a consequence of Newton&rsquo;s three laws.
+<span class="distractor-note">A, B, C are literally the three laws themselves.</span>
+<span class="rel">Where to re-learn: Section 1, the three laws list.</span></div>
+
+<div class="explanation"><strong>15. A (2 m/s).</strong> 4(5) + 6(0) = (4+6)v &rArr; 20 = 10v &rArr; v = 2.
+<span class="distractor-note">B (3) mis-adds masses; C (1.2) is 6/5; D (5) copies the initial velocity.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 pattern.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 12 N.</strong> F = m&Delta;v/t = 8 x 3/2 = 12 (opposing motion).
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T2. &asymp; 0.995 m/s.</strong> 0.01(200) = (2.01)v &rArr; 2 = 2.01v &rArr; v = 2/2.01 &asymp; 0.995. (The block mass dominates &mdash; the bullet&rsquo;s momentum is spread over 201x more mass.)
+<span class="rel">Where to re-learn: Section 3, inelastic collisions.</span></div>
+
+<div class="explanation"><strong>T3. 25000 N.</strong> Thrust = (dm/dt) x v_exhaust = 50 x 500 = 25,000 N. (Rockets are the continuous-explosion case of momentum conservation.)
+<span class="rel">Where to re-learn: Section 3 (explosions/recoil); F = dp/dt with changing mass.</span></div>
+
+<div class="explanation"><strong>T4. 720 N.</strong> N &minus; mg = ma &rArr; N = m(g + a) = 60(12) = 720 N. (Apparent weight INCREASES when accelerating upward &mdash; the elevator-floor feeling.)
+<span class="rel">Where to re-learn: Section 1, F = ma with two forces; Worked Example 1 method.</span></div>
+
+<div class="explanation"><strong>T5. 30 N.</strong> F = &Delta;p/t = 0.2 x 15/0.1 = 30 N.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 pattern.</span></div>
+
+<div class="explanation"><strong>T6. 1.67 m/s² and 2.5 m/s².</strong> Third law: the push forces are equal and opposite (5 N each) &mdash; but accelerations differ because a = F/m: 5/3 &asymp; 1.67 for the 3 kg, 5/2 = 2.5 for the 2 kg. Equal forces, unequal effects.
+<span class="rel">Where to re-learn: Section 1, third law; Section 1, F = ma.</span></div>
+
+<div class="explanation"><strong>T7. 5000 N.</strong> F = 1000 x 30/6 = 5000 N.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T8. F = dp/dt = 16 N.</strong> &Delta;p = 4 x 8 = 32 kg m/s over 2 s &rArr; F = 16 N. The original form of the second law handles changing mass too (rockets), where F = ma needs care.
+<span class="rel">Where to re-learn: Section 2, Key Rule; cross-reference Maths Topic 19 (force as rate of change of momentum).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:07:25Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 04 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- collision lab ---- */
+  function clRun() {
+    var m1 = parseFloat(document.getElementById("cl-m1").value);
+    var u1 = parseFloat(document.getElementById("cl-u1").value);
+    var m2 = parseFloat(document.getElementById("cl-m2").value);
+    var u2 = parseFloat(document.getElementById("cl-u2").value);
+    var stick = document.getElementById("cl-stick").checked;
+    var out = document.getElementById("cl-out");
+    ["cl-m1", "cl-u1", "cl-m2", "cl-u2"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [m1, u1, m2, u2][i];
+    });
+    if ([m1, u1, m2, u2].some(isNaN)) { out.textContent = "Set valid masses and velocities."; return; }
+    var pBefore = m1 * u1 + m2 * u2;
+    var keBefore = 0.5 * m1 * u1 * u1 + 0.5 * m2 * u2 * u2;
+    var msg;
+    if (stick) {
+      var v = pBefore / (m1 + m2);
+      var keAfter = 0.5 * (m1 + m2) * v * v;
+      msg = "Perfectly inelastic: v = " + v.toFixed(2) + " m/s (combined);  p = " +
+        pBefore.toFixed(2) + " conserved;  KE " + keBefore.toFixed(1) + " J \u2192 " +
+        keAfter.toFixed(1) + " J (" + (keBefore - keAfter).toFixed(1) + " J lost)";
+    } else {
+      /* elastic: standard 1D formulas */
+      var v1 = ((m1 - m2) * u1 + 2 * m2 * u2) / (m1 + m2);
+      var v2 = ((m2 - m1) * u2 + 2 * m1 * u1) / (m1 + m2);
+      var keAfter = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+      msg = "Elastic: v\u2081' = " + v1.toFixed(2) + " m/s, v\u2082' = " + v2.toFixed(2) +
+        " m/s;  p = " + pBefore.toFixed(2) + " conserved;  KE " + keBefore.toFixed(1) +
+        " J \u2192 " + keAfter.toFixed(1) + " J (conserved)";
+      if (m1 === m2) msg += "  (equal masses: velocities swap)";
+    }
+    out.textContent = msg;
+  }
+  ["cl-m1", "cl-u1", "cl-m2", "cl-u2", "cl-stick"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", clRun); el.addEventListener("change", clRun); }
+  });
+  window.JAMB.onDefault(clRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Newton\u2019s first law (inertia)", "Newton\u2019s second law (F = ma)", "Newton\u2019s third law", "Law of gravitation"], 0,
+      ["Correct: the passenger\u2019s body keeps moving forward while the bus slows \u2014 inertia.",
+       "That law relates net force to acceleration of ONE body.",
+       "That law is about force PAIRS on different bodies.",
+       "Unrelated."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0 N\u00B7s", "3 N\u00B7s", "6 N\u00B7s", "12 N\u00B7s"], 2,
+      ["\u201CAt rest\u201D does not mean \u201Cno change\u201D \u2014 momentum went from 6 to 0.",
+       "That is mv/2.",
+       "Correct: |\u0394p| = |0 \u2212 2\u00D73| = 6 N\u00B7s.",
+       "That is 2mv."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Kinetic energy", "Momentum", "Both", "Neither"], 1,
+      ["KE is exactly what inelastic collisions LOSE (to heat/deformation).",
+       "Correct: momentum is always conserved; KE is not (in inelastic).",
+       "That describes ELASTIC collisions.",
+       "Momentum is never lost in an isolated collision."]);
+  }
+})();
+</script>
+</body>
+</html>

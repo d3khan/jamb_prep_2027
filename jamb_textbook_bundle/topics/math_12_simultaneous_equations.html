@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 12 — Simultaneous Equations (Linear &amp; Quadratic)</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 7, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 12 of 22</div>
+  <h1>Simultaneous Equations (Linear &amp; Quadratic)</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Two reliable routes for linear systems: <strong>elimination</strong> and <strong>substitution</strong> &mdash; and when each is faster.</li>
+  <li>Linear + quadratic systems: substitute, solve the quadratic, and read off BOTH intersection points.</li>
+  <li>The three geometric fates: one crossing point, parallel lines (no solution), or the same line (infinitely many).</li>
+  <li>Systems of the form x + y = s, xy = p (the &ldquo;sum and product&rdquo; pair &mdash; Vieta in disguise).</li>
+  <li>Always verify: plug your (x, y) back into BOTH equations.</li>
+</ul>
+
+<h2>1. Linear systems: elimination and substitution</h2>
+<p>&ldquo;Simultaneous&rdquo; means the SAME x and y must satisfy every equation at once. Geometrically,
+each linear equation is a straight line, and the solution is where the lines meet.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Choosing Your Method</h3>
+<pre>Elimination:  best when coefficients match (or are easy to make match)
+              -> add/subtract equations to kill one variable
+Substitution: best when a variable is already alone (y = x + 1, x = 2y)
+              -> replace it everywhere else</pre>
+<p>Either way you get ONE equation in ONE unknown &mdash; that is the whole game.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Elimination: 2x + 3y = 12 and x &minus; y = 1</h4>
+<ol class="steps">
+  <li>Multiply the second equation by 3: <span class="mono">3x &minus; 3y = 3</span>.</li>
+  <li>Add to the first: <span class="mono">(2x + 3y) + (3x &minus; 3y) = 12 + 3</span> &rArr; <span class="mono">5x = 15</span> &rArr; <span class="mono">x = 3</span>.</li>
+  <li>Back-substitute: <span class="mono">3 &minus; y = 1</span> &rArr; <span class="mono">y = 2</span>.</li>
+  <li>Verify: 2(3) + 3(2) = 12 &#10003;; 3 &minus; 2 = 1 &#10003;.</li>
+</ol>
+<div class="final-line">x = 3, y = 2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Substitution: x = 2y and x + y = 9</h4>
+<ol class="steps">
+  <li>x is already alone &rArr; replace x in the second equation: <span class="mono">2y + y = 9</span>.</li>
+  <li><span class="mono">3y = 9</span> &rArr; <span class="mono">y = 3</span>; then <span class="mono">x = 2(3) = 6</span>.</li>
+  <li>Verify: 6 = 2(3) &#10003;; 6 + 3 = 9 &#10003;.</li>
+</ol>
+<div class="final-line">x = 6, y = 3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Elimination with matching y: 3x + 2y = 16 and 2x &minus; 2y = 4</h4>
+<ol class="steps">
+  <li>The y-coefficients are +2 and &minus;2 &rArr; ADD the equations: <span class="mono">5x = 20</span> &rArr; <span class="mono">x = 4</span>.</li>
+  <li>Substitute: <span class="mono">2(4) &minus; 2y = 4</span> &rArr; <span class="mono">8 &minus; 2y = 4</span> &rArr; <span class="mono">y = 2</span>.</li>
+  <li>Verify: 3(4) + 2(2) = 16 &#10003;; 2(4) &minus; 2(2) = 4 &#10003;.</li>
+</ol>
+<div class="final-line">x = 4, y = 2</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> subtracting when you should add (or vice versa) with matched coefficients.<br>
+<span class="w-label">Wrong answer:</span> for Worked Example 3, &ldquo;subtracting&rdquo; gives <span class="mono">x + 4y = 12</span> &mdash; a valid equation but it does NOT eliminate y, and chasing it from there usually ends in arithmetic drift.<br>
+<strong>Why it is wrong:</strong> +2y and &minus;2y cancel ONLY under addition. Check the signs of the
+coefficients BEFORE choosing add or subtract: opposite signs &rarr; add; same signs &rarr; subtract.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; solve it</div>
+  <p class="small">Solve <span class="mono">x + y = 10</span> and <span class="mono">x &minus; y = 2</span>.</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Linear + quadratic systems</h2>
+<p>When one equation is linear and the other quadratic (a circle, parabola, etc.), the solution
+set can have <strong>two</strong> points, <strong>one</strong> point, or <strong>none</strong>. The method never
+changes: substitute the linear equation into the quadratic, solve, and keep BOTH roots.</p>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Line meets circle: y = x + 1 and x<sup>2</sup> + y<sup>2</sup> = 5</h4>
+<ol class="steps">
+  <li>Substitute y = x + 1: <span class="mono">x<sup>2</sup> + (x + 1)<sup>2</sup> = 5</span>.</li>
+  <li>Expand: <span class="mono">x<sup>2</sup> + x<sup>2</sup> + 2x + 1 = 5</span> &rArr; <span class="mono">2x<sup>2</sup> + 2x &minus; 4 = 0</span> &rArr; <span class="mono">x<sup>2</sup> + x &minus; 2 = 0</span>.</li>
+  <li>Factor: <span class="mono">(x + 2)(x &minus; 1) = 0</span> &rArr; <span class="mono">x = &minus;2</span> or <span class="mono">x = 1</span>.</li>
+  <li>Recover y from the LINEAR equation (simpler): x = 1 &rArr; y = 2; x = &minus;2 &rArr; y = &minus;1.</li>
+</ol>
+<div class="final-line">(1, 2) and (&minus;2, &minus;1) &nbsp;&mdash;&nbsp; verify both in x<sup>2</sup> + y<sup>2</sup> = 5: 1 + 4 = 5 &#10003;; 4 + 1 = 5 &#10003;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Sum-and-product pair: x + y = 5 and xy = 6</h4>
+<ol class="steps">
+  <li>From the linear equation: <span class="mono">y = 5 &minus; x</span>.</li>
+  <li>Substitute: <span class="mono">x(5 &minus; x) = 6</span> &rArr; <span class="mono">x<sup>2</sup> &minus; 5x + 6 = 0</span>.</li>
+  <li>Factor: <span class="mono">(x &minus; 2)(x &minus; 3) = 0</span> &rArr; x = 2 or 3 &rArr; y = 3 or 2.</li>
+</ol>
+<div class="final-line">(2, 3) or (3, 2) &nbsp;&mdash;&nbsp; the two roots simply swap roles</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> keeping only ONE root of the quadratic (&ldquo;x = 1, so the answer is (1, 2)&rdquo;).<br>
+<span class="w-label">Wrong answer:</span> missing the second intersection point (&minus;2, &minus;1).<br>
+<strong>Why it is wrong:</strong> a line can cut a curve at two places. The quadratic you produce has
+(up to) two roots, and EVERY root gives a solution point. JAMB options often include the
+half-solution as a trap.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; two intersections</div>
+  <p class="small">Solve <span class="mono">x<sup>2</sup> + y<sup>2</sup> = 25</span> and <span class="mono">y = x + 1</span>. How many solution points?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. The three geometric fates</h2>
+<p>For a pair of linear equations, compare the coefficient ratios. With
+<span class="mono">a&#8321;x + b&#8321;y = c&#8321;</span> and <span class="mono">a&#8322;x + b&#8322;y = c&#8322;</span>:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Ratio Test</h3>
+<pre>a&#8321;/a&#8322; != b&#8321;/b&#8322;        ->  UNIQUE solution   (lines cross at one point)
+a&#8321;/a&#8322; = b&#8321;/b&#8322; = c&#8321;/c&#8322;  ->  INFINITE solutions (same line)
+a&#8321;/a&#8322; = b&#8321;/b&#8322; != c&#8321;/c&#8322;  ->  NO solution      (parallel lines)</pre>
+<p>Why: equal x- and y-ratios make the left sides proportional (same slope); if the constants
+match the ratio too, it is literally the same line; if not, the lines never meet.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Parallel: no solution</h4>
+<p><span class="mono">2x + 3y = 6</span> and <span class="mono">2x + 3y = 12</span>.</p>
+<ol class="steps">
+  <li>Ratios: 2/2 = 1, 3/3 = 1, but 6/12 = 1/2.</li>
+  <li>Same slope, different intercepts &rArr; parallel &rArr; <strong>no solution</strong>.</li>
+  <li>Algebraically: subtract &rArr; 0 = &minus;6, a contradiction.</li>
+</ol>
+<div class="final-line">No solution (parallel lines)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Dependent: infinitely many</h4>
+<p><span class="mono">4x + 3y = 24</span>... use <span class="mono">6x + 4y = 20</span> and <span class="mono">3x + 2y = 10</span>.</p>
+<ol class="steps">
+  <li>Ratios: 6/3 = 2, 4/2 = 2, 20/10 = 2 &mdash; ALL equal.</li>
+  <li>The second equation is exactly half the first &rArr; same line &rArr; <strong>infinitely many solutions</strong>.</li>
+</ol>
+<div class="final-line">Infinitely many solutions (dependent equations)</div>
+</div>
+
+<div class="widget" id="w-lines">
+  <div class="widget-title">Try it: line-pair explorer (see the three fates)</div>
+  <label>Eq 1: a&#8321;x + b&#8321;y = c&#8321; &rarr;
+    <input type="number" id="ln-a1" value="2" size="3"> <input type="number" id="ln-b1" value="3" size="3"> =
+    <input type="number" id="ln-c1" value="12" size="4"></label>
+  <label style="display:block;margin-top:4px">Eq 2: a&#8322;x + b&#8322;y = c&#8322; &rarr;
+    <input type="number" id="ln-a2" value="1" size="3"> <input type="number" id="ln-b2" value="-1" size="3"> =
+    <input type="number" id="ln-c2" value="1" size="4"></label>
+  <button type="button" id="ln-go" class="primary">Solve &amp; draw</button>
+  <div class="widget-out" id="ln-out">Unique solution: x = 3, y = 2</div>
+  <div class="widget-hint">Try Eq2 = (2, 3, 24) for parallel/no solution, or (2, 3, 12) for the same line/infinite.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; fate test</div>
+  <p class="small"><span class="mono">6x + 4y = 20</span> and <span class="mono">3x + 2y = 10</span> have&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Solve <span class="mono">x + y = 10</span>, <span class="mono">x &minus; y = 2</span>.
+<ul class="options"><li>A. x = 6, y = 4</li><li>B. x = 4, y = 6</li><li>C. x = 5, y = 5</li><li>D. x = 8, y = 2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Solve <span class="mono">2x + y = 7</span>, <span class="mono">x + y = 5</span>.
+<ul class="options"><li>A. x = 2, y = 3</li><li>B. x = 3, y = 2</li><li>C. x = 1, y = 5</li><li>D. x = 7, y = 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> If <span class="mono">3x + 2y = 12</span> and <span class="mono">x = y</span>, then
+<ul class="options"><li>A. x = y = 2.4</li><li>B. x = 2, y = 3</li><li>C. x = 3, y = 2</li><li>D. x = y = 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The solutions of <span class="mono">x<sup>2</sup> + y<sup>2</sup> = 25</span>, <span class="mono">y = x + 1</span> are
+<ul class="options"><li>A. (3, 4) and (&minus;4, &minus;3)</li><li>B. (4, 3) only</li><li>C. (5, 0) and (0, 5)</li><li>D. (0, 5) only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Solve <span class="mono">3x &minus; 2y = 6</span>, <span class="mono">x + y = 7</span>.
+<ul class="options"><li>A. x = 4, y = 3</li><li>B. x = 3, y = 4</li><li>C. x = 2, y = 5</li><li>D. x = 6, y = 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> <span class="mono">y = x<sup>2</sup> &minus; 1</span> and <span class="mono">y = 3</span> intersect at
+<ul class="options"><li>A. x = &plusmn;2</li><li>B. x = 2 only</li><li>C. x = &minus;2 only</li><li>D. x = 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> <span class="mono">2x + 3y = 12</span> and <span class="mono">4x + 6y = 24</span> have
+<ul class="options"><li>A. a unique solution</li><li>B. infinitely many solutions</li><li>C. no solution</li><li>D. only x = 0</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> <span class="mono">x + y = 8</span>, <span class="mono">xy = 12</span> gives
+<ul class="options"><li>A. (2, 6) or (6, 2)</li><li>B. (3, 5)</li><li>C. (4, 4)</li><li>D. (1, 7)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> If <span class="mono">4x + 3y = 24</span> and <span class="mono">x = 3</span>, then y is
+<ul class="options"><li>A. 4</li><li>B. 3</li><li>C. 8</li><li>D. 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> <span class="mono">y = 2x + 1</span> and <span class="mono">y = x<sup>2</sup></span> intersect where
+<ul class="options"><li>A. x = 1 &plusmn; &radic;2</li><li>B. x = &plusmn;1</li><li>C. x = 2, &minus;1</li><li>D. x = 0, 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> <span class="mono">6x + 4y = 20</span> and <span class="mono">3x + 2y = 10</span> have
+<ul class="options"><li>A. a unique solution</li><li>B. infinitely many solutions</li><li>C. no solution</li><li>D. only (2, 2)</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> <span class="mono">x &minus; y = 3</span> and <span class="mono">x<sup>2</sup> + y<sup>2</sup> = 9</span> give
+<ul class="options"><li>A. (0, &minus;3) and (3, 0)</li><li>B. (3, 0) and (0, 3)</li><li>C. (1, &minus;2) and (2, &minus;1)</li><li>D. no real solutions</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Solve <span class="mono">2x + 5y = 16</span>, <span class="mono">3x &minus; 5y = 4</span>.
+<ul class="options"><li>A. x = 4, y = 1.6</li><li>B. x = 4, y = 2</li><li>C. x = 2, y = 4</li><li>D. x = 5, y = 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> <span class="mono">2x + 3y = 6</span> and <span class="mono">2x + 3y = 12</span> have
+<ul class="options"><li>A. a unique solution</li><li>B. infinitely many</li><li>C. no solution</li><li>D. all points</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> <span class="mono">y = x + 2</span> and <span class="mono">xy = 15</span> give
+<ul class="options"><li>A. (3, 5) and (&minus;5, &minus;3)</li><li>B. (5, 3) only</li><li>C. (3, &minus;5)</li><li>D. no real solutions</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Solve <span class="mono">2x + y = 7</span>, <span class="mono">x + 2y = 8</span>.
+<div class="theory-final">[Final Answer: x = 2, y = 3]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Solve <span class="mono">x<sup>2</sup> + y<sup>2</sup> = 16</span>, <span class="mono">x + y = 4</span>.
+<div class="theory-final">[Final Answer: (0, 4) and (4, 0)]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Show that <span class="mono">y = 2x &minus; 1</span> and <span class="mono">y = x<sup>2</sup> + 1</span> do NOT intersect in real numbers. <em>(Multi-concept: discriminant test.)</em>
+<div class="theory-final">[Final Answer: x<sup>2</sup> &minus; 2x + 2 = 0 has D = &minus;4 &lt; 0]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Solve <span class="mono">3x + 2y = 12</span>, <span class="mono">5x &minus; 2y = 4</span>.
+<div class="theory-final">[Final Answer: x = 2, y = 3]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Solve <span class="mono">x + y = 10</span>, <span class="mono">x &minus; y = 4</span>.
+<div class="theory-final">[Final Answer: x = 7, y = 3]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Solve <span class="mono">y = x<sup>2</sup></span>, <span class="mono">2x + y = 3</span>.
+<div class="theory-final">[Final Answer: (1, 1) and (&minus;3, 9)]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Explain why <span class="mono">4x &minus; 2y = 10</span> and <span class="mono">2x &minus; y = 5</span> have infinitely many solutions.
+<div class="theory-final">[Final Answer: one equation is exactly 2x the other; same line]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Solve <span class="mono">xy = 12</span>, <span class="mono">x + y = 7</span>. <em>(Cross-topic: links to Topic 11 &mdash; this IS Vieta&rsquo;s sum-and-product pair.)</em>
+<div class="theory-final">[Final Answer: (3, 4) and (4, 3)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (x = 6, y = 4).</strong> Add: 2x = 12 &rArr; x = 6; then y = 4. Verify: 6 + 4 = 10 &#10003;; 6 &minus; 4 = 2 &#10003;.
+<span class="distractor-note">B swaps the values; C assumes symmetry; D mis-subtracts.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (x = 2, y = 3).</strong> Subtract: x = 2; then 2 + y = 5 &rArr; y = 3.
+<span class="distractor-note">B swaps; C ignores the first equation; D sets y = 0 without justification.</span>
+<span class="rel">Where to re-learn: Section 1, elimination.</span></div>
+
+<div class="explanation"><strong>3. A (x = y = 2.4).</strong> x = y &rArr; 3x + 2x = 12 &rArr; 5x = 12 &rArr; x = 2.4.
+<span class="distractor-note">B and C ignore x = y; D is 12/3.</span>
+<span class="rel">Where to re-learn: Section 1, substitution.</span></div>
+
+<div class="explanation"><strong>4. A ((3, 4) and (&minus;4, &minus;3)).</strong> x<sup>2</sup> + (x+1)<sup>2</sup> = 25 &rArr; 2x<sup>2</sup> + 2x &minus; 24 = 0 &rArr; x<sup>2</sup> + x &minus; 12 = 0 &rArr; (x+4)(x&minus;3) = 0.
+<span class="distractor-note">B keeps only one root; C and D are circle intercepts, not intersections with the line.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 and its mistake box.</span></div>
+
+<div class="explanation"><strong>5. A (x = 4, y = 3).</strong> y = 7 &minus; x &rArr; 3x &minus; 2(7&minus;x) = 6 &rArr; 5x = 20 &rArr; x = 4, y = 3.
+<span class="distractor-note">B swaps; C and D fail the verification 3x&minus;2y = 6.</span>
+<span class="rel">Where to re-learn: Section 1, substitution.</span></div>
+
+<div class="explanation"><strong>6. A (x = &plusmn;2).</strong> x<sup>2</sup> &minus; 1 = 3 &rArr; x<sup>2</sup> = 4 &rArr; x = &plusmn;2 (BOTH signs).
+<span class="distractor-note">B and C keep only one sign &mdash; the lost-negative-root trap again.</span>
+<span class="rel">Where to re-learn: Topic 11 (square roots have two signs); Section 2.</span></div>
+
+<div class="explanation"><strong>7. B (infinitely many).</strong> Ratios: 4/2 = 2, 6/3 = 2, 24/12 = 2 &mdash; all equal &rArr; same line.
+<span class="distractor-note">A assumes uniqueness; C is the parallel case (constants would NOT match); D is arbitrary.</span>
+<span class="rel">Where to re-learn: Section 3, ratio test; Worked Example 7.</span></div>
+
+<div class="explanation"><strong>8. A ((2, 6) or (6, 2)).</strong> y = 8 &minus; x &rArr; x(8&minus;x) = 12 &rArr; x<sup>2</sup>&minus;8x+12 = 0 &rArr; (x&minus;2)(x&minus;6) = 0.
+<span class="distractor-note">B (3,5): sum 8 but product 15; C (4,4): product 16; D (1,7): product 7.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>9. A (4).</strong> 4(3) + 3y = 24 &rArr; 12 + 3y = 24 &rArr; y = 4.
+<span class="distractor-note">B is x itself; C is 24/3; D mis-subtracts.</span>
+<span class="rel">Where to re-learn: Section 1 (a known value is instant substitution).</span></div>
+
+<div class="explanation"><strong>10. A (x = 1 &plusmn; &radic;2).</strong> x<sup>2</sup> = 2x + 1 &rArr; x<sup>2</sup> &minus; 2x &minus; 1 = 0 &rArr; x = [2 &plusmn; &radic;8]/2 = 1 &plusmn; &radic;2.
+<span class="distractor-note">B assumes integer roots; C and D test points that do not satisfy both.</span>
+<span class="rel">Where to re-learn: Topic 11 (formula with non-perfect discriminant); Section 2.</span></div>
+
+<div class="explanation"><strong>11. B (infinitely many).</strong> 6/3 = 4/2 = 20/10 = 2 &rArr; identical lines.
+<span class="distractor-note">A is wrong (not unique); C is the parallel case; D (2,2) is A solution but not the only one.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>12. A ((0, &minus;3) and (3, 0)).</strong> y = x &minus; 3 &rArr; x<sup>2</sup> + (x&minus;3)<sup>2</sup> = 9 &rArr; 2x<sup>2</sup> &minus; 6x = 0 &rArr; 2x(x&minus;3) = 0 &rArr; x = 0 or 3.
+<span class="distractor-note">B swaps a sign in the second point; C are non-solutions; D is false &mdash; the line cuts the circle.</span>
+<span class="rel">Where to re-learn: Section 2; note x = 0 is a legitimate root &mdash; do not divide it away.</span></div>
+
+<div class="explanation"><strong>13. A (x = 4, y = 1.6).</strong> Add: 5x = 20 &rArr; x = 4; then 8 + 5y = 16 &rArr; y = 1.6. Verify eq2: 12 &minus; 8 = 4 &#10003;.
+<span class="distractor-note">B fails eq1 (8 + 6 = 14); C fails both; D fails both.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (opposite coefficients &rArr; add).</span></div>
+
+<div class="explanation"><strong>14. C (no solution).</strong> Same left sides, different constants &rArr; parallel lines. Subtract: 0 = &minus;6, contradiction.
+<span class="distractor-note">A and B need proportional constants (they are not: 6/12 &ne; 1); D is the same-line case.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; ratio test.</span></div>
+
+<div class="explanation"><strong>15. A ((3, 5) and (&minus;5, &minus;3)).</strong> x(x+2) = 15 &rArr; x<sup>2</sup>+2x&minus;15 = 0 &rArr; (x+5)(x&minus;3) = 0.
+<span class="distractor-note">B keeps one root; C pairs the roots wrongly (3 with &minus;5 violates y = x+2); D is false.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 pattern.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. x = 2, y = 3.</strong> Multiply eq2 by 2: 2x + 4y = 16; subtract eq1: 3y = 9 &rArr; y = 3; then x = 7 &minus; 2(3)... from eq1: 2x + 3 = 7 &rArr; x = 2. Verify both &#10003;.
+<span class="rel">Where to re-learn: Section 1, elimination.</span></div>
+
+<div class="explanation"><strong>T2. (0, 4) and (4, 0).</strong> y = 4 &minus; x &rArr; x<sup>2</sup> + (4&minus;x)<sup>2</sup> = 16 &rArr; 2x<sup>2</sup> &minus; 8x = 0 &rArr; x = 0 or 4.
+<span class="distractor-note">Error: dividing by x and losing the x = 0 solution.</span>
+<span class="rel">Where to re-learn: Section 2; Question 12 note.</span></div>
+
+<div class="explanation"><strong>T3. No real intersection.</strong> 2x &minus; 1 = x<sup>2</sup> + 1 &rArr; x<sup>2</sup> &minus; 2x + 2 = 0; D = 4 &minus; 8 = &minus;4 &lt; 0 &rArr; no real x &rArr; the line misses the parabola entirely.
+<span class="rel">Where to re-learn: Section 2 + Topic 11 discriminant.</span></div>
+
+<div class="explanation"><strong>T4. x = 2, y = 3.</strong> Add: 8x = 16 &rArr; x = 2; then 6 + 2y = 12 &rArr; y = 3. Verify eq2: 10 &minus; 6 = 4 &#10003;.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T5. x = 7, y = 3.</strong> Add: 2x = 14 &rArr; x = 7; y = 10 &minus; 7 = 3. Verify: 7 &minus; 3 = 4 &#10003;.
+<span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T6. (1, 1) and (&minus;3, 9).</strong> 2x + x<sup>2</sup> = 3 &rArr; x<sup>2</sup> + 2x &minus; 3 = 0 &rArr; (x+3)(x&minus;1) = 0. x = 1 &rArr; y = 1; x = &minus;3 &rArr; y = 9. Verify both in 2x + y = 3: 2+1 = 3 &#10003;; &minus;6+9 = 3 &#10003;.
+<span class="rel">Where to re-learn: Section 2; recover y from the SIMPLER (linear) equation.</span></div>
+
+<div class="explanation"><strong>T7. Same line.</strong> Multiplying 2x &minus; y = 5 by 2 gives exactly 4x &minus; 2y = 10. The two equations are one equation wearing two coats &rArr; every point on the line satisfies both &rArr; infinitely many solutions. Ratio check: 4/2 = 2/1 = 10/5 = 2.
+<span class="rel">Where to re-learn: Section 3, ratio test.</span></div>
+
+<div class="explanation"><strong>T8. (3, 4) and (4, 3).</strong> y = 7 &minus; x &rArr; x(7&minus;x) = 12 &rArr; x<sup>2</sup>&minus;7x+12 = 0 &rArr; (x&minus;3)(x&minus;4) = 0.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5; cross-reference Topic 11 (sum/product roots).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:00:33Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 12 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- line-pair explorer ---- */
+  function lnRun() {
+    var v = ["ln-a1","ln-b1","ln-c1","ln-a2","ln-b2","ln-c2"].map(function (id) {
+      return parseFloat(document.getElementById(id).value);
+    });
+    var out = document.getElementById("ln-out");
+    if (v.some(isNaN)) { out.textContent = "Enter all six coefficients."; return; }
+    var a1 = v[0], b1 = v[1], c1 = v[2], a2 = v[3], b2 = v[4], c2 = v[5];
+    var det = a1 * b2 - a2 * b1;
+    var msg = "";
+    if (det !== 0) {
+      var x = (c1 * b2 - c2 * b1) / det;
+      var y = (a1 * c2 - a2 * c1) / det;
+      msg = "Unique solution: x = " + x.toFixed(4).replace(/\.?0+$/, "") +
+            ", y = " + y.toFixed(4).replace(/\.?0+$/, "") + " (lines cross at one point)";
+    } else {
+      var r1 = (a1 !== 0 ? c1 / a1 : (b1 !== 0 ? c1 / b1 : 0));
+      var r2 = (a2 !== 0 ? c2 / a2 : (b2 !== 0 ? c2 / b2 : 0));
+      if (Math.abs(r1 - r2) < 1e-9) {
+        msg = "Infinitely many solutions: the equations describe the SAME line (all ratios equal).";
+      } else {
+        msg = "No solution: parallel lines (equal x/y ratios, different constants). Subtracting gives a contradiction.";
+      }
+    }
+    out.textContent = msg;
+  }
+  var lnGo = document.getElementById("ln-go");
+  if (lnGo) lnGo.addEventListener("click", lnRun);
+  window.JAMB.onDefault(lnRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["x = 6, y = 4", "x = 4, y = 6", "x = 5, y = 5", "x = 8, y = 2"], 0,
+      ["Correct: add the equations \u21D2 2x = 12 \u21D2 x = 6, then y = 4.",
+       "That swaps the values.",
+       "That assumes symmetry.",
+       "That mis-subtracts."]);
+    window.JAMB.mcq("mini-check-2",
+      ["One point", "Two points: (3, 4) and (\u22124, \u22123)", "Three points", "No points"], 1,
+      ["A line cuts a circle at most twice \u2014 here it cuts twice.",
+       "Correct: x\u00B2 + (x+1)\u00B2 = 25 \u21D2 x = 3 or \u22124.",
+       "A line and a circle meet at most twice.",
+       "Both points verify in x\u00B2 + y\u00B2 = 25."]);
+    window.JAMB.mcq("mini-check-3",
+      ["A unique solution", "Infinitely many solutions", "No solution", "Only (2, 2)"], 1,
+      ["Uniqueness needs unequal ratios.",
+       "Correct: 6/3 = 4/2 = 20/10 = 2 \u2014 the same line.",
+       "Parallel needs matching x/y ratios but DIFFERENT constant ratios.",
+       "(2,2) works but is not the only solution."]);
+  }
+})();
+</script>
+</body>
+</html>

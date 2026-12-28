@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 04 &mdash; Number Systems, Data Representation &amp; Logic Gates</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 30, 2026</div>
+  <div class="kicker">Computer Studies &middot; Topic 04 of 7</div>
+  <h1>Number Systems, Data Representation &amp; Logic Gates</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Number systems &mdash; decimal, binary, octal, and hexadecimal.</li>
+  <li>Convert numbers between bases (especially decimal &harr; binary).</li>
+  <li>Data representation &mdash; bits, bytes, and how characters/numbers are stored.</li>
+  <li>Logic gates &mdash; AND, OR, NOT, NAND, NOR, XOR and their truth tables.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key ideas: number bases</h3>
+<pre>BASE        the number of digits a system uses
+DECIMAL     base 10: digits 0&ndash;9
+BINARY      base 2: digits 0, 1
+OCTAL       base 8: digits 0&ndash;7
+HEXADECIMAL base 16: digits 0&ndash;9 and A&ndash;F (A=10&hellip;F=15)</pre>
+<p>Computers use binary internally; JAMB asks you to convert between bases and to read logic-gate truth tables.</p>
+</div>
+
+<h2>1. Number systems &amp; conversions</h2>
+<p>Each position in a number has a place value that is a power of the base. In binary, the places from right to left
+are 1, 2, 4, 8, 16&hellip; (2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup>&hellip;).</p>
+
+<table class="phon">
+<tr><th>System</th><th>Base</th><th>Digits</th></tr>
+<tr><td>Decimal</td><td>10</td><td>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</td></tr>
+<tr><td>Binary</td><td>2</td><td>0, 1</td></tr>
+<tr><td>Octal</td><td>8</td><td>0, 1, 2, 3, 4, 5, 6, 7</td></tr>
+<tr><td>Hexadecimal</td><td>16</td><td>0&ndash;9, A&ndash;F (A=10&hellip;F=15)</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: binary &harr; decimal</h3>
+<pre>DECIMAL &rarr; BINARY: repeatedly divide by 2 and record the remainders (read bottom-up).
+BINARY &rarr; DECIMAL: add the place values (1, 2, 4, 8&hellip;) where the digit is 1.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 1 &mdash; decimal to binary</h4>
+<p><strong>Convert 13 (decimal) to binary.</strong></p>
+<ol class="steps">
+  <li>13 &divide; 2 = 6 remainder 1</li>
+  <li>6 &divide; 2 = 3 remainder 0</li>
+  <li>3 &divide; 2 = 1 remainder 1</li>
+  <li>1 &divide; 2 = 0 remainder 1</li>
+  <li>Read remainders bottom-up: 1101.</li>
+</ol>
+<div class="final-line">13 (decimal) = 1101 (binary)</div>
+</div>
+
+<div class="example">
+<h4>Model Question 2 &mdash; binary to decimal</h4>
+<p><strong>Convert 1101 (binary) to decimal.</strong></p>
+<ol class="steps">
+  <li>1&times;8 + 1&times;4 + 0&times;2 + 1&times;1 = 8 + 4 + 0 + 1 = 13.</li>
+</ol>
+<div class="final-line">1101 (binary) = 13 (decimal)</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; binary to decimal</div>
+  <p class="small">What is 1010 (binary) in decimal?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Data representation</h2>
+<p>Inside a computer, everything is stored as bits. A <strong>bit</strong> is 0 or 1 (the smallest unit). A
+<strong>byte</strong> is 8 bits. Characters are stored using codes such as ASCII (each character = one byte) and Unicode
+(more characters, including non-English scripts).</p>
+
+<div class="rules-box">
+<h3>Key Rule: bit vs byte</h3>
+<pre>1 bit   = 0 or 1
+1 byte  = 8 bits</pre>
+</div>
+
+<h2>3. Logic gates</h2>
+<p>A <strong>logic gate</strong> takes one or more binary inputs (0/1) and produces one binary output. JAMB tests the
+six common gates below.</p>
+
+<table class="phon">
+<tr><th>Gate</th><th>Rule</th><th>Output is 1 when&hellip;</th></tr>
+<tr><td>AND</td><td>all inputs must be 1</td><td>every input is 1</td></tr>
+<tr><td>OR</td><td>any input may be 1</td><td>at least one input is 1</td></tr>
+<tr><td>NOT</td><td>inverts the input</td><td>the input is 0</td></tr>
+<tr><td>NAND</td><td>NOT AND</td><td>NOT all inputs are 1</td></tr>
+<tr><td>NOR</td><td>NOT OR</td><td>all inputs are 0</td></tr>
+<tr><td>XOR</td><td>inputs differ</td><td>exactly one input is 1</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: two-input truth tables</h3>
+<pre>AND:   0,0&rarr;0  0,1&rarr;0  1,0&rarr;0  1,1&rarr;1
+OR:    0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;1
+NAND:  0,0&rarr;1  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0
+NOR:   0,0&rarr;1  0,1&rarr;0  1,0&rarr;0  1,1&rarr;0
+XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 3 &mdash; logic gate</h4>
+<p><strong>Question:</strong> For an AND gate, what is the output when inputs are A=1, B=0?</p>
+<ol class="steps">
+  <li>AND output is 1 only when ALL inputs are 1.</li>
+  <li>Here B=0, so output is 0.</li>
+</ol>
+<div class="final-line">Answer: 0</div>
+</div>
+
+<div class="example">
+<h4>Model Question 4 &mdash; XOR gate</h4>
+<p><strong>Question:</strong> For an XOR gate, what is the output when inputs are A=1, B=1?</p>
+<ol class="steps">
+  <li>XOR output is 1 only when the inputs DIFFER.</li>
+  <li>A=B=1, so they do not differ; output is 0.</li>
+</ol>
+<div class="final-line">Answer: 0</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; logic gates</div>
+  <p class="small">Which gate outputs 1 only when all inputs are 1?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Binary is base:
+<ul class="options"><li>A. 2</li><li>B. 8</li><li>C. 10</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Hexadecimal digit A equals:
+<ul class="options"><li>A. 9</li><li>B. 10</li><li>C. 11</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Convert 5 (decimal) to binary:
+<ul class="options"><li>A. 100</li><li>B. 101</li><li>C. 110</li><li>D. 111</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Convert 1010 (binary) to decimal:
+<ul class="options"><li>A. 8</li><li>B. 9</li><li>C. 10</li><li>D. 11</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The smallest unit of data is the:
+<ul class="options"><li>A. byte</li><li>B. bit</li><li>C. KB</li><li>D. character</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> 1 byte =:
+<ul class="options"><li>A. 1 bit</li><li>B. 4 bits</li><li>C. 8 bits</li><li>D. 16 bits</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> AND gate output is 1 only when:
+<ul class="options"><li>A. any input is 1</li><li>B. all inputs are 1</li><li>C. all inputs are 0</li><li>D. inputs differ</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> OR gate output is 1 when:
+<ul class="options"><li>A. all inputs are 1</li><li>B. at least one input is 1</li><li>C. all inputs are 0</li><li>D. inputs differ</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> NOT gate inverts:
+<ul class="options"><li>A. 0 to 0</li><li>B. 1 to 0 and 0 to 1</li><li>C. 1 to 1</li><li>D. nothing</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> NAND is:
+<ul class="options"><li>A. AND</li><li>B. NOT AND</li><li>C. OR</li><li>D. NOT OR</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> NOR is:
+<ul class="options"><li>A. OR</li><li>B. NOT OR</li><li>C. AND</li><li>D. NOT AND</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> XOR output is 1 when:
+<ul class="options"><li>A. inputs are the same</li><li>B. inputs differ</li><li>C. all inputs are 1</li><li>D. all inputs are 0</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> ASCII represents:
+<ul class="options"><li>A. numbers only</li><li>B. characters as codes</li><li>C. images</li><li>D. sound</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Octal is base:
+<ul class="options"><li>A. 2</li><li>B. 8</li><li>C. 10</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> 1 KB =:
+<ul class="options"><li>A. 1024 bytes</li><li>B. 1000 bytes</li><li>C. 100 bytes</li><li>D. 10 bytes</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Convert 19 (decimal) to binary.
+<div class="theory-final">[Final Answer: 19 = 16+2+1 = 10011 (binary).]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Convert 100110 (binary) to decimal.
+<div class="theory-final">[Final Answer: 32+4+2 = 38 (decimal).]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> List the six logic gates and the rule for each.
+<div class="theory-final">[Final Answer: AND (all inputs 1), OR (any input 1), NOT (invert), NAND (NOT AND), NOR (NOT OR), XOR (inputs differ).]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Give the two-input truth table for NAND.
+<div class="theory-final">[Final Answer: 0,0&rarr;1; 0,1&rarr;1; 1,0&rarr;1; 1,1&rarr;0.]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Give the two-input truth table for XOR.
+<div class="theory-final">[Final Answer: 0,0&rarr;0; 0,1&rarr;1; 1,0&rarr;1; 1,1&rarr;0.]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Distinguish bit from byte.
+<div class="theory-final">[Final Answer: Bit = 0 or 1 (smallest unit); Byte = 8 bits.]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> What does hexadecimal digit F equal in decimal?
+<div class="theory-final">[Final Answer: F = 15.]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain how to convert decimal to binary.
+<div class="theory-final">[Final Answer: Repeatedly divide by 2, record remainders, then read the remainders bottom-up.]</div></div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (base 2).</strong> Binary uses only digits 0 and 1. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>2. B (10).</strong> In hexadecimal, A = 10, B = 11, &hellip;, F = 15. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>3. B (101).</strong> 5 = 4 + 1 = 1&times;2<sup>2</sup> + 0&times;2<sup>1</sup> + 1&times;2<sup>0</sup> = 101. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>4. C (10).</strong> 1010 = 1&times;8 + 0&times;4 + 1&times;2 + 0&times;1 = 8 + 2 = 10. <span class="rel">Where to re-learn: Model Question 2.</span></div>
+
+<div class="explanation"><strong>5. B (bit).</strong> A bit is 0 or 1, the smallest unit of data. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>6. C (8 bits).</strong> 1 byte = 8 bits. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>7. B (all inputs are 1).</strong> AND output is 1 only when every input is 1. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>8. B (at least one input is 1).</strong> OR output is 1 when one or more inputs are 1. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>9. B (1 to 0 and 0 to 1).</strong> NOT inverts the input. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>10. B (NOT AND).</strong> NAND = NOT AND. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>11. B (NOT OR).</strong> NOR = NOT OR. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>12. B (inputs differ).</strong> XOR output is 1 only when exactly one input is 1. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>13. B (characters as codes).</strong> ASCII assigns a numeric code to each character. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>14. B (base 8).</strong> Octal uses digits 0&ndash;7. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>15. A (1024 bytes).</strong> 1 KB = 1024 bytes. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1.</strong> 19 = 16 + 2 + 1 = 10011 (binary). <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T2.</strong> 100110 = 32 + 4 + 2 = 38 (decimal). <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T3.</strong> AND (all inputs 1), OR (any input 1), NOT (invert), NAND (NOT AND), NOR (NOT OR), XOR (inputs differ). <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T4.</strong> 0,0&rarr;1; 0,1&rarr;1; 1,0&rarr;1; 1,1&rarr;0. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T5.</strong> 0,0&rarr;0; 0,1&rarr;1; 1,0&rarr;1; 1,1&rarr;0. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T6.</strong> Bit = 0 or 1 (smallest unit); Byte = 8 bits. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T7.</strong> F = 15. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T8.</strong> Repeatedly divide by 2, record remainders, then read the remainders bottom-up. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<h3>Mini-check answers</h3>
+
+<div class="explanation"><strong>Mini-check 1.</strong> 10 &mdash; 1010 = 8 + 2 = 10 (decimal). <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>Mini-check 2.</strong> AND gate &mdash; output is 1 only when all inputs are 1. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-28T02:07:46Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* CS 04 widgets &mdash; self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["8", "9", "10", "11"], 2,
+      ["8 = 1000 binary.",
+       "9 = 1001 binary.",
+       "Correct: 1010 = 8 + 2 = 10.",
+       "11 = 1011 binary."]);
+    window.JAMB.mcq("mini-check-2",
+      ["OR", "AND", "NAND", "XOR"], 1,
+      ["OR outputs 1 if any input is 1.",
+       "Correct: AND outputs 1 only when all inputs are 1.",
+       "NAND is the opposite of AND.",
+       "XOR outputs 1 when inputs differ."]);
+    if (window.JAMB.onDefault) window.JAMB.onDefault();
+  }
+})();
+</script>
+</body>
+</html>

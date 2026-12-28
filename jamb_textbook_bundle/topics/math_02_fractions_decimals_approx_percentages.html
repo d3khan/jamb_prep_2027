@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 02 — Fractions, Decimals, Approximations &amp; Percentages</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 28, 2026</div>
+  <div class="kicker">Mathematics &middot; Topic 02 of 22</div>
+  <h1>Fractions, Decimals, Approximations &amp; Percentages</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Adding, subtracting, multiplying and dividing fractions &mdash; including mixed numbers.</li>
+  <li>Converting between fractions and decimals, including <strong>recurring decimals</strong> like 0.(3) and 0.(27).</li>
+  <li>Percentages: increases, decreases, successive changes, and &ldquo;what percent of&rdquo; questions.</li>
+  <li>Approximation: decimal places, significant figures, and why 0.30 &ne; 0.3 in an exam.</li>
+  <li>Upper and lower bounds of rounded measurements.</li>
+</ul>
+
+<h2>1. Fractions: the parts that matter</h2>
+<p>A fraction <span class="math">a/b</span> means &ldquo;<span class="math">a</span> parts out of
+<span class="math">b</span> equal parts&rdquo;. The top (<span class="math">a</span>) is the
+<strong>numerator</strong>, the bottom (<span class="math">b</span>) is the <strong>denominator</strong>.
+Two rules do almost all the work:</p>
+<ul>
+  <li><strong>Equivalent fractions:</strong> multiply or divide top AND bottom by the same number.
+      <span class="mono">3/4 = 6/8 = 9/12</span>.</li>
+  <li><strong>Lowest terms:</strong> divide top and bottom by their greatest common factor (GCF).
+      <span class="mono">6/10 = 3/5</span> (GCF 2).</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key Rule: Adding / Subtracting Fractions</h3>
+<p>You may only add or subtract fractions <strong>with the same denominator</strong>. If they differ,
+first rewrite them over a common denominator (usually the least common multiple, LCM):</p>
+<pre>a/c + b/d = (a x d)/(c x d) + (b x c)/(d x c) = (ad + bc)/(cd)</pre>
+<p>The denominator counts the <em>size</em> of the pieces; you cannot add thirds to quarters
+until both are cut into the same size pieces.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Unlike denominators: 3/4 + 5/6</h4>
+<ol class="steps">
+  <li>LCM of 4 and 6 is 12.</li>
+  <li><span class="mono">3/4 = 9/12</span> and <span class="mono">5/6 = 10/12</span>.</li>
+  <li><span class="mono">9/12 + 10/12 = 19/12</span>.</li>
+  <li>As a mixed number: <span class="mono">19/12 = 1 7/12</span>.</li>
+</ol>
+<div class="final-line">3/4 + 5/6 = 19/12 = 1 7/12</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding numerators and denominators separately.<br>
+<span class="w-label">Wrong answer:</span> <span class="mono">3/4 + 5/6 = 8/10 = 4/5</span>.<br>
+<strong>Why it is wrong:</strong> denominators name the piece size; 3 quarters plus 5 sixths is not
+8 &ldquo;tenths&rdquo;. Check by size: 3/4 = 0.75 and 5/6 &asymp; 0.833, so the sum must be about 1.58,
+but 4/5 = 0.8. Always sanity-check with decimals.
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: Multiplying and Dividing Fractions</h3>
+<p><strong>Multiply:</strong> straight across &mdash; <span class="mono">(a/b) x (c/d) = ac/bd</span>.<br>
+<strong>Divide:</strong> multiply by the reciprocal (flip the second fraction) &mdash;
+<span class="mono">(a/b) &divide; (c/d) = (a/b) x (d/c)</span>.</p>
+<p>Why flipping works: dividing asks &ldquo;how many <span class="math">c/d</span>&rsquo;s fit in
+<span class="math">a/b</span>?&rdquo;, and multiplying by <span class="math">d/c</span> counts exactly that.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Mixed numbers: 1 1/2 &times; 1 3/5</h4>
+<ol class="steps">
+  <li>Convert to improper fractions: <span class="mono">1 1/2 = 3/2</span>, <span class="mono">1 3/5 = 8/5</span>.</li>
+  <li>Multiply straight across: <span class="mono">(3 x 8)/(2 x 5) = 24/10</span>.</li>
+  <li>Lowest terms: <span class="mono">24/10 = 12/5</span>.</li>
+</ol>
+<div class="final-line">1 1/2 &times; 1 3/5 = 12/5 = 2 2/5</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; &ldquo;Of&rdquo; means multiply: 2 1/2 of 3 1/3</h4>
+<ol class="steps">
+  <li><span class="mono">2 1/2 = 5/2</span>, <span class="mono">3 1/3 = 10/3</span>.</li>
+  <li><span class="mono">5/2 x 10/3 = 50/6 = 25/6</span>.</li>
+  <li>As a mixed number: <span class="mono">25/6 = 4 1/6</span>.</li>
+</ol>
+<div class="final-line">2 1/2 of 3 1/3 = 25/6 = 4 1/6</div>
+</div>
+
+<h2>2. Fractions &harr; decimals</h2>
+<p>To turn a fraction into a decimal, divide the numerator by the denominator
+(the fraction bar <em>is</em> a division sign). To go back, write the decimal over its place value
+and cancel.</p>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Fraction to decimal: 7/8</h4>
+<ol class="steps">
+  <li>Divide: <span class="mono">7 &divide; 8 = 0.875</span>.</li>
+  <li>Or scale to a power of 10: <span class="mono">7/8 = 87.5/100 = 0.875</span>.</li>
+</ol>
+<div class="final-line">7/8 = 0.875 (a terminating decimal)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Decimal to fraction: 0.75 and 0.6</h4>
+<ol class="steps">
+  <li><span class="mono">0.75 = 75/100</span>; GCF of 75 and 100 is 25 &rarr; <span class="mono">3/4</span>.</li>
+  <li><span class="mono">0.6 = 6/10</span>; GCF is 2 &rarr; <span class="mono">3/5</span>.
+      (6/10 is <em>equivalent</em> but not in lowest terms &mdash; exams want lowest terms.)</li>
+</ol>
+<div class="final-line">0.75 = 3/4 &nbsp;&nbsp; 0.6 = 3/5</div>
+</div>
+
+<h3>Recurring (repeating) decimals</h3>
+<p>Some fractions never terminate: <span class="mono">1/3 = 0.3333&hellip;</span> We write the repeating
+part with a bar or brackets: <span class="mono">0.(3)</span>, <span class="mono">0.(27)</span>.
+The trick: call the decimal <span class="math">x</span>, multiply by a power of 10 that shifts one
+full repeat, subtract, and solve.</p>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; 0.(3) and 0.(27) as fractions</h4>
+<ol class="steps">
+  <li>Let <span class="math">x = 0.(3)</span>. Then <span class="mono">10x = 3.(3)</span>.</li>
+  <li>Subtract: <span class="mono">10x &minus; x = 3.(3) &minus; 0.(3) = 3</span>, so <span class="mono">9x = 3</span>, <span class="mono">x = 3/9 = 1/3</span>.</li>
+  <li>Let <span class="math">y = 0.(27)</span> (two-digit repeat): <span class="mono">100y = 27.(27)</span>.</li>
+  <li>Subtract: <span class="mono">99y = 27</span>, so <span class="mono">y = 27/99 = 3/11</span>.</li>
+</ol>
+<div class="final-line">0.(3) = 1/3 &nbsp;&nbsp; 0.(27) = 27/99 = 3/11</div>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: The 9-rule (shortcut you can trust)</h3>
+<p>A one-digit repeat uses one 9: <span class="mono">0.(d) = d/9</span>.
+A two-digit repeat uses two 9s: <span class="mono">0.(ab) = ab/99</span>.
+A three-digit repeat uses three 9s: <span class="mono">0.(abc) = abc/999</span>.
+Then always reduce to lowest terms. This is just the subtraction trick above, condensed.</p>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> writing <span class="mono">0.(27) = 27/100</span>.<br>
+<span class="w-label">Wrong answer:</span> 27/100 (= 0.27 exactly, a different number).<br>
+<strong>Why it is wrong:</strong> 0.(27) = 0.272727&hellip; never stops, while 27/100 = 0.27000&hellip; stops.
+The repeating tail needs the 99 denominator: 27/99 = 3/11 &asymp; 0.2727&hellip;
+</div>
+
+<div class="widget" id="w-frac">
+  <div class="widget-title">Try it: fraction &harr; decimal converter</div>
+  <label>Numerator: <input type="number" id="fr-a" value="3" size="4"></label>
+  <label>Denominator: <input type="number" id="fr-b" value="8" min="1" size="4"></label>
+  <button type="button" id="fr-go" class="primary">Convert</button>
+  <div class="widget-out" id="fr-out">3/8 = 0.375</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; recurring decimals</div>
+  <p class="small">Express <span class="mono">0.(27)</span> as a fraction in lowest terms.</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Percentages</h2>
+<p>&ldquo;Percent&rdquo; means &ldquo;per hundred&rdquo;: <span class="mono">x%</span> =
+<span class="math">x/100</span>. Three question types cover nearly every JAMB percentage item:</p>
+<ol>
+  <li><strong>&ldquo;x% of N&rdquo;</strong> &rarr; multiply: <span class="mono">N &times; x/100</span>.</li>
+  <li><strong>&ldquo;a is what % of b&rdquo;</strong> &rarr; divide then scale: <span class="mono">a/b &times; 100</span>.</li>
+  <li><strong>Percentage change</strong> &rarr; <span class="mono">(new &minus; old)/old &times; 100</span>.
+      A rise of <span class="math">p%</span> means multiply by <span class="mono">(1 + p/100)</span>;
+      a fall means multiply by <span class="mono">(1 &minus; p/100)</span>.</li>
+</ol>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Percentage of a quantity: 25% of 480</h4>
+<ol class="steps">
+  <li>25% = 25/100 = 1/4.</li>
+  <li><span class="mono">480 x 1/4 = 120</span>.</li>
+</ol>
+<div class="final-line">25% of 480 = 120</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; &ldquo;What percent of&rdquo;: 45 is what % of 60?</h4>
+<ol class="steps">
+  <li><span class="mono">45/60 = 3/4 = 0.75</span>.</li>
+  <li><span class="mono">0.75 x 100 = 75</span>.</li>
+</ol>
+<div class="final-line">45 is 75% of 60</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Successive discounts: 20% then 10% on &#835;500</h4>
+<ol class="steps">
+  <li>After 20% off: pay 80% &rarr; <span class="mono">500 x 0.8 = 400</span>.</li>
+  <li>After a further 10% off: pay 90% of 400 &rarr; <span class="mono">400 x 0.9 = 360</span>.</li>
+  <li>Total discount = 140, i.e. 28% &mdash; <em>not</em> 30%.</li>
+</ol>
+<div class="final-line">Final price = &#8358;360 (net discount 28%, not 20% + 10% = 30%)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding successive percentage changes.<br>
+<span class="w-label">Wrong answer:</span> &ldquo;+10% then &minus;10% gives no change&rdquo; is TRUE,
+but &ldquo;&minus;20% then &minus;10% gives &minus;30%&rdquo; is FALSE &mdash; the true net change is
+<span class="mono">0.8 x 0.9 = 0.72</span>, a 28% fall.<br>
+<strong>Why it is wrong:</strong> each percentage applies to a <em>different</em> base. The second
+10% is taken from the reduced amount, not the original. Always chain the multipliers.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; successive changes</div>
+  <p class="small">A price increases by 10% then decreases by 10%. Net effect?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="widget" id="w-pct">
+  <div class="widget-title">Try it: successive-change calculator</div>
+  <label>Original: <input type="number" id="pc2-v" value="500" size="6"></label>
+  <button type="button" id="pc2-go" class="primary">Apply</button>
+  <label style="display:block;margin-top:6px">Change 1: <span id="pc2-a-val">-20%</span>
+    <input type="range" id="pc2-a" min="-50" max="50" value="-20" style="width:55%;vertical-align:middle"></label>
+  <label style="display:block">Change 2: <span id="pc2-b-val">-10%</span>
+    <input type="range" id="pc2-b" min="-50" max="50" value="-10" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="pc2-out">500 -&gt; 400 -&gt; 360 (net change -28.00%)</div>
+  <div class="widget-hint">Drag the sliders: try +10 then -10 (net -1%), or -20 then -10 (net -28%, not -30%).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; unlike denominators</div>
+  <p class="small">Simplify <span class="mono">2/3 + 3/4</span>.</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>4. Approximation: decimal places and significant figures</h2>
+<ul>
+  <li><strong>Decimal places (d.p.):</strong> count digits <em>after</em> the decimal point.
+      3.14159 to 2 d.p. is 3.14.</li>
+  <li><strong>Significant figures (s.f.):</strong> count from the first <em>non-zero</em> digit.
+      0.00456 to 2 s.f. is 0.0046 (the 4 and the 6; leading zeros never count).</li>
+  <li><strong>Rounding rule:</strong> look at the next digit; 5 or more rounds up, 4 or less rounds down.</li>
+</ul>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Rounding 3.14159 and 0.00456</h4>
+<ol class="steps">
+  <li>3.14159 to 2 d.p.: next digit after 3.14 is 1 (&lt; 5) &rarr; <span class="mono">3.14</span>.</li>
+  <li>3.14159 to 2 s.f.: first two significant digits are 3, 1; next is 4 &rarr; <span class="mono">3.1</span>.</li>
+  <li>0.00456 to 2 s.f.: significant digits are 4, 5; next is 6 (&ge; 5) &rarr; round the 5 up &rarr; <span class="mono">0.0046</span>.</li>
+</ol>
+<div class="final-line">3.14159 &rarr; 3.14 (2 d.p.), 3.1 (2 s.f.); &nbsp; 0.00456 &rarr; 0.0046 (2 s.f.)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> dropping the trailing zero: writing 0.30 as 0.3 when asked for 2 decimal places.<br>
+<span class="w-label">Wrong answer:</span> 0.3 (for &ldquo;0.3025 correct to 2 d.p.&rdquo;).<br>
+<strong>Why it is wrong:</strong> 0.3025 to 2 d.p. is <span class="mono">0.30</span>. The zero is not
+decoration &mdash; it shows the answer is accurate to two decimal places. In marking schemes,
+&ldquo;0.3&rdquo; often loses the accuracy mark even though the values are equal.
+</div>
+
+<h2>5. Upper and lower bounds</h2>
+<p>A measurement quoted to a certain accuracy could be anywhere within half a unit of the last
+quoted digit. That range is its <strong>bounds</strong>.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Finding Bounds</h3>
+<p>If a value is rounded to the nearest unit <span class="math">u</span>, the true value
+<span class="math">t</span> satisfies <span class="mono">quoted &minus; u/2 &le; t &lt; quoted + u/2</span>.</p>
+<ul>
+  <li>50 cm to the nearest cm &rarr; bounds 49.5 cm to 50.5 cm (u = 1).</li>
+  <li>40 to 1 s.f. &rarr; the unit is 10, so bounds 35 to 45.</li>
+  <li>156 km to 3 s.f. &rarr; the unit is 1 (the last sig digit is the ones place), bounds 155.5 to 156.5.</li>
+</ul>
+</div>
+
+<div class="example">
+<h4>Worked Example 11 &mdash; Bounds of a rounded number</h4>
+<p>A length is measured as 40 cm, correct to 1 significant figure. Find its bounds.</p>
+<ol class="steps">
+  <li>1 s.f. means the last significant digit is the tens place, so the rounding unit is 10.</li>
+  <li>Lower bound: <span class="mono">40 &minus; 5 = 35</span>; upper bound: <span class="mono">40 + 5 = 45</span>.</li>
+</ol>
+<div class="final-line">Bounds: 35 cm &le; length &lt; 45 cm</div>
+</div>
+
+<div class="widget" id="w-round">
+  <div class="widget-title">Try it: rounding explorer</div>
+  <label>Value: <input type="number" id="rd-v" value="0.00456" step="any" size="8"></label>
+  <label>Mode:
+    <select id="rd-mode"><option value="dp">decimal places</option><option value="sf">significant figures</option></select>
+  </label>
+  <label>n: <input type="number" id="rd-n" value="2" min="0" max="6" size="3"></label>
+  <button type="button" id="rd-go">Round</button>
+  <div class="widget-out" id="rd-out">0.00456 to 2 s.f. = 0.0046</div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Simplify <span class="mono">2/3 + 3/4</span>.
+<ul class="options"><li>A. 5/7</li><li>B. 17/12</li><li>C. 11/12</li><li>D. 1 5/12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Evaluate <span class="mono">2 1/2 of 3 1/3</span>.
+<ul class="options"><li>A. 4 1/6</li><li>B. 3 3/4</li><li>C. 4 1/3</li><li>D. 5 1/6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Express 0.6 as a fraction in its lowest terms.
+<ul class="options"><li>A. 6/10</li><li>B. 3/5</li><li>C. 2/3</li><li>D. 5/6</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Convert <span class="mono">5/16</span> to a decimal.
+<ul class="options"><li>A. 0.3125</li><li>B. 0.516</li><li>C. 0.165</li><li>D. 3.2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Express <span class="mono">0.(27)</span> as a fraction in its lowest terms.
+<ul class="options"><li>A. 9/20</li><li>B. 3/11</li><li>C. 45/100</li><li>D. 4/9</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Find 15% of 240.
+<ul class="options"><li>A. 30</li><li>B. 36</li><li>C. 40</li><li>D. 45</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Express 7 as a percentage of 28.
+<ul class="options"><li>A. 4%</li><li>B. 21%</li><li>C. 25%</li><li>D. 400%</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> A shirt costing &#8358;2500 is discounted by 12%. What is the new price?
+<ul class="options"><li>A. &#8358;2156</li><li>B. &#8358;2200</li><li>C. &#8358;2300</li><li>D. &#8358;2312</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A price increases by 10% then decreases by 10%. What is the net change?
+<ul class="options"><li>A. Gain of 1%</li><li>B. Loss of 1%</li><li>C. No change</li><li>D. Loss of 2%</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Correct 0.3025 to 2 decimal places.
+<ul class="options"><li>A. 0.3</li><li>B. 0.30</li><li>C. 0.303</li><li>D. 30.25</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Correct 12.3456 to 3 significant figures.
+<ul class="options"><li>A. 12.3</li><li>B. 12.35</li><li>C. 12.346</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A length is measured as 50 cm, correct to the nearest centimetre. What are its bounds?
+<ul class="options"><li>A. 49 cm to 51 cm</li><li>B. 49.5 cm to 50.5 cm</li><li>C. 45 cm to 55 cm</li><li>D. exactly 50 cm</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Simplify <span class="mono">3/8 + 1/4</span>. <em>(Multi-concept: unlike denominators.)</em>
+<ul class="options"><li>A. 4/12</li><li>B. 5/8</li><li>C. 1/2</li><li>D. 3/8</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Find 2.5% of 2000.
+<ul class="options"><li>A. 5</li><li>B. 50</li><li>C. 500</li><li>D. 25</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Which of these is the largest?
+<ul class="options"><li>A. 2/3</li><li>B. 3/4</li><li>C. 5/8</li><li>D. 7/12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Simplify <span class="mono">(2 2/5 &minus; 1 1/2) &divide; 3/5</span>.
+<div class="theory-final">[Final Answer: 3/2 = 1 1/2]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Express <span class="mono">0.(18)</span> as a fraction in its lowest terms.
+<div class="theory-final">[Final Answer: 2/11]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A population of 12000 grows by 5% in the first year, then falls by 5% in the second. Find the final population. <em>(Multi-concept: successive percentage change.)</em>
+<div class="theory-final">[Final Answer: 11970]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Express <span class="mono">5/6</span> as a percentage, correct to 1 decimal place.
+<div class="theory-final">[Final Answer: 83.3%]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A car travels 156 km, correct to 3 significant figures, in 2.0 hours. Find the lower bound of its speed. <em>(Cross-topic: bounds + division; links to Physics Topic 1 &mdash; measurements and errors.)</em>
+<div class="theory-final">[Final Answer: 77.75 km/h]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Simplify <span class="mono">3/7 + 5/14 &minus; 1/2</span>. <em>(Multi-concept: three unlike denominators.)</em>
+<div class="theory-final">[Final Answer: 2/7]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A student scores 68 marks out of 85. Express this as a percentage.
+<div class="theory-final">[Final Answer: 80%]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Correct 0.06348 to 2 significant figures. <em>(Cross-topic: Physics Topic 1 &mdash; significant figures in measurements.)</em>
+<div class="theory-final">[Final Answer: 0.063]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (17/12).</strong> LCM of 3 and 4 is 12: 8/12 + 9/12 = 17/12.
+<span class="distractor-note">A (5/7) adds numerators and denominators separately &mdash; the classic trap; C (11/12) forgets to rescale 2/3 to 8/12; D (1 5/12) is 17/12 mis-written.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 and its mistake box.</span></div>
+
+<div class="explanation"><strong>2. A (4 1/6).</strong> 5/2 x 10/3 = 50/6 = 25/6 = 4 1/6.
+<span class="distractor-note">B (3 3/4) multiplies whole and fractional parts separately; C (4 1/3) mis-cancels; D (5 1/6) adds instead of multiplying.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (&ldquo;of&rdquo; means multiply).</span></div>
+
+<div class="explanation"><strong>3. B (3/5).</strong> 0.6 = 6/10; divide top and bottom by 2 &rarr; 3/5.
+<span class="distractor-note">A (6/10) is equivalent but NOT in lowest terms &mdash; the question says &ldquo;lowest terms&rdquo;; C and D are unrelated values.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>4. A (0.3125).</strong> 5 &divide; 16 = 0.3125 (16 goes into 50 three times, etc.).
+<span class="distractor-note">B (0.516) is 5/16 read backwards; C (0.165) mis-places the decimal; D (3.2) inverts the division (16/5).</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>5. B (3/11).</strong> Two-digit repeat &rarr; 27/99; GCF of 27 and 99 is 9 &rarr; 3/11 &asymp; 0.272727&hellip;
+<span class="distractor-note">A (9/20) = 0.45; C (45/100) = 0.45, the &ldquo;read the digits as hundredths&rdquo; trap; D (4/9) &asymp; 0.444, from mis-applying the 9-rule.</span>
+<span class="rel">Where to re-learn: Section 2, recurring decimals and the 9-rule.</span></div>
+
+<div class="explanation"><strong>6. B (36).</strong> 240 x 15/100 = 240 x 0.15 = 36.
+<span class="distractor-note">A (30) is 12.5%; C (40) is 1/6 of 240; D (45) is roughly 19%.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>7. C (25%).</strong> 7/28 = 1/4 = 0.25 &rarr; 25%.
+<span class="distractor-note">A (4%) is 1/28 mis-scaled; B (21%) is 7x3; D (400%) inverts the ratio (28/7 x 100).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>8. B (&#8358;2200).</strong> Pay 88%: 2500 x 0.88 = 2200.
+<span class="distractor-note">A (2156) applies 12% twice (0.88 x 0.88); C (2300) subtracts only 8%; D (2312) subtracts 12% of 2400-style wrong base.</span>
+<span class="rel">Where to re-learn: Section 3 (percentage change as a multiplier).</span></div>
+
+<div class="explanation"><strong>9. B (Loss of 1%).</strong> 1.1 x 0.9 = 0.99 &rarr; 1% below the original.
+<span class="distractor-note">C (no change) assumes percentages cancel &mdash; they only do so symmetrically about the SAME base, and the second change applies to a larger number; A and D mis-chain the multipliers.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 9 and its mistake box.</span></div>
+
+<div class="explanation"><strong>10. B (0.30).</strong> Third digit is 2 (&lt; 5) &rarr; round down &rarr; 0.30, keeping the trailing zero to show 2 d.p.
+<span class="distractor-note">A (0.3) has the right value but wrong accuracy statement; C (0.303) is 3 d.p.; D (30.25) is a percentage misread.</span>
+<span class="rel">Where to re-learn: Section 4, trailing-zero mistake box.</span></div>
+
+<div class="explanation"><strong>11. A (12.3).</strong> Significant digits: 1, 2, 3; next digit 4 (&lt; 5) &rarr; 12.3.
+<span class="distractor-note">B (12.35) is 4 d.p./wrong count; C (12.346) is 5 s.f.; D (12) is 2 s.f.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 10.</span></div>
+
+<div class="explanation"><strong>12. B (49.5 cm to 50.5 cm).</strong> Nearest cm &rarr; unit 1 &rarr; half-unit 0.5 each side.
+<span class="distractor-note">A (49 to 51) uses a full unit instead of half; C (45 to 55) is the bounds for 1 s.f.; D ignores rounding entirely.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule and Worked Example 11.</span></div>
+
+<div class="explanation"><strong>13. B (5/8).</strong> 1/4 = 2/8; 3/8 + 2/8 = 5/8.
+<span class="distractor-note">A (4/12) adds across separately; C (1/2) is 4/8, losing the extra eighth; D (3/8) ignores the 1/4.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (common denominators).</span></div>
+
+<div class="explanation"><strong>14. B (50).</strong> 2.5% = 0.025; 2000 x 0.025 = 50.
+<span class="distractor-note">A (5) is 0.25%; C (500) is 25%; D (25) is 1.25%.</span>
+<span class="rel">Where to re-learn: Section 3 (percent = per hundred).</span></div>
+
+<div class="explanation"><strong>15. B (3/4).</strong> Decimal forms: 2/3 &asymp; 0.667, 3/4 = 0.75, 5/8 = 0.625, 7/12 &asymp; 0.583.
+<span class="distractor-note">A (2/3) looks big but 0.667 &lt; 0.75; C and D are smaller still.</span>
+<span class="rel">Where to re-learn: Section 2 (fractions as division).</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 3/2 = 1 1/2.</strong> 12/5 &minus; 3/2 = 24/10 &minus; 15/10 = 9/10. Then 9/10 &divide; 3/5 = 9/10 x 5/3 = 45/30 = 3/2.
+<span class="rel">Where to re-learn: Section 1 (mixed numbers, divide = multiply by reciprocal).</span></div>
+
+<div class="explanation"><strong>T2. 2/11.</strong> Two-digit repeat &rarr; 18/99; GCF 9 &rarr; 2/11.
+<span class="rel">Where to re-learn: Section 2, the 9-rule.</span></div>
+
+<div class="explanation"><strong>T3. 11970.</strong> 12000 x 1.05 = 12600; 12600 x 0.95 = 11970. Net factor 0.9975 &rarr; a 0.25% fall, NOT zero.
+<span class="rel">Where to re-learn: Section 3, Worked Example 9 and mistake box.</span></div>
+
+<div class="explanation"><strong>T4. 83.3%.</strong> 5/6 = 0.8333&hellip; &rarr; 83.33&hellip;% &rarr; 1 d.p. &rarr; 83.3%.
+<span class="rel">Where to re-learn: Sections 2 and 4.</span></div>
+
+<div class="explanation"><strong>T5. 77.75 km/h.</strong> 156 km to 3 s.f. &rarr; bounds 155.5 to 156.5 km. Lower-bound speed = 155.5 &divide; 2.0 = 77.75 km/h.
+<span class="rel">Where to re-learn: Section 5, bounds; cross-reference Physics Topic 1 (errors in measurements).</span></div>
+
+<div class="explanation"><strong>T6. 2/7.</strong> LCM of 7, 14, 2 is 14: 6/14 + 5/14 &minus; 7/14 = 4/14 = 2/7.
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>T7. 80%.</strong> 68/85 = 0.8 &rarr; 80%.
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T8. 0.063.</strong> Significant digits start at 6: keep 6 and 3; next digit 4 (&lt; 5) &rarr; 0.063.
+<span class="rel">Where to re-learn: Section 4, Worked Example 10; cross-reference Physics Topic 1.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:46:11Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 02 widgets — self-contained, offline, no fetch().
+   Each widget runs its default example on load (JAMB.onDefault). */
+(function () {
+  "use strict";
+  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+
+  /* ---- fraction <-> decimal ---- */
+  function frRun() {
+    var a = parseInt(document.getElementById("fr-a").value, 10);
+    var b = parseInt(document.getElementById("fr-b").value, 10);
+    var out = document.getElementById("fr-out");
+    if (!b || isNaN(a)) { out.textContent = "Enter integers with a non-zero denominator."; return; }
+    var g = gcd(Math.abs(a), Math.abs(b)) || 1;
+    var dec = a / b;
+    out.textContent = a + "/" + b + " = " + dec + "  (lowest terms: " + (a / g) + "/" + (b / g) + ")";
+  }
+  var frGo = document.getElementById("fr-go");
+  if (frGo) frGo.addEventListener("click", frRun);
+  window.JAMB.onDefault(frRun);
+
+  /* ---- successive change calculator (with sliders) ---- */
+  function pc2Run() {
+    var v = parseFloat(document.getElementById("pc2-v").value);
+    var a = parseFloat(document.getElementById("pc2-a").value);
+    var b = parseFloat(document.getElementById("pc2-b").value);
+    var out = document.getElementById("pc2-out");
+    if (isNaN(v) || isNaN(a) || isNaN(b)) { out.textContent = "Enter numbers (use negatives for decreases)."; return; }
+    var v1 = v * (1 + a / 100), v2 = v1 * (1 + b / 100);
+    var net = (v2 / v - 1) * 100;
+    var sA = document.getElementById("pc2-a-val"), sB = document.getElementById("pc2-b-val");
+    if (sA) sA.textContent = a + "%";
+    if (sB) sB.textContent = b + "%";
+    out.textContent = v + " -> " + v1.toFixed(4).replace(/\.?0+$/, "") + " -> " +
+      v2.toFixed(4).replace(/\.?0+$/, "") + " (net change " + net.toFixed(2) + "%)";
+  }
+  var pc2Go = document.getElementById("pc2-go");
+  if (pc2Go) pc2Go.addEventListener("click", pc2Run);
+  ["pc2-a", "pc2-b"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", pc2Run);
+  });
+  window.JAMB.onDefault(pc2Run);
+
+  /* ---- rounding explorer ---- */
+  function rdRun() {
+    var v = parseFloat(document.getElementById("rd-v").value);
+    var mode = document.getElementById("rd-mode").value;
+    var n = parseInt(document.getElementById("rd-n").value, 10);
+    var out = document.getElementById("rd-out");
+    if (isNaN(v) || !(n >= 0)) { out.textContent = "Enter a value and n >= 0."; return; }
+    var r;
+    if (mode === "dp") {
+      r = v.toFixed(n);
+    } else {
+      if (v === 0) { r = "0"; }
+      else { r = v.toPrecision(n); }
+    }
+    out.textContent = v + " to " + n + " " + (mode === "dp" ? "decimal place(s)" : "significant figure(s)") + " = " + r;
+  }
+  var rdGo = document.getElementById("rd-go");
+  if (rdGo) rdGo.addEventListener("click", rdRun);
+  var rdMode = document.getElementById("rd-mode");
+  if (rdMode) rdMode.addEventListener("change", rdRun);
+  window.JAMB.onDefault(rdRun);
+
+  /* ---- in-between mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["8/10", "17/12", "5/7", "11/12"], 1,
+      ["Correct: 8/12 + 9/12 = 17/12.",
+       "That adds numerators and denominators separately — never legal.",
+       "That adds across without a common denominator.",
+       "Close: 2/3 is 8/12 but 3/4 is 9/12, giving 17/12."]);
+    window.JAMB.mcq("mini-check-2",
+      ["27/100", "3/11", "9/20", "4/9"], 1,
+      ["That is the hundredths trap — 0.(27) never terminates.",
+       "Correct: two-digit repeat -> 27/99 -> divide by 9 -> 3/11.",
+       "0.45 — that is 9/20, not a repeating decimal.",
+       "4/9 = 0.(4), a different repeat."]);
+    window.JAMB.mcq("mini-check-3",
+      ["No change", "Loss of 1%", "Gain of 1%", "Loss of 2%"], 1,
+      ["Percentages do not cancel when bases differ.",
+       "Correct: 1.1 x 0.9 = 0.99, a 1% loss.",
+       "The second change applies to a larger number, so it wins slightly.",
+       "That would be 0.98 — the true factor is 0.99."]);
+  }
+})();
+</script>
+</body>
+</html>

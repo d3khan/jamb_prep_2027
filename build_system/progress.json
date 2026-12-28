@@ -1,0 +1,664 @@
+{
+  "textbook": "JAMB 2027 Complete Textbook - Programmer Edition",
+  "subjects": {
+    "math": {
+      "order": 1,
+      "prefix": "math",
+      "name": "MATHEMATICS",
+      "label": "Mathematics",
+      "topics": [
+        {
+          "num": 1,
+          "slug": "number_bases_modular_arithmetic",
+          "title": "Number Bases & Modular Arithmetic",
+          "file": "math_01_number_bases_modular_arithmetic.html",
+          "status": "pdf_done",
+          "calc_script": "verify_math_01.py",
+          "study_date": "Dec 27, 2026",
+          "review": "Jan 4, 2027",
+          "built_at": "2026-12-27T09:46:07Z"
+        },
+        {
+          "num": 2,
+          "slug": "fractions_decimals_approx_percentages",
+          "title": "Fractions, Decimals, Approximations & Percentages",
+          "file": "math_02_fractions_decimals_approx_percentages.html",
+          "status": "pdf_done",
+          "calc_script": "verify_math_02.py",
+          "study_date": "Dec 28, 2026",
+          "review": "",
+          "built_at": "2026-12-27T09:46:11Z"
+        },
+        {
+          "num": 3,
+          "slug": "indices_logarithms_surds",
+          "title": "Indices, Logarithms & Surds",
+          "file": "math_03_indices_logarithms_surds.html",
+          "status": "pdf_done",
+          "study_date": "Dec 29, 2026",
+          "review": "",
+          "built_at": "2026-12-27T09:51:50Z"
+        },
+        {
+          "num": 4,
+          "slug": "sets_venn_diagrams",
+          "title": "Sets & Venn Diagrams",
+          "file": "math_04_sets_venn_diagrams.html",
+          "status": "pdf_done",
+          "study_date": "Dec 30, 2026",
+          "review": "",
+          "built_at": "2026-12-27T09:58:29Z"
+        },
+        {
+          "num": 5,
+          "slug": "polynomials_factor_remainder_theorems",
+          "title": "Polynomials, Factor & Remainder Theorems",
+          "file": "math_05_polynomials_factor_remainder_theorems.html",
+          "status": "pdf_done",
+          "study_date": "Dec 31, 2026",
+          "review": "",
+          "built_at": "2026-12-27T10:04:05Z"
+        },
+        {
+          "num": 6,
+          "slug": "variation",
+          "title": "Variation (Direct, Inverse, Joint & Partial)",
+          "file": "math_06_variation.html",
+          "status": "pdf_done",
+          "study_date": "Jan 1, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:11:29Z"
+        },
+        {
+          "num": 7,
+          "slug": "linear_quadratic_inequalities",
+          "title": "Linear & Quadratic Inequalities",
+          "file": "math_07_linear_quadratic_inequalities.html",
+          "status": "pdf_done",
+          "study_date": "Jan 2, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:17:27Z"
+        },
+        {
+          "num": 8,
+          "slug": "progressions_ap_gp",
+          "title": "Progressions (A.P. & G.P.)",
+          "file": "math_08_progressions_ap_gp.html",
+          "status": "pdf_done",
+          "study_date": "Jan 3, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:23:41Z"
+        },
+        {
+          "num": 9,
+          "slug": "binary_operations",
+          "title": "Binary Operations",
+          "file": "math_09_binary_operations.html",
+          "status": "pdf_done",
+          "study_date": "Jan 4, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:36:57Z"
+        },
+        {
+          "num": 10,
+          "slug": "matrices_determinants",
+          "title": "Matrices & Determinants",
+          "file": "math_10_matrices_determinants.html",
+          "status": "pdf_done",
+          "study_date": "Jan 5, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:45:25Z"
+        },
+        {
+          "num": 11,
+          "slug": "quadratic_equations_roots",
+          "title": "Quadratic Equations & Roots",
+          "file": "math_11_quadratic_equations_roots.html",
+          "status": "pdf_done",
+          "study_date": "Jan 6, 2027",
+          "review": "",
+          "built_at": "2026-12-27T10:53:56Z"
+        },
+        {
+          "num": 12,
+          "slug": "simultaneous_equations",
+          "title": "Simultaneous Equations (Linear & Quadratic)",
+          "file": "math_12_simultaneous_equations.html",
+          "status": "pdf_done",
+          "study_date": "Jan 7, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:00:33Z"
+        },
+        {
+          "num": 13,
+          "slug": "coordinate_geometry",
+          "title": "Coordinate Geometry: Straight Lines, Distance & Circles",
+          "file": "math_13_coordinate_geometry.html",
+          "status": "pdf_done",
+          "study_date": "Jan 8 - Jan 9, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:10:18Z"
+        },
+        {
+          "num": 14,
+          "slug": "trigonometry",
+          "title": "Trigonometry: Ratios, Special Angles, Identities & Equations",
+          "file": "math_14_trigonometry.html",
+          "status": "pdf_done",
+          "study_date": "Jan 11 - Jan 12, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:17:32Z"
+        },
+        {
+          "num": 15,
+          "slug": "mensuration",
+          "title": "Mensuration: Perimeters, Areas & Volumes",
+          "file": "math_15_mensuration.html",
+          "status": "pdf_done",
+          "study_date": "Jan 13, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:26:29Z"
+        },
+        {
+          "num": 16,
+          "slug": "euclidean_geometry",
+          "title": "Euclidean Geometry: Angles, Triangles & Polygons",
+          "file": "math_16_euclidean_geometry.html",
+          "status": "pdf_done",
+          "study_date": "Jan 14, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:36:31Z"
+        },
+        {
+          "num": 17,
+          "slug": "circle_geometry_theorems",
+          "title": "Circle Geometry Theorems",
+          "file": "math_17_circle_geometry_theorems.html",
+          "status": "pdf_done",
+          "study_date": "Jan 15, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:41:53Z"
+        },
+        {
+          "num": 18,
+          "slug": "bearings_elevation_depression",
+          "title": "Bearings & Angles of Elevation/Depression",
+          "file": "math_18_bearings_elevation_depression.html",
+          "status": "pdf_done",
+          "study_date": "Jan 16, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:49:16Z"
+        },
+        {
+          "num": 19,
+          "slug": "calculus_limits_differentiation",
+          "title": "Calculus: Limits & Differentiation",
+          "file": "math_19_calculus_limits_differentiation.html",
+          "status": "pdf_done",
+          "study_date": "Jan 17 - Jan 18, 2027",
+          "review": "",
+          "built_at": "2026-12-27T11:55:37Z"
+        },
+        {
+          "num": 20,
+          "slug": "calculus_integration_areas",
+          "title": "Calculus: Integration & Area Under Curves",
+          "file": "math_20_calculus_integration_areas.html",
+          "status": "pdf_done",
+          "study_date": "Jan 19 - Jan 20, 2027",
+          "review": "",
+          "built_at": "2026-12-27T12:02:42Z"
+        },
+        {
+          "num": 21,
+          "slug": "statistics_central_dispersion",
+          "title": "Statistics: Central Tendency & Dispersion",
+          "file": "math_21_statistics_central_dispersion.html",
+          "status": "pdf_done",
+          "study_date": "Jan 21 - Jan 22, 2027",
+          "review": "",
+          "built_at": "2026-12-27T12:09:47Z"
+        },
+        {
+          "num": 22,
+          "slug": "probability_permutations_combinations",
+          "title": "Probability, Permutations & Combinations",
+          "file": "math_22_probability_permutations_combinations.html",
+          "status": "pdf_done",
+          "study_date": "Jan 23 - Jan 24, 2027",
+          "review": "",
+          "built_at": "2026-12-27T12:21:12Z"
+        }
+      ]
+    },
+    "phys": {
+      "order": 2,
+      "prefix": "phys",
+      "name": "PHYSICS",
+      "label": "Physics",
+      "topics": [
+        {
+          "num": 1,
+          "slug": "measurements_units_errors_dimensions",
+          "title": "Measurements, Units, Errors & Dimensions",
+          "file": "phys_01_measurements_units_errors_dimensions.html",
+          "status": "pdf_done",
+          "study_date": "Dec 27, 2026",
+          "review": "",
+          "built_at": "2026-12-27T12:28:31Z"
+        },
+        {
+          "num": 2,
+          "slug": "scalars_vectors_resolution",
+          "title": "Scalars, Vectors & Vector Resolution",
+          "file": "phys_02_scalars_vectors_resolution.html",
+          "status": "pdf_done",
+          "study_date": "Dec 28, 2026",
+          "review": "",
+          "built_at": "2026-12-27T12:42:03Z"
+        },
+        {
+          "num": 3,
+          "slug": "linear_motion_gravity_projectiles",
+          "title": "Linear Motion, Gravity & Projectiles",
+          "file": "phys_03_linear_motion_gravity_projectiles.html",
+          "status": "pdf_done",
+          "study_date": "Dec 29 - Dec 30, 2026",
+          "review": "",
+          "built_at": "2026-12-27T13:00:12Z"
+        },
+        {
+          "num": 4,
+          "slug": "newtons_laws_impulse_momentum",
+          "title": "Newton's Laws, Impulse & Momentum",
+          "file": "phys_04_newtons_laws_impulse_momentum.html",
+          "status": "pdf_done",
+          "study_date": "Dec 31, 2026",
+          "review": "",
+          "built_at": "2026-12-27T13:07:25Z"
+        },
+        {
+          "num": 5,
+          "slug": "gravitational_field_satellites",
+          "title": "Gravitational Field & Satellites",
+          "file": "phys_05_gravitational_field_satellites.html",
+          "status": "pdf_done",
+          "study_date": "Jan 1, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:19:00Z"
+        },
+        {
+          "num": 6,
+          "slug": "equilibrium_forces_moments_cog",
+          "title": "Equilibrium of Forces, Moments & Centre of Gravity",
+          "file": "phys_06_equilibrium_forces_moments_cog.html",
+          "status": "pdf_done",
+          "study_date": "Jan 2, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:27:18Z"
+        },
+        {
+          "num": 7,
+          "slug": "friction_viscosity_terminal_velocity",
+          "title": "Friction, Viscosity & Terminal Velocity",
+          "file": "phys_07_friction_viscosity_terminal_velocity.html",
+          "status": "pdf_done",
+          "study_date": "Jan 3, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:34:40Z"
+        },
+        {
+          "num": 8,
+          "slug": "work_energy_power_machines",
+          "title": "Work, Energy, Power & Simple Machines",
+          "file": "phys_08_work_energy_power_machines.html",
+          "status": "pdf_done",
+          "study_date": "Jan 4, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:42:35Z"
+        },
+        {
+          "num": 9,
+          "slug": "elasticity_hooke_pressure",
+          "title": "Elasticity (Hooke's Law) & Pressure",
+          "file": "phys_09_elasticity_hooke_pressure.html",
+          "status": "pdf_done",
+          "study_date": "Jan 5, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:51:43Z"
+        },
+        {
+          "num": 10,
+          "slug": "density_relative_density_upthrust",
+          "title": "Density, Relative Density & Upthrust",
+          "file": "phys_10_density_relative_density_upthrust.html",
+          "status": "pdf_done",
+          "study_date": "Jan 6, 2027",
+          "review": "",
+          "built_at": "2026-12-27T13:57:40Z"
+        },
+        {
+          "num": 11,
+          "slug": "temperature_thermometric_properties",
+          "title": "Temperature & Thermometric Properties",
+          "file": "phys_11_temperature_thermometric_properties.html",
+          "status": "pdf_done",
+          "study_date": "Jan 7, 2027",
+          "review": "",
+          "built_at": "2026-12-27T14:08:30Z"
+        },
+        {
+          "num": 12,
+          "slug": "thermal_expansion_gas_laws",
+          "title": "Thermal Expansion & Gas Laws",
+          "file": "phys_12_thermal_expansion_gas_laws.html",
+          "status": "pdf_done",
+          "study_date": "Jan 8, 2027",
+          "review": "",
+          "built_at": "2026-12-27T14:17:21Z"
+        },
+        {
+          "num": 13,
+          "slug": "heat_transfer_latent_heat_vapours",
+          "title": "Heat Transfer, Latent Heat & Vapours",
+          "file": "phys_13_heat_transfer_latent_heat_vapours.html",
+          "status": "pdf_done",
+          "study_date": "Jan 9, 2027",
+          "review": "",
+          "built_at": "2026-12-27T18:18:47Z"
+        },
+        {
+          "num": 14,
+          "slug": "wave_motion_sound_resonance",
+          "title": "Wave Motion, Sound Waves & Resonance",
+          "file": "phys_14_wave_motion_sound_resonance.html",
+          "status": "pdf_done",
+          "study_date": "Jan 11 - Jan 12, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:16:53Z"
+        },
+        {
+          "num": 15,
+          "slug": "reflection_refraction_tir_lenses",
+          "title": "Reflection, Refraction, TIR & Lenses",
+          "file": "phys_15_reflection_refraction_tir_lenses.html",
+          "status": "pdf_done",
+          "study_date": "Jan 13 - Jan 15, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:16:57Z"
+        },
+        {
+          "num": 16,
+          "slug": "dispersion_colour_em_spectrum",
+          "title": "Dispersion, Colour & Electromagnetic Spectrum",
+          "file": "phys_16_dispersion_colour_em_spectrum.html",
+          "status": "pdf_done",
+          "study_date": "Jan 15, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:16:59Z"
+        },
+        {
+          "num": 17,
+          "slug": "electrostatics_capacitors",
+          "title": "Electrostatics & Capacitors",
+          "file": "phys_17_electrostatics_capacitors.html",
+          "status": "pdf_done",
+          "study_date": "Jan 16, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:17:02Z"
+        },
+        {
+          "num": 18,
+          "slug": "current_electricity_circuits",
+          "title": "Current Electricity, Circuits, Bridge & Potentiometer",
+          "file": "phys_18_current_electricity_circuits.html",
+          "status": "pdf_done",
+          "study_date": "Jan 17 - Jan 18, 2027",
+          "review": "",
+          "built_at": "2026-12-27T21:19:38Z"
+        },
+        {
+          "num": 19,
+          "slug": "electrical_energy_power_wiring",
+          "title": "Electrical Energy, Power & House Wiring",
+          "file": "phys_19_electrical_energy_power_wiring.html",
+          "status": "pdf_done",
+          "study_date": "Jan 19, 2027",
+          "review": "",
+          "built_at": "2026-12-27T21:35:23Z"
+        },
+        {
+          "num": 20,
+          "slug": "magnetism_em_induction",
+          "title": "Magnetism, Magnetic Fields & Electromagnetic Induction",
+          "file": "phys_20_magnetism_em_induction.html",
+          "status": "pdf_done",
+          "study_date": "Jan 20 - Jan 21, 2027",
+          "review": "",
+          "built_at": "2026-12-27T21:52:08Z"
+        },
+        {
+          "num": 21,
+          "slug": "ac_circuits_reactance",
+          "title": "Simple A.C. Circuits & Reactance",
+          "file": "phys_21_ac_circuits_reactance.html",
+          "status": "pdf_done",
+          "study_date": "Jan 22, 2027",
+          "review": "",
+          "built_at": "2026-12-27T22:08:35Z"
+        },
+        {
+          "num": 22,
+          "slug": "atomic_models_photoelectric_radioactivity",
+          "title": "Atomic Models, Photoelectric Effect, X-Rays & Radioactivity",
+          "file": "phys_22_atomic_models_photoelectric_radioactivity.html",
+          "status": "pdf_done",
+          "study_date": "Jan 23 - Jan 24, 2027",
+          "review": "",
+          "built_at": "2026-12-27T22:30:46Z"
+        },
+        {
+          "num": 23,
+          "slug": "electronics_logic_gates",
+          "title": "Introductory Electronics & Logic Gates",
+          "file": "phys_23_electronics_logic_gates.html",
+          "status": "pdf_done",
+          "study_date": "Jan 25, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:00:39Z"
+        }
+      ]
+    },
+    "eng": {
+      "order": 3,
+      "prefix": "eng",
+      "name": "USE OF ENGLISH",
+      "label": "Use of English",
+      "topics": [
+        {
+          "num": 1,
+          "slug": "lexis_synonyms_antonyms_context",
+          "title": "Lexis: Synonyms, Antonyms & Contextual Meaning",
+          "file": "eng_01_lexis_synonyms_antonyms_context.html",
+          "status": "pdf_done",
+          "study_date": "Dec 27, 2026",
+          "review": "Jan 11, 2027",
+          "built_at": "2026-12-27T23:36:43Z"
+        },
+        {
+          "num": 2,
+          "slug": "lexis_interpretation_idioms",
+          "title": "Lexis: Sentence Interpretation, Idioms & Phrasal Verbs",
+          "file": "eng_02_lexis_interpretation_idioms.html",
+          "status": "pdf_done",
+          "study_date": "Dec 28, 2026 & Jan 1, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:43:47Z"
+        },
+        {
+          "num": 3,
+          "slug": "grammar_tenses_concord",
+          "title": "Grammar: Tenses, Concord & Verb Forms",
+          "file": "eng_03_grammar_tenses_concord.html",
+          "status": "pdf_done",
+          "study_date": "Dec 29, 2026",
+          "review": "Jan 19, 2027",
+          "built_at": "2026-12-27T23:49:18Z"
+        },
+        {
+          "num": 4,
+          "slug": "grammar_clauses_pronouns_prep",
+          "title": "Grammar: Clauses, Pronouns, Prepositions & Modifiers",
+          "file": "eng_04_grammar_clauses_pronouns_prep.html",
+          "status": "pdf_done",
+          "study_date": "Jan 2, 2027",
+          "review": "",
+          "built_at": "2026-12-27T23:56:59Z"
+        },
+        {
+          "num": 5,
+          "slug": "grammar_structure_punctuation",
+          "title": "Grammar: Sentence Structure, Punctuation & Error Spotting",
+          "file": "eng_05_grammar_structure_punctuation.html",
+          "status": "pdf_done",
+          "study_date": "Jan 12 & Jan 24, 2027",
+          "review": "",
+          "built_at": "2026-12-28T00:03:10Z"
+        },
+        {
+          "num": 6,
+          "slug": "oral_vowels_consonants",
+          "title": "Oral English: Vowel & Consonant Sounds",
+          "file": "eng_06_oral_vowels_consonants.html",
+          "status": "pdf_done",
+          "study_date": "Dec 30 - Dec 31, 2026",
+          "review": "",
+          "built_at": "2026-12-28T01:36:27Z"
+        },
+        {
+          "num": 7,
+          "slug": "oral_stress_rhymes_phonetics",
+          "title": "Oral English: Word Stress, Emphatic Stress, Rhymes & Phonetics",
+          "file": "eng_07_oral_stress_rhymes_phonetics.html",
+          "status": "pdf_done",
+          "study_date": "Jan 3 & Jan 8, 2027",
+          "review": "",
+          "built_at": "2026-12-28T01:43:36Z"
+        },
+        {
+          "num": 8,
+          "slug": "comprehension_inference_summary",
+          "title": "Comprehension, Inference & Summary Skills",
+          "file": "eng_08_comprehension_inference_summary.html",
+          "status": "pdf_done",
+          "study_date": "Jan 4, 2027",
+          "review": "Jan 13, Jan 21",
+          "built_at": "2026-12-28T01:47:30Z"
+        },
+        {
+          "num": 9,
+          "slug": "cloze_register",
+          "title": "Cloze Passages & Register",
+          "file": "eng_09_cloze_register.html",
+          "status": "pdf_done",
+          "study_date": "Jan 7, 2027",
+          "review": "Jan 17",
+          "built_at": "2026-12-28T01:50:04Z"
+        },
+        {
+          "num": 10,
+          "slug": "prescribed_novel_wounds_wings",
+          "title": "Prescribed 2027 Novel (Wounds to Wings): Study Notes, Themes & Practice Tips",
+          "file": "eng_10_prescribed_novel_wounds_wings.html",
+          "status": "pdf_done",
+          "study_date": "Jan 5, 6, 9, 10, 2027",
+          "review": "",
+          "built_at": "2026-12-28T01:53:23Z"
+        }
+      ]
+    },
+    "cs": {
+      "order": 4,
+      "prefix": "cs",
+      "name": "COMPUTER STUDIES",
+      "label": "Computer Studies",
+      "topics": [
+        {
+          "num": 1,
+          "slug": "history_classification_evolution",
+          "title": "History, Classification & Evolution of Computers",
+          "file": "cs_01_history_classification_evolution.html",
+          "status": "pdf_done",
+          "study_date": "Dec 27, 2026",
+          "review": "",
+          "built_at": "2026-12-28T01:57:06Z"
+        },
+        {
+          "num": 2,
+          "slug": "hardware_architecture_memory",
+          "title": "Computer Hardware, Architecture & Memory",
+          "file": "cs_02_hardware_architecture_memory.html",
+          "status": "pdf_done",
+          "study_date": "Dec 28, 2026",
+          "review": "",
+          "built_at": "2026-12-28T02:00:13Z"
+        },
+        {
+          "num": 3,
+          "slug": "software_os_utilities",
+          "title": "Software, Operating Systems & Utilities",
+          "file": "cs_03_software_os_utilities.html",
+          "status": "pdf_done",
+          "study_date": "Dec 29, 2026",
+          "review": "",
+          "built_at": "2026-12-28T02:04:39Z"
+        },
+        {
+          "num": 4,
+          "slug": "number_systems_data_logic",
+          "title": "Number Systems, Data Representation & Logic Gates",
+          "file": "cs_04_number_systems_data_logic.html",
+          "status": "pdf_done",
+          "study_date": "Dec 30, 2026",
+          "review": "",
+          "built_at": "2026-12-28T02:07:46Z"
+        },
+        {
+          "num": 5,
+          "slug": "networking_internet_web",
+          "title": "Networking, Internet & Web Technologies",
+          "file": "cs_05_networking_internet_web.html",
+          "status": "pdf_done",
+          "study_date": "Jan 1, 2027",
+          "review": "",
+          "built_at": "2026-12-28T02:11:01Z"
+        },
+        {
+          "num": 6,
+          "slug": "data_processing_databases_security",
+          "title": "Data Processing, Databases & Information Security",
+          "file": "cs_06_data_processing_databases_security.html",
+          "status": "pdf_done",
+          "study_date": "Jan 2, 2027",
+          "review": "",
+          "built_at": "2026-12-28T02:14:25Z"
+        },
+        {
+          "num": 7,
+          "slug": "programming_algorithms_flowcharts",
+          "title": "Basic Programming, Algorithms & Flowcharts",
+          "file": "cs_07_programming_algorithms_flowcharts.html",
+          "status": "pdf_done",
+          "study_date": "Jan 3, 2027",
+          "review": "",
+          "built_at": "2026-12-28T02:17:56Z"
+        }
+      ]
+    }
+  },
+  "merged": {
+    "file": "JAMB_2027_Complete_Textbook_Programmer_Edition.pdf",
+    "pages": 565,
+    "topics": 62
+  }
+}

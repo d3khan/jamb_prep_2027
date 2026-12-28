@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 01 — Measurements, Units, Errors &amp; Dimensions</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 27, 2026</div>
+  <div class="kicker">Physics &middot; Topic 01 of 23</div>
+  <h1>Measurements, Units, Errors &amp; Dimensions</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The seven SI base units and the derived units built from them (newton, joule, watt, pascal&hellip;).</li>
+  <li>Unit conversion between systems (km/h &harr; m/s, cm&sup3; &harr; m&sup3;, g &harr; kg) without mistakes.</li>
+  <li>Accuracy vs precision, random vs systematic errors, and percentage error.</li>
+  <li>Significant figures and rounding rules in measurements.</li>
+  <li>Dimensional analysis: writing any quantity as M<sup>a</sup>L<sup>b</sup>T<sup>c</sup>&hellip; and using it as a error-check.</li>
+</ul>
+
+<h2>1. The SI system</h2>
+<p>Physics measures ONE kind of thing at a time, and every measurement is a NUMBER plus a UNIT.
+The modern system (SI) has seven base units; everything else is built from them.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Seven SI Base Units</h3>
+<pre>Length        metre   (m)
+Mass          kilogram (kg)
+Time          second  (s)
+Current       ampere  (A)
+Temperature   kelvin  (K)
+Amount        mole    (mol)
+Luminous intensity candela (cd)</pre>
+<p>Derived units are products/quotients of base units:
+force = kg&middot;m/s<sup>2</sup> = newton (N); energy = N&middot;m = kg&middot;m<sup>2</sup>/s<sup>2</sup> = joule (J);
+power = J/s = watt (W); pressure = N/m<sup>2</sup> = pascal (Pa).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Speed conversion: 60 km/h to m/s</h4>
+<ol class="steps">
+  <li>1 km = 1000 m; 1 h = 3600 s.</li>
+  <li><span class="mono">60 km/h = 60 x 1000 m / 3600 s = 60000/3600 = 16.67 m/s</span>.</li>
+  <li>Shortcut to remember: km/h &rarr; m/s means MULTIPLY by 5/18 (since 1000/3600 = 5/18).</li>
+</ol>
+<div class="final-line">60 km/h = 16.67 m/s &nbsp;(check: 16.67 x 18/5 = 60 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Area/volume conversion: 100 cm&sup3; to m&sup3;</h4>
+<ol class="steps">
+  <li>1 m = 100 cm &rArr; 1 m&sup3; = 100&sup3; cm&sup3; = 1,000,000 cm&sup3; (CUBE the factor!).</li>
+  <li><span class="mono">100 cm&sup3; = 100/1,000,000 m&sup3; = 1 x 10&#8315;&#8308; m&sup3;</span>.</li>
+</ol>
+<div class="final-line">100 cm&sup3; = 1&times;10&#8315;&#8308; m&sup3;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> converting cm&sup3; to m&sup3; by dividing by 100 (linear habit).
+<br><span class="w-label">Wrong answer:</span> 100 cm&sup3; = 1 m&sup3;.
+<br><strong>Why it is wrong:</strong> units cube with the dimension: a metre is 100 cm long, so a CUBIC metre
+holds 100 x 100 x 100 = a million cubic centimetres. Always raise the conversion factor to the
+power of the dimension (squared for area, cubed for volume).
+</div>
+
+<div class="widget" id="w-conv">
+  <div class="widget-title">Try it: unit converter</div>
+  <label>Quantity:
+    <select id="cv-q">
+      <option value="len">Length (m)</option>
+      <option value="mass">Mass (kg)</option>
+      <option value="speed">Speed (m/s)</option>
+      <option value="vol">Volume (m³)</option>
+    </select>
+  </label>
+  <label>Value: <input type="number" id="cv-v" value="60" step="any" size="8"></label>
+  <label>From:
+    <select id="cv-from">
+      <option value="km">km</option><option value="m">m</option><option value="cm">cm</option>
+      <option value="kg">kg</option><option value="g">g</option><option value="mg">mg</option>
+      <option value="kmh">km/h</option><option value="ms">m/s</option>
+      <option value="cm3">cm³</option><option value="m3">m³</option><option value="L">L</option>
+    </select>
+  </label>
+  <label>To:
+    <select id="cv-to">
+      <option value="m">m</option><option value="km">km</option><option value="cm">cm</option>
+      <option value="kg">kg</option><option value="g">g</option><option value="mg">mg</option>
+      <option value="ms">m/s</option><option value="kmh">km/h</option>
+      <option value="m3">m³</option><option value="cm3">cm³</option><option value="L">L</option>
+    </select>
+  </label>
+  <button type="button" id="cv-go" class="primary">Convert</button>
+  <div class="widget-out" id="cv-out">60 km/h = 16.6667 m/s</div>
+  <div class="widget-hint">Try 100 cm³ → m³ (the cubing trap) and 72 km/h → m/s (the 5/18 shortcut).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; the cubing trap</div>
+  <p class="small">100 cm<sup>3</sup> in m<sup>3</sup> is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Errors and percentage error</h2>
+<p>No measurement is perfect. Two flavours of trouble:</p>
+<ul>
+  <li><strong>Random errors:</strong> readings scatter around the true value (reaction time, estimation between scale marks). Reduce by repeating and averaging.</li>
+  <li><strong>Systematic errors:</strong> readings are ALL shifted the same way (a balance that reads 0.2 g when empty &mdash; zero error; a badly calibrated ruler). Averaging does NOT fix these; recalibration does.</li>
+</ul>
+<p><strong>Accuracy</strong> = how close to the TRUE value; <strong>precision</strong> = how close readings are
+to EACH OTHER. A dartboard with all darts clustered far from the bullseye is precise but not accurate.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Error Formulas</h3>
+<pre>Absolute error      = |measured - actual|
+Percentage error    = (absolute error / actual) x 100%
+Relative error      = absolute error / actual</pre>
+<p>Why divide by ACTUAL (not measured): the actual value is the reference standard &mdash;
+&ldquo;error as a fraction of the truth&rdquo;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Percentage error</h4>
+<p>A density is measured as 45 g/cm&sup3;; the actual value is 50 g/cm&sup3;.</p>
+<ol class="steps">
+  <li>Absolute error = <span class="mono">|45 &minus; 50| = 5</span>.</li>
+  <li>Percentage error = <span class="mono">(5/50) x 100 = 10%</span>.</li>
+</ol>
+<div class="final-line">10% error</div>
+</div>
+
+<div class="widget" id="w-err">
+  <div class="widget-title">Try it: error calculator</div>
+  <label>Measured: <input type="number" id="er-m" value="45" step="any" size="8"></label>
+  <label>Actual: <input type="number" id="er-a" value="50" step="any" size="8"></label>
+  <button type="button" id="er-go" class="primary">Compute</button>
+  <div class="widget-out" id="er-out">Absolute error = 5; percentage error = 10.00%</div>
+  <div class="widget-hint">Swap the values and watch the percentage change asymmetrically (dividing by actual matters!).</div>
+</div>
+
+<h2>3. Significant figures</h2>
+<div class="rules-box">
+<h3>Key Rule: Counting and Rounding Sig Figs</h3>
+<pre>Count from the FIRST non-zero digit: 0.00456 -> 4, 5, 6 (3 s.f.)
+Leading zeros NEVER count; captive zeros DO (1005 -> 4 s.f.)
+Trailing zeros after a decimal DO (0.30 -> 2 d.p./2 s.f. here)
+Rounding: look at the next digit; >= 5 rounds up</pre>
+<p>In calculations, the answer should not claim more precision than the least precise input
+&mdash; a measured 2.4 cm cannot support an answer of 2.40000 cm.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Rounding practice</h4>
+<ol class="steps">
+  <li>0.00456 g to 2 s.f. &rArr; <span class="mono">0.0046 g</span> (keep 4 and 6; next digit 6 rounds up).</li>
+  <li>3.14159 to 3 s.f. &rArr; <span class="mono">3.14</span>.</li>
+  <li>0.00052 kg to g &rArr; <span class="mono">0.52 g</span> (x1000; sig figs unchanged by unit change).</li>
+</ol>
+<div class="final-line">0.0046 g; &nbsp;3.14; &nbsp;0.52 g</div>
+</div>
+
+<h2>4. Dimensional analysis</h2>
+<p>Every derived quantity is a product of powers of the base dimensions: Mass (M), Length (L),
+Time (T), Current (I), Temperature (&Theta;), Amount (N), Luminous intensity (J). The dimension
+string is a fingerprint &mdash; two quantities with DIFFERENT fingerprints can never be added,
+and the same fingerprint means they CAN be equated.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Common Dimension Strings</h3>
+<pre>Speed/velocity:   LT^-1
+Acceleration:     LT^-2
+Force (N):        MLT^-2
+Work/Energy (J):  ML^2T^-2
+Power (W):        ML^2T^-3
+Pressure (Pa):    ML^-1T^-2
+Momentum:         MLT^-1
+Density:          ML^-3
+Frequency:        T^-1</pre>
+<p>Uses: (1) check equations are dimensionally homogeneous (both sides match);
+(2) DERIVE forgotten formulas up to a constant; (3) convert between unit systems.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Deriving force&rsquo;s dimensions</h4>
+<ol class="steps">
+  <li>Newton&rsquo;s second law: F = ma.</li>
+  <li>[m] = M; [a] = LT<sup>&minus;2</sup> (velocity/time = LT<sup>&minus;1</sup>/T).</li>
+  <li>[F] = M x LT<sup>&minus;2</sup> = <span class="mono">MLT<sup>&minus;2</sup></span> &mdash; exactly the newton&rsquo;s definition kg&middot;m/s<sup>2</sup>. &#10003;</li>
+</ol>
+<div class="final-line">[F] = MLT&sup2;&#8315;&#185;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Checking an equation</h4>
+<p>Is <span class="mono">v = v&#8320; + at</span> dimensionally consistent?</p>
+<ol class="steps">
+  <li>[v] = LT<sup>&minus;1</sup>; [v&#8320;] = LT<sup>&minus;1</sup> &#10003;.</li>
+  <li>[at] = LT<sup>&minus;2</sup> x T = LT<sup>&minus;1</sup> &#10003;.</li>
+  <li>All terms match &rArr; the equation CAN be correct (dimensions never prove correctness, but a mismatch PROVES wrongness).</li>
+</ol>
+<div class="final-line">Consistent: LT&sup1;&#8315;&#185; on every term</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding quantities with different dimensions: &ldquo;force + energy&rdquo; or &ldquo;5 m + 3 s&rdquo;.
+<br><span class="w-label">Wrong answer:</span> any sum of mismatched dimensions.
+<br><strong>Why it is wrong:</strong> dimensions are unit FINGERPRINTS; MLT<sup>&minus;2</sup> (force) and
+ML<sup>2</sup>T<sup>&minus;2</sup> (energy) differ in the L exponent, so they are different KINDS of
+quantity. You can compare them (ratio) but never add them.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; dimensions</div>
+  <p class="small">The dimensions of pressure are&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; percentage error</div>
+  <p class="small">Measured 48 g, actual 50 g. The percentage error is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The SI unit of force is the
+<ul class="options"><li>A. joule</li><li>B. newton</li><li>C. pascal</li><li>D. watt</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The SI base unit of length is the
+<ul class="options"><li>A. centimetre</li><li>B. metre</li><li>C. kilometre</li><li>D. inch</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> 5 km equals
+<ul class="options"><li>A. 500 m</li><li>B. 5000 m</li><li>C. 50000 m</li><li>D. 0.005 m</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> 3 hours in seconds is
+<ul class="options"><li>A. 180 s</li><li>B. 3600 s</li><li>C. 10800 s</li><li>D. 64800 s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The dimensions of acceleration are
+<ul class="options"><li>A. LT<sup>&minus;1</sup></li><li>B. LT<sup>&minus;2</sup></li><li>C. LT</li><li>D. T<sup>&minus;2</sup></li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The dimensions of force are
+<ul class="options"><li>A. MLT<sup>&minus;2</sup></li><li>B. ML<sup>2</sup>T<sup>&minus;2</sup></li><li>C. ML<sup>2</sup>T<sup>&minus;3</sup></li><li>D. MT<sup>&minus;2</sup></li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A length is measured as 48 cm; the actual is 50 cm. The percentage error is
+<ul class="options"><li>A. 2%</li><li>B. 4%</li><li>C. 8%</li><li>D. 0.4%</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> 0.00456 g corrected to 2 significant figures is
+<ul class="options"><li>A. 0.0045 g</li><li>B. 0.0046 g</li><li>C. 0.005 g</li><li>D. 0.046 g</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The SI base unit of temperature is the
+<ul class="options"><li>A. degree Celsius</li><li>B. kelvin</li><li>C. degree Fahrenheit</li><li>D. joule</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> 2 N expressed in dynes (CGS) is
+<ul class="options"><li>A. 2</li><li>B. 20</li><li>C. 2 x 10&#8309; dynes</li><li>D. 2 x 10&#8315;&#8309; dynes</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The dimensions of work are the same as those of
+<ul class="options"><li>A. force</li><li>B. energy</li><li>C. power</li><li>D. momentum</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The number of SI base units is
+<ul class="options"><li>A. 5</li><li>B. 6</li><li>C. 7</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> 100 cm&sup3; in m&sup3; is
+<ul class="options"><li>A. 1 m&sup3;</li><li>B. 10&#8315;&sup2; m&sup3;</li><li>C. 10&#8315;&#8308; m&sup3;</li><li>D. 10&#8315;&#8310; m&sup3;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Repeated readings that cluster closely together (but possibly away from the true value) demonstrate
+<ul class="options"><li>A. accuracy</li><li>B. precision</li><li>C. both</li><li>D. neither</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> 3.14159 to 3 significant figures is
+<ul class="options"><li>A. 3.1</li><li>B. 3.14</li><li>C. 3.142</li><li>D. 3.1416</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Convert 72 km/h to m/s.
+<div class="theory-final">[Final Answer: 20 m/s]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A mass is measured as 2.4 g; the actual mass is 2.5 g. Find the percentage error.
+<div class="theory-final">[Final Answer: 4%]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> State the dimensions of momentum.
+<div class="theory-final">[Final Answer: MLT&#8315;&#185;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Convert 500 g to kg.
+<div class="theory-final">[Final Answer: 0.5 kg]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Derive the dimensions of pressure from P = F/A.
+<div class="theory-final">[Final Answer: ML&#8315;&#185;T&#8315;&sup2;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Convert 2.5 m&sup2; to cm&sup2;.
+<div class="theory-final">[Final Answer: 25000 cm&sup2;]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A balance reads 0.2 g when nothing is on it. Classify this error and explain how to fix it.
+<div class="theory-final">[Final Answer: systematic (zero error); fix by taring/recalibrating, not by averaging]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Express 0.00052 kg in grams, correct to 2 significant figures. <em>(Cross-topic: links to Mathematics Topic 02 &mdash; significant figures.)</em>
+<div class="theory-final">[Final Answer: 0.52 g]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (newton).</strong> Force = kg&middot;m/s<sup>2</sup>, named the newton (N).
+<span class="distractor-note">A (joule) is energy; C (pascal) is pressure; D (watt) is power.</span>
+<span class="rel">Where to re-learn: Section 1, derived units.</span></div>
+
+<div class="explanation"><strong>2. B (metre).</strong> The SI BASE unit of length is the metre; cm and km are prefixed multiples.
+<span class="distractor-note">A and C are valid UNITS but not the base; D is not SI at all.</span>
+<span class="rel">Where to re-learn: Section 1, base-units table.</span></div>
+
+<div class="explanation"><strong>3. B (5000 m).</strong> 5 x 1000 = 5000.
+<span class="distractor-note">A (500) mis-multiplies; C (50000) adds a zero too many; D (0.005) divides.</span>
+<span class="rel">Where to re-learn: Section 1, conversions.</span></div>
+
+<div class="explanation"><strong>4. C (10800 s).</strong> 3 x 3600 = 10800.
+<span class="distractor-note">A (180) is 3 x 60; B (3600) is 1 hour; D (64800) is 18 hours.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 style.</span></div>
+
+<div class="explanation"><strong>5. B (LT&sup2;&#8315;&#185;... i.e. LT&#8315;&sup2;).</strong> Acceleration = velocity/time = (LT&#8315;&#185;)/T = LT&#8315;&sup2;.
+<span class="distractor-note">A (LT&#8315;&#185;) is speed; C (LT) inverts time; D (T&#8315;&sup2;) drops length.</span>
+<span class="rel">Where to re-learn: Section 4, dimension strings.</span></div>
+
+<div class="explanation"><strong>6. A (MLT&#8315;&sup2;).</strong> F = ma = M x LT&#8315;&sup2;.
+<span class="distractor-note">B (ML&sup2;T&#8315;&sup2;) is energy; C (ML&sup2;T&#8315;&sup3;) is power; D (MT&#8315;&sup2;) drops length.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>7. B (4%).</strong> |48&minus;50|/50 x 100 = 2/50 x 100 = 4%.
+<span class="distractor-note">A (2%) forgets to scale to percent; C (8%) doubles; D (0.4%) mis-scales.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>8. B (0.0046 g).</strong> Sig figs 4 and 6; next digit 6 rounds the 5 up.
+<span class="distractor-note">A (0.0045) rounds down wrongly; C (0.005) is 1 s.f.; D (0.046) shifts the decimal.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>9. B (kelvin).</strong> Kelvin is the SI base unit; Celsius is a derived scale (K = &deg;C + 273.15).
+<span class="distractor-note">A and C are common but not SI base; D is energy.</span>
+<span class="rel">Where to re-learn: Section 1, base-units table.</span></div>
+
+<div class="explanation"><strong>10. C (2 x 10&#8309; dynes).</strong> 1 N = 10&#8309; dynes (1 kg = 1000 g, 1 m = 100 cm &rArr; 1000 x 100 = 10&#8309;).
+<span class="distractor-note">A (2) forgets the factor; B (20) is 10x; D inverts the factor.</span>
+<span class="rel">Where to re-learn: Section 1, system conversions.</span></div>
+
+<div class="explanation"><strong>11. B (energy).</strong> Work and energy are the same kind of quantity: ML&sup2;T&#8315;&sup2; (J both).
+<span class="distractor-note">A (force) is MLT&#8315;&sup2;; C (power) is ML&sup2;T&#8315;&sup3;; D (momentum) is MLT&#8315;&#185;.</span>
+<span class="rel">Where to re-learn: Section 4, dimension strings; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>12. C (7).</strong> m, kg, s, A, K, mol, cd &mdash; seven.
+<span class="distractor-note">A, B, D miscount the list.</span>
+<span class="rel">Where to re-learn: Section 1, base-units table.</span></div>
+
+<div class="explanation"><strong>13. C (10&#8315;&#8308; m&sup3;).</strong> 1 m&sup3; = 10&#8309; cm&sup3; &rArr; 100/10&#8309; = 10&#8315;&#8308;.
+<span class="distractor-note">A (1) is the linear trap; B (10&#8315;&sup2;) squares instead of cubes; D (10&#8315;&#8310;) cubed 1000 cm instead of 100.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 and its mistake box.</span></div>
+
+<div class="explanation"><strong>14. B (precision).</strong> Clustering = precision; closeness to TRUE = accuracy. Darts clustered off-centre: precise, not accurate.
+<span class="distractor-note">A (accuracy) requires truth-proximity; C/D collapse the distinction the question exists to test.</span>
+<span class="rel">Where to re-learn: Section 2, accuracy vs precision.</span></div>
+
+<div class="explanation"><strong>15. B (3.14).</strong> Keep 3, 1, 4; next digit 1 (&lt; 5) rounds down.
+<span class="distractor-note">A (3.1) is 2 s.f.; C (3.142) is 4 s.f.; D (3.1416) is 5 s.f.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 20 m/s.</strong> 72 x 5/18 = 20 (or 72000/3600).
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 (the 5/18 shortcut).</span></div>
+
+<div class="explanation"><strong>T2. 4%.</strong> |2.4&minus;2.5|/2.5 x 100 = 0.1/2.5 x 100 = 4%.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. MLT&#8315;&#185;.</strong> Momentum = mv = M x LT&#8315;&#185;.
+<span class="rel">Where to re-learn: Section 4, dimension strings.</span></div>
+
+<div class="explanation"><strong>T4. 0.5 kg.</strong> 500/1000 = 0.5.
+<span class="rel">Where to re-learn: Section 1, conversions.</span></div>
+
+<div class="explanation"><strong>T5. ML&#8315;&#185;T&#8315;&sup2;.</strong> P = F/A &rArr; MLT&#8315;&sup2; / L&sup2; = ML&#8315;&#185;T&#8315;&sup2;.
+<span class="rel">Where to re-learn: Section 4, Worked Example 5 method.</span></div>
+
+<div class="explanation"><strong>T6. 25000 cm&sup2;.</strong> 1 m&sup2; = 10000 cm&sup2; &rArr; 2.5 x 10000 = 25000.
+<span class="distractor-note">Error: multiplying by 100 (linear habit) instead of 100&sup2;.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 (power-the-factor rule).</span></div>
+
+<div class="explanation"><strong>T7. Systematic (zero error).</strong> Every reading is shifted +0.2 g &mdash; the signature of a systematic error. Averaging preserves the bias; the fix is taring (zeroing) the balance or subtracting 0.2 g from each reading.
+<span class="rel">Where to re-learn: Section 2, systematic vs random.</span></div>
+
+<div class="explanation"><strong>T8. 0.52 g.</strong> 0.00052 kg x 1000 = 0.52 g; sig figs (5, 2) survive the unit change &mdash; unit conversion is exact, it adds no uncertainty.
+<span class="rel">Where to re-learn: Section 3; cross-reference Mathematics Topic 02 (sig figs).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:28:31Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 01 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- unit converter ---- */
+  /* factors to SI base: len->m, mass->kg, speed->m/s, vol->m3 */
+  var FACTORS = {
+    km: 1000, m: 1, cm: 0.01, mm: 0.001,
+    kg: 1, g: 0.001, mg: 0.000001,
+    kmh: 1000 / 3600, ms: 1,
+    cm3: 1e-6, m3: 1, L: 0.001
+  };
+  var GROUPS = {
+    len: ["km", "m", "cm", "mm"],
+    mass: ["kg", "g", "mg"],
+    speed: ["kmh", "ms"],
+    vol: ["cm3", "m3", "L"]
+  };
+  function cvRun() {
+    var q = document.getElementById("cv-q").value;
+    var v = parseFloat(document.getElementById("cv-v").value);
+    var from = document.getElementById("cv-from").value;
+    var to = document.getElementById("cv-to").value;
+    var out = document.getElementById("cv-out");
+    if (isNaN(v)) { out.textContent = "Enter a value."; return; }
+    if (GROUPS[q].indexOf(from) < 0 || GROUPS[q].indexOf(to) < 0) {
+      out.textContent = "Pick units that belong to the chosen quantity.";
+      return;
+    }
+    var si = v * FACTORS[from];
+    var res = si / FACTORS[to];
+    out.textContent = v + " " + from + " = " + res.toPrecision(6).replace(/\.?0+$/, "") + " " + to;
+  }
+  ["cv-q", "cv-v", "cv-from", "cv-to"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", cvRun); el.addEventListener("change", cvRun); }
+  });
+  var cvGo = document.getElementById("cv-go");
+  if (cvGo) cvGo.addEventListener("click", cvRun);
+  window.JAMB.onDefault(cvRun);
+
+  /* ---- error calculator ---- */
+  function erRun() {
+    var m = parseFloat(document.getElementById("er-m").value);
+    var a = parseFloat(document.getElementById("er-a").value);
+    var out = document.getElementById("er-out");
+    if (isNaN(m) || isNaN(a) || a === 0) { out.textContent = "Enter measured and a non-zero actual value."; return; }
+    var abs = Math.abs(m - a);
+    var pct = abs / Math.abs(a) * 100;
+    out.textContent = "Absolute error = " + abs.toPrecision(4).replace(/\.?0+$/, "") +
+      ";  percentage error = " + pct.toFixed(2) + "%";
+  }
+  var erGo = document.getElementById("er-go");
+  if (erGo) erGo.addEventListener("click", erRun);
+  window.JAMB.onDefault(erRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["1 m\u00B3", "10\u207B\u00B2 m\u00B3", "10\u207B\u2074 m\u00B3", "10\u207B\u2076 m\u00B3"], 2,
+      ["That is the linear trap \u2014 units cube with the dimension.",
+       "That squares instead of cubes.",
+       "Correct: 1 m\u00B3 = 10\u2076 cm\u00B3, so 100 cm\u00B3 = 10\u207B\u2074 m\u00B3.",
+       "That cubed 1000 cm instead of 100 cm."]);
+    window.JAMB.mcq("mini-check-2",
+      ["MLT\u207B\u00B2", "ML\u207B\u00B9T\u207B\u00B2", "ML\u00B2T\u207B\u00B2", "ML\u207B\u00B3"], 1,
+      ["That is force.",
+       "Correct: P = F/A = MLT\u207B\u00B2 / L\u00B2 = ML\u207B\u00B9T\u207B\u00B2.",
+       "That is energy.",
+       "That is density."]);
+    window.JAMB.mcq("mini-check-3",
+      ["2%", "4%", "8%", "0.4%"], 1,
+      ["That forgets to scale to a percentage.",
+       "Correct: |48\u221250|/50 \u00D7 100 = 4%.",
+       "That doubles.",
+       "That mis-scales by ten."]);
+  }
+})();
+</script>
+</body>
+</html>

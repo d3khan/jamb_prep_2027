@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 16 — Dispersion, Colour &amp; Electromagnetic Spectrum</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 15, 2027 <span class="small">(paired with optics/lenses)</span></div>
+  <div class="kicker">Physics &middot; Topic 16 of 23</div>
+  <h1>Dispersion, Colour &amp; Electromagnetic Spectrum</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The full EM spectrum: radio &rarr; microwave &rarr; infrared &rarr; visible &rarr; UV &rarr; X-ray &rarr; gamma &mdash; ordered by wavelength AND frequency.</li>
+  <li>c = f&lambda; for light: every &ldquo;find the wavelength/frequency&rdquo; question is one division.</li>
+  <li>Dispersion: why n depends on colour and violet bends most in a prism.</li>
+  <li>Scattering: Rayleigh&rsquo;s 1/&lambda;&#8308; law &mdash; blue sky, red sunsets.</li>
+  <li>Photon energy E = hf and each band&rsquo;s real-world uses (and dangers).</li>
+</ul>
+
+<h2>1. The electromagnetic spectrum</h2>
+<p>Radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays are ALL
+the same thing: oscillating electric and magnetic fields travelling at c = 3&times;10&#8310; m/s in
+vacuum. They differ ONLY in frequency (and therefore wavelength).</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Spectrum Ladder (memorise the order both ways)</h3>
+<pre>By INCREASING wavelength (decreasing frequency/energy):
+   gamma &lt; X-ray &lt; ultraviolet &lt; VISIBLE &lt; infrared &lt; microwave &lt; radio
+   (longest: RADIO;  shortest/highest-energy: GAMMA)
+All in vacuum:  c = f&lambda; = 3&times;10&#8310; m/s
+Visible light:  ~400 nm (violet) to ~700 nm (red)
+Photon energy:  E = hf  (h = 6.63&times;10&#8315;&sup3;&#8308; J&middot;s;  higher f &rArr; higher E &rArr; more ionising)</pre>
+<p>Why order matters: every &ldquo;which has the longest wavelength?&rdquo; JAMB item is a recall of this
+ladder. Mnemonic: &ldquo;Gamma X-rays Ultraviolet Visible Infrared Micro Radio&rdquo; = GXUVIMR.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; FM radio wavelength</h4>
+<ol class="steps">
+  <li>f = 100 MHz = 1&times;10&#8310; Hz.</li>
+  <li><span class="mono">&lambda; = c/f = 3&times;10&#8310; / 1&times;10&#8310; = 3 m</span>.</li>
+</ol>
+<div class="final-line">&lambda; = 3 m (FM radio waves are metre-scale &mdash; hence big antennas)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Red light frequency</h4>
+<ol class="steps">
+  <li>&lambda; = 700 nm = 7&times;10&#8312; m.</li>
+  <li><span class="mono">f = c/&lambda; = 3&times;10&#8310; / 7&times;10&#8312; &asymp; 4.3&times;10&#185;&#8308; Hz</span>.</li>
+</ol>
+<div class="final-line">f &asymp; 4.3&times;10&#185;&#8308; Hz (visible light oscillates hundreds of trillions of times per second)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Photon energy: E = hf</h4>
+<ol class="steps">
+  <li>Green light at f = 6&times;10&#185;&#8308; Hz; Planck&rsquo;s constant h = 6.63&times;10&#8315;&sup3;&sup3; J&middot;s.</li>
+  <li>Coefficients: 6.63 &times; 6 = 39.78. Exponents: 10&#8315;&sup3;&sup3; &times; 10&#185;&#8308; = 10&#8315;&sup2;&sup0; (since &minus;34 + 14 = &minus;20).</li>
+  <li>Normalise the coefficient: 39.78 &times; 10&#8315;&sup2;&sup0; = 3.978 &times; 10<sup>&minus;19</sup> J (machine-checked: 6.63&times;10&#8315;&sup3;&sup3; &times; 6&times;10&#185;&#8308; = 3.978&times;10<sup>&minus;19</sup>).</li>
+  <li>In electron-volts: <span class="mono">3.978&times;10<sup>&minus;19</sup> / 1.6&times;10<sup>&minus;19</sup> &asymp; 2.49 eV</span> &mdash; a typical visible photon.</li>
+</ol>
+<div class="final-line">E = hf = 3.978 &times; 10<sup>&minus;19</sup> J &asymp; 2.5 eV (visible photon); gamma photons carry millions of times more</div>
+</div>
+
+<div class="widget" id="w-em">
+  <div class="widget-title">Try it: spectrum explorer (drag frequency across the whole ladder)</div>
+  <label>Log frequency: <span id="em-f-val">100 MHz</span>
+    <input type="range" id="em-f" min="6" max="21" step="1" value="8" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="em-out">Radio wave — λ = 3 m — uses: broadcasting</div>
+  <div class="widget-hint">The slider steps through powers of ten from 10&#8310; Hz (radio) up to 10&sup2;&sup9; Hz (gamma) &mdash; watch the band label, wavelength and use change as you drag.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; spectrum order</div>
+  <p class="small">Which band has the LONGEST wavelength?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Dispersion and colour</h2>
+<p>&ldquo;White&rdquo; light is a MIX of all visible frequencies. A prism separates them because the
+refractive index depends on wavelength &mdash; the material&rsquo;s response differs per colour.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Dispersion Facts</h3>
+<pre>n increases as wavelength DECREASES:  n(violet) &gt; n(red)
+Snell: larger n &rArr; more bending &rArr; VIOLET deviates MOST, RED LEAST
+Rainbow: refraction + internal reflection + dispersion in raindrops
+Secondary rainbow: reversed order (two internal reflections)
+Sky blue: Rayleigh scattering &prop; 1/&lambda;&#8308; — blue (~450 nm) scatters
+   (~5.9x) more than red (~700 nm) by air molecules
+Sunset red: long atmospheric path scatters blue AWAY; red survives</pre>
+<p>Why n depends on &lambda;: electrons in the glass are driven by the wave&rsquo;s field; closer to their
+natural (UV) resonances (i.e. for shorter &lambda;), the response is stronger &rArr; slower wave &rArr; higher n.
+Dispersion is resonance tail-work.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Rayleigh ratio</h4>
+<ol class="steps">
+  <li>Blue 450 nm vs red 700 nm: scattering ratio = <span class="mono">(700/450)<sup>4</sup> &asymp; 5.86</span>.</li>
+  <li>Air scatters blue nearly SIX times more than red &rArr; the daytime sky glows blue.</li>
+</ol>
+<div class="final-line">Blue scatters &asymp; 5.9x more than red</div>
+</div>
+
+<div class="widget" id="w-colour">
+  <div class="widget-title">Try it: visible-light colour explorer</div>
+  <label>Wavelength: <span id="cv-l-val">550</span> nm
+    <input type="range" id="cv-l" min="380" max="750" step="5" value="550" style="width:55%;vertical-align:middle"></label>
+  <div class="svgwrap" id="cv-svgwrap"></div>
+  <div class="widget-out" id="cv-out">Green — f ≈ 5.45×10¹⁴ Hz — E ≈ 2.26 eV</div>
+  <div class="widget-hint">Drag from 380 to 750 nm: violet through red, with frequency and photon energy updating. The swatch shows the colour your eye would see.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> saying a prism COLOURS the light, or that red bends most.
+<br><span class="w-label">Wrong answer:</span> &ldquo;the glass adds red and violet&rdquo; / &ldquo;red deviates most because it is longest&rdquo;.
+<br><strong>Why it is wrong:</strong> the colours were ALREADY mixed in white light &mdash; the prism only
+SEPARATES them (Newton&rsquo;s experiment: recombine with a second inverted prism &rarr; white again).
+And bending follows n: violet&rsquo;s higher n makes IT deviate most; red&rsquo;s lower n makes it least.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; prism order</div>
+  <p class="small">In a glass prism, which colour deviates MOST?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Uses and hazards across the spectrum</h2>
+<div class="rules-box">
+<h3>Key Rule: Band &rarr; Use (JAMB recall pairs)</h3>
+<pre>Radio:     broadcasting, communication (long &lambda; diffracts around buildings)
+Microwave: cooking (excites water rotation), satellite links, radar
+Infrared:  thermal imaging, remote controls, heating, night vision
+Visible:   sight, photography, fibre-optic communication
+Ultraviolet: sterilising, fluorescent lamps, vitamin D; sunburn (ionising-ish)
+X-ray:     medical imaging (penetrates soft tissue, stopped by bone)
+Gamma:     cancer radiotherapy, sterilising equipment; most ionising/dangerous</pre>
+<p>Why danger rises with frequency: E = hf. Gamma photons carry MeV &mdash; enough to strip electrons
+from atoms (ionise) and break DNA. Radio photons carry &mu;eV &mdash; harmless by comparison.
+&ldquo;Ionising&rdquo; starts around UV; that is the physics behind sunburn and radiation safety.</p>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; photon energy</div>
+  <p class="small">Photon energy is proportional to&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 14 (prism dispersion uses Snell&rsquo;s law); Topic 13
+(wave vocabulary applies to EM waves too); Topic 22 (photoelectric effect: E = hf meets electron
+work function &mdash; the quantum bridge). This topic is where classical waves meet quantum light.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The correct order of the EM spectrum by INCREASING wavelength is
+<ul class="options"><li>A. gamma, X-ray, UV, visible, infrared, microwave, radio</li><li>B. radio, microwave, infrared, visible, UV, X-ray, gamma</li><li>C. visible, gamma, X-ray, radio</li><li>D. X-ray, gamma, radio, microwave</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Which band has the LONGEST wavelength?
+<ul class="options"><li>A. gamma</li><li>B. X-ray</li><li>C. radio</li><li>D. ultraviolet</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Which band has the HIGHEST frequency?
+<ul class="options"><li>A. radio</li><li>B. microwave</li><li>C. infrared</li><li>D. gamma</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Red light (&lambda; &asymp; 700 nm) has frequency about
+<ul class="options"><li>A. 4.3&times;10&#185;&#8308; Hz</li><li>B. 3&times;10&#185;&#8308; Hz</li><li>C. 6&times;10&#185;&#8308; Hz</li><li>D. 1&times;10&#185;&#8308; Hz</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> An FM radio wave of 100 MHz has wavelength
+<ul class="options"><li>A. 0.3 m</li><li>B. 3 m</li><li>C. 30 m</li><li>D. 0.03 m</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> All EM waves in vacuum travel at
+<ul class="options"><li>A. 340 m/s</li><li>B. 3&times;10&#8310; m/s</li><li>C. 3&times;10&#8311; m/s</li><li>D. different speeds by band</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A prism splits white light because
+<ul class="options"><li>A. reflection</li><li>B. the refractive index depends on wavelength</li><li>C. absorption</li><li>D. diffraction</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> In a glass prism, which colour bends MOST?
+<ul class="options"><li>A. red</li><li>B. violet</li><li>C. green</li><li>D. yellow</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The sky is blue because of
+<ul class="options"><li>A. reflection of the ocean</li><li>B. Rayleigh scattering</li><li>C. ozone</li><li>D. mercury vapour</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Photon energy is given by
+<ul class="options"><li>A. E = hf</li><li>B. E = h/f</li><li>C. E = f/h</li><li>D. E = hc</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> X-rays are used for
+<ul class="options"><li>A. cooking</li><li>B. medical imaging</li><li>C. radio broadcasting</li><li>D. heating food</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Microwaves cook food by
+<ul class="options"><li>A. ionising atoms</li><li>B. exciting water-molecule rotation</li><li>C. reflecting off food</li><li>D. cooling the food</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Green light (550 nm) has frequency about
+<ul class="options"><li>A. 5.45&times;10&#185;&#8308; Hz</li><li>B. 4.3&times;10&#185;&#8308; Hz</li><li>C. 6&times;10&#185;&#8308; Hz</li><li>D. 3&times;10&#185;&#8308; Hz</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Gamma rays are
+<ul class="options"><li>A. the least energetic</li><li>B. the most energetic</li><li>C. audible</li><li>D. mechanical waves</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Radio waves are primarily used for
+<ul class="options"><li>A. surgery</li><li>B. communication/broadcasting</li><li>C. sterilising</li><li>D. X-ray imaging</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the wavelength of a 10 GHz microwave.
+<div class="theory-final">[Final Answer: 0.03 m = 3 cm]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the wavelength of infrared at 1&times;10&#185;&sup3; Hz.
+<div class="theory-final">[Final Answer: 3&times;10&#8315;&#8309; m = 30 &micro;m]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> List the EM bands in order of increasing wavelength.
+<div class="theory-final">[Final Answer: gamma &lt; X-ray &lt; UV &lt; visible &lt; infrared &lt; microwave &lt; radio]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Why does a prism spread white light into a spectrum, and which colour deviates most?
+<div class="theory-final">[Final Answer: n depends on &lambda;; violet (highest n) deviates most]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Explain why AM radio passes through buildings but visible light does not.
+<div class="theory-final">[Final Answer: long &lambda; diffracts around obstacles; short &lambda; is blocked/shadowed]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A gamma ray has f = 1&times;10&sup2;&sup9; Hz. Find its photon energy in joules. <em>(Multi-concept: E = hf.)</em>
+<div class="theory-final">[Final Answer: E = hf = 6.63&times;10&#8315;&sup3;&sup3; &times; 1&times;10&sup2;&sup9; = 6.63&times;10&#8315;&#8309; J]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> By how much does blue (450 nm) scatter more than red (700 nm)? Use Rayleigh&rsquo;s law.
+<div class="theory-final">[Final Answer: (700/450)&#8308; &asymp; 5.9 times more]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Why do sunsets look red? <em>(Cross-topic: links to this topic&rsquo;s scattering law and Physics Topic 14 &mdash; refraction path lengths.)</em>
+<div class="theory-final">[Final Answer: long atmospheric path scatters blue away; red (longest &lambda;) survives to the eye]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A.</strong> Gamma (shortest &lambda;) &rarr; radio (longest &lambda;). The ladder GXUVIMR read backwards by wavelength.
+<span class="distractor-note">B is the DEcreasing-wavelength order (a common flip); C and D scramble the sequence.</span>
+<span class="rel">Where to re-learn: Section 1, spectrum ladder.</span></div>
+
+<div class="explanation"><strong>2. C (radio).</strong> Radio sits at the long-wavelength end.
+<span class="distractor-note">A (gamma) is the SHORTEST; B (X-ray) is short; D (UV) is short.</span>
+<span class="rel">Where to re-learn: Section 1, ladder; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>3. D (gamma).</strong> Frequency rises as wavelength falls; gamma is extreme.
+<span class="distractor-note">A, B, C are all low-frequency bands.</span>
+<span class="rel">Where to re-learn: Section 1, ladder.</span></div>
+
+<div class="explanation"><strong>4. A (4.3&times;10&#185;&#8308; Hz).</strong> f = c/&lambda; = 3&times;10&#8310;/7&times;10&#8312; = 4.29&times;10&#185;&#8308;.
+<span class="distractor-note">B (3&times;10&#185;&#8308;) is 1 m light; C (6&times;10&#185;&#8308;) is 500 nm; D (1&times;10&#185;&#8308;) is 3 m.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>5. B (3 m).</strong> &lambda; = c/f = 3&times;10&#8310;/1&times;10&#8310; = 3.
+<span class="distractor-note">A (0.3) mis-places a zero; C (30) mis-places it the other way; D (0.03) is 10 GHz.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>6. B (3&times;10&#8310; m/s).</strong> c is universal for ALL bands in vacuum.
+<span class="distractor-note">A (340) is sound; C (3&times;10&#185;) is wrong by 100; D contradicts relativity/EM theory.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>7. B.</strong> n(&lambda;) varies &rArr; each colour refracts by a different angle (Snell).
+<span class="distractor-note">A (reflection) bounces, doesn&rsquo;t split; C (absorption) removes colours; D (diffraction) bends around edges, not into a fan.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>8. B (violet).</strong> Violet has the highest n &rArr; most bending.
+<span class="distractor-note">A (red) has the LOWEST n &rArr; least bending; C, D are intermediate.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule and its mistake box.</span></div>
+
+<div class="explanation"><strong>9. B (Rayleigh scattering).</strong> 1/&lambda;&#8308;: blue scatters ~5.9x more than red off air molecules.
+<span class="distractor-note">A (ocean reflection) is a myth; C (ozone) absorbs UV, not the blue-sky cause; D (vapour) is irrelevant.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; T7 below.</span></div>
+
+<div class="explanation"><strong>10. A (E = hf).</strong> Photon energy &prop; frequency.
+<span class="distractor-note">B (h/f) inverts; C (f/h) is 1/E&times;h&sup2;; D (hc) relates E to &lambda; only with division (E = hc/&lambda;).</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>11. B (medical imaging).</strong> X-rays penetrate soft tissue, stopped by bone &rArr; radiographs.
+<span class="distractor-note">A (cooking) is microwave; C (broadcasting) is radio; D (heating food) is microwave.</span>
+<span class="rel">Where to re-learn: Section 3, use table.</span></div>
+
+<div class="explanation"><strong>12. B (water-molecule rotation).</strong> Microwave frequency matches water&rsquo;s rotational resonance &rArr; agitation &rArr; heat.
+<span class="distractor-note">A (ionising) is UV/X/gamma; C (reflecting) doesn&rsquo;t cook; D (cooling) is backwards.</span>
+<span class="rel">Where to re-learn: Section 3, use table.</span></div>
+
+<div class="explanation"><strong>13. A (5.45&times;10&#185;&#8308; Hz).</strong> f = 3&times;10&#8310;/550&times;10&#8312; = 5.45&times;10&#185;&#8308;.
+<span class="distractor-note">B (4.3&times;10&#185;&#8308;) is red 700 nm; C (6&times;10&#185;&#8308;) is 500 nm; D (3&times;10&#185;&#8308;) is 1 m.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>14. B (most energetic).</strong> E = hf; gamma&rsquo;s f is highest &rArr; E highest (MeV photons).
+<span class="distractor-note">A (least) is radio; C (audible) is sound; D (mechanical) &mdash; EM waves are not mechanical.</span>
+<span class="rel">Where to re-learn: Section 1, E = hf; Section 3, hazard note.</span></div>
+
+<div class="explanation"><strong>15. B (communication/broadcasting).</strong> Radio&rsquo;s long &lambda; diffracts around obstacles &rArr; ideal for broadcasting.
+<span class="distractor-note">A (surgery) is laser/X; C (sterilising) is UV/gamma; D (X-ray imaging) is X-ray.</span>
+<span class="rel">Where to re-learn: Section 3, use table; T5 below.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 3 cm.</strong> &lambda; = c/f = 3&times;10&#8310;/1&times;10&#185;&sups; = 0.03 m = 3 cm.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 30 &micro;m.</strong> &lambda; = 3&times;10&#8310;/1&times;10&#185;&sup3; = 3&times;10&#8315;&#8309; m = 30 &micro;m (thermal infrared).
+<span class="rel">Where to re-learn: Section 1, c = f&lambda;.</span></div>
+
+<div class="explanation"><strong>T3. gamma &lt; X-ray &lt; UV &lt; visible &lt; infrared &lt; microwave &lt; radio.</strong> Wavelength increases left to right; frequency/energy decrease.
+<span class="rel">Where to re-learn: Section 1, ladder (GXUVIMR).</span></div>
+
+<div class="explanation"><strong>T4. Explained.</strong> n depends on &lambda; (higher for shorter &lambda;). Snell&rsquo;s law then bends each colour by a different angle inside and outside the prism, fanning white light into a spectrum. Violet (highest n) deviates most; red least.
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>T5. Explained.</strong> Diffraction is significant when &lambda; is comparable to or larger than the obstacle/gap. AM radio (&lambda; ~ hundreds of m) diffracts around buildings; visible light (&lambda; ~ 5&times;10&#8312; m) is vastly smaller &rArr; sharp shadows, no penetration.
+<span class="rel">Where to re-learn: Section 3, radio row; Physics Topic 13 (waves).</span></div>
+
+<div class="explanation"><strong>T6. 6.63&times;10&#8315;&171; J.</strong> E = hf = 6.63&times;10&#8315;&sup3;&sup3; &times; 1&times;10&sup2;&sup9; = 6.63&times;10&#8315;&#8309; J. In electron-volts: 6.63&times;10&#8315;&#8309; / 1.6&times;10&#8315;&171; &asymp; 4.1&times;10&#8311; eV &asymp; 4 MeV &mdash; about a MILLION times a visible photon&rsquo;s 2.5 eV.
+<span class="rel">Where to re-learn: Section 1, E = hf; Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T7. &asymp; 5.9 times.</strong> Rayleigh: scattering &prop; 1/&lambda;&#8308;. Ratio = (&lambda;_red/&lambda;_blue)&#8308; = (700/450)&#8308; &asymp; 5.86.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> At sunset, sunlight traverses a much LONGER atmospheric path. Rayleigh scattering (&prop; 1/&lambda;&#8308;) removes blue/violet from the direct beam long before red; what reaches your eye is dominated by the longest wavelengths &rArr; red/orange sun.
+<span class="rel">Where to re-learn: Section 2, Key Rule (sunset red); Worked Example 4.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T23:16:59Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 15 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var C = 3e8;
+
+  /* ---- spectrum explorer ---- */
+  var BANDS = [
+    {min: 6,  max: 8,  name: "Radio wave",  use: "broadcasting, communication"},
+    {min: 9,  max: 11, name: "Microwave",   use: "cooking, radar, satellite links"},
+    {min: 12, max: 13, name: "Infrared",    use: "thermal imaging, remote controls"},
+    {min: 14, max: 14, name: "Visible light", use: "sight, photography, fibre optics"},
+    {min: 15, max: 15, name: "Ultraviolet", use: "sterilising, fluorescence, vitamin D"},
+    {min: 16, max: 17, name: "X-ray",       use: "medical imaging, security"},
+    {min: 18, max: 21, name: "Gamma ray",   use: "radiotherapy, sterilising equipment"}
+  ];
+  function fmtF(exp) {
+    if (exp < 3) return (Math.pow(10, exp)).toExponential(0) + " Hz";
+    var units = [[21, "ZHz"], [18, "EHz"], [15, "PHz"], [12, "THz"], [9, "GHz"], [6, "MHz"], [3, "kHz"]];
+    for (var i = 0; i < units.length; i++) {
+      if (exp >= units[i][0]) {
+        var v = Math.pow(10, exp - units[i][0]);
+        return v + " " + units[i][1];
+      }
+    }
+    return Math.pow(10, exp).toExponential(0) + " Hz";
+  }
+  function emRun() {
+    var exp = parseInt(document.getElementById("em-f").value, 10);
+    var f = Math.pow(10, exp);
+    var out = document.getElementById("em-out");
+    var fv = document.getElementById("em-f-val");
+    if (fv) fv.textContent = fmtF(exp);
+    var band = BANDS[0];
+    for (var i = 0; i < BANDS.length; i++) {
+      if (exp >= BANDS[i].min && exp <= BANDS[i].max) { band = BANDS[i]; break; }
+    }
+    var lam = C / f;
+    var lamStr = lam < 1 ? (lam * 1000).toFixed(2) + " mm" : (lam < 1e6 ? lam.toFixed(2) + " m" : (lam / 1e6).toFixed(2) + " Mm");
+    if (lam < 1e-9) lamStr = (lam * 1e12).toFixed(2) + " pm";
+    else if (lam < 1e-6) lamStr = (lam * 1e9).toFixed(2) + " nm";
+    out.textContent = band.name + " \u2014 \u03BB = " + lamStr + " \u2014 uses: " + band.use;
+  }
+  var emF = document.getElementById("em-f");
+  if (emF) emF.addEventListener("input", emRun);
+  window.JAMB.onDefault(emRun);
+
+  /* ---- visible colour explorer ---- */
+  function wlToRGB(wl) {
+    var r = 0, g = 0, b = 0;
+    if (wl >= 380 && wl < 440) { r = -(wl - 440) / (440 - 380); b = 1; }
+    else if (wl < 490) { g = (wl - 440) / (490 - 440); b = 1; }
+    else if (wl < 510) { g = 1; b = -(wl - 510) / (510 - 490); }
+    else if (wl < 580) { r = (wl - 510) / (580 - 510); g = 1; }
+    else if (wl < 645) { r = 1; g = -(wl - 645) / (645 - 580); }
+    else if (wl <= 750) { r = 1; }
+    var factor = 1;
+    if (wl >= 380 && wl < 420) factor = 0.3 + 0.7 * (wl - 380) / (420 - 380);
+    else if (wl > 700 && wl <= 750) factor = 0.3 + 0.7 * (750 - wl) / (750 - 700);
+    return "rgb(" + Math.round(r * factor * 255) + "," + Math.round(g * factor * 255) + "," + Math.round(b * factor * 255) + ")";
+  }
+  function wlName(wl) {
+    if (wl < 450) return "Violet";
+    if (wl < 485) return "Blue";
+    if (wl < 500) return "Cyan";
+    if (wl < 565) return "Green";
+    if (wl < 590) return "Yellow";
+    if (wl < 625) return "Orange";
+    return "Red";
+  }
+  function cvRun() {
+    var wl = parseFloat(document.getElementById("cv-l").value);
+    var out = document.getElementById("cv-out");
+    var wrap = document.getElementById("cv-svgwrap");
+    var lv = document.getElementById("cv-l-val");
+    if (lv) lv.textContent = wl;
+    if (isNaN(wl)) { out.textContent = "Drag the slider."; return; }
+    var f = C / (wl * 1e-9);
+    var E = 6.63e-34 * f;
+    var eV = E / 1.6e-19;
+    out.textContent = wlName(wl) + " \u2014 f \u2248 " + f.toExponential(2) + " Hz \u2014 E \u2248 " + eV.toFixed(2) + " eV";
+    if (wrap) {
+      var col = wlToRGB(wl);
+      wrap.innerHTML = '<svg viewBox="0 0 300 90" width="300" role="img" aria-label="Colour swatch">' +
+        '<rect x="10" y="10" width="280" height="50" rx="6" fill="' + col + '" stroke="#30363d"/>' +
+        '<text x="150" y="40" fill="#0d1117" font-size="13" text-anchor="middle" font-family="Consolas,monospace" style="paint-order:stroke" stroke="#ffffff" stroke-width="0.5">' + wlName(wl) + ' ' + wl + ' nm</text>' +
+        '<text x="150" y="78" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">f = ' + f.toExponential(2) + ' Hz</text></svg>';
+    }
+  }
+  var cvL = document.getElementById("cv-l");
+  if (cvL) cvL.addEventListener("input", cvRun);
+  window.JAMB.onDefault(cvRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Gamma", "X-ray", "Radio", "Ultraviolet"], 2,
+      ["Gamma has the SHORTEST wavelength.",
+       "X-ray is near the short end.",
+       "Correct: radio sits at the long-wavelength extreme.",
+       "UV is short-wavelength."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Red", "Violet", "Green", "Yellow"], 1,
+      ["Red has the LOWEST n \u21D2 least bending.",
+       "Correct: violet\u2019s higher n bends it most (Snell).",
+       "Green is intermediate.",
+       "Yellow is intermediate."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Wavelength", "Frequency", "Amplitude", "Speed"], 1,
+      ["That is inverse (\u03BB = c/f).",
+       "Correct: E = hf \u2014 directly proportional to frequency.",
+       "Amplitude is intensity, not per-photon energy.",
+       "Speed is c for all bands in vacuum."]);
+  }
+})();
+</script>
+</body>
+</html>

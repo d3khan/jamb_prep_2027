@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 14 — Wave Motion, Sound Waves &amp; Resonance</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 11 - Jan 12, 2027</div>
+  <div class="kicker">Physics &middot; Topic 14 of 23</div>
+  <h1>Wave Motion, Sound Waves &amp; Resonance</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The wave vocabulary: frequency, wavelength, period, speed &mdash; and the one equation v = f&lambda; that ties them.</li>
+  <li>Transverse vs longitudinal waves, and what actually travels (energy, NOT matter).</li>
+  <li>Sound: speed in different media, echoes as timing problems, ultrasound and the hearing range.</li>
+  <li>Resonance: natural frequency, driving frequency, and why pipes sing at harmonics.</li>
+  <li>Open vs closed pipes: f&#8321; = v/2L versus v/4L, and which harmonics each allows.</li>
+</ul>
+
+<h2>1. Wave motion fundamentals <span class="sub-date-badge" title="Study date: Jan 11, 2027">Jan 11</span></h2>
+<p>A wave is a travelling DISTURBANCE. The medium&rsquo;s particles oscillate in place; what moves
+forward is the ENERGY and the PATTERN &mdash; never the particles themselves (a cork on water bobs,
+it does not ride the wave across the pond).</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Wave Equation and Vocabulary</h3>
+<pre>v = f &lambda;          (speed = frequency x wavelength)
+f = 1/T          (frequency in Hz; period T in seconds)
+&lambda; = distance between two adjacent identical points (crest-to-crest)
+Transverse: oscillation PERPENDICULAR to travel (light, string waves, ripples)
+Longitudinal: oscillation PARALLEL to travel (sound, pulses on a spring)
+Speed depends on the MEDIUM; frequency depends on the SOURCE.
+-> Crossing media: f stays, v and &lambda; change together (v = f&lambda;)</pre>
+<p>Why f is source-fixed: the medium is forced to oscillate at whatever rate the source dictates.
+Speed, meanwhile, is a property of the medium (stiffness/density for sound; tension/mass for strings).
+So when a wave enters glass or water, f is inherited, and &lambda; = v/f adjusts.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; The wave equation</h4>
+<ol class="steps">
+  <li>f = 10 Hz, &lambda; = 2 m &rArr; <span class="mono">v = 10 x 2 = 20 m/s</span>.</li>
+  <li>Reverse: v = 340 m/s, f = 170 Hz &rArr; <span class="mono">&lambda; = 340/170 = 2 m</span>.</li>
+</ol>
+<div class="final-line">v = f&lambda; used in all three directions</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Period and frequency</h4>
+<ol class="steps">
+  <li>f = 50 Hz &rArr; <span class="mono">T = 1/50 = 0.02 s</span> (one cycle every 20 ms).</li>
+  <li>T = 0.1 s &rArr; <span class="mono">f = 10 Hz</span>.</li>
+</ol>
+<div class="final-line">T = 1/f both ways</div>
+</div>
+
+<div class="widget" id="w-wave">
+  <div class="widget-title">Try it: wave explorer (live animated waveform)</div>
+  <label>Frequency: <span id="wv-f-val">2</span> Hz
+    <input type="range" id="wv-f" min="1" max="10" step="1" value="2" style="width:35%;vertical-align:middle"></label>
+  <label>Wavelength: <span id="wv-l-val">2</span> m
+    <input type="range" id="wv-l" min="1" max="8" step="1" value="2" style="width:35%;vertical-align:middle"></label>
+  <div class="svgwrap" id="wv-svgwrap"></div>
+  <div class="widget-out" id="wv-out">v = fλ = 4 m/s; T = 0.50 s</div>
+  <div class="widget-hint">The waveform animates at the chosen frequency. Double f (v fixed) and watch &lambda; halve &mdash; the inverse pair in motion.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; wave equation</div>
+  <p class="small">A wave has f = 20 Hz and &lambda; = 5 m. Its speed is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Sound waves <span class="sub-date-badge" title="Study date: Jan 12, 2027">Jan 12</span></h2>
+<p>Sound is a LONGITUDINAL mechanical wave: compressions and rarefactions travelling through a
+medium. No medium, no sound &mdash; vacuum seals silence (the bell-jar experiment).</p>
+
+<div class="rules-box">
+<h3>Key Rule: Sound Speeds and the Echo Method</h3>
+<pre>Speed:  air ~340 m/s;  water ~1500 m/s;  solids faster still (steel ~5000+)
+        (stiffer medium -> faster sound; denser alone -> slower)
+ECHO:   sound travels 2d in time t  ->  d = v t / 2   (the /2 is THE trap)
+Hearing range: 20 Hz - 20,000 Hz;  > 20 kHz = ultrasound;  < 20 Hz = infrasound
+v = f&lambda; applies to sound exactly as to any wave</pre>
+<p>Why the echo halves: the pulse covers the distance TWICE (out and back). Forgetting the &divide;2
+doubles every echo answer &mdash; the single most common sound mistake.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Echo sounding</h4>
+<ol class="steps">
+  <li>A ship&rsquo;s sonar hears the echo after 2 s; sound in water travels 1500 m/s.</li>
+  <li>Total path = <span class="mono">1500 x 2 = 3000 m</span>; depth = <span class="mono">3000/2 = 1500 m</span>.</li>
+</ol>
+<div class="final-line">Depth = 1500 m (round trip halved)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Ultrasound wavelength</h4>
+<ol class="steps">
+  <li>Medical ultrasound: f = 1 MHz = 10&#8310; Hz; tissue speed &asymp; 1540 m/s.</li>
+  <li><span class="mono">&lambda; = v/f = 1540/10&#8310; = 1.54 x 10&#8315;&sup3; m = 1.54 mm</span> &mdash; millimetre resolution.</li>
+</ol>
+<div class="final-line">&lambda; = 1.54 mm (high f &rArr; small &lambda; &rArr; fine detail)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> computing echo depth as v x t without dividing by 2.
+<br><span class="w-label">Wrong answer:</span> &ldquo;t = 4 s, v = 340 &rArr; depth = 1360 m&rdquo; (instead of 680 m).
+<br><strong>Why it is wrong:</strong> the 4 seconds covers the OUT-and-BACK journey. One-way distance =
+total/2. Always ask: &ldquo;did the sound travel to the object, or to it AND back?&rdquo;
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; echo</div>
+  <p class="small">An echo returns after 4 s (v = 340 m/s). The wall is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Resonance and pipes</h2>
+<p><strong>Resonance</strong> is large-amplitude response when the driving frequency matches a system&rsquo;S
+NATURAL frequency. Push a swing at exactly its own rhythm and small pushes build huge arcs &mdash;
+same physics as windows rattling at the right bass note, and as every musical instrument.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Pipe Harmonics</h3>
+<pre>OPEN pipe (both ends antinodes):
+   &lambda;&#8321; = 2L;  f&#8321; = v/(2L);  harmonics: f&#8321;, 2f&#8321;, 3f&#8321;, ... (ALL integers)
+CLOSED pipe (one end node, one antinode):
+   &lambda;&#8321; = 4L;  f&#8321; = v/(4L);  harmonics: f&#8321;, 3f&#8321;, 5f&#8321;, ... (ODD only)
+Closed pipe sounds an octave LOWER than an open pipe of the same length.</pre>
+<p>Why closed pipes lose the even harmonics: the fixed ends demand a NODE at the closed end and an
+ANTINODE at the open end. Only odd multiples of a quarter-wavelength fit that boundary pair.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Open pipe fundamental</h4>
+<ol class="steps">
+  <li>L = 1 m, v = 340 m/s: <span class="mono">f&#8321; = 340/(2 x 1) = 170 Hz</span>.</li>
+  <li>Second harmonic: <span class="mono">f&#8322; = 2 x 170 = 340 Hz</span> (all integers allowed).</li>
+</ol>
+<div class="final-line">f&#8321; = 170 Hz; harmonics 170, 340, 510, &hellip;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Closed pipe fundamental</h4>
+<ol class="steps">
+  <li>L = 1 m, v = 340 m/s: <span class="mono">f&#8321; = 340/(4 x 1) = 85 Hz</span>.</li>
+  <li>Next available: <span class="mono">3f&#8321; = 255 Hz</span> (the 170 Hz &ldquo;even&rdquo; harmonic CANNOT exist).</li>
+</ol>
+<div class="final-line">f&#8321; = 85 Hz; harmonics 85, 255, 425, &hellip; (odd only)</div>
+</div>
+
+<div class="widget" id="w-pipe">
+  <div class="widget-title">Try it: pipe resonance explorer (open vs closed)</div>
+  <label>Pipe length: <span id="pp-l-val">1.0</span> m
+    <input type="range" id="pp-l" min="1" max="40" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <label>Type:
+    <select id="pp-type"><option value="open">Open pipe</option><option value="closed">Closed pipe</option></select>
+  </label>
+  <label>Harmonic #: <span id="pp-k-val">1</span>
+    <input type="range" id="pp-k" min="1" max="9" step="1" value="1" style="width:35%;vertical-align:middle"></label>
+  <div class="svgwrap" id="pp-svgwrap"></div>
+  <div class="widget-out" id="pp-out">f₁ = 170 Hz</div>
+  <div class="widget-hint">Switch to closed: the fundamental halves AND even harmonics vanish from the list. Length up &rArr; frequency down (longer = lower, as in real organs).</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> applying the open-pipe formula to a closed pipe (or vice versa).
+<br><span class="w-label">Wrong answer:</span> &ldquo;closed pipe L = 1 m &rArr; f&#8321; = 170 Hz&rdquo; (that is the OPEN answer; closed gives 85 Hz).
+<br><strong>Why it is wrong:</strong> the boundary conditions differ by a factor of 2 in wavelength
+(&lambda;&#8321; = 2L open vs 4L closed). Read the pipe type FIRST, then pick v/2L or v/4L &mdash; and remember
+closed pipes also skip even harmonics.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; pipe harmonics</div>
+  <p class="small">A CLOSED pipe of length 2 m (v = 340 m/s) has fundamental frequency&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 16 (light as EM waves &mdash; same v = f&lambda;); Topic 20
+(AC circuits: resonance in L-C circuits mirrors pipe resonance); Maths Topic 14 (sin graphs ARE
+waveforms). Waves are mathematics wearing motion.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The wave equation is
+<ul class="options"><li>A. v = f&lambda;</li><li>B. v = f/&lambda;</li><li>C. v = &lambda;/f</li><li>D. v = f + &lambda;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> A wave with f = 20 Hz and &lambda; = 5 m travels at
+<ul class="options"><li>A. 4 m/s</li><li>B. 25 m/s</li><li>C. 100 m/s</li><li>D. 0.25 m/s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The period of a 100 Hz wave is
+<ul class="options"><li>A. 100 s</li><li>B. 0.01 s</li><li>C. 0.1 s</li><li>D. 10 s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The speed of sound in air is approximately
+<ul class="options"><li>A. 340 m/s</li><li>B. 1500 m/s</li><li>C. 3&times;10&#8308; m/s</li><li>D. 5000 m/s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Sound cannot travel through
+<ul class="options"><li>A. water</li><li>B. steel</li><li>C. vacuum</li><li>D. air</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> An echo returns after 4 s (v = 340 m/s). The reflecting wall is
+<ul class="options"><li>A. 340 m away</li><li>B. 680 m away</li><li>C. 1360 m away</li><li>D. 85 m away</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Sound of 680 Hz in air (340 m/s) has wavelength
+<ul class="options"><li>A. 0.5 m</li><li>B. 2 m</li><li>C. 680 m</li><li>D. 170 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> An OPEN pipe of length 2 m (v = 340 m/s) has fundamental frequency
+<ul class="options"><li>A. 85 Hz</li><li>B. 170 Hz</li><li>C. 42.5 Hz</li><li>D. 340 Hz</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A CLOSED pipe of length 2 m (v = 340 m/s) has fundamental frequency
+<ul class="options"><li>A. 85 Hz</li><li>B. 42.5 Hz</li><li>C. 170 Hz</li><li>D. 21.25 Hz</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Resonance occurs when the driving frequency equals the
+<ul class="options"><li>A. any frequency</li><li>B. natural frequency</li><li>C. zero frequency</li><li>D. double frequency always</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Sound waves in air are
+<ul class="options"><li>A. transverse</li><li>B. longitudinal</li><li>C. always both</li><li>D. neither</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The unit of frequency is the
+<ul class="options"><li>A. m/s</li><li>B. hertz (Hz)</li><li>C. second</li><li>D. decibel</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A wave with f = 4 Hz and &lambda; = 0.5 m travels at
+<ul class="options"><li>A. 0.125 m/s</li><li>B. 2 m/s</li><li>C. 8 m/s</li><li>D. 4.5 m/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Ultrasound has frequency
+<ul class="options"><li>A. below 20 Hz</li><li>B. between 20 Hz and 20 kHz</li><li>C. above 20 kHz</li><li>D. infinite</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> If wave speed is constant and frequency doubles, the wavelength
+<ul class="options"><li>A. doubles</li><li>B. halves</li><li>C. stays the same</li><li>D. quadruples</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A wave has f = 4 Hz and &lambda; = 0.5 m. Find its speed and period.
+<div class="theory-final">[Final Answer: v = 2 m/s; T = 0.25 s]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> An echo from the ocean floor returns after 0.4 s (sound in water 1500 m/s). Find the depth.
+<div class="theory-final">[Final Answer: 300 m]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the fundamental frequency of an open pipe and a closed pipe, each 0.5 m long (v = 340 m/s). <em>(Multi-concept: both formulas side by side.)</em>
+<div class="theory-final">[Final Answer: open 340 Hz; closed 170 Hz]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Medical ultrasound at 1 MHz travels through tissue at 1540 m/s. Find the wavelength in mm.
+<div class="theory-final">[Final Answer: 1.54 mm]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A 220 Hz tuning fork sounds in air (340 m/s). Find the wavelength.
+<div class="theory-final">[Final Answer: &asymp; 1.55 m]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Explain resonance using a playground swing.
+<div class="theory-final">[Final Answer: pushing at the swing's natural frequency adds energy in phase each cycle &rArr; amplitude grows]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A wave travels at 340 m/s with frequency 170 Hz. Find its wavelength.
+<div class="theory-final">[Final Answer: 2 m]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Why does sound travel through a window&rsquo;s air gap but light needs no medium at all? <em>(Cross-topic: links to Physics Topic 16 &mdash; EM waves need no medium; and Topic 14 &mdash; sin graphs as waveforms.)</em>
+<div class="theory-final">[Final Answer: sound is mechanical (needs particles); light is electromagnetic (fields sustain each other in vacuum)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (v = f&lambda;).</strong> Speed = cycles per second x metres per cycle.
+<span class="distractor-note">B, C, D mis-arrange the product/quotient.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>2. C (100 m/s).</strong> v = 20 x 5 = 100.
+<span class="distractor-note">A (4) divides; B (25) is 5/20... the reciprocal; D (0.25) is 20/... mis-divided twice.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. B (0.01 s).</strong> T = 1/100 = 0.01.
+<span class="distractor-note">A (100) copies f; C (0.1) is 1/10; D (10) is 100/10.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>4. A (340 m/s).</strong> The standard room-temperature value.
+<span class="distractor-note">B (1500) is water; C (3&times;10&#8308;) is light; D (5000) is steel-ish.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. C (vacuum).</strong> Sound needs particles to pass the vibration along; vacuum has none.
+<span class="distractor-note">A, B, D are all media where sound travels (often FASTER than air).</span>
+<span class="rel">Where to re-learn: Section 2, opening paragraph.</span></div>
+
+<div class="explanation"><strong>6. B (680 m).</strong> d = vt/2 = 340 x 4/2 = 680.
+<span class="distractor-note">A (340) forgets to multiply by t; C (1360) forgets the &divide;2; D (85) is 340/4.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3 and its mistake box; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>7. A (0.5 m).</strong> &lambda; = v/f = 340/680 = 0.5.
+<span class="distractor-note">B (2) is 680/340 (inverted); C (680) copies f; D (170) is 680/4.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 (reverse direction).</span></div>
+
+<div class="explanation"><strong>8. A (85 Hz).</strong> Open: f&#8321; = v/2L = 340/4 = 85.
+<span class="distractor-note">B (170) is the CLOSED... no: closed L=2 gives 42.5; 170 is L=1 open; C (42.5) is the closed-pipe answer; D (340) is v.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>9. B (42.5 Hz).</strong> Closed: f&#8321; = v/4L = 340/8 = 42.5.
+<span class="distractor-note">A (85) is the open-pipe answer (the formula-swap trap); C (170) is open L=1; D (21.25) halves again.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 and its mistake box.</span></div>
+
+<div class="explanation"><strong>10. B (natural frequency).</strong> That is the definition of resonance.
+<span class="distractor-note">A (any) would make everything ring; C (zero) is static; D (double) is one special case, not the rule.</span>
+<span class="rel">Where to re-learn: Section 3, opening paragraph.</span></div>
+
+<div class="explanation"><strong>11. B (longitudinal).</strong> Compressions/rarefactions ALONG the travel direction.
+<span class="distractor-note">A (transverse) is light/strings; C (both) never for sound in air; D is false.</span>
+<span class="rel">Where to re-learn: Section 1 (transverse vs longitudinal); Section 2 opening.</span></div>
+
+<div class="explanation"><strong>12. B (hertz).</strong> 1 Hz = 1 cycle per second.
+<span class="distractor-note">A (m/s) is speed; C (s) is period; D (dB) is loudness level.</span>
+<span class="rel">Where to re-learn: Section 1, vocabulary.</span></div>
+
+<div class="explanation"><strong>13. B (2 m/s).</strong> v = 4 x 0.5 = 2.
+<span class="distractor-note">A (0.125) is 0.5/4; C (8) is 4/0.5; D (4.5) adds.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>14. C (above 20 kHz).</strong> &ldquo;Ultra&rdquo; = beyond human hearing.
+<span class="distractor-note">A (below 20 Hz) is infrasound; B (20 Hz&ndash;20 kHz) is the audible band; D is unphysical.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>15. B (halves).</strong> &lambda; = v/f: v fixed, f doubled &rArr; &lambda; halved (inverse pair).
+<span class="distractor-note">A (doubles) is the direct-variation trap; C ignores the change; D squares.</span>
+<span class="rel">Where to re-learn: Section 1, &ldquo;v = f&lambda; used in all directions&rdquo;.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. v = 2 m/s; T = 0.25 s.</strong> v = 4 x 0.5 = 2; T = 1/4 = 0.25.
+<span class="rel">Where to re-learn: Section 1, Worked Examples 1&ndash;2.</span></div>
+
+<div class="explanation"><strong>T2. 300 m.</strong> d = vt/2 = 1500 x 0.4/2 = 300.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3 (the &divide;2 echo rule).</span></div>
+
+<div class="explanation"><strong>T3. Open 340 Hz; closed 170 Hz.</strong> Open: 340/(2x0.5) = 340. Closed: 340/(4x0.5) = 170 (exactly half &mdash; the octave-lower rule).
+<span class="rel">Where to re-learn: Section 3, Worked Examples 5&ndash;6.</span></div>
+
+<div class="explanation"><strong>T4. 1.54 mm.</strong> &lambda; = 1540/10&#8310; = 1.54x10&#8315;&sup3; m.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T5. &asymp; 1.55 m.</strong> &lambda; = 340/220 = 1.545 m.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T6. Explained.</strong> The swing has a natural frequency set by its length. Pushing IN PHASE with that rhythm adds a little energy every cycle; the arcs grow until damping balances the input. Pushing at the wrong rhythm adds energy out of phase &mdash; fighting the motion. Same mechanism: instruments, windows, L-C circuits.
+<span class="rel">Where to re-learn: Section 3, opening paragraph.</span></div>
+
+<div class="explanation"><strong>T7. 2 m.</strong> &lambda; = v/f = 340/170 = 2.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Sound is a MECHANICAL wave: it needs particles to compress and rarefy &mdash; the air gap carries it. Light is an ELECTROMAGNETIC wave: changing electric fields create changing magnetic fields and vice versa, sustaining each other through empty space. Hence sunlight crosses vacuum; thunder does not.
+<span class="rel">Where to re-learn: Section 2 opening; cross-reference Physics Topic 16 (EM spectrum).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T23:16:53Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 13 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var animId = null;
+
+  /* ---- wave explorer (animated SVG) ---- */
+  function wvDraw(phase) {
+    var wrap = document.getElementById("wv-svgwrap");
+    if (!wrap) return;
+    var f = parseInt(document.getElementById("wv-f").value, 10);
+    var lam = parseInt(document.getElementById("wv-l").value, 10);
+    var W = 460, H = 140, mid = H / 2;
+    var pts = [];
+    var pxPerM = 40;
+    for (var x = 0; x <= W; x += 4) {
+      var y = mid - 40 * Math.sin(2 * Math.PI * (x / (lam * pxPerM)) + phase);
+      pts.push(x + "," + y.toFixed(1));
+    }
+    wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Animated wave">' +
+      '<line x1="0" y1="' + mid + '" x2="' + W + '" y2="' + mid + '" stroke="#30363d" stroke-width="1"/>' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#58a6ff" stroke-width="2"/>' +
+      '<line x1="20" y1="' + (mid - 55) + '" x2="' + (20 + lam * pxPerM) + '" y2="' + (mid - 55) + '" stroke="#f78166" stroke-width="2"/>' +
+      '<text x="' + (20 + lam * pxPerM / 2) + '" y="' + (mid - 62) + '" fill="#f78166" font-size="11" text-anchor="middle" font-family="Consolas,monospace">\u03BB = ' + lam + ' m</text>' +
+      '</svg>';
+  }
+  function wvRun() {
+    var f = parseInt(document.getElementById("wv-f").value, 10);
+    var lam = parseInt(document.getElementById("wv-l").value, 10);
+    var out = document.getElementById("wv-out");
+    var fv = document.getElementById("wv-f-val"), lv = document.getElementById("wv-l-val");
+    if (fv) fv.textContent = f;
+    if (lv) lv.textContent = lam;
+    out.textContent = "v = f\u03BB = " + (f * lam) + " m/s;  T = " + (1 / f).toFixed(2) + " s";
+    if (animId) cancelAnimationFrame(animId);
+    var phase = 0;
+    var t0 = performance.now();
+    function tick(now) {
+      phase = ((now - t0) / 1000) * f * 2 * Math.PI;
+      wvDraw(phase % (2 * Math.PI));
+      animId = requestAnimationFrame(tick);
+    }
+    animId = requestAnimationFrame(tick);
+  }
+  ["wv-f", "wv-l"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", wvRun);
+  });
+  window.JAMB.onDefault(wvRun);
+
+  /* ---- pipe resonance explorer ---- */
+  function ppRun() {
+    var L = parseInt(document.getElementById("pp-l").value, 10) / 10;
+    var type = document.getElementById("pp-type").value;
+    var k = parseInt(document.getElementById("pp-k").value, 10);
+    var out = document.getElementById("pp-out");
+    var wrap = document.getElementById("pp-svgwrap");
+    var lv = document.getElementById("pp-l-val"), kv = document.getElementById("pp-k-val");
+    if (lv) lv.textContent = L.toFixed(1);
+    if (kv) kv.textContent = k;
+    var v = 340;
+    var f1 = type === "open" ? v / (2 * L) : v / (4 * L);
+    var allowed = type === "open" ? k : (2 * k - 1); /* closed: odd harmonics only */
+    if (type === "closed" && k > 5) {
+      out.textContent = "Closed pipe allows only ODD harmonics (1st, 3rd, 5th...). Harmonic #" + k + " does not exist here.";
+    } else {
+      out.textContent = "f" + (type === "open" ? "\u2081" : "\u2081") + " = " + f1.toFixed(1) + " Hz;  harmonic " + allowed +
+        " = " + (f1 * allowed).toFixed(1) + " Hz" +
+        (type === "closed" ? "  (odd harmonics only)" : "  (all integer harmonics)");
+    }
+    if (wrap) {
+      var W = 460, H = 120;
+      /* Standing-wave displacement: open pipe = full sine over the length with
+         `allowed/2` half-wavelengths... simplest correct picture: draw the
+         harmonic's spatial shape — open: sin(k*pi*x/L) with k = allowed half-waves;
+         closed: node at left, antinode at right -> sin(allowed*pi*x/(2L)) shape. */
+      var spatial = type === "open" ? allowed / 2 : allowed / 4; /* full wavelengths fitting */
+      var pts = [];
+      for (var x = 0; x <= W; x += 4) {
+        var frac = x / W;
+        var y;
+        if (type === "open") {
+          y = H / 2 - 35 * Math.sin(2 * Math.PI * spatial * frac);
+        } else {
+          /* closed: envelope node at closed (left) end, antinode at open (right) */
+          y = H / 2 - 35 * Math.sin(Math.PI * frac) * Math.sin(2 * Math.PI * spatial * frac + Math.PI / 2);
+        }
+        pts.push(x + "," + y.toFixed(1));
+      }
+      wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" role="img" aria-label="Standing wave in pipe">' +
+        '<line x1="10" y1="15" x2="10" y2="' + (H - 15) + '" stroke="#9db1c4" stroke-width="3"/>' +
+        (type === "closed" ? '' : '<line x1="' + (W - 10) + '" y1="15" x2="' + (W - 10) + '" y2="' + (H - 15) + '" stroke="#9db1c4" stroke-width="3"/>') +
+        '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#3fb950" stroke-width="2"/>' +
+        '<text x="' + (W / 2) + '" y="' + (H - 2) + '" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">' +
+        (type === "open" ? "OPEN pipe" : "CLOSED pipe") + " \u2014 harmonic " + allowed + "</text></svg>";
+    }
+  }
+  ["pp-l", "pp-type", "pp-k"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", ppRun); el.addEventListener("change", ppRun); }
+  });
+  window.JAMB.onDefault(ppRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["4 m/s", "25 m/s", "100 m/s", "0.25 m/s"], 2,
+      ["That divides.",
+       "That is \u03BB/f inverted.",
+       "Correct: v = f\u03BB = 20 \u00D7 5 = 100 m/s.",
+       "That mis-divides twice."]);
+    window.JAMB.mcq("mini-check-2",
+      ["340 m", "680 m", "1360 m", "85 m"], 1,
+      ["That forgets to multiply by t.",
+       "Correct: d = vt/2 = 340 \u00D7 4/2 = 680 m (the echo round trip!).",
+       "That forgets the \u00F72 \u2014 the classic echo error.",
+       "That divides instead."]);
+    window.JAMB.mcq("mini-check-3",
+      ["85 Hz", "42.5 Hz", "170 Hz", "21.25 Hz"], 1,
+      ["That is the OPEN-pipe answer for L = 2 m (formula swap).",
+       "Correct: closed \u21D2 f\u2081 = v/4L = 340/8 = 42.5 Hz.",
+       "That is the open-pipe L = 1 m value.",
+       "That halves again."]);
+  }
+})();
+</script>
+</body>
+</html>

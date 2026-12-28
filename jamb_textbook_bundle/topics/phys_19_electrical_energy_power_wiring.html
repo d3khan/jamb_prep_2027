@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 19 &mdash; Electrical Energy, Power &amp; House Wiring</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 19, 2027</div>
+  <div class="kicker">Physics &middot; Topic 19 of 23</div>
+  <h1>Electrical Energy, Power &amp; House Wiring</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Electrical power P = VI and the three faces of energy: E = VIt = I&sup2;Rt = V&sup2;t/R.</li>
+  <li>The commercial unit: 1 kWh = 3.6&times;10<sup>6</sup> J, and how electricity bills are computed.</li>
+  <li>Appliance ratings: reading &ldquo;240 V, 60 W&rdquo; to find rated current and resistance.</li>
+  <li>House wiring: live, neutral and earth wires; fuses, circuit breakers and earthing.</li>
+  <li>Why the grid transmits at HIGH voltage: cutting current slashes the I&sup2;R loss.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Core formulas and the commercial unit</h3>
+<pre>Power:      P = VI = I&sup2;R = V&sup2;/R        (watts, W)
+Energy:     E = Pt = VIt = I&sup2;Rt = V&sup2;t/R  (joules when t is in seconds)
+Commercial: 1 kWh = 1000 W &times; 3600 s = 3.6 &times; 10<sup>6</sup> J
+Cost:       cost = (energy in kWh) &times; (tariff per kWh)</pre>
+<p>Why two energy units: the joule is the SI unit but tiny for household use, so the meter bills in
+KILOWATT-HOURS (&ldquo;units&rdquo;). 1 kWh is the energy of a 1 kW heater running for one hour &mdash; about
+3.6 million joules. Convert with E(J) = E(kWh) &times; 3.6&times;10<sup>6</sup>.</p>
+</div>
+
+<h2>1. Electrical energy &amp; power</h2>
+<p><strong>Power</strong> is the rate of using electrical energy (1 watt = 1 joule per second). <strong>Energy</strong>
+is power multiplied by time. Combining P = VI with Ohm&rsquo;s law (V = IR) gives the three interchangeable forms
+&mdash; pick the one matching the quantities you know:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Forms of E = I&sup2;Rt and Friends</h3>
+<pre>E = VIt      (know voltage, current, time)
+E = I&sup2;Rt    (know current, resistance, time)  &larr; JOULE&rsquo;S LAW
+E = V&sup2;t/R   (know voltage, resistance, time)
+P = VI = I&sup2;R = V&sup2;/R  (same substitutions, divided by t)</pre>
+<p>Why E = I&sup2;Rt is the heating law: substituting V = IR into P = VI gives P = I&sup2;R, so the power
+dissipated as HEAT in a resistance grows with the SQUARE of the current. Double the current and the heating
+quadruples &mdash; the reason a loose, high-resistance connection sparks and burns.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; energy in kilowatt-hours and joules</h4>
+<ol class="steps">
+  <li>A 2 kW heater runs for 3 hours.</li>
+  <li><span class="mono">E = Pt = 2 kW &times; 3 h = 6 kWh</span>.</li>
+  <li>In joules: <span class="mono">E = 6 &times; 3.6&times;10<sup>6</sup> = 2.16&times;10<sup>7</sup> J</span>.</li>
+</ol>
+<div class="final-line">E = 6 kWh = 2.16&times;10<sup>7</sup> J</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Joule heating (I&sup2;Rt)</h4>
+<ol class="steps">
+  <li>A 10 &Omega; heater carries 2 A for 5 minutes (300 s).</li>
+  <li><span class="mono">E = I&sup2;Rt = 2&sup2; &times; 10 &times; 300 = 4 &times; 10 &times; 300</span>.</li>
+</ol>
+<div class="final-line">E = 12000 J = 12 kJ</div>
+</div>
+
+<div class="widget" id="w-pe">
+  <div class="widget-title">Try it: power &amp; energy calculator</div>
+  <label>P: <span id="pe-p-val">2.0</span> kW
+    <input type="range" id="pe-p" min="10" max="500" step="10" value="200" style="width:30%;vertical-align:middle"></label>
+  <label>t: <span id="pe-t-val">3.0</span> h
+    <input type="range" id="pe-t" min="1" max="240" step="1" value="30" style="width:30%;vertical-align:middle"></label>
+  <label>tariff: <span id="pe-rate-val">50</span> per kWh
+    <input type="range" id="pe-rate" min="10" max="200" step="5" value="50" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="pe-out">E = 6.0 kWh (2.16e+7 J); cost = &#8358;300</div>
+  <div class="widget-hint">Defaults: a 2 kW heater for 3 hours at &#8358;50/kWh. The meter counts kWh; joules are the SI value.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> mixing seconds with hours in E = Pt.
+<br><span class="w-label">Wrong answer:</span> &ldquo;2 kW &times; 300 s = 600 kWh&rdquo; (time left in seconds while P is in kW).
+<br><strong>Why it is wrong:</strong> for kWh, time MUST be in hours (2 kW &times; 3 h = 6 kWh). For joules, time
+must be in seconds and P in watts (2000 W &times; 10800 s = 2.16&times;10<sup>7</sup> J). Pick one unit system and stay in it.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; E = Pt</div>
+  <p class="small">A 100 W bulb runs for 10 s. The energy it uses is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Computing the electricity bill</h2>
+<p>The utility meter records energy in kilowatt-hours. Your bill is simply the number of &ldquo;units&rdquo;
+(kWh) multiplied by the tariff. Reading a meter means subtracting last month&rsquo;s reading from this month&rsquo;s:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Cost = units &times; tariff</h3>
+<pre>units (kWh) = power (kW) &times; time (h)   [sum over all appliances]
+meter reading: units used = current reading &minus; previous reading
+cost = units &times; tariff per kWh</pre>
+<p>Why kW&times;h and not W&times;s for bills: a household&rsquo;s monthly energy is tens of millions of joules &mdash;
+awkward numbers. The kWh keeps bills readable (a typical home uses 100&ndash;400 units a month). Convert to
+joules only when a question demands SI energy.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; the cost of running a heater</h4>
+<ol class="steps">
+  <li>The 6 kWh from Worked Example 1, at a tariff of &#8358;50 per kWh.</li>
+  <li><span class="mono">cost = 6 &times; 50 = &#8358;300</span>.</li>
+</ol>
+<div class="final-line">Cost = &#8358;300</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting to convert watts to kilowatts before multiplying by hours.
+<br><span class="w-label">Wrong answer:</span> &ldquo;2000 W &times; 3 h = 6000 kWh&rdquo; (instead of 2 kW &times; 3 h = 6 kWh).
+<br><strong>Why it is wrong:</strong> the &ldquo;k&rdquo; in kWh means KILOWATT. Either convert P to kW first, or
+compute in watt-hours and divide by 1000. A 1000&times; slip turns a &#8358;300 bill into &#8358;300000.
+</div>
+
+<h2>3. Appliance ratings: reading &ldquo;240 V, 60 W&rdquo;</h2>
+<p>Every appliance carries a rating plate: the supply voltage it expects and the power it uses. From those two
+numbers you can find the CURRENT it draws and the RESISTANCE of its element &mdash; the two quantities that
+decide fuse sizes and cable thickness:</p>
+
+<div class="rules-box">
+<h3>Key Rule: I = P/V and R = V&sup2;/P</h3>
+<pre>Rated current:  I = P/V       (the current the appliance draws normally)
+Element resistance:  R = V&sup2;/P  (also R = V/I)
+A &ldquo;low-voltage, high-power&rdquo; appliance draws a LARGE current.</pre>
+<p>Why current is the safety quantity: cables and fuses are limited by how much CURRENT they carry before
+overheating (P = I&sup2;R inside the wire). A 2 kW heater at 240 V draws 8.3 A &mdash; far more than a 60 W
+bulb&rsquo;s 0.25 A &mdash; so it needs thicker cable and a bigger fuse. Rating plates exist to tell you exactly that.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; rated current and resistance</h4>
+<ol class="steps">
+  <li>A 2 kW heater rated at 220 V.</li>
+  <li><span class="mono">I = P/V = 2000/220 = 9.09 A</span>.</li>
+  <li><span class="mono">R = V&sup2;/P = 220&sup2;/2000 = 48400/2000 = 24.2 &Omega;</span>.</li>
+</ol>
+<div class="final-line">I = 9.09 A; R = 24.2 &Omega;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; power from voltage and resistance</h4>
+<ol class="steps">
+  <li>A 100 &Omega; element across 200 V.</li>
+  <li><span class="mono">P = V&sup2;/R = 200&sup2;/100 = 40000/100 = 400 W</span>.</li>
+</ol>
+<div class="final-line">P = 400 W</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; rated current of a bulb</h4>
+<ol class="steps">
+  <li>A &ldquo;240 V, 60 W&rdquo; bulb.</li>
+  <li><span class="mono">I = P/V = 60/240 = 0.25 A</span>.</li>
+</ol>
+<div class="final-line">I = 0.25 A</div>
+</div>
+
+<div class="widget" id="w-rate">
+  <div class="widget-title">Try it: appliance rating &amp; fuse picker</div>
+  <label>P: <span id="rt-p-val">1000</span> W
+    <input type="range" id="rt-p" min="20" max="3000" step="20" value="1000" style="width:30%;vertical-align:middle"></label>
+  <label>V: <span id="rt-v-val">240</span> V
+    <input type="range" id="rt-v" min="100" max="250" step="5" value="240" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="rt-out">I = P/V = 4.17 A; R = V&sup2;/P = 57.6 &Omega;; use a 5 A fuse</div>
+  <div class="widget-hint">The fuse is the next standard size ABOVE the running current (standard sizes: 3, 5, 13 A).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; rated current</div>
+  <p class="small">A &ldquo;240 V, 60 W&rdquo; bulb draws a current of&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. House wiring &amp; safety</h2>
+<p>A domestic circuit has THREE wires, and each has one job. Getting them right is the difference between a
+safe home and a fire hazard:</p>
+
+<svg viewBox="0 0 600 200" role="img" aria-label="Domestic wiring: live, neutral and earth" style="width:100%;height:auto;max-width:100%">
+  <rect x="15" y="55" width="85" height="95" rx="4" fill="#1c2333" stroke="#8b949e" stroke-width="2"/>
+  <text x="57" y="95" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">METER</text>
+  <text x="57" y="112" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">+ fuses</text>
+  <line x1="100" y1="75" x2="470" y2="75" stroke="#e3b341" stroke-width="2.5"/>
+  <line x1="100" y1="100" x2="470" y2="100" stroke="#58a6ff" stroke-width="2.5"/>
+  <line x1="100" y1="125" x2="470" y2="125" stroke="#3fb950" stroke-width="2.5"/>
+  <rect x="120" y="69" width="38" height="12" rx="2" fill="#0d1117" stroke="#e3b341" stroke-width="2"/>
+  <text x="139" y="63" text-anchor="middle" fill="#e3b341" font-size="10" font-family="Consolas,monospace">fuse</text>
+  <text x="330" y="70" text-anchor="middle" fill="#e3b341" font-size="11" font-family="Consolas,monospace">LIVE (brown) &mdash; 240 V</text>
+  <text x="330" y="95" text-anchor="middle" fill="#58a6ff" font-size="11" font-family="Consolas,monospace">NEUTRAL (blue) &mdash; ~0 V</text>
+  <text x="300" y="145" text-anchor="middle" fill="#3fb950" font-size="11" font-family="Consolas,monospace">EARTH (green/yellow) &mdash; safety</text>
+  <rect x="470" y="60" width="105" height="85" rx="4" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <text x="522" y="98" text-anchor="middle" fill="#f78166" font-size="11" font-family="Consolas,monospace">APPLIANCE</text>
+  <text x="522" y="114" text-anchor="middle" fill="#9db1c4" font-size="9" font-family="Consolas,monospace">metal body</text>
+  <line x1="522" y1="125" x2="522" y2="168" stroke="#3fb950" stroke-width="2"/>
+  <line x1="505" y1="168" x2="539" y2="168" stroke="#3fb950" stroke-width="2.5"/>
+  <line x1="510" y1="174" x2="534" y2="174" stroke="#3fb950" stroke-width="2"/>
+  <line x1="515" y1="180" x2="529" y2="180" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="565" y="172" fill="#3fb950" font-size="10" font-family="Consolas,monospace">earth</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Wires, the Fuse, the Breaker</h3>
+<pre>LIVE (brown):   carries 240 V a.c. TO the appliance &mdash; the dangerous wire.
+NEUTRAL (blue): completes the circuit, returns current, at ~0 V.
+EARTH (green/yellow): safety path to the metal body &rarr; leaks current to ground.
+FUSE: fits the LIVE wire ONLY; melts and breaks the circuit if I exceeds its rating.
+BREAKER: resettable switch that trips on overcurrent (modern replacement for fuses).
+DOMESTIC APPLIANCES ARE WIRED IN PARALLEL: each gets the full 240 V and works independently.</pre>
+<p>Why the fuse goes in LIVE: if the fuse were in NEUTRAL, blowing it would stop the current but leave the
+appliance still connected to 240 V &mdash; a shock hazard. Fusing the LIVE wire guarantees that a blown fuse
+isolates the appliance from the dangerous supply. Why parallel: in series, one appliance switching off would
+cut every other, and each would get only a share of the 240 V.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; choosing a fuse</h4>
+<ol class="steps">
+  <li>A 1 kW appliance runs on 240 V. Standard fuse sizes: 3 A, 5 A, 13 A.</li>
+  <li><span class="mono">I = P/V = 1000/240 = 4.17 A</span>.</li>
+  <li>A 3 A fuse would blow in normal use; the next size above 4.17 A is 5 A.</li>
+</ol>
+<div class="final-line">Use a 5 A fuse</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> fitting a fuse rated BELOW (or far above) the normal current.
+<br><span class="w-label">Wrong answer:</span> &ldquo;A 4.17 A appliance on a 3 A fuse&rdquo; (blows constantly) or &ldquo;on a 30 A fuse&rdquo; (never protects).
+<br><strong>Why it is wrong:</strong> the fuse must sit just ABOVE the working current &mdash; high enough to ignore
+normal surges, low enough to melt before the cable overheats. Too small = nuisance blowing; too large = no protection.
+</div>
+
+<h2>5. Transmission: why the grid uses high voltage</h2>
+<p>Power delivered is P = VI. For a FIXED power, raising the voltage lowers the current &mdash; and line loss
+goes as I&sup2;R. So the grid steps voltage UP for transmission (tiny current, tiny loss) and steps it DOWN
+near homes (safe, usable voltage):</p>
+
+<svg viewBox="0 0 640 175" role="img" aria-label="Power transmission: step-up, line, step-down" style="width:100%;height:auto;max-width:100%">
+  <circle cx="40" cy="80" r="16" fill="none" stroke="#3fb950" stroke-width="2"/>
+  <text x="40" y="86" text-anchor="middle" fill="#3fb950" font-size="15" font-family="Consolas,monospace">~</text>
+  <text x="40" y="116" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">a.c. generator</text>
+  <line x1="56" y1="80" x2="100" y2="80" stroke="#8b949e" stroke-width="2"/>
+  <rect x="100" y="55" width="36" height="50" rx="3" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <path d="M109,64 q6,5 0,10 q6,5 0,10 q6,5 0,10" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+  <path d="M127,64 q-6,5 0,10 q-6,5 0,10 q-6,5 0,10" fill="none" stroke="#58a6ff" stroke-width="1.5"/>
+  <text x="118" y="122" text-anchor="middle" fill="#58a6ff" font-size="10" font-family="Consolas,monospace">step-up</text>
+  <line x1="136" y1="68" x2="470" y2="68" stroke="#8b949e" stroke-width="2"/>
+  <line x1="136" y1="92" x2="470" y2="92" stroke="#8b949e" stroke-width="2"/>
+  <g stroke="#9db1c4" stroke-width="1.5" fill="none">
+    <line x1="230" y1="55" x2="230" y2="105"/><line x1="220" y1="68" x2="240" y2="68"/><line x1="220" y1="92" x2="240" y2="92"/>
+    <line x1="330" y1="55" x2="330" y2="105"/><line x1="320" y1="68" x2="340" y2="68"/><line x1="320" y1="92" x2="340" y2="92"/>
+    <line x1="430" y1="55" x2="430" y2="105"/><line x1="420" y1="68" x2="440" y2="68"/><line x1="420" y1="92" x2="440" y2="92"/>
+  </g>
+  <text x="300" y="42" text-anchor="middle" fill="#f85149" font-size="11" font-family="Consolas,monospace">I&sup2;R loss (heat)</text>
+  <line x1="300" y1="48" x2="300" y2="60" stroke="#f85149" stroke-width="1.5"/>
+  <polygon points="300,66 296,58 304,58" fill="#f85149"/>
+  <text x="300" y="150" text-anchor="middle" fill="#3fb950" font-size="11" font-family="Consolas,monospace">high V &rarr; low I &rarr; low loss</text>
+  <rect x="470" y="55" width="36" height="50" rx="3" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <path d="M479,64 q6,5 0,10 q6,5 0,10 q6,5 0,10" fill="none" stroke="#f78166" stroke-width="1.5"/>
+  <path d="M497,64 q-6,5 0,10 q-6,5 0,10 q-6,5 0,10" fill="none" stroke="#f78166" stroke-width="1.5"/>
+  <text x="488" y="122" text-anchor="middle" fill="#f78166" font-size="10" font-family="Consolas,monospace">step-down</text>
+  <line x1="506" y1="80" x2="545" y2="80" stroke="#8b949e" stroke-width="2"/>
+  <rect x="545" y="72" width="42" height="30" fill="#1c2333" stroke="#e6edf3" stroke-width="2"/>
+  <polygon points="545,72 566,54 587,72" fill="none" stroke="#e6edf3" stroke-width="2"/>
+  <text x="566" y="120" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">homes</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: Loss &prop; 1/V&sup2;</h3>
+<pre>P = VI fixed &rArr; I = P/V  (raise V, lower I)
+Line loss = I&sup2;R = (P/V)&sup2;R &prop; 1/V&sup2;
+Step UP at the station (small I, small loss); STEP DOWN near homes (safe V).</pre>
+<p>Why the square matters: doubling the voltage halves the current, which cuts the loss to ONE QUARTER.
+That is why national grids run at hundreds of kilovolts &mdash; it is the only way to ship big power across
+long distances without melting the wires.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; the cost of transmitting at low voltage</h4>
+<ol class="steps">
+  <li>Transmit 100 kW through a 1 &Omega; line, first at 2000 V, then at 200 V.</li>
+  <li>At 2000 V: <span class="mono">I = P/V = 100000/2000 = 50 A; loss = I&sup2;R = 50&sup2; &times; 1 = 2500 W</span>.</li>
+  <li>At 200 V: <span class="mono">I = 100000/200 = 500 A; loss = 500&sup2; &times; 1 = 250000 W</span>.</li>
+  <li>Ten times lower voltage &rArr; ten times the current &rArr; ONE HUNDRED times the loss.</li>
+</ol>
+<div class="final-line">Loss ratio = 100&times; (the 2000 V line wins)</div>
+</div>
+
+<div class="widget" id="w-trans">
+  <div class="widget-title">Try it: transmission loss explorer (P = 100 kW, line R = 1 &Omega;)</div>
+  <label>Voltage: <span id="tr-v-val">2000</span> V
+    <input type="range" id="tr-v" min="200" max="10000" step="100" value="2000" style="width:48%;vertical-align:middle"></label>
+  <div class="widget-out" id="tr-out">I = 50.0 A; line loss I&sup2;R = 2500 W (2.5% of 100 kW)</div>
+  <div class="widget-hint">Crank the voltage up and watch the loss collapse as 1/V&sup2;. At 200 V the same power loses 250000 W &mdash; 100&times; worse.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; loss scaling</div>
+  <p class="small">If the transmission voltage is DOUBLED (same power, same line), the I&sup2;R loss becomes&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The commercial unit of electrical energy is
+<ul class="options"><li>A. joule</li><li>B. kilowatt-hour</li><li>C. watt</li><li>D. volt</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The power consumed when V = 12 V and I = 2 A is
+<ul class="options"><li>A. 24 W</li><li>B. 6 W</li><li>C. 60 W</li><li>D. 14 W</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> One kilowatt-hour equals
+<ul class="options"><li>A. 3.6&times;10<sup>6</sup> J</li><li>B. 3.6&times;10<sup>3</sup> J</li><li>C. 1000 J</li><li>D. 3.6&times;10<sup>5</sup> J</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The energy used by a 100 W bulb in 10 s is
+<ul class="options"><li>A. 1000 J</li><li>B. 10 J</li><li>C. 100 J</li><li>D. 10000 J</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The SI unit of electrical power is
+<ul class="options"><li>A. joule</li><li>B. watt</li><li>C. kWh</li><li>D. ampere</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> A fuse is connected in series with the
+<ul class="options"><li>A. neutral wire</li><li>B. earth wire</li><li>C. live wire</li><li>D. antenna</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The earth wire exists to
+<ul class="options"><li>A. increase the voltage</li><li>B. carry leakage current to ground (safety)</li><li>C. reduce resistance</li><li>D. store charge</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Domestic appliances are connected in
+<ul class="options"><li>A. series</li><li>B. parallel</li><li>C. series&ndash;parallel</li><li>D. any arrangement</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A &ldquo;240 V, 60 W&rdquo; bulb draws a current of
+<ul class="options"><li>A. 0.25 A</li><li>B. 4 A</li><li>C. 14400 A</li><li>D. 2.5 A</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The heat produced by 2 A through 10 &Omega; for 300 s (E = I&sup2;Rt) is
+<ul class="options"><li>A. 600 J</li><li>B. 6000 J</li><li>C. 12000 J</li><li>D. 60000 J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">11.</span> In modern (IEC) colours, the LIVE wire is
+<ul class="options"><li>A. blue</li><li>B. green</li><li>C. brown</li><li>D. yellow</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Power is transmitted at high voltage in order to
+<ul class="options"><li>A. increase the current</li><li>B. reduce the current and the I&sup2;R loss</li><li>C. increase the resistance</li><li>D. reduce the frequency</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The power dissipated by 200 V across 100 &Omega; (P = V&sup2;/R) is
+<ul class="options"><li>A. 0.5 W</li><li>B. 2 W</li><li>C. 20000 W</li><li>D. 400 W</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The main function of a fuse is to
+<ul class="options"><li>A. increase the current</li><li>B. store energy</li><li>C. step down the voltage</li><li>D. melt and break the circuit on overcurrent</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Electricity bills are measured in
+<ul class="options"><li>A. watts</li><li>B. joules</li><li>C. kWh (&ldquo;units&rdquo;)</li><li>D. amperes</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A 2 kW kettle runs for 0.5 hour. Find the energy used in kWh and in joules.
+<div class="theory-final">[Final Answer: 1 kWh = 3.6&times;10<sup>6</sup> J]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A family uses 250 kWh in a month at a tariff of &#8358;50 per kWh. Find the cost.
+<div class="theory-final">[Final Answer: &#8358;12500]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A 1 kW heater is rated at 250 V. Find its rated current and element resistance.
+<div class="theory-final">[Final Answer: I = 4 A; R = 62.5 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the heat released by 3 A flowing through 5 &Omega; for 2 minutes (E = I&sup2;Rt).
+<div class="theory-final">[Final Answer: 5400 J]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A 1 kW appliance runs on 240 V. Find its current and choose a standard fuse (sizes 3 A, 5 A, 13 A).
+<div class="theory-final">[Final Answer: I &asymp; 4.17 A; use a 5 A fuse]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Explain, using I&sup2;R loss, why the national grid transmits at high voltage. <em>(Cross-topic: links to Physics Topic 21 &mdash; a.c. circuits, where transformers make high-voltage transmission possible.)</em>
+<div class="theory-final">[Final Answer: high V &rArr; low I (I = P/V); loss = I&sup2;R &prop; 1/V&sup2;, so raising V slashes the heat loss in the lines]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A bulb is rated &ldquo;240 V, 60 W&rdquo;. Find its resistance and the energy it uses in 10 hours.
+<div class="theory-final">[Final Answer: R = 960 &Omega;; 0.6 kWh = 2.16&times;10<sup>6</sup> J]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Ten 40 W bulbs run 5 hours a day for 30 days. Find the total energy in kWh and the cost at &#8358;50 per kWh.
+<div class="theory-final">[Final Answer: 60 kWh; &#8358;3000]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (kilowatt-hour).</strong> The meter bills in kWh (&ldquo;units&rdquo;); the joule is the SI unit but far too small for bills.
+<span class="distractor-note">A is the SI unit; C is power; D is potential difference.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. A (24 W).</strong> P = VI = 12 &times; 2 = 24 W.
+<span class="distractor-note">B divides (12/2); C and D mis-combine.</span>
+<span class="rel">Where to re-learn: Section 1, P = VI.</span></div>
+
+<div class="explanation"><strong>3. A (3.6&times;10<sup>6</sup> J).</strong> 1 kWh = 1000 W &times; 3600 s = 3.6&times;10<sup>6</sup> J.
+<span class="distractor-note">B, C, D mis-place powers of ten.</span>
+<span class="rel">Where to re-learn: Section 1, commercial unit.</span></div>
+
+<div class="explanation"><strong>4. A (1000 J).</strong> E = Pt = 100 &times; 10 = 1000 J.
+<span class="distractor-note">B divides; C drops the time; D gains a factor of 10.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>5. B (watt).</strong> Power is energy per second: 1 W = 1 J/s.
+<span class="distractor-note">A (joule) is energy; C (kWh) is the commercial energy unit; D is current.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>6. C (live wire).</strong> Fusing the LIVE wire guarantees a blown fuse isolates the appliance from 240 V.
+<span class="distractor-note">A (neutral) would leave the appliance live; B (earth) is a safety path, not switched; D is nonsense.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>7. B (carry leakage current to ground).</strong> The earth wire bonds the metal body to ground so a fault trips protection instead of electrifying the case.
+<span class="distractor-note">A, C, D describe unrelated effects.</span>
+<span class="rel">Where to re-learn: Section 4, diagram and Key Rule.</span></div>
+
+<div class="explanation"><strong>8. B (parallel).</strong> Parallel gives every appliance the full 240 V and independent switching.
+<span class="distractor-note">A (series) would share voltage and couple everything; C, D are not standard domestic wiring.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. A (0.25 A).</strong> I = P/V = 60/240 = 0.25 A.
+<span class="distractor-note">B inverts (240/60 = 4); C multiplies (240&times;60); D mis-places the decimal.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>10. C (12000 J).</strong> E = I&sup2;Rt = 2&sup2; &times; 10 &times; 300 = 4 &times; 10 &times; 300 = 12000 J.
+<span class="distractor-note">A, B, D mis-square or mis-multiply.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>11. C (brown).</strong> IEC: live = brown, neutral = blue, earth = green/yellow.
+<span class="distractor-note">A (blue) is neutral; B (green) is earth; D (yellow) was old-code earth.</span>
+<span class="rel">Where to re-learn: Section 4, wiring diagram.</span></div>
+
+<div class="explanation"><strong>12. B (reduce current and I&sup2;R loss).</strong> For fixed P, raising V lowers I, and loss = I&sup2;R &prop; 1/V&sup2;.
+<span class="distractor-note">A is the opposite; C, D are unaffected by transmission voltage.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. D (400 W).</strong> P = V&sup2;/R = 200&sup2;/100 = 40000/100 = 400 W.
+<span class="distractor-note">A inverts; B is V/R; C multiplies (200&times;100).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>14. D (melt and break the circuit on overcurrent).</strong> The fuse is a deliberate weak link that melts before cables overheat.
+<span class="distractor-note">A is the opposite; B is a capacitor&rsquo;s job; C is a transformer&rsquo;s job.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule; Worked Example 7.</span></div>
+
+<div class="explanation"><strong>15. C (kWh, &ldquo;units&rdquo;).</strong> The meter counts kilowatt-hours; the bill is units &times; tariff.
+<span class="distractor-note">A (watt) is power; B (joule) is SI energy but impractical for billing; D is current.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 1 kWh = 3.6&times;10<sup>6</sup> J.</strong> E = Pt = 2 kW &times; 0.5 h = 1 kWh; &times; 3.6&times;10<sup>6</sup> = 3.6&times;10<sup>6</sup> J.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. &#8358;12500.</strong> cost = units &times; tariff = 250 &times; 50 = &#8358;12500.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. I = 4 A; R = 62.5 &Omega;.</strong> I = P/V = 1000/250 = 4 A; R = V&sup2;/P = 250&sup2;/1000 = 62500/1000 = 62.5 &Omega;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 5400 J.</strong> E = I&sup2;Rt = 3&sup2; &times; 5 &times; 120 = 9 &times; 5 &times; 120 = 5400 J (t = 2 min = 120 s).
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 (convert minutes!).</span></div>
+
+<div class="explanation"><strong>T5. I &asymp; 4.17 A; use a 5 A fuse.</strong> I = P/V = 1000/240 = 4.17 A; the next standard size above 4.17 A is 5 A (a 3 A fuse would blow in normal use).
+<span class="rel">Where to re-learn: Section 4, Worked Example 7 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T6. Explained.</strong> For a fixed transmitted power P = VI, raising the voltage lowers the current (I = P/V). Line loss = I&sup2;R, so it falls with the SQUARE of current &mdash; i.e. as 1/V&sup2;. Doubling V quarters the loss. That is why grids step up to hundreds of kV for transmission and step down near homes.
+<span class="rel">Where to re-learn: Section 5, Worked Example 8; cross-reference Physics Topic 21 (transformers).</span></div>
+
+<div class="explanation"><strong>T7. R = 960 &Omega;; 0.6 kWh = 2.16&times;10<sup>6</sup> J.</strong> R = V&sup2;/P = 240&sup2;/60 = 57600/60 = 960 &Omega;; E = Pt = 60 W &times; 10 h = 600 Wh = 0.6 kWh = 0.6 &times; 3.6&times;10<sup>6</sup> = 2.16&times;10<sup>6</sup> J.
+<span class="rel">Where to re-learn: Section 3, Worked Examples 5&ndash;6.</span></div>
+
+<div class="explanation"><strong>T8. 60 kWh; &#8358;3000.</strong> P<sub>total</sub> = 10 &times; 40 = 400 W = 0.4 kW; E = 0.4 &times; 5 h &times; 30 = 60 kWh; cost = 60 &times; 50 = &#8358;3000.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T21:35:23Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 19 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- power & energy calculator ---- */
+  function peRun() {
+    var el = document.getElementById("pe-p");
+    if (!el) return;
+    var P = parseInt(el.value, 10) / 100;
+    var t = parseInt(document.getElementById("pe-t").value, 10) / 10;
+    var rate = parseInt(document.getElementById("pe-rate").value, 10);
+    var pv = document.getElementById("pe-p-val"), tv = document.getElementById("pe-t-val"),
+        rv = document.getElementById("pe-rate-val"), out = document.getElementById("pe-out");
+    if (pv) pv.textContent = P.toFixed(1);
+    if (tv) tv.textContent = t.toFixed(1);
+    if (rv) rv.textContent = rate;
+    if ([P, t, rate].some(isNaN)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var eKwh = P * t;
+    var eJ = eKwh * 3.6e6;
+    var cost = eKwh * rate;
+    if (out) out.textContent = "E = " + eKwh.toFixed(1) + " kWh (" + eJ.toExponential(2) +
+      " J); cost = \u20A6" + cost.toFixed(0);
+  }
+  ["pe-p", "pe-t", "pe-rate"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", peRun);
+  });
+  window.JAMB.onDefault(peRun);
+
+  /* ---- appliance rating & fuse picker ---- */
+  function rateRun() {
+    var el = document.getElementById("rt-p");
+    if (!el) return;
+    var P = parseFloat(el.value);
+    var V = parseFloat(document.getElementById("rt-v").value);
+    var pv = document.getElementById("rt-p-val"), vv = document.getElementById("rt-v-val"),
+        out = document.getElementById("rt-out");
+    if (pv) pv.textContent = P;
+    if (vv) vv.textContent = V;
+    if ([P, V].some(isNaN) || V === 0 || P === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var I = P / V;
+    var R = V * V / P;
+    var std = [3, 5, 13, 15, 20, 30];
+    var fuse = std[std.length - 1];
+    for (var i = 0; i < std.length; i++) { if (std[i] > I) { fuse = std[i]; break; } }
+    if (out) out.textContent = "I = P/V = " + I.toFixed(2) + " A; R = V\u00B2/P = " + R.toFixed(1) +
+      " \u03A9; use a " + fuse + " A fuse";
+  }
+  ["rt-p", "rt-v"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", rateRun);
+  });
+  window.JAMB.onDefault(rateRun);
+
+  /* ---- transmission loss explorer ---- */
+  function transRun() {
+    var el = document.getElementById("tr-v");
+    if (!el) return;
+    var V = parseFloat(el.value);
+    var vv = document.getElementById("tr-v-val"), out = document.getElementById("tr-out");
+    if (vv) vv.textContent = V;
+    if (isNaN(V) || V === 0) { if (out) out.textContent = "Drag the slider."; return; }
+    var P = 100000, R = 1;
+    var I = P / V;
+    var loss = I * I * R;
+    if (out) out.textContent = "I = " + I.toFixed(1) + " A; line loss I\u00B2R = " + loss.toFixed(0) +
+      " W (" + (loss / P * 100).toFixed(1) + "% of 100 kW)";
+  }
+  var trv = document.getElementById("tr-v");
+  if (trv) trv.addEventListener("input", transRun);
+  window.JAMB.onDefault(transRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["10 J", "100 J", "1000 J", "10000 J"], 2,
+      ["That divides instead of multiplying.",
+       "That ignores the 10 s of running time.",
+       "Correct: E = Pt = 100 \u00D7 10 = 1000 J.",
+       "That gains a factor of 10."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0.25 A", "4 A", "14400 A", "2.5 A"], 0,
+      ["Correct: I = P/V = 60/240 = 0.25 A.",
+       "That inverts the ratio (240/60 = 4).",
+       "That multiplies (240 \u00D7 60).",
+       "That mis-places the decimal."]);
+    window.JAMB.mcq("mini-check-3",
+      ["doubles", "quadruples", "halves", "quarters"], 3,
+      ["That is linear thinking \u2014 loss goes as I\u00B2, not I.",
+       "That squares in the wrong direction.",
+       "That uses 1/V, not 1/V\u00B2.",
+       "Correct: loss \u221D 1/V\u00B2, so doubling V quarters the loss."]);
+  }
+})();
+</script>
+</body>
+</html>

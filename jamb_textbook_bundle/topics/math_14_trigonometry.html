@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 14 — Trigonometry: Ratios, Special Angles, Identities &amp; Equations</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 11 - Jan 12, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 14 of 22</div>
+  <h1>Trigonometry: Ratios, Special Angles, Identities &amp; Equations</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The three ratios (SOH-CAH-TOA) and the special-angle table you should know cold: 30&deg;, 45&deg;, 60&deg;.</li>
+  <li>Radians and degrees &mdash; the conversion &pi; rad = 180&deg; and why calculators care.</li>
+  <li>The fundamental identity sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; = 1 and its friends.</li>
+  <li>Solving trig equations on 0&deg; &le; x &le; 360&deg; using CAST diagrams (where each ratio is positive).</li>
+  <li>Laws of sines and cosines, and the area formula &frac12;ab sin C.</li>
+</ul>
+
+<h2>1. The three ratios <span class="sub-date-badge" title="Study date: Jan 11, 2027">Jan 11</span></h2>
+<p>In a right triangle with an acute angle &theta;: <strong>S</strong>in = <strong>O</strong>pposite/<strong>H</strong>ypotenuse,
+<strong>C</strong>os = <strong>A</strong>djacent/<strong>H</strong>ypotenuse, <strong>T</strong>an = <strong>O</strong>pposite/<strong>A</strong>djacent.
+Memory hook: <strong>SOH CAH TOA</strong>.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Special-Angle Table (memorise this)</h3>
+<pre>            30&deg;        45&deg;        60&deg;
+sin         1/2        &radic;2/2      &radic;3/2
+cos         &radic;3/2     &radic;2/2      1/2
+tan         1/&radic;3      1           &radic;3</pre>
+<p>Trick that regenerates the table: write sin as &radic;n/2 for n = 1, 2, 3 going up
+(30&deg;: &radic;1/2 = 1/2; 45&deg;: &radic;2/2; 60&deg;: &radic;3/2), then cos runs the SAME list backwards,
+and tan = sin &divide; cos.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Reading the table</h4>
+<ol class="steps">
+  <li>sin 30&deg; = 1/2 = 0.5.</li>
+  <li>cos 60&deg; = 1/2 (cos runs backwards: cos 60&deg; = sin 30&deg;).</li>
+  <li>tan 45&deg; = 1 (sin 45&deg; = cos 45&deg;, so their ratio is 1).</li>
+</ol>
+<div class="final-line">sin 30&deg; = 1/2, &nbsp;cos 60&deg; = 1/2, &nbsp;tan 45&deg; = 1</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Degrees and radians</h4>
+<ol class="steps">
+  <li>&pi; rad = 180&deg;, so 1 rad = 180/&pi; &asymp; 57.3&deg;.</li>
+  <li>&pi;/3 rad = 180/3 = <span class="mono">60&deg;</span>.</li>
+  <li>90&deg; = &pi;/2 rad; 45&deg; = &pi;/4 rad; 150&deg; = 5&pi;/6 rad.</li>
+</ol>
+<div class="final-line">&pi;/3 = 60&deg;; &nbsp;90&deg; = &pi;/2; &nbsp;150&deg; = 5&pi;/6</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> swapping sin and cos columns: &ldquo;cos 30&deg; = 1/2&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 1/2 (that is sin 30&deg; and cos 60&deg;).
+<br><strong>Why it is wrong:</strong> cos DECREASES as the angle grows (cos 0&deg; = 1, cos 90&deg; = 0),
+so cos 30&deg; must be the LARGER value &radic;3/2 &asymp; 0.866, not 0.5. Sanity-check any table value
+against the direction the curve moves.
+</div>
+
+<div class="widget" id="w-uc">
+  <div class="widget-title">Try it: unit-circle explorer</div>
+  <label>&theta;: <span id="uc-t-val">30&deg;</span>
+    <input type="range" id="uc-t" min="0" max="360" step="15" value="30" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="uc-out">sin 30 = 0.5, cos 30 = 0.866, tan 30 = 0.577</div>
+  <div class="widget-hint">Drag through 0&deg;, 90&deg;, 180&deg;, 270&deg; and watch which ratios go negative (the CAST diagram in motion).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; the table</div>
+  <p class="small">What is sin 30&deg;?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Identities <span class="sub-date-badge" title="Study date: Jan 12, 2027">Jan 12</span></h2>
+<p>An identity is true for EVERY angle. The master identity comes from Pythagoras on the unit circle:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Core Identities</h3>
+<pre>sin&sup2;&theta; + cos&sup2;&theta; = 1          (master; from Pythagoras)
+1 + tan&sup2;&theta; = sec&sup2;&theta;          (divide the master by cos&sup2;)
+1 - sin&sup2;&theta; = cos&sup2;&theta;          (rearranged master)
+tan&theta; = sin&theta; / cos&theta;
+sin(A &plusmn; B) = sinA cosB &plusmn; cosA sinB
+cos(A &minus; B) = cosA cosB + sinA sinB
+cos 2A = 1 - 2sin&sup2;A = 2cos&sup2;A - 1 = cos&sup2;A - sin&sup2;A</pre>
+<p>Why sin<sup>2</sup> + cos<sup>2</sup> = 1: on the unit circle, a point at angle &theta; is
+(cos &theta;, sin &theta;), and its distance from the origin is 1 &mdash; Pythagoras again.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Verifying an identity at a test angle</h4>
+<p>Check (1 &minus; sin<sup>2</sup>A)/cos A = cos A at A = 40&deg;.</p>
+<ol class="steps">
+  <li>1 &minus; sin<sup>2</sup>40&deg; = cos<sup>2</sup>40&deg; (master identity).</li>
+  <li>cos<sup>2</sup>40&deg; / cos 40&deg; = cos 40&deg;. &#10003; (Numerically: 0.5868.../0.766... = 0.766... &#10003;.)</li>
+</ol>
+<div class="final-line">Identity confirmed &mdash; and it holds for ALL A (with cos A &ne; 0)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Double angle: 2 sin 30&deg; cos 30&deg;</h4>
+<ol class="steps">
+  <li>2 x (1/2) x (&radic;3/2) = &radic;3/2.</li>
+  <li>And sin 60&deg; = &radic;3/2 &mdash; consistent with sin 2A = 2 sin A cos A at A = 30&deg;. &#10003;</li>
+</ol>
+<div class="final-line">2 sin 30&deg; cos 30&deg; = sin 60&deg; = &radic;3/2</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> writing sin(A + B) = sin A + sin B.
+<br><span class="w-label">Wrong answer:</span> sin(30&deg; + 60&deg;) = sin 30&deg; + sin 60&deg; = 0.5 + 0.866 = 1.366 &mdash; impossible, since sine never exceeds 1!
+<br><strong>Why it is wrong:</strong> trig functions are NOT linear. The correct expansion is
+sin A cos B + cos A sin B. Quick range check catches most bogus &ldquo;expansions&rdquo;:
+|sin| &le; 1 and |cos| &le; 1 always.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; identity surgery</div>
+  <p class="small">If sin A = 3/5 (A acute), what is cos A?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Solving trig equations (CAST thinking) <span class="sub-date-badge" title="Study date: Jan 12, 2027">Jan 12</span></h2>
+<p>On 0&deg; &le; x &le; 360&deg;, most equations have TWO solutions. The reason: each ratio is positive
+in some quadrants and negative in others &mdash; the CAST diagram (All-Sin-Tan-Cos: which ratios are
+positive in quadrants I, II, III, IV).</p>
+
+<div class="rules-box">
+<h3>Key Rule: Two-Solution Pattern</h3>
+<pre>sin x = +k  ->  x = &theta;  and  180&deg; &minus; &theta;      (positive in Q1, Q2)
+cos x = +k  ->  x = &theta;  and  360&deg; &minus; &theta;      (positive in Q1, Q4)
+tan x = +k  ->  x = &theta;  and  180&deg; + &theta;      (positive in Q1, Q3)
+(where &theta; is the calculator's principal answer)</pre>
+<p>Example: sin x = 1/2 &rArr; &theta; = 30&deg; &rArr; x = 30&deg; or 150&deg;. Both verify: sin 150&deg; = sin 30&deg; = 1/2.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; sin x = 1/2 on 0&deg;&ndash;360&deg;</h4>
+<ol class="steps">
+  <li>Principal: &theta; = 30&deg;.</li>
+  <li>Sine is positive in Q1 and Q2 &rArr; second solution 180&deg; &minus; 30&deg; = 150&deg;.</li>
+</ol>
+<div class="final-line">x = 30&deg; or 150&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; cos x = 1/2 on 0&deg;&ndash;360&deg;</h4>
+<ol class="steps">
+  <li>Principal: &theta; = 60&deg;.</li>
+  <li>Cosine is positive in Q1 and Q4 &rArr; second solution 360&deg; &minus; 60&deg; = 300&deg;.</li>
+</ol>
+<div class="final-line">x = 60&deg; or 300&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; A linear equation: 2 cos x &minus; 1 = 0</h4>
+<ol class="steps">
+  <li>Rearrange: <span class="mono">cos x = 1/2</span>.</li>
+  <li>That is Worked Example 6 &rArr; x = 60&deg; or 300&deg;.</li>
+</ol>
+<div class="final-line">x = 60&deg; or 300&deg;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> giving only the calculator&rsquo;s principal answer for sin x = 1/2 (&ldquo;x = 30&deg;&rdquo;).
+<br><span class="w-label">Wrong answer:</span> 30&deg; alone &mdash; missing 150&deg;.
+<br><strong>Why it is wrong:</strong> the calculator returns ONE answer (Q1); the equation asks for ALL
+answers in the range. Draw the sine curve or recall CAST: there is a second crossing at 180&deg; &minus; &theta;.
+JAMB options almost always include the half-answer as a trap.
+</div>
+
+<h2>4. Laws of sines and cosines</h2>
+<div class="rules-box">
+<h3>Key Rule: For Any Triangle (sides a, b, c opposite angles A, B, C)</h3>
+<pre>Law of Sines:    a/sinA = b/sinB = c/sinC
+Law of Cosines:  c&sup2; = a&sup2; + b&sup2; &minus; 2ab cosC
+Area:            = &frac12; ab sinC</pre>
+<p>Use cosines when you know TWO sides and the included angle (or all three sides);
+use sines when you know a side-and-angle PAIR plus one more piece. Cosines generalises
+Pythagoras: when C = 90&deg;, cos C = 0 and it collapses to c&sup2; = a&sup2; + b&sup2;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Law of Sines</h4>
+<p>In a triangle, A = 30&deg;, a = 10, B = 90&deg;. Find b.</p>
+<ol class="steps">
+  <li><span class="mono">b = a sinB / sinA = 10 x sin 90&deg; / sin 30&deg; = 10 x 1 / (1/2)</span>.</li>
+</ol>
+<div class="final-line">b = 20</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; Law of Cosines</h4>
+<p>a = 3, b = 4, included angle C = 60&deg;. Find c.</p>
+<ol class="steps">
+  <li><span class="mono">c<sup>2</sup> = 9 + 16 &minus; 2(3)(4)(cos 60&deg;) = 25 &minus; 24(1/2) = 13</span>.</li>
+</ol>
+<div class="final-line">c = &radic;13 &asymp; 3.606</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Area with &frac12;ab sin C</h4>
+<p>a = 10, b = 8, C = 30&deg;.</p>
+<ol class="steps">
+  <li><span class="mono">Area = &frac12; x 10 x 8 x sin 30&deg; = 40 x (1/2)</span>.</li>
+</ol>
+<div class="final-line">Area = 20 square units</div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> bearings and angles of elevation (Topic 18) are trig equations in
+work clothes; Physics Topic 03 (projectiles) resolves vectors with sin/cos; Physics Topic 14
+(waves) lives on sin graphs. The table and identities here power all of them.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; two solutions</div>
+  <p class="small">Solve cos x = 1/2 on 0&deg; &le; x &le; 360&deg;.</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> sin 30&deg; equals
+<ul class="options"><li>A. 1/2</li><li>B. &radic;2/2</li><li>C. &radic;3/2</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> cos 60&deg; equals
+<ul class="options"><li>A. &radic;3/2</li><li>B. 1/2</li><li>C. &radic;2/2</li><li>D. 0</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> tan 45&deg; equals
+<ul class="options"><li>A. 0</li><li>B. 1/2</li><li>C. 1</li><li>D. &radic;3</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> sin<sup>2</sup> 45&deg; + cos<sup>2</sup> 45&deg; equals
+<ul class="options"><li>A. 0</li><li>B. 1/2</li><li>C. 1</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> 90&deg; in radians is
+<ul class="options"><li>A. &pi;/2</li><li>B. &pi;/3</li><li>C. &pi;/4</li><li>D. &pi;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> If sin &theta; = &radic;3/2 (0&deg; &lt; &theta; &lt; 90&deg;), then &theta; is
+<ul class="options"><li>A. 30&deg;</li><li>B. 45&deg;</li><li>C. 60&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> cos 0&deg; equals
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. &minus;1</li><li>D. 1/2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The solutions of sin x = 1/2 for 0&deg; &le; x &le; 360&deg; are
+<ul class="options"><li>A. 30&deg; and 150&deg;</li><li>B. 60&deg; and 120&deg;</li><li>C. 30&deg; only</li><li>D. 150&deg; only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> tan 60&deg; equals
+<ul class="options"><li>A. 1/&radic;3</li><li>B. 1</li><li>C. &radic;3</li><li>D. &radic;2</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">10.</span> cos 90&deg; equals
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. &minus;1</li><li>D. 1/2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> sin<sup>2</sup>A + cos<sup>2</sup>A equals
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. sin A</li><li>D. cos A</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> 2 sin 30&deg; cos 30&deg; equals <em>(Multi-concept: double-angle pattern.)</em>
+<ul class="options"><li>A. 1/2</li><li>B. &radic;3/2</li><li>C. 1</li><li>D. &radic;2/2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> In a right triangle, sin A is
+<ul class="options"><li>A. opposite/hypotenuse</li><li>B. adjacent/hypotenuse</li><li>C. opposite/adjacent</li><li>D. hypotenuse/opposite</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> cos 30&deg; equals
+<ul class="options"><li>A. 1/2</li><li>B. &radic;2/2</li><li>C. &radic;3/2</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The solutions of cos x = 1/2 for 0&deg; &le; x &le; 360&deg; are
+<ul class="options"><li>A. 60&deg; and 300&deg;</li><li>B. 60&deg; and 120&deg;</li><li>C. 30&deg; and 330&deg;</li><li>D. 60&deg; only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Convert 150&deg; to radians.
+<div class="theory-final">[Final Answer: 5&pi;/6]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Solve sin x = cos x for 0&deg; &le; x &le; 360&deg;.
+<div class="theory-final">[Final Answer: 45&deg; and 225&deg;]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Show that (1 &minus; sin<sup>2</sup>A)/cos A = cos A.
+<div class="theory-final">[Final Answer: proven via sin<sup>2</sup>+cos<sup>2</sup>=1]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Using the law of cosines, find the third side when a = 7, b = 5 and the included angle C = 120&deg;.
+<div class="theory-final">[Final Answer: c = &radic;109 &asymp; 10.44]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the area of a triangle with a = 10, b = 8 and included angle C = 30&deg;.
+<div class="theory-final">[Final Answer: 20 square units]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Solve 2 cos x &minus; 1 = 0 for 0&deg; &le; x &le; 360&deg;. <em>(Multi-concept: rearrange then CAST.)</em>
+<div class="theory-final">[Final Answer: 60&deg; and 300&deg;]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A boy 1.6 m tall stands 50 m from a tree; the angle of elevation of the top is 30&deg;. Find the tree&rsquo;s height above his eye level. <em>(Cross-topic: links to Topic 18 &mdash; angles of elevation.)</em>
+<div class="theory-final">[Final Answer: 50 tan 30&deg; = 50/&radic;3 &asymp; 28.87 m]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Verify the compound-angle formula sin(A + B) = sinA cosB + cosA sinB at A = 60&deg;, B = 30&deg;.
+<div class="theory-final">[Final Answer: both sides = 1 = sin 90&deg;]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (1/2).</strong> Table: sin 30&deg; = 1/2 (&radic;1/2).
+<span class="distractor-note">B is sin 45&deg;; C is sin 60&deg;; D is sin 90&deg;.</span>
+<span class="rel">Where to re-learn: Section 1, special-angle table.</span></div>
+
+<div class="explanation"><strong>2. B (1/2).</strong> cos runs the sin list backwards: cos 60&deg; = sin 30&deg; = 1/2.
+<span class="distractor-note">A is cos 30&deg;; C is cos 45&deg;; D is cos 90&deg;.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. C (1).</strong> tan 45&deg; = sin 45&deg;/cos 45&deg; = 1 (equal numerator and denominator).
+<span class="distractor-note">A (0) is tan 0&deg;; B (1/2) is unrelated; D (&radic;3) is tan 60&deg;.</span>
+<span class="rel">Where to re-learn: Section 1, tan = sin &divide; cos.</span></div>
+
+<div class="explanation"><strong>4. C (1).</strong> The master identity: sin<sup>2</sup>&theta; + cos<sup>2</sup>&theta; = 1 for ANY &theta;. At 45&deg;: (&radic;2/2)<sup>2</sup> + (&radic;2/2)<sup>2</sup> = 1/2 + 1/2 = 1.
+<span class="distractor-note">B (1/2) keeps only one square; A (0) confuses with a difference; D (2) adds the unsquared values.</span>
+<span class="rel">Where to re-learn: Section 2, master identity.</span></div>
+
+<div class="explanation"><strong>5. A (&pi;/2).</strong> 180&deg; = &pi; rad &rArr; 90&deg; = &pi;/2.
+<span class="distractor-note">B (&pi;/3) is 60&deg;; C (&pi;/4) is 45&deg;; D (&pi;) is 180&deg;.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>6. C (60&deg;).</strong> sin 60&deg; = &radic;3/2.
+<span class="distractor-note">A (30&deg;) gives 1/2; B (45&deg;) gives &radic;2/2; D (90&deg;) gives 1.</span>
+<span class="rel">Where to re-learn: Section 1, table.</span></div>
+
+<div class="explanation"><strong>7. B (1).</strong> cos 0&deg; = 1 (the point (1, 0) on the unit circle).
+<span class="distractor-note">A (0) is cos 90&deg;; C (&minus;1) is cos 180&deg;; D (1/2) is cos 60&deg;.</span>
+<span class="rel">Where to re-learn: Section 2, unit-circle picture.</span></div>
+
+<div class="explanation"><strong>8. A (30&deg; and 150&deg;).</strong> Principal 30&deg;; sine positive in Q1 and Q2 &rArr; 180&deg; &minus; 30&deg; = 150&deg;.
+<span class="distractor-note">B uses the cosine pattern; C and D keep only one solution (the calculator trap).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>9. C (&radic;3).</strong> tan 60&deg; = sin 60&deg;/cos 60&deg; = (&radic;3/2)/(1/2) = &radic;3.
+<span class="distractor-note">A (1/&radic;3) is tan 30&deg;; B (1) is tan 45&deg;; D (&radic;2) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, tan = sin &divide; cos.</span></div>
+
+<div class="explanation"><strong>10. A (0).</strong> cos 90&deg; = 0 (the point (0, 1) on the unit circle).
+<span class="distractor-note">B (1) is cos 0&deg;; C (&minus;1) is cos 180&deg;; D (1/2) is cos 60&deg;.</span>
+<span class="rel">Where to re-learn: Section 2, unit circle.</span></div>
+
+<div class="explanation"><strong>11. B (1).</strong> The master identity, true for every A.
+<span class="distractor-note">A (0) confuses with sin<sup>2</sup> &minus; cos<sup>2</sup>; C and D mix function names.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule box.</span></div>
+
+<div class="explanation"><strong>12. B (&radic;3/2).</strong> 2 x (1/2) x (&radic;3/2) = &radic;3/2 = sin 60&deg; (double-angle check).
+<span class="distractor-note">A (1/2) is sin 30&deg;; C (1) is sin 90&deg;; D (&radic;2/2) is sin 45&deg;.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>13. A (opposite/hypotenuse).</strong> SOH: sin = Opposite/Hypotenuse.
+<span class="distractor-note">B is cos (CAH); C is tan (TOA); D inverts sin.</span>
+<span class="rel">Where to re-learn: Section 1, SOH-CAH-TOA.</span></div>
+
+<div class="explanation"><strong>14. C (&radic;3/2).</strong> cos 30&deg; = sin 60&deg; = &radic;3/2 &asymp; 0.866.
+<span class="distractor-note">A (1/2) is the sin/cos swap trap; B (&radic;2/2) is cos 45&deg;; D (1) is cos 0&deg;.</span>
+<span class="rel">Where to re-learn: Section 1, table and its mistake box.</span></div>
+
+<div class="explanation"><strong>15. A (60&deg; and 300&deg;).</strong> Principal 60&deg;; cosine positive in Q1 and Q4 &rArr; 360&deg; &minus; 60&deg; = 300&deg;.
+<span class="distractor-note">B (60&deg;, 120&deg;) uses the SINE pattern (180&deg; &minus; &theta;); C (30&deg;, 330&deg;) mixes tables; D keeps one solution.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; CAST pattern box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 5&pi;/6.</strong> 150&deg; x &pi;/180&deg; = 150&pi;/180 = 5&pi;/6 (divide by 30).
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 45&deg; and 225&deg;.</strong> sin x = cos x &hArr; tan x = 1 &hArr; x = 45&deg; (Q1) or 180&deg; + 45&deg; = 225&deg; (Q3, where tan is positive). Verify: sin 225&deg; = cos 225&deg; = &minus;&radic;2/2. &#10003;
+<span class="rel">Where to re-learn: Section 3, CAST; tan pattern (Q1, Q3).</span></div>
+
+<div class="explanation"><strong>T3. Proven.</strong> 1 &minus; sin<sup>2</sup>A = cos<sup>2</sup>A (master rearranged); cos<sup>2</sup>A / cos A = cos A. &#8718; (valid whenever cos A &ne; 0).
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T4. c = &radic;109 &asymp; 10.44.</strong> c<sup>2</sup> = 49 + 25 &minus; 2(7)(5)cos 120&deg; = 74 &minus; 70(&minus;1/2) = 74 + 35 = 109.
+<span class="distractor-note">Error: using cos 120&deg; = +1/2 (it is &minus;1/2 &mdash; obtuse angles have negative cosine), which would give c<sup>2</sup> = 39.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 9; CAST for the sign of cos in Q2.</span></div>
+
+<div class="explanation"><strong>T5. 20 square units.</strong> Area = &frac12; ab sinC = &frac12; x 10 x 8 x sin 30&deg; = 40 x 1/2 = 20.
+<span class="rel">Where to re-learn: Section 4, Worked Example 10.</span></div>
+
+<div class="explanation"><strong>T6. 60&deg; and 300&deg;.</strong> cos x = 1/2 &rArr; principal 60&deg;; Q4 partner 300&deg;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T7. &asymp; 28.87 m.</strong> tan 30&deg; = h/50 &rArr; h = 50 tan 30&deg; = 50/&radic;3 &asymp; 28.87 m (above eye level; add 1.6 m for the full tree height if asked).
+<span class="rel">Where to re-learn: Section 4 ratios; cross-reference Topic 18 (bearings and elevation).</span></div>
+
+<div class="explanation"><strong>T8. Both sides = 1.</strong> LHS: sin(60&deg; + 30&deg;) = sin 90&deg; = 1. RHS: sin60 cos30 + cos60 sin30 = (&radic;3/2)(&radic;3/2) + (1/2)(1/2) = 3/4 + 1/4 = 1. &#10003;
+<span class="rel">Where to re-learn: Section 2, compound-angle formulas and its mistake box.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:17:32Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 14 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- unit-circle explorer ---- */
+  function ucRun() {
+    var t = parseFloat(document.getElementById("uc-t").value);
+    var out = document.getElementById("uc-out");
+    var tv = document.getElementById("uc-t-val");
+    if (tv) tv.textContent = t + "\u00B0";
+    if (isNaN(t)) { out.textContent = "Drag the slider."; return; }
+    var r = t * Math.PI / 180;
+    var s = Math.sin(r), c = Math.cos(r);
+    var tan = Math.abs(c) < 1e-9 ? "undefined" : (s / c).toFixed(4).replace(/\.?0+$/, "");
+    var q = t === 0 || t === 90 || t === 180 || t === 270 || t === 360 ? " (axis)" :
+      (t < 90 ? " Q1: all positive" : t < 180 ? " Q2: sin positive" : t < 270 ? " Q3: tan positive" : " Q4: cos positive");
+    out.textContent = "sin " + t + "\u00B0 = " + s.toFixed(4).replace(/\.?0+$/, "") +
+      ",  cos " + t + "\u00B0 = " + c.toFixed(4).replace(/\.?0+$/, "") +
+      ",  tan " + t + "\u00B0 = " + tan + q;
+  }
+  var ucT = document.getElementById("uc-t");
+  if (ucT) ucT.addEventListener("input", ucRun);
+  window.JAMB.onDefault(ucRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["1/2", "\u221A2/2", "\u221A3/2", "1"], 0,
+      ["Correct: sin 30\u00B0 = \u221A1/2 = 1/2.",
+       "That is sin 45\u00B0.",
+       "That is sin 60\u00B0.",
+       "That is sin 90\u00B0."]);
+    window.JAMB.mcq("mini-check-2",
+      ["4/5", "3/4", "2/5", "5/3"], 0,
+      ["Correct: cos\u00B2 = 1 \u2212 9/25 = 16/25 \u21D2 cos = 4/5 (acute \u21D2 positive).",
+       "That is tan A, not cos A.",
+       "That halves the numerator wrongly.",
+       "That exceeds 1 \u2014 impossible for a cosine."]);
+    window.JAMB.mcq("mini-check-3",
+      ["60\u00B0 only", "60\u00B0 and 300\u00B0", "60\u00B0 and 120\u00B0", "30\u00B0 and 330\u00B0"], 1,
+      ["The calculator trap: there is a second solution in Q4.",
+       "Correct: cos positive in Q1 and Q4 \u21D2 60\u00B0 and 360\u00B0\u221260\u00B0 = 300\u00B0.",
+       "That is the sine pattern (180\u00B0 \u2212 \u03B8).",
+       "That mixes up the 30\u00B0 table row."]);
+  }
+})();
+</script>
+</body>
+</html>

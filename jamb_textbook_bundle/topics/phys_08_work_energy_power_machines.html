@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 08 — Work, Energy, Power &amp; Simple Machines</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 4, 2027</div>
+  <div class="kicker">Physics &middot; Topic 08 of 23</div>
+  <h1>Work, Energy, Power &amp; Simple Machines</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Work: W = Fs cos &theta; &mdash; and the two cases where work is ZERO (perpendicular force, no displacement).</li>
+  <li>Kinetic and potential energy, and the work&ndash;energy theorem (net work = &Delta;KE).</li>
+  <li>Power: how FAST work is done; efficiency and energy losses in real machines.</li>
+  <li>Simple machines: levers, pulleys, inclined planes &mdash; MA, VR and why &ldquo;you can&rsquo;t get something for nothing&rdquo;.</li>
+  <li>Conservation of energy: PE &harr; KE trade-offs in free fall and pendulums.</li>
+</ul>
+
+<h2>1. Work</h2>
+<p>In physics, work is NOT effort &mdash; it is force TRANSFERRED through displacement. Holding a
+heavy bag still does ZERO physics work (no displacement), however tired your arm gets.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Work and Its Zero Cases</h3>
+<pre>W = F s cos&theta;     (&theta; = angle between force and displacement; unit: joule, J)
+&theta; = 0&deg;   (force along motion):  W = Fs        (maximum)
+&theta; = 90&deg; (force &perp; motion):    W = 0         (carrying horizontally: gravity does NO work)
+&theta; = 180&deg; (force opposes):      W = &minus;Fs      (friction, braking)</pre>
+<p>Why cos&theta;: only the force COMPONENT ALONG the displacement moves things along it; the
+perpendicular component is absorbed by constraints (the ground, your arm, the rail).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Straight push</h4>
+<ol class="steps">
+  <li>A 10 N force moves a box 5 m along the force direction.</li>
+  <li><span class="mono">W = 10 x 5 x cos 0&deg; = 50 J</span>.</li>
+</ol>
+<div class="final-line">W = 50 J</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Angled pull</h4>
+<ol class="steps">
+  <li>A 20 N force at 60&deg; to the motion, displacement 3 m.</li>
+  <li><span class="mono">W = 20 x 3 x cos 60&deg; = 60 x 0.5 = 30 J</span>.</li>
+</ol>
+<div class="final-line">W = 30 J (half the force component does the work)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Gravity does the bookkeeping</h4>
+<p>A 2 kg object falls 3 m (g = 10 m/s&sup2;).</p>
+<ol class="steps">
+  <li>Work by gravity: <span class="mono">W = mgh = 2 x 10 x 3 = 60 J</span> (force and displacement both down, &theta; = 0).</li>
+  <li>That 60 J became KE &mdash; check: v = &radic;(2gh) = &radic;60 &asymp; 7.75 m/s; KE = &frac12;(2)(60) = 60 J. &#10003;</li>
+</ol>
+<div class="final-line">W(gravity) = 60 J = &Delta;KE</div>
+</div>
+
+<div class="widget" id="w-work">
+  <div class="widget-title">Try it: work explorer</div>
+  <label>Force: <span id="wk-f-val">20</span> N
+    <input type="range" id="wk-f" min="1" max="50" step="1" value="20" style="width:35%;vertical-align:middle"></label>
+  <label>Distance: <span id="wk-s-val">3</span> m
+    <input type="range" id="wk-s" min="1" max="20" step="1" value="3" style="width:35%;vertical-align:middle"></label>
+  <label>Angle &theta;: <span id="wk-t-val">60&deg;</span>
+    <input type="range" id="wk-t" min="0" max="180" step="5" value="60" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="wk-out">W = 30.0 J</div>
+  <div class="widget-hint">Drag &theta; to 90&deg;: work hits ZERO (perpendicular force). Past 90&deg; it goes NEGATIVE (force opposes motion &mdash; braking).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; zero work</div>
+  <p class="small">A porter carries a load horizontally at constant speed. The work done BY THE CARRYING FORCE on the load is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Energy and the work&ndash;energy theorem</h2>
+<div class="rules-box">
+<h3>Key Rule: The Energy Toolkit</h3>
+<pre>Kinetic energy:   KE = &frac12;mv&sup2;        (doubling v QUADRUPLES KE)
+Gravitational PE: PE = mgh           (relative to a chosen zero level)
+Work-energy theorem: net work = &Delta;KE = &frac12;m(v&sup2; &minus; u&sup2;)
+Conservation:     PE + KE = constant (no friction); friction converts ME to heat</pre>
+<p>Why KE &prop; v&sup2;: work to accelerate = &int;F ds = &int;ma v dt... integrating gives &frac12;mv&sup2;.
+The square is why speeding is so much more dangerous than doubling speed suggests: 2x speed =
+4x energy to dissipate in a crash.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; KE and its square law</h4>
+<ol class="steps">
+  <li>m = 2 kg at 3 m/s: KE = <span class="mono">&frac12;(2)(9) = 9 J</span>.</li>
+  <li>Double the speed (6 m/s): KE = <span class="mono">&frac12;(2)(36) = 36 J</span> &mdash; four times, not two.</li>
+</ol>
+<div class="final-line">KE x 4 when v x 2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; PE &harr; KE in free fall</h4>
+<p>A 5 kg stone falls from 4 m (g = 10).</p>
+<ol class="steps">
+  <li>PE at top = <span class="mono">5 x 10 x 4 = 200 J</span>; KE at top = 0.</li>
+  <li>At the bottom: all 200 J is KE &rArr; <span class="mono">v = &radic;(2x200/5) = &radic;80 &asymp; 8.94 m/s</span>.</li>
+  <li>Cross-check: v = &radic;(2gh) = &radic;80 &#10003; &mdash; mass cancels, again.</li>
+</ol>
+<div class="final-line">v &asymp; 8.94 m/s at the bottom</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; KE scaling</div>
+  <p class="small">A car doubles its speed. Its kinetic energy becomes&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Power and efficiency</h2>
+<div class="rules-box">
+<h3>Key Rule: Power, MA, VR, Efficiency</h3>
+<pre>Power:      P = W/t = Fs/t        (unit: watt, W = J/s)
+            Also P = Fv (force x speed, for constant force along motion)
+Mechanical advantage:  MA = load / effort
+Velocity ratio:        VR = effort distance / load distance
+Efficiency:            &eta; = output work / input work = MA / VR   (x100% for percent)
+Ideal machine:         &eta; = 100%  ->  MA = VR
+Real machine:          &eta; &lt; 100%  (friction: input work &gt; output work)</pre>
+<p>Why &eta; can never reach 100% in practice: friction always takes a slice of the input. A machine
+multiply FORCE, never ENERGY &mdash; that is the golden rule of simple machines (conservation of energy
+again): force x distance in = force x distance out (at best).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Power of a lifter</h4>
+<ol class="steps">
+  <li>A 60 kg person climbs 10 m in 20 s: work = <span class="mono">60 x 10 x 10 = 6000 J</span>.</li>
+  <li><span class="mono">P = 6000/20 = 300 W</span>.</li>
+</ol>
+<div class="final-line">P = 300 W</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Machine efficiency</h4>
+<p>A machine takes 500 J of input and delivers 400 J of useful output.</p>
+<ol class="steps">
+  <li><span class="mono">&eta; = 400/500 = 0.8 = 80%</span>; 100 J lost to friction/heat.</li>
+  <li>If MA = 5 and &eta; = 80%, then VR = MA/&eta; = 5/0.8 = 6.25.</li>
+</ol>
+<div class="final-line">&eta; = 80%; losses are real, always</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Lever and inclined plane</h4>
+<ol class="steps">
+  <li>Lever: effort 20 N at 1 m from the fulcrum; load 0.4 m away.
+      <span class="mono">Load = 20 x 1/0.4 = 50 N</span> (moments balance &mdash; Physics Topic 06).</li>
+  <li>Inclined plane (frictionless): raise a 100 N load 1 m using a 5 m ramp:
+      <span class="mono">F = 100 x 1/5 = 20 N</span>. Less force, but 5 m instead of 1 m &mdash; same work (100 J).</li>
+</ol>
+<div class="final-line">Machines trade distance for force; work is conserved at best</div>
+</div>
+
+<div class="widget" id="w-machine">
+  <div class="widget-title">Try it: machine efficiency calculator</div>
+  <label>Load: <span id="mc-l-val">500</span> N
+    <input type="range" id="mc-l" min="10" max="1000" step="10" value="500" style="width:35%;vertical-align:middle"></label>
+  <label>Effort: <span id="mc-e-val">125</span> N
+    <input type="range" id="mc-e" min="10" max="1000" step="5" value="125" style="width:35%;vertical-align:middle"></label>
+  <label>Effort distance: <span id="mc-d-val">2.5</span> m
+    <input type="range" id="mc-d" min="5" max="100" step="1" value="25" style="width:35%;vertical-align:middle"></label>
+  <label>Load distance: <span id="mc-h-val">0.5</span> m
+    <input type="range" id="mc-h" min="1" max="50" step="1" value="5" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="mc-out">MA = 4.0; VR = 5.0; η = 80.0% (input 312.5 J, output 250.0 J)</div>
+  <div class="widget-hint">Watch &eta; stay below 100%: push effort distance down or load up and the machine &ldquo;leans&rdquo; on friction. MA = VR only in the ideal limit.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> claiming a machine can give &gt;100% efficiency or &ldquo;more output than input&rdquo;.
+<br><span class="w-label">Wrong answer:</span> &ldquo;a lever with MA 5 and VR 4 gives &eta; = 125%&rdquo;.
+<br><strong>Why it is wrong:</strong> energy conservation forbids it &mdash; output work can at best EQUAL
+input work. If your numbers give &eta; &gt; 100%, the MA/VR/effort-distance figures are inconsistent
+(re-check the distances). Real machines always lose a slice to friction.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; machine limits</div>
+  <p class="small">The efficiency of a real machine is always&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The SI unit of work is the
+<ul class="options"><li>A. newton</li><li>B. joule</li><li>C. watt</li><li>D. pascal</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> A 5 N force moves a box 4 m along the force. The work done is
+<ul class="options"><li>A. 1.25 J</li><li>B. 9 J</li><li>C. 20 J</li><li>D. 1 J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The kinetic energy of a 4 kg body at 5 m/s is
+<ul class="options"><li>A. 20 J</li><li>B. 40 J</li><li>C. 50 J</li><li>D. 100 J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The potential energy of a 3 kg mass at 10 m (g = 10) is
+<ul class="options"><li>A. 30 J</li><li>B. 300 J</li><li>C. 0.3 J</li><li>D. 3 J</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Power is defined as
+<ul class="options"><li>A. work divided by time</li><li>B. work times time</li><li>C. time divided by work</li><li>D. work times time squared</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The work done by a force perpendicular to the displacement is
+<ul class="options"><li>A. maximum</li><li>B. zero</li><li>C. half</li><li>D. infinite</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A machine with MA = 4 and VR = 5 has efficiency
+<ul class="options"><li>A. 80%</li><li>B. 125%</li><li>C. 20%</li><li>D. 50%</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The mechanical advantage of a single FIXED pulley is
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 0.5</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Kinetic energy is proportional to
+<ul class="options"><li>A. v</li><li>B. v&sup2;</li><li>C. 1/v</li><li>D. &radic;v</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A 100 W machine running for 10 s does
+<ul class="options"><li>A. 10 J</li><li>B. 100 J</li><li>C. 1000 J</li><li>D. 1 J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The efficiency of any machine can never exceed
+<ul class="options"><li>A. 50%</li><li>B. 100%</li><li>C. 200%</li><li>D. infinity</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The work done against gravity lifting a 2 kg mass 5 m (g = 10) is
+<ul class="options"><li>A. 10 J</li><li>B. 50 J</li><li>C. 100 J</li><li>D. 500 J</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A car doubles its speed. Its kinetic energy becomes
+<ul class="options"><li>A. 2x</li><li>B. 4x</li><li>C. &radic;2x</li><li>D. half</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The unit of power is the
+<ul class="options"><li>A. joule</li><li>B. newton</li><li>C. watt</li><li>D. N/m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The advantage of an inclined plane is that it
+<ul class="options"><li>A. needs less force over a longer distance</li><li>B. needs more force</li><li>C. shortens the distance</li><li>D. reduces the work done</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the work done lifting a 50 kg mass 2 m (g = 10), and the power if it takes 5 s.
+<div class="theory-final">[Final Answer: W = 1000 J; P = 200 W]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A machine does 800 J of work in 20 s. Find its power.
+<div class="theory-final">[Final Answer: 40 W]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the KE of a 2 kg body at 6 m/s, and the work needed to stop it.
+<div class="theory-final">[Final Answer: KE = 36 J; stopping work = 36 J]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A lever has effort 30 N at 0.6 m from the fulcrum and a load arm of 0.2 m. Find the load lifted.
+<div class="theory-final">[Final Answer: 90 N]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A machine has input 2000 J and output 1500 J. Find its efficiency and the energy lost. <em>(Multi-concept: efficiency + conservation.)</em>
+<div class="theory-final">[Final Answer: 75%; 500 J lost]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A 500 N load is raised 0.5 m by a 125 N effort moving 2.5 m. Find MA, VR and efficiency.
+<div class="theory-final">[Final Answer: MA = 4; VR = 5; η = 80%]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A 60 kg runner moves at 6 m/s. Find their kinetic energy.
+<div class="theory-final">[Final Answer: 1080 J]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the work done by a 20 N force at 60&deg; to the motion over 3 m. <em>(Cross-topic: links to Maths Topic 14 &mdash; cos 60&deg; = 1/2; and Topic 18 &mdash; components.)</em>
+<div class="theory-final">[Final Answer: 30 J]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (joule).</strong> Work = N x m = J.
+<span class="distractor-note">A (N) is force; C (W) is power; D (Pa) is pressure.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. C (20 J).</strong> W = Fs = 5 x 4 = 20 (&theta; = 0).
+<span class="distractor-note">A (1.25) divides; B (9) adds; D (1) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. C (50 J).</strong> KE = &frac12;(4)(25) = 50.
+<span class="distractor-note">A (20) forgets the &frac12;... that is mv/... ; B (40) is mv = 20... ; D (100) forgets &frac12; AND doubles.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>4. B (300 J).</strong> PE = mgh = 3 x 10 x 10 = 300.
+<span class="distractor-note">A (30) mis-multiplies; C (0.3) divides; D (3) copies the mass.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>5. A (work/time).</strong> P = W/t &mdash; how FAST energy transfers.
+<span class="distractor-note">B, C, D mis-arrange the definition.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>6. B (zero).</strong> cos 90&deg; = 0 &rArr; W = 0 (e.g. gravity on a horizontally carried load).
+<span class="distractor-note">A (maximum) is &theta; = 0; C (half) is &theta; = 60; D is unphysical.</span>
+<span class="rel">Where to re-learn: Section 1, zero cases; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>7. A (80%).</strong> &eta; = MA/VR = 4/5 = 0.8 = 80%.
+<span class="distractor-note">B (125%) is what MA=5, VR=4 would give &mdash; an IMPOSSIBLE &gt;100% machine (see the mistake box); C (20%) and D (50%) mis-divide.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule (&eta; = MA/VR); the &gt;100% mistake box; T6 below for the full worked version.</span></div>
+
+<div class="explanation"><strong>8. A (1).</strong> A fixed pulley changes direction only &mdash; effort = load, MA = 1.
+<span class="distractor-note">B (2) is the MOVABLE pulley; C (0.5) is a distance-disadvantage machine; D (4) is a block-and-tackle.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8 context.</span></div>
+
+<div class="explanation"><strong>9. B (v&sup2;).</strong> KE = &frac12;mv&sup2;.
+<span class="distractor-note">A (v) is momentum&rsquo;s dependence; C and D invert.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;why KE &prop; v&sup2;&rdquo;.</span></div>
+
+<div class="explanation"><strong>10. C (1000 J).</strong> W = Pt = 100 x 10 = 1000.
+<span class="distractor-note">A (10) divides; B (100) is one second; D (1) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 3, P = W/t rearranged.</span></div>
+
+<div class="explanation"><strong>11. B (100%).</strong> Energy conservation: output &le; input, always.
+<span class="distractor-note">A (50%) is arbitrary; C, D violate conservation.</span>
+<span class="rel">Where to re-learn: Section 3, mistake box; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>12. C (100 J).</strong> W = mgh = 2 x 10 x 5 = 100.
+<span class="distractor-note">A (10) mis-multiplies; B (50) forgets g... that is mg; D (500) multiplies by 100.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>13. B (4x).</strong> KE &prop; v&sup2; &rArr; 2&sup2; = 4.
+<span class="distractor-note">A (2x) is the linear trap; C (&radic;2x) inverts the square; D halves.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>14. C (watt).</strong> 1 W = 1 J/s.
+<span class="distractor-note">A (J) is energy; B (N) is force; D (N/m) is a stiffness unit.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>15. A.</strong> Less force over MORE distance &mdash; the work stays (at best) the same.
+<span class="distractor-note">B is the opposite; C shortens distance (that costs MORE force); D is impossible (work is conserved at best, never reduced by the machine itself).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8; &ldquo;machines multiply force, not energy&rdquo;.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. W = 1000 J; P = 200 W.</strong> W = 50 x 10 x 2 = 1000 J. P = 1000/5 = 200 W.
+<span class="rel">Where to re-learn: Sections 2 and 3; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T2. 40 W.</strong> P = 800/20 = 40.
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>T3. KE = 36 J; stopping work = 36 J.</strong> KE = &frac12;(2)(36) = 36 J. Work&ndash;energy theorem: net work to stop = &Delta;KE = 0 &minus; 36 = &minus;36 J (36 J taken BY the brakes).
+<span class="rel">Where to re-learn: Section 2, work&ndash;energy theorem.</span></div>
+
+<div class="explanation"><strong>T4. 90 N.</strong> Moments: 30(0.6) = Load(0.2) &rArr; Load = 18/0.2 = 90 N.
+<span class="rel">Where to re-learn: Section 3, Worked Example 8; Physics Topic 06 (moments).</span></div>
+
+<div class="explanation"><strong>T5. 75%; 500 J lost.</strong> &eta; = 1500/2000 = 0.75. Loss = 2000 &minus; 1500 = 500 J (conservation: it all went somewhere &mdash; heat).
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. MA = 4; VR = 5; &eta; = 80%.</strong> MA = 500/125 = 4. VR = 2.5/0.5 = 5. &eta; = MA/VR = 4/5 = 80%. Consistent (&eta; &lt; 100% &#10003;).
+<span class="rel">Where to re-learn: Section 3, Key Rule; Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T7. 1080 J.</strong> KE = &frac12;(60)(36) = 1080 J.
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>T8. 30 J.</strong> W = Fs cos&theta; = 20 x 3 x cos 60&deg; = 60 x 0.5 = 30 J.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; cross-reference Maths Topic 14 (cos 60&deg;).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:42:35Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 08 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- work explorer ---- */
+  function wkRun() {
+    var f = parseFloat(document.getElementById("wk-f").value);
+    var s = parseFloat(document.getElementById("wk-s").value);
+    var t = parseFloat(document.getElementById("wk-t").value);
+    var out = document.getElementById("wk-out");
+    ["wk-f", "wk-s", "wk-t"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [f, s, t + "\u00B0"][i];
+    });
+    if ([f, s, t].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var W = f * s * Math.cos(t * Math.PI / 180);
+    out.textContent = "W = " + f + " \u00D7 " + s + " \u00D7 cos " + t + "\u00B0 = " +
+      W.toFixed(1) + " J" +
+      (Math.abs(t - 90) < 0.1 ? "  (perpendicular: ZERO work)" :
+       t > 90 ? "  (negative: force opposes motion)" :
+       Math.abs(t) < 0.1 ? "  (aligned: maximum work)" : "");
+  }
+  ["wk-f", "wk-s", "wk-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", wkRun);
+  });
+  window.JAMB.onDefault(wkRun);
+
+  /* ---- machine efficiency calculator ---- */
+  function mcRun() {
+    var L = parseFloat(document.getElementById("mc-l").value);
+    var E = parseFloat(document.getElementById("mc-e").value);
+    var dE = parseInt(document.getElementById("mc-d").value, 10) / 10;
+    var dL = parseInt(document.getElementById("mc-h").value, 10) / 10;
+    var out = document.getElementById("mc-out");
+    ["mc-l", "mc-e", "mc-d", "mc-h"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [L, E, dE, dL][i];
+    });
+    if ([L, E, dE, dL].some(isNaN) || E === 0 || dL === 0) { out.textContent = "Set valid values."; return; }
+    var MA = L / E;
+    var VR = dE / dL;
+    var input = E * dE, output = L * dL;
+    var eff = output / input * 100;
+    out.textContent = "MA = " + MA.toFixed(2) + ";  VR = " + VR.toFixed(2) +
+      ";  \u03B7 = " + eff.toFixed(1) + "% (input " + input.toFixed(1) + " J, output " + output.toFixed(1) + " J)" +
+      (eff > 100.01 ? "  \u2717 IMPOSSIBLE (>100%) \u2014 the distances/forces are inconsistent!" :
+       Math.abs(eff - 100) < 0.01 ? "  (ideal machine: MA = VR)" : "");
+  }
+  ["mc-l", "mc-e", "mc-d", "mc-h"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", mcRun);
+  });
+  window.JAMB.onDefault(mcRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Maximum (Fs)", "Zero (force \u22A5 displacement)", "Half", "Negative"], 1,
+      ["That would need displacement ALONG the force.",
+       "Correct: the carrying force is vertical, the motion horizontal \u21D2 cos 90\u00B0 = 0.",
+       "That is \u03B8 = 60\u00B0.",
+       "Negative needs \u03B8 > 90\u00B0."]);
+    window.JAMB.mcq("mini-check-2",
+      ["2x", "4x", "\u221A2x", "Half"], 1,
+      ["That is the linear trap \u2014 KE goes as v\u00B2.",
+       "Correct: KE \u221D v\u00B2 \u21D2 2\u00B2 = 4.",
+       "That inverts the square.",
+       "That is what happens when speed HALVES."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Exactly 100%", "Less than 100%", "More than 100%", "Any value"], 1,
+      ["100% is the IDEAL limit \u2014 friction always takes a slice.",
+       "Correct: output work < input work because of friction (\u03B7 < 100%).",
+       "That violates energy conservation.",
+       "Physics puts a hard ceiling at 100%."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 21 — Statistics: Central Tendency &amp; Dispersion</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 21 - Jan 22, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 21 of 22</div>
+  <h1>Statistics: Central Tendency &amp; Dispersion</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Mean, median and mode for raw (ungrouped) data &mdash; and when each one lies to you.</li>
+  <li>Grouped data: midpoints, the grouped mean, and the median-class formula.</li>
+  <li>Dispersion: range, variance and standard deviation &mdash; and why SD is in the SAME units as the data.</li>
+  <li>Effects of shifting (+c) and scaling (x k) on mean and SD.</li>
+  <li>Reading frequency tables like a statistician.</li>
+</ul>
+
+<h2>1. Mean, median, mode (raw data) <span class="sub-date-badge" title="Study date: Jan 21, 2027">Jan 21</span></h2>
+<div class="rules-box">
+<h3>Key Rule: The Three Averages</h3>
+<pre>Mean   = (sum of all values) / (how many)
+Median = the MIDDLE value AFTER SORTING (even count: average the two middle ones)
+Mode   = the most FREQUENT value (may not exist; may be several)</pre>
+<p>Why median needs sorting: &ldquo;middle&rdquo; is a POSITION word, and positions only exist in order.
+Why mean is sensitive: one huge outlier drags it, while the median barely moves &mdash; that is why
+house prices quote medians.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; All three at once: 4, 7, 7, 9, 13</h4>
+<ol class="steps">
+  <li>Mean: <span class="mono">(4 + 7 + 7 + 9 + 13)/5 = 40/5 = 8</span>.</li>
+  <li>Median: already sorted; middle (3rd) value = <span class="mono">7</span>.</li>
+  <li>Mode: 7 appears twice (most) &rArr; <span class="mono">7</span>.</li>
+</ol>
+<div class="final-line">Mean 8, median 7, mode 7</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Even count: 2, 4, 6, 8</h4>
+<ol class="steps">
+  <li>Sorted; two middle values are 4 and 6.</li>
+  <li>Median = <span class="mono">(4 + 6)/2 = 5</span> (there is no data value AT 5 &mdash; the median need not be a member of the data!).</li>
+</ol>
+<div class="final-line">Median = 5</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> finding the median WITHOUT sorting: &ldquo;median of 5, 3, 8, 2, 7 is 8 (the middle as written)&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 8.
+<br><strong>Why it is wrong:</strong> sort first &rArr; 2, 3, 5, 7, 8 &rArr; middle is 5. Half the data (2, 3) lies below and half (7, 8) above ONLY after sorting.
+</div>
+
+<div class="widget" id="w-stats">
+  <div class="widget-title">Try it: live statistics calculator (comma-separated data)</div>
+  <label>Data: <input type="text" id="st-data" value="4, 7, 7, 9, 13, 2, 8" size="30"></label>
+  <button type="button" id="st-go" class="primary">Compute</button>
+  <div class="widget-out" id="st-out">n = 7; mean = 7.14; median = 7; mode = 7; range = 11</div>
+  <div class="widget-hint">Type any comma-separated numbers (add a huge outlier like 500 and watch the mean jump while the median barely moves).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; median discipline</div>
+  <p class="small">What is the median of 5, 3, 8, 2, 7?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Grouped data</h2>
+<p>When data comes in class intervals (0&ndash;9, 10&ndash;19, &hellip;) with frequencies, individual values
+are lost. We use <strong>midpoints</strong> as stand-ins:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Grouped Mean and Median</h3>
+<pre>Class midpoint = (lower + upper) / 2   e.g. 10-19 -> 14.5
+Grouped mean   = &Sigma;(midpoint x frequency) / &Sigma;frequency
+Median class   = the class containing the (n/2)-th (or ((n+1)/2)-th) value
+Grouped median = L + [(n/2 - CF)/f] x h
+   L = lower boundary of median class, CF = cumulative freq BEFORE it,
+   f = frequency of median class, h = class width</pre>
+<p>Why midpoint 14.5 for 10&ndash;19: the class runs from 9.5 to 19.5 (boundaries), so its centre is
+14.5 &mdash; we assume values are spread evenly inside the class.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Grouped mean</h4>
+<p>Classes 0&ndash;9, 10&ndash;19, 20&ndash;29 with frequencies 3, 7, 5.</p>
+<ol class="steps">
+  <li>Midpoints: 4.5, 14.5, 24.5.</li>
+  <li><span class="mono">&Sigma;fx = 4.5(3) + 14.5(7) + 24.5(5) = 13.5 + 101.5 + 122.5 = 237.5</span>; <span class="mono">&Sigma;f = 15</span>.</li>
+  <li>Mean = <span class="mono">237.5/15 &asymp; 15.83</span>.</li>
+</ol>
+<div class="final-line">Grouped mean &asymp; 15.83</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Grouped median</h4>
+<p>Same data (n = 15). Median position: <span class="mono">15/2 = 7.5</span>-th value.</p>
+<ol class="steps">
+  <li>Cumulative frequencies: 3 (0&ndash;9), 10 (10&ndash;19), 15 (20&ndash;29). The 7.5-th value lands in <span class="mono">10&ndash;19</span> (positions 4&ndash;10).</li>
+  <li>L = 9.5, CF = 3, f = 7, h = 10.</li>
+  <li>Median = <span class="mono">9.5 + [(7.5 &minus; 3)/7] x 10 = 9.5 + 6.43 = 15.93</span>.</li>
+</ol>
+<div class="final-line">Grouped median &asymp; 15.93</div>
+</div>
+
+<div class="widget" id="w-gmean">
+  <div class="widget-title">Try it: grouped-mean builder (three classes)</div>
+  <label>Class 1 midpoint: <input type="number" id="gm-m1" value="4.5" step="0.5" size="5"> freq <input type="number" id="gm-f1" value="3" size="4"></label>
+  <label style="display:block;margin-top:4px">Class 2 midpoint: <input type="number" id="gm-m2" value="14.5" step="0.5" size="5"> freq <input type="number" id="gm-f2" value="7" size="4"></label>
+  <label style="display:block;margin-top:4px">Class 3 midpoint: <input type="number" id="gm-m3" value="24.5" step="0.5" size="5"> freq <input type="number" id="gm-f3" value="5" size="4"></label>
+  <button type="button" id="gm-go" class="primary">Compute</button>
+  <div class="widget-out" id="gm-out">Mean = 237.5/15 ≈ 15.83</div>
+  <div class="widget-hint">Shift the frequencies: the mean slides toward the heavier classes &mdash; that is what &ldquo;weighted&rdquo; means.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; grouped mean</div>
+  <p class="small">Midpoints 4.5, 14.5, 24.5 with frequencies 3, 7, 5. The mean is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Dispersion: range, variance, standard deviation <span class="sub-date-badge" title="Study date: Jan 22, 2027">Jan 22</span></h2>
+<p>Two classes can share the same mean but look completely different &mdash; dispersion measures
+the SPREAD. The standard deviation is the star: it is in the same units as the data.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Dispersion Formulas</h3>
+<pre>Range    = max - min
+Variance = &Sigma;(x - mean)&sup2; / n        (average of SQUARED deviations)
+SD       = &radic;variance               (back in the data's own units)</pre>
+<p>Why square the deviations: raw deviations sum to ZERO always (positive and negative cancel);
+squaring makes everything positive AND punishes outliers more heavily. Why take the root at the
+end: variance is in SQUARED units (marks&sup2;), which is meaningless to report &mdash; the square
+root restores the original units.</p>
+<p>Transformations: add c to every value &rArr; mean shifts by c, SD UNCHANGED (spread untouched).
+Multiply every value by k &rArr; mean x k, SD x |k|.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Full variance calculation: 2, 4, 4, 4, 5, 5, 7, 9</h4>
+<ol class="steps">
+  <li>Mean = <span class="mono">40/8 = 5</span>.</li>
+  <li>Deviations: &minus;3, &minus;1, &minus;1, &minus;1, 0, 0, 2, 4. Squares: 9, 1, 1, 1, 0, 0, 4, 16. Sum = <span class="mono">32</span>.</li>
+  <li>Variance = <span class="mono">32/8 = 4</span>; SD = <span class="mono">&radic;4 = 2</span>.</li>
+</ol>
+<div class="final-line">Variance 4, SD 2 (same units as the data)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; The zero-SD case</h4>
+<ol class="steps">
+  <li>Data 3, 3, 3, 3, 3: every deviation is 0 &rArr; variance 0 &rArr; SD = <span class="mono">0</span>.</li>
+  <li>SD = 0 happens IF AND ONLY IF all values are identical.</li>
+</ol>
+<div class="final-line">SD = 0 &hArr; no spread at all</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Shifting and scaling</h4>
+<ol class="steps">
+  <li>Data 1, 2, 3: mean 2, SD &asymp; 0.816.</li>
+  <li>Add 5 &rArr; 6, 7, 8: mean 7 (shifted +5), SD STILL &asymp; 0.816.</li>
+  <li>Multiply by 2 &rArr; 2, 4, 6: mean 4 (doubled), SD &asymp; 1.633 (doubled).</li>
+</ol>
+<div class="final-line">+c: mean +c, SD same. &nbsp;x k: mean x k, SD x k.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reporting the VARIANCE as the &ldquo;standard deviation&rdquo; (or forgetting the square root).
+<br><span class="w-label">Wrong answer:</span> &ldquo;SD = 4&rdquo; for Worked Example 5 (that is the variance).
+<br><strong>Why it is wrong:</strong> SD = &radic;variance = 2. Unit check: variance of marks is &ldquo;marks squared&rdquo; &mdash; nonsense to report. If your answer&rsquo;s units are squared, you forgot the root.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; variance vs SD</div>
+  <p class="small">If the variance of a dataset is 9, its standard deviation is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="tip-box">
+<strong>Cross-topic hooks:</strong> Physics Topic 01 (errors) uses mean/SD for repeated measurements;
+Use of English comprehension questions often paraphrase &ldquo;average&rdquo; vs &ldquo;typical&rdquo;;
+Topic 22 (probability) computes expected values &mdash; the same weighted-average machinery as the
+grouped mean.
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The mean of 3, 6, 9, 12 is
+<ul class="options"><li>A. 7.5</li><li>B. 8</li><li>C. 6</li><li>D. 9</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The median of 5, 3, 8, 2, 7 is
+<ul class="options"><li>A. 5</li><li>B. 7</li><li>C. 3</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The mode of 1, 2, 2, 3, 3, 3, 4 is
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The range of 15, 8, 22, 9, 30 is
+<ul class="options"><li>A. 22</li><li>B. 30</li><li>C. 8</li><li>D. 17</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The mean of the first 5 positive integers is
+<ul class="options"><li>A. 3</li><li>B. 2.5</li><li>C. 15</li><li>D. 5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The median of 2, 4, 6, 8, 10, 12 is
+<ul class="options"><li>A. 7</li><li>B. 6</li><li>C. 8</li><li>D. 5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The variance of 1, 2, 3, 4, 5 is
+<ul class="options"><li>A. 2</li><li>B. 10</li><li>C. 2.5</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The standard deviation of 2, 2, 2, 2 is
+<ul class="options"><li>A. 0</li><li>B. 2</li><li>C. 1</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> If the mean of 5 numbers is 12, their sum is
+<ul class="options"><li>A. 60</li><li>B. 17</li><li>C. 2.4</li><li>D. 120</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Values 1, 2, 3 have frequencies 5, 8, 3. The mode is
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The median of 6, 2, 9, 4, 7, 5 is
+<ul class="options"><li>A. 5.5</li><li>B. 5</li><li>C. 6</li><li>D. 4.5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The range of 100, 101, 99, 102, 98 is
+<ul class="options"><li>A. 4</li><li>B. 100</li><li>C. 1</li><li>D. 102</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The standard deviation of 3, 3, 3, 3, 3 is
+<ul class="options"><li>A. 0</li><li>B. 3</li><li>C. 1</li><li>D. undefined</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The mean of 2, 4, 6, 8, 10, 12 is
+<ul class="options"><li>A. 7</li><li>B. 6</li><li>C. 8</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Classes 10&ndash;19 (freq 4), 20&ndash;29 (freq 9), 30&ndash;39 (freq 2): the median class is
+<ul class="options"><li>A. 10&ndash;19</li><li>B. 20&ndash;29</li><li>C. 30&ndash;39</li><li>D. indeterminate</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the mean, median and mode of 5, 8, 3, 8, 6, 8, 4.
+<div class="theory-final">[Final Answer: mean = 6; median = 6; mode = 8]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> The mean of 4 numbers is 15. Three of them are 10, 15 and 20. Find the fourth.
+<div class="theory-final">[Final Answer: 15]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> For classes 0&ndash;9, 10&ndash;19, 20&ndash;29 with frequencies 3, 7, 5, find the median class and estimate the median. <em>(Multi-concept: cumulative frequency + the median formula.)</em>
+<div class="theory-final">[Final Answer: median class 10&ndash;19; median &asymp; 15.93]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the standard deviation of 2, 4, 4, 4, 5, 5, 7, 9.
+<div class="theory-final">[Final Answer: 2]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Every value of a dataset is increased by 3. What happens to the mean and the standard deviation?
+<div class="theory-final">[Final Answer: mean +3; SD unchanged]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Every value is multiplied by 2. What happens to the mean and SD?
+<div class="theory-final">[Final Answer: both doubled]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Find the mean of the first 10 positive even numbers.
+<div class="theory-final">[Final Answer: 11]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the mean and range of 12, 7, 19, 21, 18. <em>(Cross-topic: links to Physics Topic 01 &mdash; repeated measurements.)</em>
+<div class="theory-final">[Final Answer: mean = 15.4; range = 14]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (7.5).</strong> Sum = 30; 30/4 = 7.5.
+<span class="distractor-note">B (8) mis-divides; C (6) and D (9) are members of the data, not averages.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (5).</strong> Sort: 2, 3, 5, 7, 8 &rArr; middle (3rd) = 5.
+<span class="distractor-note">B (7) is the 4th sorted value; C (3) is the 2nd; D (8) is the unsorted middle (the classic mistake).</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 and its mistake box.</span></div>
+
+<div class="explanation"><strong>3. C (3).</strong> 3 appears three times &mdash; more than any other value.
+<span class="distractor-note">A (1) and D (4) appear once; B (2) appears twice.</span>
+<span class="rel">Where to re-learn: Section 1, mode definition.</span></div>
+
+<div class="explanation"><strong>4. A (22).</strong> Range = max &minus; min = 30 &minus; 8 = 22.
+<span class="distractor-note">B (30) is the max alone; C (8) is the min; D (17) is 22&minus;5-style.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. A (3).</strong> (1+2+3+4+5)/5 = 15/5 = 3.
+<span class="distractor-note">B (2.5) is 5/2; C (15) is the sum; D (5) is the count.</span>
+<span class="rel">Where to re-learn: Section 1, mean definition.</span></div>
+
+<div class="explanation"><strong>6. A (7).</strong> Even count: two middles are 6 and 8 &rArr; (6+8)/2 = 7.
+<span class="distractor-note">B (6) and C (8) pick one middle only; D (5) is below both.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>7. A (2).</strong> Mean 3; squared deviations 4+1+0+1+4 = 10; variance = 10/5 = 2.
+<span class="distractor-note">B (10) is the sum of squares (forgets to divide); C (2.5) divides by 4; D (1) is the SD of... &radic;2 &asymp; 1.41, not 1.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5 pattern.</span></div>
+
+<div class="explanation"><strong>8. A (0).</strong> All values identical &rArr; zero spread &rArr; SD = 0.
+<span class="distractor-note">B (2) is the common value; C (1) invents spread; D (4) squares it.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>9. A (60).</strong> Sum = mean x n = 12 x 5 = 60.
+<span class="distractor-note">B (17) is 12 + 5; C (2.4) is 12/5; D (120) doubles.</span>
+<span class="rel">Where to re-learn: Section 1, mean rearranged.</span></div>
+
+<div class="explanation"><strong>10. B (2).</strong> The mode is the VALUE with the highest frequency: 2 has frequency 8.
+<span class="distractor-note">A (1) and C (3) have lower frequencies; D (8) is the FREQUENCY, not the mode &mdash; the classic table-reading trap.</span>
+<span class="rel">Where to re-learn: Section 1, mode; frequency-table reading.</span></div>
+
+<div class="explanation"><strong>11. A (5.5).</strong> Sort: 2, 4, 5, 6, 7, 9 &rArr; middles 5 and 6 &rArr; 5.5.
+<span class="distractor-note">B (5) and C (6) pick one middle; D (4.5) mis-pairs.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>12. A (4).</strong> 102 &minus; 98 = 4.
+<span class="distractor-note">B (100) is the base value; C (1) is the typical gap; D (102) is the max.</span>
+<span class="rel">Where to re-learn: Section 3, range.</span></div>
+
+<div class="explanation"><strong>13. A (0).</strong> Identical values &rArr; zero variance &rArr; SD 0.
+<span class="distractor-note">B (3) is the common value; C (1) invents spread; D claims undefined &mdash; it is defined, just zero.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>14. A (7).</strong> Sum = 42; 42/6 = 7.
+<span class="distractor-note">B (6) is the count; C (8) is a member; D (12) is the max.</span>
+<span class="rel">Where to re-learn: Section 1, mean.</span></div>
+
+<div class="explanation"><strong>15. B (20&ndash;29).</strong> n = 15 &rArr; median position 7.5. Cumulative: 4 (10&ndash;19), 13 (20&ndash;29), 15. Position 7.5 falls in the 20&ndash;29 class (positions 5&ndash;13).
+<span class="distractor-note">A (10&ndash;19) holds positions 1&ndash;4 only; C (30&ndash;39) holds 14&ndash;15; D is wrong &mdash; the cumulative frequency locates it exactly.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. Mean 6; median 6; mode 8.</strong> Sorted: 3, 4, 5, 6, 8, 8, 8. Sum = 42 &rArr; mean 42/7 = 6. Middle (4th) = 6. Mode = 8 (three times).
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 15.</strong> Sum = 15 x 4 = 60; known three sum to 45; fourth = 60 &minus; 45 = 15.
+<span class="rel">Where to re-learn: Section 1, mean rearranged (Q9 pattern).</span></div>
+
+<div class="explanation"><strong>T3. Median class 10&ndash;19; median &asymp; 15.93.</strong> n = 15 &rArr; position 7.5 lands in 10&ndash;19 (cumulative 3 &rarr; 10). L = 9.5, CF = 3, f = 7, h = 10: median = 9.5 + [(7.5&minus;3)/7]x10 = 9.5 + 6.43 = 15.93.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. SD = 2.</strong> Mean 5; squared deviations sum 32; variance 32/8 = 4; SD = &radic;4 = 2.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T5. Mean +3; SD unchanged.</strong> Adding a constant shifts every point equally &mdash; the SPREAD between points is untouched. (1,2,3) &rarr; (4,5,6): mean 2 &rarr; 5; SD identical.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7; transformations rule.</span></div>
+
+<div class="explanation"><strong>T6. Both doubled.</strong> Scaling stretches the spread proportionally: SD x 2. Mean x 2 as well.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T7. 11.</strong> First 10 evens: 2, 4, ..., 20. Sum = 2(1+2+...+10) = 2 x 55 = 110; mean = 110/10 = 11. (Or: mean of an AP = (first + last)/2 = (2+20)/2 = 11.)
+<span class="rel">Where to re-learn: Section 1, mean; Topic 08 (AP sum shortcut).</span></div>
+
+<div class="explanation"><strong>T8. Mean 15.4; range 14.</strong> Sum = 12+7+19+21+18 = 77; mean = 77/5 = 15.4. Range = 21 &minus; 7 = 14.
+<span class="rel">Where to re-learn: Sections 1 and 3; cross-reference Physics Topic 01 (measurement spread).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:09:47Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 21 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- live statistics calculator ---- */
+  function stRun() {
+    var raw = document.getElementById("st-data").value;
+    var out = document.getElementById("st-out");
+    var nums = raw.split(",").map(function (s) { return parseFloat(s.trim()); })
+                  .filter(function (x) { return !isNaN(x); });
+    if (nums.length === 0) { out.textContent = "Type comma-separated numbers, e.g. 4, 7, 7, 9, 13."; return; }
+    var n = nums.length;
+    var mean = nums.reduce(function (a, b) { return a + b; }, 0) / n;
+    var sorted = nums.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(n / 2);
+    var median = n % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    var counts = {};
+    nums.forEach(function (x) { counts[x] = (counts[x] || 0) + 1; });
+    var maxC = Math.max.apply(null, Object.values(counts));
+    var modes = Object.keys(counts).filter(function (k) { return counts[k] === maxC; });
+    var modeStr = maxC === 1 ? "none" : modes.join(", ");
+    var range = sorted[n - 1] - sorted[0];
+    var varr = nums.reduce(function (a, x) { return a + (x - mean) * (x - mean); }, 0) / n;
+    var sd = Math.sqrt(varr);
+    out.textContent = "n = " + n + ";  mean = " + mean.toFixed(2) + ";  median = " + median +
+      ";  mode = " + modeStr + ";  range = " + range + ";  variance = " + varr.toFixed(2) +
+      ";  SD = " + sd.toFixed(2);
+  }
+  var stGo = document.getElementById("st-go");
+  if (stGo) stGo.addEventListener("click", stRun);
+  var stData = document.getElementById("st-data");
+  if (stData) stData.addEventListener("input", stRun);
+  window.JAMB.onDefault(stRun);
+
+  /* ---- grouped-mean builder ---- */
+  function gmRun() {
+    var m = [parseFloat(document.getElementById("gm-m1").value),
+             parseFloat(document.getElementById("gm-m2").value),
+             parseFloat(document.getElementById("gm-m3").value)];
+    var f = [parseFloat(document.getElementById("gm-f1").value),
+             parseFloat(document.getElementById("gm-f2").value),
+             parseFloat(document.getElementById("gm-f3").value)];
+    var out = document.getElementById("gm-out");
+    if (m.some(isNaN) || f.some(isNaN)) { out.textContent = "Enter midpoints and frequencies."; return; }
+    var num = m[0]*f[0] + m[1]*f[1] + m[2]*f[2];
+    var den = f[0] + f[1] + f[2];
+    if (den === 0) { out.textContent = "Total frequency must be > 0."; return; }
+    out.textContent = "\u03A3fx = " + num.toFixed(2) + ";  \u03A3f = " + den +
+      ";  mean = " + num + "/" + den + " \u2248 " + (num/den).toFixed(2);
+  }
+  var gmGo = document.getElementById("gm-go");
+  if (gmGo) gmGo.addEventListener("click", gmRun);
+  window.JAMB.onDefault(gmRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["8", "5", "3", "7"], 1,
+      ["That is the unsorted middle (the classic trap).",
+       "Correct: sort first \u2192 2, 3, 5, 7, 8 \u2192 middle is 5.",
+       "That is the 2nd sorted value.",
+       "That is the max."]);
+    window.JAMB.mcq("mini-check-2",
+      ["14.5", "15.83", "13", "24.5"], 1,
+      ["That is just the middle midpoint.",
+       "Correct: \u03A3fx/\u03A3f = 237.5/15 \u2248 15.83.",
+       "That ignores the frequencies.",
+       "That is the top midpoint."]);
+    window.JAMB.mcq("mini-check-3",
+      ["3", "4.5", "81", "1.5"], 0,
+      ["Correct: SD = \u221Avariance = \u221A9 = 3 (back in the data's units).",
+       "That halves it.",
+       "That squares instead of rooting.",
+       "That divides by 6."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 09 — Binary Operations</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 4, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 09 of 22</div>
+  <h1>Binary Operations</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>What a binary operation is: a rule that combines TWO elements into ONE element of the same set.</li>
+  <li>Closure, commutativity, associativity &mdash; and how one counterexample kills a property.</li>
+  <li>Identity elements: finding e such that a * e = e * a = a for EVERY a.</li>
+  <li>Inverses: undoing an operation, and when an inverse exists.</li>
+  <li>Reading operation tables (Cayley tables) &mdash; a JAMB favourite format.</li>
+</ul>
+
+<h2>1. What is a binary operation?</h2>
+<p>A <strong>binary operation</strong> * on a set S takes any two elements a, b of S and returns
+another element of S, written a * b. Addition and multiplication are binary operations on the
+integers; subtraction is too; but division is NOT (divide by zero!), and neither is
+&ldquo;addition on odd numbers&rdquo; (odd + odd = even, which leaves the set).</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Four Properties to Test</h3>
+<pre>Closure:       a * b is in S for ALL a, b in S
+Commutative:   a * b = b * a for ALL a, b
+Associative:   (a * b) * c = a * (b * c) for ALL a, b, c
+Identity:      there is e in S with a * e = e * a = a for ALL a
+Inverse:       for each a, there is a' with a * a' = a' * a = e</pre>
+<p>The word <strong>ALL</strong> is doing heavy lifting: ONE counterexample destroys a property,
+but no finite list of examples can PROVE one. That is why JAMB loves &ldquo;which of these is
+NOT commutative?&rdquo; &mdash; test small numbers fast.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Testing commutativity: a * b = a + 2b on integers</h4>
+<ol class="steps">
+  <li><span class="mono">1 * 2 = 1 + 2(2) = 5</span>.</li>
+  <li><span class="mono">2 * 1 = 2 + 2(1) = 4</span>.</li>
+  <li>5 &ne; 4 &rArr; the operation is <strong>not commutative</strong> (one counterexample suffices).</li>
+</ol>
+<div class="final-line">a * b = a + 2b is NOT commutative</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Testing associativity: same operation</h4>
+<ol class="steps">
+  <li><span class="mono">(1 * 2) * 3 = 5 * 3 = 5 + 6 = 11</span>.</li>
+  <li><span class="mono">1 * (2 * 3) = 1 * 8 = 1 + 16 = 17</span>.</li>
+  <li>11 &ne; 17 &rArr; <strong>not associative</strong>.</li>
+</ol>
+<div class="final-line">a * b = a + 2b is NOT associative</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> proving commutativity by testing one pair: &ldquo;1 * 2 = 2 * 1? no wait, 2+2=4 and 1+4=5... let me pick 0: 0*0 = 0 = 0*0, so it is commutative.&rdquo;<br>
+<span class="w-label">Wrong answer:</span> &ldquo;commutative&rdquo;.<br>
+<strong>Why it is wrong:</strong> 0 * 0 = 0 * 0 is trivially true for ANY operation (same element both
+sides). You must test a pair with DIFFERENT elements, and remember: one failing pair disproves,
+but infinitely many passing pairs never prove.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; properties</div>
+  <p class="small">Is subtraction on the integers commutative?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Identity elements</h2>
+<p>An <strong>identity</strong> e leaves every element unchanged: <span class="mono">a * e = e * a = a</span>
+for ALL a. The trick: set up the equation with a general a and solve for e &mdash; then CHECK both sides.</p>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Identity of a * b = a + b &minus; 3</h4>
+<ol class="steps">
+  <li>Require <span class="mono">a * e = a</span>: <span class="mono">a + e &minus; 3 = a</span> &rArr; <span class="mono">e = 3</span>.</li>
+  <li>Check the other side: <span class="mono">e * a = 3 + a &minus; 3 = a</span> &#10003;. Both sides work.</li>
+</ol>
+<div class="final-line">Identity e = 3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; When NO identity exists: a * b = ab + 1</h4>
+<ol class="steps">
+  <li>Require <span class="mono">a * e = a</span>: <span class="mono">ae + 1 = a</span> &rArr; <span class="mono">e = (a &minus; 1)/a</span>.</li>
+  <li>For a = 2 this gives e = 1/2; for a = 3 it gives e = 2/3. The &ldquo;identity&rdquo; changes with a!</li>
+  <li>No single e works for every a &rArr; <strong>no identity exists</strong>.</li>
+</ol>
+<div class="final-line">a * b = ab + 1 has NO identity element</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> assuming every operation has an identity (usually 0 or 1 by habit).<br>
+<span class="w-label">Wrong answer:</span> &ldquo;e = 0&rdquo; for a * b = ab + 1 (but a * 0 = 1, not a).<br>
+<strong>Why it is wrong:</strong> always SOLVE for e from the defining equation, then verify with two
+different values of a. Habits like &ldquo;identity is 0&rdquo; only apply to addition-like operations.
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Inverse: undoing a * b = a + b &minus; 6</h4>
+<p>Find the inverse of 5 (the identity here is e = 6, since a + e &minus; 6 = a &rArr; e = 6).</p>
+<ol class="steps">
+  <li>Require <span class="mono">5 * x = 6</span>: <span class="mono">5 + x &minus; 6 = 6</span> &rArr; <span class="mono">x = 7</span>.</li>
+  <li>Check: <span class="mono">7 * 5 = 7 + 5 &minus; 6 = 6 = e</span> &#10003;.</li>
+</ol>
+<div class="final-line">Inverse of 5 is 7 (since 5 * 7 = 6 = e)</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; identity hunt</div>
+  <p class="small">What is the identity for a * b = a + b + 2?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Operation tables (Cayley tables)</h2>
+<p>A finite operation is often given as a table: rows are the first element, columns the second.
+Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the column.</p>
+
+<div class="svgwrap">
+<svg viewBox="0 0 340 180" width="340" role="img" aria-label="Operation table for set a comma b">
+  <g font-family="Consolas,monospace" font-size="14" text-anchor="middle">
+    <rect x="20" y="20" width="300" height="36" fill="#1c2333" stroke="#30363d"/>
+    <text x="60" y="43" fill="#9db1c4">*</text><text x="170" y="43" fill="#f78166">a</text><text x="270" y="43" fill="#f78166">b</text>
+    <rect x="20" y="56" width="300" height="36" fill="#161b22" stroke="#30363d"/>
+    <text x="60" y="79" fill="#f78166">a</text><text x="170" y="79" fill="#e6edf3">a</text><text x="270" y="79" fill="#e6edf3">b</text>
+    <rect x="20" y="92" width="300" height="36" fill="#161b22" stroke="#30363d"/>
+    <text x="60" y="115" fill="#f78166">b</text><text x="170" y="115" fill="#e6edf3">b</text><text x="270" y="115" fill="#e6edf3">a</text>
+  </g>
+  <text x="170" y="155" fill="#3fb950" font-size="12" text-anchor="middle" font-family="Consolas,monospace">row a gives (a, b); column a gives (a, b) -> a is the identity</text>
+</svg>
+<figcaption>Figure 1 &mdash; A Cayley table on {a, b}. Row a reads (a, b) and column a reads (a, b), so a acts as the identity: a * a = a and a * b = b.</figcaption>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Identity from a table</h4>
+<p>Table on {a, b}: a*a = a, a*b = b, b*a = b, b*b = a. Find the identity.</p>
+<ol class="steps">
+  <li>Test a: row a = (a, b) matches the header (a, b); column a = (a, b) matches too. &#10003;</li>
+  <li>Test b: row b = (b, a) does NOT match header (a, b) as a pattern of &ldquo;leave unchanged&rdquo;.</li>
+</ol>
+<div class="final-line">Identity is a</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Closure check on a table</h4>
+<p>Same table, but suppose b*b = c where c is NOT in {a, b}. Is the operation closed?</p>
+<ol class="steps">
+  <li>Closure requires EVERY table entry to be an element of the set.</li>
+  <li>One outside entry (c) breaks it &rArr; <strong>not closed</strong>.</li>
+</ol>
+<div class="final-line">Not closed (c &notin; {a, b})</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; table reading</div>
+  <p class="small">In Figure 1&rsquo;s table, what is b * b?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The identity for a * b = a + b on the integers is
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. &minus;1</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Is a * b = a &minus; b on the integers commutative?
+<ul class="options"><li>A. Yes</li><li>B. No</li><li>C. Only for positives</li><li>D. Cannot say</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The identity for a * b = ab + 1 on the integers is
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. &minus;1</li><li>D. none exists</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Is a * b = ab on the integers commutative?
+<ul class="options"><li>A. No</li><li>B. Yes</li><li>C. Only for evens</li><li>D. Only for positives</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The identity for a * b = a + b + 2 is
+<ul class="options"><li>A. 2</li><li>B. &minus;2</li><li>C. 0</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Is a * b = a &minus; b associative?
+<ul class="options"><li>A. Yes</li><li>B. No</li><li>C. Only for zeros</li><li>D. Cannot say</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Is subtraction closed on the positive integers?
+<ul class="options"><li>A. Yes</li><li>B. No</li><li>C. Only when a &gt; b</li><li>D. Only for doubles</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Is a * b = max(a, b) associative on {1, 2, 3}?
+<ul class="options"><li>A. Yes</li><li>B. No</li><li>C. Only with 1</li><li>D. Only with 3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> In Figure 1&rsquo;s table, the identity element is
+<ul class="options"><li>A. a</li><li>B. b</li><li>C. both</li><li>D. none</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Is a * b = (a + b)/2 on the rationals commutative?
+<ul class="options"><li>A. No</li><li>B. Yes</li><li>C. Only for integers</li><li>D. Only for evens</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> For a * b = a + b &minus; 6, the inverse of 5 is
+<ul class="options"><li>A. 7</li><li>B. 1</li><li>C. 5</li><li>D. 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> For a * b = max(a, b) on non-negative integers, the identity is
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. none</li><li>D. &minus;1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> For a * b = ab on non-zero rationals, the inverse of 3 is
+<ul class="options"><li>A. 1/3</li><li>B. 3</li><li>C. &minus;3</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> With a * b = a + 2b, the value of 3 * 4 is
+<ul class="options"><li>A. 11</li><li>B. 10</li><li>C. 7</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Which operation IS associative on the integers?
+<ul class="options"><li>A. a * b = a &minus; b</li><li>B. a * b = a &divide; b</li><li>C. a * b = ab</li><li>D. none of these</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> For a * b = a + 2b on the integers: is it commutative? Justify with specific values.
+<div class="theory-final">[Final Answer: No; 1 * 2 = 5 but 2 * 1 = 4]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the identity for a * b = a + b + ab.
+<div class="theory-final">[Final Answer: e = 0]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Is a * b = a &minus; b associative? Show with a counterexample.
+<div class="theory-final">[Final Answer: No; (3&minus;2)&minus;1 = 0 but 3&minus;(2&minus;1) = 2]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Is addition closed on the even integers? Justify.
+<div class="theory-final">[Final Answer: Yes; even + even = even, e.g. 2 + 4 = 6]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> For a * b = a + b &minus; 6, find the identity and the inverse of 5.
+<div class="theory-final">[Final Answer: e = 6; inverse of 5 is 7]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Show that a * b = max(a, b) on non-negative integers is commutative, associative, and has identity 0.
+<div class="theory-final">[Final Answer: all three hold; e = 0]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> For a * b = ab on non-zero rationals, find the inverse of 2/3.
+<div class="theory-final">[Final Answer: 3/2]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> For a * b = a + b + 2, find the inverse of 7. <em>(Cross-topic: links to Topic 22 &mdash; inverse elements are the &ldquo;undo&rdquo; behind probability complements.)</em>
+<div class="theory-final">[Final Answer: &minus;11]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (0).</strong> a + e = a for all a &rArr; e = 0; check 0 + a = a too.
+<span class="distractor-note">B (1) is the identity for multiplication; C and D fail immediately (7 + 1 = 8 &ne; 7).</span>
+<span class="rel">Where to re-learn: Section 2, identity definition.</span></div>
+
+<div class="explanation"><strong>2. B (No).</strong> 3 &minus; 2 = 1 but 2 &minus; 3 = &minus;1. One counterexample kills commutativity.
+<span class="distractor-note">A assumes symmetry that subtraction never has; C and D add conditions that do not rescue it.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 style; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>3. D (none exists).</strong> ae + 1 = a forces e = (a&minus;1)/a, which changes with a (1/2 at a=2, 2/3 at a=3).
+<span class="distractor-note">A (0) gives a*0 = 1 &ne; a; B (1) gives a+1 &ne; a; C (&minus;1) gives &minus;a+1 &ne; a.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>4. B (Yes).</strong> ab = ba always (multiplication of integers is commutative).
+<span class="distractor-note">A, C, D invent restrictions that multiplication does not have.</span>
+<span class="rel">Where to re-learn: Section 1, standard operations.</span></div>
+
+<div class="explanation"><strong>5. B (&minus;2).</strong> a + e + 2 = a &rArr; e = &minus;2; check: &minus;2 + a + 2 = a &#10003;.
+<span class="distractor-note">A (2) gives a + 4 &ne; a; C (0) gives a + 2 &ne; a; D (1) gives a + 3 &ne; a.</span>
+<span class="rel">Where to re-learn: Section 2, solve-then-check method.</span></div>
+
+<div class="explanation"><strong>6. B (No).</strong> (3&minus;2)&minus;1 = 0 but 3&minus;(2&minus;1) = 2.
+<span class="distractor-note">A assumes it; C and D are non-sequiturs &mdash; associativity is all-or-nothing.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; T3 below.</span></div>
+
+<div class="explanation"><strong>7. B (No).</strong> 2 &minus; 5 = &minus;3 is not a positive integer, so closure fails.
+<span class="distractor-note">A ignores negatives; C describes when the RESULT stays positive but closure requires EVERY pair; D is irrelevant.</span>
+<span class="rel">Where to re-learn: Section 1, closure definition.</span></div>
+
+<div class="explanation"><strong>8. A (Yes).</strong> max(max(1,2),3) = max(2,3) = 3 and max(1,max(2,3)) = max(1,3) = 3; in general max is associative (and commutative).
+<span class="distractor-note">B, C, D doubt a property that holds for ALL triples &mdash; test a few and reason.</span>
+<span class="rel">Where to re-learn: Section 1; T6 below.</span></div>
+
+<div class="explanation"><strong>9. A (a).</strong> Row a = (a, b) and column a = (a, b) both leave elements unchanged &rArr; a is the identity.
+<span class="distractor-note">B (b): row b = (b, a) swaps, so b is not an identity; C and D misread the table.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 and Figure 1.</span></div>
+
+<div class="explanation"><strong>10. B (Yes).</strong> (a+b)/2 = (b+a)/2 since addition commutes.
+<span class="distractor-note">A, C, D invent restrictions; the average is symmetric by construction.</span>
+<span class="rel">Where to re-learn: Section 1, commutativity test.</span></div>
+
+<div class="explanation"><strong>11. A (7).</strong> First find the identity: a + e &minus; 6 = a &rArr; e = 6. Then solve 5 * x = 6: 5 + x &minus; 6 = 6 &rArr; x = 7. Check: 7 * 5 = 7 + 5 &minus; 6 = 6 = e &#10003;.
+<span class="distractor-note">B (1) is the trap: 5 * 1 = 0, and 0 is NOT the identity here (6 is) &mdash; solving a * x = 0 instead of a * x = e; C (5) is self; D (6) is the identity itself.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (inverse = solve a * x = e).</span></div>
+
+<div class="explanation"><strong>12. A (0).</strong> max(a, 0) = a for every non-negative a, so 0 is the identity.
+<span class="distractor-note">B (1) fails at a = 0... max(0,1) = 1 &ne; 0; C is wrong (0 works); D (&minus;1) is not even in the set.</span>
+<span class="rel">Where to re-learn: Section 2; T6 below.</span></div>
+
+<div class="explanation"><strong>13. A (1/3).</strong> 3 x (1/3) = 1 = the identity for multiplication.
+<span class="distractor-note">B (3) is self, not inverse; C (&minus;3) gives &minus;9; D (1) is the identity itself.</span>
+<span class="rel">Where to re-learn: Section 2, inverse definition; T7 below.</span></div>
+
+<div class="explanation"><strong>14. A (11).</strong> 3 * 4 = 3 + 2(4) = 3 + 8 = 11.
+<span class="distractor-note">B (10) computes 3 + 2 + 4 +... misreads the rule; C (7) is 3 + 4 (plain addition); D (12) doubles twice.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 (order matters: a first, 2b second).</span></div>
+
+<div class="explanation"><strong>15. C (ab).</strong> (ab)c = a(bc) always. Subtraction fails (Q6); division fails and is not even closed on integers.
+<span class="distractor-note">A and B are the classic non-associative operations; D ignores that multiplication works.</span>
+<span class="rel">Where to re-learn: Section 1, associativity.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. Not commutative.</strong> 1 * 2 = 1 + 4 = 5; 2 * 1 = 2 + 2 = 4. 5 &ne; 4, one counterexample is enough.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. e = 0.</strong> a * e = a + e + ae = a &rArr; e(1 + a) = 0 for all a &rArr; e = 0. Check both sides: a * 0 = a + 0 + 0 = a; 0 * a = 0 + a + 0 = a. &#10003;
+<span class="rel">Where to re-learn: Section 2, solve-then-check.</span></div>
+
+<div class="explanation"><strong>T3. Not associative.</strong> (3 &minus; 2) &minus; 1 = 1 &minus; 1 = 0; 3 &minus; (2 &minus; 1) = 3 &minus; 1 = 2. 0 &ne; 2.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 style.</span></div>
+
+<div class="explanation"><strong>T4. Yes, closed.</strong> Any even number is 2k; 2k + 2m = 2(k + m), again even. Example: 2 + 4 = 6.
+<span class="rel">Where to re-learn: Section 1, closure; contrast with odd + odd = even (Worked Example intro).</span></div>
+
+<div class="explanation"><strong>T5. e = 6; inverse of 5 is 7.</strong> Identity: a + e &minus; 6 = a &rArr; e = 6. Inverse: 5 + x &minus; 6 = 6 &rArr; x = 7. Check: 7 * 5 = 7 + 5 &minus; 6 = 6 = e &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T6. All three hold.</strong> Commutative: max(a,b) = max(b,a). Associative: max(max(a,b),c) = max(a,max(b,c)) = the largest of the three. Identity: max(a,0) = a for a &ge; 0.
+<span class="rel">Where to re-learn: Section 1; Question 8 and 12 above.</span></div>
+
+<div class="explanation"><strong>T7. 3/2.</strong> (2/3) x (3/2) = 1 = identity. In general the inverse of a is 1/a.
+<span class="rel">Where to re-learn: Section 2; Question 13.</span></div>
+
+<div class="explanation"><strong>T8. &minus;11.</strong> Identity: a + e + 2 = a &rArr; e = &minus;2. Inverse of 7: solve 7 * x = e: 7 + x + 2 = &minus;2 &rArr; x + 9 = &minus;2 &rArr; x = &minus;11. Check: 7 * (&minus;11) = 7 &minus; 11 + 2 = &minus;2 = e &#10003;.
+<span class="distractor-note">The classic error is solving 7 + x + 2 = 0 (giving &minus;9) &mdash; that targets 0, but the identity here is &minus;2, not 0.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (always solve a * x = e with the CORRECT e).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:36:57Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 09 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Yes, subtraction is commutative", "No: 3 \u2212 2 = 1 but 2 \u2212 3 = \u22121", "Only for equal numbers", "Only for positives"], 1,
+      ["Subtraction never is.",
+       "Correct: one counterexample (3, 2) disproves it.",
+       "Equal numbers give equal results, but that is not commutativity.",
+       "Positives do not rescue it: 5 \u2212 3 \u2260 3 \u2212 5."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0", "\u22122", "2", "\u22121"], 1,
+      ["0 gives a + 2 \u2260 a.",
+       "Correct: a + e + 2 = a for all a \u21D2 e = \u22122.",
+       "2 gives a + 4 \u2260 a.",
+       "\u22121 gives a + 1 \u2260 a."]);
+    window.JAMB.mcq("mini-check-3",
+      ["a", "b", "c", "undefined"], 1,
+      ["That is a * a.",
+       "Correct: row b, column b gives a.",
+       "There is no c in the set {a, b}.",
+       "The table defines every pair."]);
+  }
+})();
+</script>
+</body>
+</html>

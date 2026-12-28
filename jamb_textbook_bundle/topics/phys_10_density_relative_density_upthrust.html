@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 10 — Density, Relative Density &amp; Upthrust</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 6, 2027</div>
+  <div class="kicker">Physics &middot; Topic 10 of 23</div>
+  <h1>Density, Relative Density &amp; Upthrust</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Density &rho; = m/V in both unit systems (g/cm&sup3; and kg/m&sup3;) and the x1000 conversion.</li>
+  <li>Relative density (specific gravity): dimensionless, and how to measure it with a balance alone.</li>
+  <li>Archimedes&rsquo; principle: upthrust = weight of displaced fluid, and apparent weight loss.</li>
+  <li>Float/sink/neutral conditions and the submerged-fraction formula (why ships and ice behave).</li>
+  <li>Displacement methods for irregular objects; hydrometers; steel ships that float.</li>
+</ul>
+
+<h2>1. Density and relative density</h2>
+<p><strong>Density</strong> tells you how tightly matter is packed: &rho; = m/V. Water is the reference:
+1 g/cm&sup3; = 1000 kg/m&sup3; exactly.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Density and Relative Density</h3>
+<pre>Density:        &rho; = m/V
+                water: 1 g/cm&sup3; = 1000 kg/m&sup3;  (x1000 to convert g/cm&sup3; -> kg/m&sup3;)
+Relative density (RD, "specific gravity"):
+                RD = &rho;_object / &rho;_water = density of object / 1000   (DIMENSIONLESS)
+By weights (Archimedes shortcut):
+                RD = W_air / (W_air &minus; W_in_water)
+1 cm&sup3; of water has mass 1 g; 1 L (1000 cm&sup3;) has mass 1 kg</pre>
+<p>Why RD is unitless: it is a RATIO of two densities &mdash; the units cancel. RD &gt; 1 sinks in water;
+RD &lt; 1 floats. It is the quickest &ldquo;will it float?&rdquo; test in physics.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Density and unit conversion</h4>
+<ol class="steps">
+  <li>200 g in 50 cm&sup3;: <span class="mono">&rho; = 200/50 = 4 g/cm&sup3;</span>.</li>
+  <li>In SI: <span class="mono">4 x 1000 = 4000 kg/m&sup3;</span>.</li>
+</ol>
+<div class="final-line">4 g/cm&sup3; = 4000 kg/m&sup3;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Relative density by weights</h4>
+<p>An object weighs 50 N in air and 40 N in water.</p>
+<ol class="steps">
+  <li>Upthrust (apparent loss) = <span class="mono">50 &minus; 40 = 10 N</span>.</li>
+  <li><span class="mono">RD = W_air / loss = 50/10 = 5</span> &mdash; five times denser than water; it sinks fast.</li>
+</ol>
+<div class="final-line">RD = 5 (dimensionless)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> mixing units: computing &rho; = 200 g / 50 m&sup3; or reporting &ldquo;4000 g/cm&sup3;&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 4 kg/m&sup3; (absurdly light &mdash; lighter than air!) or RD written with units.
+<br><strong>Why it is wrong:</strong> keep mass and volume in MATCHED units (g with cm&sup3;, kg with m&sup3;),
+then convert ONCE at the end (x1000). RD is a ratio &mdash; it never carries a unit.
+</div>
+
+<div class="widget" id="w-dens">
+  <div class="widget-title">Try it: density &amp; floating explorer</div>
+  <label>Mass: <span id="dn-m-val">800</span> g
+    <input type="range" id="dn-m" min="100" max="3000" step="50" value="800" style="width:35%;vertical-align:middle"></label>
+  <label>Volume: <span id="dn-v-val">1000</span> cm&sup3;
+    <input type="range" id="dn-v" min="100" max="3000" step="50" value="1000" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="dn-out">ρ = 0.80 g/cm³ → FLOATS, 80% submerged</div>
+  <div class="widget-hint">Drag mass up past volume x 1: the object crosses RD = 1 and sinks. The submerged fraction equals RD exactly while floating.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; RD test</div>
+  <p class="small">A substance has density 2000 kg/m&sup3;. Its relative density is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Upthrust and Archimedes&rsquo; principle</h2>
+<p>Immersed objects feel an UPWARD push &mdash; <strong>upthrust</strong> &mdash; because pressure
+increases with depth (Physics Topic 09): the bottom face is pushed up harder than the top is
+pushed down. Archimedes quantified it:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Archimedes&rsquo; Principle</h3>
+<pre>Upthrust = weight of fluid displaced = &rho;_fluid x g x V_displaced
+Apparent weight in fluid = W_air &minus; upthrust
+Floating equilibrium:  upthrust = weight of object
+   -> fraction submerged = &rho;_object / &rho;_fluid   (e.g. ice 900/1000 = 90% under)
+Sink: &rho;_obj &gt; &rho;_fluid;  float: &rho;_obj &lt; &rho;_fluid;  neutral: equal
+Fully submerged upthrust is INDEPENDENT of depth (both &rho; and V_disp fixed)</pre>
+<p>Why depth doesn&rsquo;t matter once fully under: &rho;gh grows with depth on the bottom face, but the
+TOP face pressure grows equally &mdash; the DIFFERENCE (the upthrust) stays &rho;gV. Only the displaced
+VOLUME and the fluid&rsquo;s &rho; set the upthrust.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Upthrust and apparent weight</h4>
+<ol class="steps">
+  <li>A 0.002 m&sup3; object fully submerged in water: <span class="mono">U = 1000 x 10 x 0.002 = 20 N</span>.</li>
+  <li>If it weighs 50 N in air: apparent weight = <span class="mono">50 &minus; 20 = 30 N</span>.</li>
+</ol>
+<div class="final-line">U = 20 N; apparent weight 30 N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Floating fraction</h4>
+<ol class="steps">
+  <li>Ice: &rho; = 900 kg/m&sup3; in water (&rho; = 1000).</li>
+  <li>Fraction submerged = <span class="mono">900/1000 = 0.9</span> &mdash; the classic &ldquo;90% under, 10% above&rdquo; iceberg fact.</li>
+</ol>
+<div class="final-line">Ice floats with 90% submerged</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Density of an irregular object</h4>
+<ol class="steps">
+  <li>Water level rises 250 &rarr; 300 mL: object volume = <span class="mono">50 cm&sup3;</span>.</li>
+  <li>Object mass 200 g &rArr; <span class="mono">&rho; = 200/50 = 4 g/cm&sup3;</span>.</li>
+</ol>
+<div class="final-line">&rho; = 4 g/cm&sup3; = 4000 kg/m&sup3;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Why steel ships float</h4>
+<ol class="steps">
+  <li>Steel&rsquo;s density (~7800 kg/m&sup3;) is 7.8x water &mdash; a solid steel ball sinks instantly.</li>
+  <li>A SHIP is mostly AIR: its AVERAGE density (total mass &divide; total enclosed volume) is well below 1000.</li>
+  <li>It sinks until displaced water weighs exactly the ship&rsquo;s weight &mdash; then floats.</li>
+</ol>
+<div class="final-line">Float condition is AVERAGE density, not material density</div>
+</div>
+
+<div class="widget" id="w-upthrust">
+  <div class="widget-title">Try it: upthrust calculator</div>
+  <label>Object volume: <span id="up-v-val">0.010</span> m&sup3;
+    <input type="range" id="up-v" min="1" max="200" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <label>Fluid density: <span id="up-r-val">1000</span> kg/m&sup3;
+    <input type="range" id="up-r" min="700" max="13600" step="100" value="1000" style="width:35%;vertical-align:middle"></label>
+  <label>Object weight in air: <span id="up-w-val">150</span> N
+    <input type="range" id="up-w" min="10" max="2000" step="10" value="150" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="up-out">Upthrust = 100 N; apparent weight = 50 N; object SINKS (weight > upthrust)</div>
+  <div class="widget-hint">Try mercury (13600): upthrust leaps. Raise weight above upthrust to flip &ldquo;sinks&rdquo; to &ldquo;floats (partially)&rdquo;.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> computing upthrust with the OBJECT&rsquo;S density instead of the FLUID&rsquo;S.
+<br><span class="w-label">Wrong answer:</span> &ldquo;U = &rho;_object g V&rdquo; &mdash; gives the object&rsquo;s WEIGHT, not the push.
+<br><strong>Why it is wrong:</strong> upthrust is the weight of the DISPLACED FLUID: U = &rho;_FLUID g V_disp.
+The fluid is what gets pushed aside; only its density enters. (Coincidence trap: for a NEUTRALLY
+buoyant object the two densities match, so the wrong formula &ldquo;works&rdquo; &mdash; and teaches the wrong rule.)
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; upthrust source</div>
+  <p class="small">The upthrust on a submerged object equals the weight of the&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; floating fraction</div>
+  <p class="small">An object with relative density 0.6 floats in water. The submerged fraction is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The SI unit of density is
+<ul class="options"><li>A. g/cm&sup3;</li><li>B. kg/m&sup3;</li><li>C. N/m&sup3;</li><li>D. kg/m&sup2;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The density of 150 g in 50 cm&sup3; is
+<ul class="options"><li>A. 0.33 g/cm&sup3;</li><li>B. 3 g/cm&sup3;</li><li>C. 75 g/cm&sup3;</li><li>D. 200 g/cm&sup3;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Relative density is
+<ul class="options"><li>A. measured in kg/m&sup3;</li><li>B. dimensionless</li><li>C. measured in newtons</li><li>D. measured in pascals</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The upthrust on an immersed body equals the weight of the
+<ul class="options"><li>A. object</li><li>B. displaced fluid</li><li>C. container</li><li>D. air only</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A body FLOATS in a fluid when its density is
+<ul class="options"><li>A. greater than the fluid&rsquo;s</li><li>B. less than the fluid&rsquo;s</li><li>C. equal to the fluid&rsquo;s</li><li>D. unrelated</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The upthrust on a 0.01 m&sup3; body fully submerged in water (g = 10) is
+<ul class="options"><li>A. 10 N</li><li>B. 100 N</li><li>C. 1000 N</li><li>D. 1 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> An object weighs 40 N in air and 30 N in water. The upthrust is
+<ul class="options"><li>A. 10 N</li><li>B. 30 N</li><li>C. 40 N</li><li>D. 70 N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The relative density of a substance with density 2000 kg/m&sup3; is
+<ul class="options"><li>A. 0.5</li><li>B. 2</li><li>C. 2000</li><li>D. 0.002</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The mass of 1 cm&sup3; of water is
+<ul class="options"><li>A. 1 g</li><li>B. 10 g</li><li>C. 100 g</li><li>D. 0.1 g</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A steel ship floats because
+<ul class="options"><li>A. steel is lighter than water</li><li>B. the ship&rsquo;s AVERAGE density is less than water&rsquo;s</li><li>C. ships are large</li><li>D. paint repels water</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> An object of mass 300 g displaces 400 cm&sup3; of water. Its density is
+<ul class="options"><li>A. 0.75 g/cm&sup3;</li><li>B. 1.33 g/cm&sup3;</li><li>C. 75 g/cm&sup3;</li><li>D. 120000 g/cm&sup3;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Once FULLY submerged, the upthrust on an object is independent of
+<ul class="options"><li>A. the depth of immersion</li><li>B. the displaced volume</li><li>C. the fluid density</li><li>D. g</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Ice (&rho; = 900 kg/m&sup3;) floats in water with what fraction submerged?
+<ul class="options"><li>A. 0.9</li><li>B. 0.1</li><li>C. 1.0</li><li>D. 0.5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> An object weighs 80 N in air and 60 N in water. Its relative density is
+<ul class="options"><li>A. 4</li><li>B. 1.33</li><li>C. 0.25</li><li>D. 20</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> An object with relative density 0.6 placed in water will
+<ul class="options"><li>A. sink</li><li>B. float with 60% submerged</li><li>C. float with 40% submerged</li><li>D. hover neutrally</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the density of 250 g in 100 cm&sup3;, in both unit systems.
+<div class="theory-final">[Final Answer: 2.5 g/cm&sup3; = 2500 kg/m&sup3;]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the upthrust on a 0.05 m&sup3; object fully submerged in water (g = 10).
+<div class="theory-final">[Final Answer: 500 N]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> An object weighs 60 N in air and 45 N in water. Find the upthrust and the object&rsquo;s volume. <em>(Multi-concept: Archimedes + volume from upthrust.)</em>
+<div class="theory-final">[Final Answer: upthrust 15 N; volume 1.5&times;10&#8315;&sup3; m&sup3;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the relative density of an object weighing 100 N in air and 75 N in water.
+<div class="theory-final">[Final Answer: 4]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Wood of relative density 0.6 floats in water. What fraction is submerged?
+<div class="theory-final">[Final Answer: 0.6 (60%)]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A 30 N object with density 3000 kg/m&sup3; is submerged in water. Find the upthrust and its apparent weight.
+<div class="theory-final">[Final Answer: upthrust 10 N; apparent weight 20 N]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> 50 cm&sup3; of a liquid weighs 60 g. Identify its density and suggest what it could be.
+<div class="theory-final">[Final Answer: 1.2 g/cm&sup3; (denser than water — e.g. concentrated salt/sugar solution)]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain why a steel ship floats while a steel ball sinks. <em>(Cross-topic: links to Physics Topic 09 &mdash; pressure and depth; and Topic 02 &mdash; average as a weighted quantity.)</em>
+<div class="theory-final">[Final Answer: the ship's hollow shape encloses air, lowering AVERAGE density below water's; the solid ball's density stays 7800 kg/m³]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (kg/m&sup3;).</strong> SI base units: kg &divide; m&sup3;.
+<span class="distractor-note">A (g/cm&sup3;) is a common CGS unit but not SI; C (N/m&sup3;) is specific weight; D is an area density.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. B (3 g/cm&sup3;).</strong> &rho; = 150/50 = 3.
+<span class="distractor-note">A (0.33) inverts; C (75) multiplies; D (200) copies the mass.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. B (dimensionless).</strong> RD is a ratio of two densities &mdash; units cancel.
+<span class="distractor-note">A, C, D assign units a pure number does not have.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>4. B (displaced fluid).</strong> That IS Archimedes&rsquo; principle.
+<span class="distractor-note">A (object) is the object&rsquo;s WEIGHT; C and D are irrelevant.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>5. B (less than).</strong> Lower density &rArr; it rises until displaced fluid weighs as much as it does (partially submerged).
+<span class="distractor-note">A sinks; C hovers (neutral); D is false.</span>
+<span class="rel">Where to re-learn: Section 2, float/sink conditions.</span></div>
+
+<div class="explanation"><strong>6. B (100 N).</strong> U = 1000 x 10 x 0.01 = 100.
+<span class="distractor-note">A (10) mis-multiplies; C (1000) is the volume x100... ; D (1) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>7. A (10 N).</strong> Upthrust = weight loss = 40 &minus; 30 = 10.
+<span class="distractor-note">B (30) is the apparent weight; C (40) is the air weight; D (70) adds.</span>
+<span class="rel">Where to re-learn: Section 2, apparent weight.</span></div>
+
+<div class="explanation"><strong>8. B (2).</strong> RD = 2000/1000 = 2.
+<span class="distractor-note">A (0.5) inverts; C (2000) forgets to divide; D (0.002) inverts and scales.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>9. A (1 g).</strong> The definition of the gram was built on this: 1 cm&sup3; water = 1 g.
+<span class="distractor-note">B, C, D mis-scale by factors of 10.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (water anchors).</span></div>
+
+<div class="explanation"><strong>10. B (average density).</strong> The hull encloses air; total mass &divide; total volume &lt; 1000 kg/m&sup3;.
+<span class="distractor-note">A is false (steel is 7.8x denser); C (size alone) does not fix average density; D is a myth.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 6; T8 below.</span></div>
+
+<div class="explanation"><strong>11. A (0.75 g/cm&sup3;).</strong> &rho; = 300/400 = 0.75 (and RD 0.75 &lt; 1 &rArr; it would float).
+<span class="distractor-note">B (1.33) inverts; C (75) mis-scales; D is absurd.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 pattern; Worked Example 5 (displacement).</span></div>
+
+<div class="explanation"><strong>12. A (depth).</strong> Fully submerged: &rho;gV is fixed regardless of depth (the pressure difference across the object is depth-independent).
+<span class="distractor-note">B, C, D ALL appear in U = &rho;gV &mdash; they are exactly what upthrust DOES depend on.</span>
+<span class="rel">Where to re-learn: Section 2, &ldquo;why depth doesn&rsquo;t matter&rdquo; note.</span></div>
+
+<div class="explanation"><strong>13. A (0.9).</strong> Fraction submerged = &rho;_obj/&rho;_fluid = 900/1000 = 0.9.
+<span class="distractor-note">B (0.1) is the fraction ABOVE; C (1.0) would mean fully sunk; D (0.5) assumes equal densities.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>14. A (4).</strong> RD = W_air/(loss) = 80/(80&minus;60) = 80/20 = 4.
+<span class="distractor-note">B (1.33) is 80/60 (wrong denominator); C (0.25) inverts; D (20) is the loss alone.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>15. B (floats, 60% submerged).</strong> RD 0.6 &lt; 1 &rArr; floats; submerged fraction = RD = 0.6.
+<span class="distractor-note">A (sink) needs RD &gt; 1; C (40%) is the fraction ABOVE; D (neutral) needs RD = 1 exactly.</span>
+<span class="rel">Where to re-learn: Section 2, floating equilibrium; Mini-check 3.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 2.5 g/cm&sup3; = 2500 kg/m&sup3;.</strong> &rho; = 250/100 = 2.5 g/cm&sup3;; x1000 &rArr; 2500 kg/m&sup3;.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 500 N.</strong> U = 1000 x 10 x 0.05 = 500.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. Upthrust 15 N; volume 1.5&times;10&#8315;&sup3; m&sup3;.</strong> Loss = 60 &minus; 45 = 15 N = U. V = U/(&rho;g) = 15/10,000 = 1.5&times;10&#8315;&sup3; m&sup3; (= 1500 cm&sup3;).
+<span class="rel">Where to re-learn: Section 2, Key Rule rearranged for V.</span></div>
+
+<div class="explanation"><strong>T4. 4.</strong> RD = 100/(100&minus;75) = 100/25 = 4.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T5. 0.6.</strong> Fraction submerged = &rho;_obj/&rho;_fluid = RD = 0.6 (60% under, 40% above).
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>T6. Upthrust 10 N; apparent weight 20 N.</strong> V = m/&rho; = 3 N /... carefully: weight 30 N &rArr; mass 3 kg &rArr; V = 3/3000 = 0.001 m&sup3;. U = 1000 x 10 x 0.001 = 10 N. Apparent = 30 &minus; 10 = 20 N.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3; density&ndash;volume&ndash;weight chain.</span></div>
+
+<div class="explanation"><strong>T7. 1.2 g/cm&sup3;.</strong> &rho; = 60/50 = 1.2 g/cm&sup3; &mdash; 20% denser than water, consistent with a concentrated salt or sugar solution (pure water would be exactly 1.0).
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> A solid steel ball has &rho; &asymp; 7800 kg/m&sup3; &gt; 1000 &rArr; sinks. A ship&rsquo;s HULL encloses a large air volume: total mass &divide; total enclosed volume &lt; 1000 &rArr; it floats, settling at the depth where displaced water weighs exactly the ship&rsquo;s weight. Material density is unchanged &mdash; AVERAGE density is what decides.
+<span class="rel">Where to re-learn: Section 2, Worked Example 6; cross-reference Physics Topic 09 (pressure vs depth).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:57:40Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 10 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var G = 10;
+
+  /* ---- density & floating explorer ---- */
+  function dnRun() {
+    var m = parseFloat(document.getElementById("dn-m").value);
+    var v = parseFloat(document.getElementById("dn-v").value);
+    var out = document.getElementById("dn-out");
+    var mv = document.getElementById("dn-m-val"), vv = document.getElementById("dn-v-val");
+    if (mv) mv.textContent = m;
+    if (vv) vv.textContent = v;
+    if (isNaN(m) || isNaN(v) || v <= 0) { out.textContent = "Set valid mass and volume."; return; }
+    var rho = m / v; /* g/cm3 */
+    var rd = rho / 1.0;
+    if (rd < 1) {
+      out.textContent = "\u03C1 = " + rho.toFixed(2) + " g/cm\u00B3 \u2192 FLOATS, " +
+        (rd * 100).toFixed(0) + "% submerged (fraction = RD)";
+    } else if (Math.abs(rd - 1) < 0.005) {
+      out.textContent = "\u03C1 = " + rho.toFixed(2) + " g/cm\u00B3 \u2192 NEUTRALLY buoyant (hovers)";
+    } else {
+      out.textContent = "\u03C1 = " + rho.toFixed(2) + " g/cm\u00B3 \u2192 SINKS (RD = " + rd.toFixed(2) + " > 1)";
+    }
+  }
+  ["dn-m", "dn-v"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", dnRun);
+  });
+  window.JAMB.onDefault(dnRun);
+
+  /* ---- upthrust calculator ---- */
+  function upRun() {
+    var v = parseInt(document.getElementById("up-v").value, 10) / 1000;
+    var rho = parseFloat(document.getElementById("up-r").value);
+    var w = parseFloat(document.getElementById("up-w").value);
+    var out = document.getElementById("up-out");
+    var vv = document.getElementById("up-v-val"), rv = document.getElementById("up-r-val"), wv = document.getElementById("up-w-val");
+    if (vv) vv.textContent = v.toFixed(3);
+    if (rv) rv.textContent = rho;
+    if (wv) wv.textContent = w;
+    if ([v, rho, w].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var U = rho * G * v;
+    var apparent = w - U;
+    var state = apparent <= 0 ? "FLOATS (partially; upthrust exceeds full-submersion weight)" :
+      (Math.abs(apparent) < 0.5 ? "NEUTRALLY buoyant" : "SINKS (weight > upthrust)");
+    out.textContent = "Upthrust = \u03C1gV = " + U.toFixed(1) + " N;  apparent weight = " +
+      Math.max(apparent, 0).toFixed(1) + " N;  object " + state;
+  }
+  ["up-v", "up-r", "up-w"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", upRun);
+  });
+  window.JAMB.onDefault(upRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["0.5", "2", "2000", "0.002"], 1,
+      ["That inverts the ratio.",
+       "Correct: RD = \u03C1/\u03C1_water = 2000/1000 = 2 (dimensionless).",
+       "That forgets to divide by water's density.",
+       "That inverts and scales."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Object", "Displaced fluid", "Container", "The air only"], 1,
+      ["That is the object's weight.",
+       "Correct: Archimedes \u2014 upthrust = weight of the DISPLACED FLUID.",
+       "The container feels the reaction, not the object.",
+       "Air upthrust exists but is negligible here."]);
+    window.JAMB.mcq("mini-check-3",
+      ["40%", "60%", "100%", "0%"], 1,
+      ["That is the fraction ABOVE water.",
+       "Correct: submerged fraction = RD = 0.6 (60% under).",
+       "That would mean it sinks.",
+       "That would mean it floats entirely above."]);
+  }
+})();
+</script>
+</body>
+</html>

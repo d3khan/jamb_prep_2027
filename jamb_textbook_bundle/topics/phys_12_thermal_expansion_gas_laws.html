@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 12 — Thermal Expansion &amp; Gas Laws</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 8, 2027</div>
+  <div class="kicker">Physics &middot; Topic 12 of 23</div>
+  <h1>Thermal Expansion &amp; Gas Laws</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Gas pressure from the particle picture: collisions with the walls, per unit area.</li>
+  <li>Boyle&rsquo;s law (P &prop; 1/V at constant T), Charles&rsquo;s law (V &prop; T at constant P), Gay-Lussac&rsquo;s law (P &prop; T at constant V).</li>
+  <li>The combined law P&#8321;V&#8321;/T&#8321; = P&#8322;V&#8322;/T&#8322; and the ideal gas equation PV = nRT.</li>
+  <li>Why EVERY gas calculation must use KELVIN &mdash; the single most common error.</li>
+  <li>Applications: syringes, balloons at altitude, scuba bubbles, tires, and molar volume at STP.</li>
+</ul>
+
+<h2>1. The three simple gas laws</h2>
+<p>Pressure is force per unit area from countless molecular collisions. Change one variable,
+hold the rest, and a clean proportionality appears. Each law fixes ONE variable:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Laws (and what each holds fixed)</h3>
+<pre>Boyle (T fixed):        PV = constant    ->  P&#8321;V&#8321; = P&#8322;V&#8322;     (P &prop; 1/V)
+Charles (P fixed):      V/T = constant   ->  V&#8321;/T&#8321; = V&#8322;/T&#8322;   (V &prop; T)
+Gay-Lussac (V fixed):   P/T = constant   ->  P&#8321;/T&#8321; = P&#8322;/T&#8322;   (P &prop; T)
+COMBINED (fixed amount): P&#8321;V&#8321;/T&#8321; = P&#8322;V&#8322;/T&#8322;
+IDEAL:                   PV = nRT   (R = 8.31 J/mol&middot;K; n = moles)</pre>
+<p>Why Charles needs Kelvin: V &prop; T means V = 0 at T = 0. In Celsius that would be &minus;273&deg;C &mdash;
+and V = 0 at 0&deg;C is FALSE. Only the ABSOLUTE scale makes the proportionality true. Same reason
+Gay-Lussac&rsquo;s P &prop; T needs Kelvin (P would be 0 at &minus;273&deg;C, the absolute zero limit).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Boyle: compressing a gas</h4>
+<ol class="steps">
+  <li>2 L of gas at 100 kPa is compressed to 1 L at the same temperature.</li>
+  <li><span class="mono">P&#8322; = P&#8321;V&#8321;/V&#8322; = 100 x 2/1 = 200 kPa</span> &mdash; halving the volume doubles the pressure.</li>
+</ol>
+<div class="final-line">P&#8322; = 200 kPa</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Charles: heating at constant pressure</h4>
+<ol class="steps">
+  <li>3 L at 300 K heated to 320 K (P fixed).</li>
+  <li><span class="mono">V&#8322; = V&#8321;T&#8322;/T&#8321; = 3 x 320/300 = 3.2 L</span>.</li>
+</ol>
+<div class="final-line">V&#8322; = 3.2 L</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Combined law</h4>
+<ol class="steps">
+  <li>P&#8321; = 100 kPa, V&#8321; = 2 L, T&#8321; = 300 K &rarr; P&#8322; = 200 kPa, T&#8322; = 310 K.</li>
+  <li><span class="mono">V&#8322; = P&#8321;V&#8321;T&#8322;/(T&#8321;P&#8322;) = (100 x 2 x 310)/(300 x 200) = 62000/60000 &asymp; 1.03 L</span>.</li>
+</ol>
+<div class="final-line">V&#8322; &asymp; 1.03 L (doubling P crushed it; the 10 K heating gave a little back)</div>
+</div>
+
+<div class="widget" id="w-gas">
+  <div class="widget-title">Try it: gas law explorer (hold one variable, move another)</div>
+  <label>Hold constant:
+    <select id="gl-mode">
+      <option value="boyle">Temperature (Boyle: PV = k)</option>
+      <option value="charles">Pressure (Charles: V/T = k)</option>
+      <option value="gaylussac">Volume (Gay-Lussac: P/T = k)</option>
+    </select>
+  </label>
+  <label>P: <span id="gl-p-val">100</span> kPa<input type="range" id="gl-p" min="10" max="400" step="10" value="100" style="width:28%;vertical-align:middle"></label>
+  <label>V: <span id="gl-v-val">2.0</span> L<input type="range" id="gl-v" min="1" max="100" step="1" value="20" style="width:28%;vertical-align:middle"></label>
+  <label>T: <span id="gl-t-val">300</span> K<input type="range" id="gl-t" min="100" max="1000" step="10" value="300" style="width:28%;vertical-align:middle"></label>
+  <div class="widget-out" id="gl-out">Boyle check: PV = 200 kPa·L (constant)</div>
+  <div class="widget-hint">Drag the two NON-held variables: the held quantity (PV, V/T or P/T) stays pinned while they trade off. That is the law, live.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using Celsius in Charles&rsquo;s or Gay-Lussac&rsquo;s law.
+<br><span class="w-label">Wrong answer:</span> &ldquo;3 L at 27&deg;C heated to 54&deg;C doubles to 6 L&rdquo; &mdash; but 27&deg;C = 300 K and 54&deg;C = 327 K, a factor of only 1.09, giving 3.27 L.
+<br><strong>Why it is wrong:</strong> the laws are proportionalities in ABSOLUTE temperature. Doubling CELSIUS
+does not double Kelvin. Convert first (K = &deg;C + 273), then apply the law &mdash; every single time.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; Boyle</div>
+  <p class="small">A gas at 200 kPa occupies 1 L. Compressed to 0.5 L at constant temperature, the pressure becomes&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. The ideal gas equation and applications</h2>
+<p>Merging the three laws (plus Avogadro&rsquo;s: equal volumes hold equal moles at same P, T) gives
+PV = nRT. At STP (0&deg;C = 273 K, 101 kPa), ONE mole of ANY ideal gas occupies 22.4 L.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Molar Quantities and STP</h3>
+<pre>PV = nRT;  R = 8.31 J/mol&middot;K  (or 0.0821 L&middot;atm/mol&middot;K &mdash; match your units!)
+n = mass / molar mass
+At STP: 1 mole of gas = 22.4 L  (memorise this anchor)</pre>
+<p>Why R has two common values: unit bookkeeping. Use R = 8.31 with Pa, m&sup3;, J; use 0.0821 with
+atm, L. Mixing them (e.g. 8.31 with atm and L) is a classic silent error.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Moles from STP volume</h4>
+<ol class="steps">
+  <li>44.8 L at STP: <span class="mono">n = 44.8/22.4 = 2 moles</span>.</li>
+  <li>For CO&#8322; (molar mass 44 g/mol): mass = <span class="mono">2 x 44 = 88 g</span>.</li>
+</ol>
+<div class="final-line">2 mol; 88 g of CO&#8322;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Balloon at altitude</h4>
+<ol class="steps">
+  <li>At the surface: 2 L, 100 kPa, 300 K. At altitude: 50 kPa, 290 K.</li>
+  <li><span class="mono">V&#8322; = P&#8321;V&#8321;T&#8322;/(T&#8321;P&#8322;) = (100 x 2 x 290)/(300 x 50) = 58000/15000 &asymp; 3.87 L</span>.</li>
+  <li>Nearly doubled: the pressure halving dominates the slight cooling.</li>
+</ol>
+<div class="final-line">V&#8322; &asymp; 3.87 L (weather balloons expand until they burst)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Scuba bubble</h4>
+<ol class="steps">
+  <li>A bubble forms at 280 K, 20000 kPa (tank pressure), 10 mL. At the surface (100 kPa, 300 K):</li>
+  <li><span class="mono">V&#8322; = (20000 x 10 x 300)/(280 x 100) = 60,000,000/28,000 &asymp; 2143 mL &asymp; 2.14 L</span>.</li>
+  <li>A 10 mL bubble becomes 2 litres &mdash; why ascending fast (without exhaling) is dangerous:
+      your lungs&rsquo; air expands the same way.</li>
+</ol>
+<div class="final-line">&asymp; 214x expansion (200x pressure drop x slight warming)</div>
+</div>
+
+<div class="widget" id="w-ideal">
+  <div class="widget-title">Try it: ideal gas calculator (PV = nRT)</div>
+  <label>n: <span id="ig-n-val">1.0</span> mol
+    <input type="range" id="ig-n" min="1" max="100" step="1" value="10" style="width:30%;vertical-align:middle"></label>
+  <label>T: <span id="ig-t-val">300</span> K
+    <input type="range" id="ig-t" min="100" max="1000" step="10" value="300" style="width:30%;vertical-align:middle"></label>
+  <label>P: <span id="ig-p-val">100</span> kPa
+    <input type="range" id="ig-p" min="10" max="500" step="10" value="100" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="ig-ot">V = nRT/P = 0.249 m³ = 249 L</div>
+  <div class="widget-hint">At STP (273 K, 101 kPa), 1 mol should read 22.4 L — test the anchor yourself.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> plugging grams directly into PV = nRT instead of moles.
+<br><span class="w-label">Wrong answer:</span> &ldquo;44 g of CO&#8322; &rArr; n = 44&rdquo; (instead of n = 44/44 = 1 mol).
+<br><strong>Why it is wrong:</strong> n counts PARTICLES (moles), not grams. Convert: n = mass &divide; molar
+mass. The R constant is per MOLE &mdash; skip the conversion and every answer is off by the molar mass.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; STP anchor</div>
+  <p class="small">How many moles are in 11.2 L of gas at STP?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; Charles in Celsius trap</div>
+  <p class="small">A gas at 27&deg;C (300 K) is heated to 127&deg;C (400 K) at constant pressure. Its volume&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Boyle&rsquo;s law states that at constant temperature, P is proportional to
+<ul class="options"><li>A. V</li><li>B. 1/V</li><li>C. V&sup2;</li><li>D. 1/V&sup2;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> A gas at 200 kPa occupies 1 L. Compressed to 0.5 L at constant temperature, the pressure becomes
+<ul class="options"><li>A. 100 kPa</li><li>B. 200 kPa</li><li>C. 400 kPa</li><li>D. 800 kPa</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Charles&rsquo;s law states that at constant pressure, V is proportional to
+<ul class="options"><li>A. T</li><li>B. 1/T</li><li>C. T&sup2;</li><li>D. 1/T&sup2;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> 2 L of gas at 300 K is heated to 600 K at constant pressure. The new volume is
+<ul class="options"><li>A. 1 L</li><li>B. 2 L</li><li>C. 4 L</li><li>D. 8 L</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Gay-Lussac&rsquo;s law (P &prop; T) holds at constant
+<ul class="options"><li>A. volume</li><li>B. pressure</li><li>C. temperature</li><li>D. number of moles only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The ideal gas equation is
+<ul class="options"><li>A. PV = nRT</li><li>B. P = nRT/V only</li><li>C. PV = RT</li><li>D. P = nVRT</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Gas law calculations require temperature in
+<ul class="options"><li>A. Celsius</li><li>B. Fahrenheit</li><li>C. Kelvin</li><li>D. any scale</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> 0&deg;C equals
+<ul class="options"><li>A. 273.15 K</li><li>B. 300 K</li><li>C. 0 K</li><li>D. 100 K</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The molar volume of any ideal gas at STP is
+<ul class="options"><li>A. 22.4 L</li><li>B. 2.24 L</li><li>C. 224 L</li><li>D. 1 L</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The universal gas constant R equals
+<ul class="options"><li>A. 8.31 J/mol&middot;K</li><li>B. 9.8 J/mol&middot;K</li><li>C. 6.67&times;10&#8315;&sup9; J/mol&middot;K</li><li>D. 3&times;10&#8308; J/mol&middot;K</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> A weather balloon expands as it rises because
+<ul class="options"><li>A. the outside pressure decreases</li><li>B. the outside pressure increases</li><li>C. the temperature reaches absolute zero</li><li>D. gravity switches off</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> PV = constant applies at constant
+<ul class="options"><li>A. temperature</li><li>B. pressure</li><li>C. volume</li><li>D. moles only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> V/T = constant applies at constant
+<ul class="options"><li>A. pressure</li><li>B. temperature</li><li>C. volume</li><li>D. moles only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> 27&deg;C in kelvin (JAMB convention) is
+<ul class="options"><li>A. 273 K</li><li>B. 300 K</li><li>C. 327 K</li><li>D. 546 K</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> If BOTH pressure and absolute temperature double, the volume
+<ul class="options"><li>A. doubles</li><li>B. halves</li><li>C. quadruples</li><li>D. stays the same</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A gas at 150 kPa occupies 3 L. Find its pressure at 2 L (constant temperature).
+<div class="theory-final">[Final Answer: 225 kPa]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> 5 L of gas at 27&deg;C (300 K) is heated to 127&deg;C (400 K) at constant pressure. Find the new volume.
+<div class="theory-final">[Final Answer: 6.67 L]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> P&#8321; = 200 kPa, V&#8321; = 1 L, T&#8321; = 300 K; P&#8322; = 100 kPa, T&#8322; = 320 K. Find V&#8322;. <em>(Multi-concept: combined law.)</em>
+<div class="theory-final">[Final Answer: 2.13 L]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A scuba bubble of 10 mL at 280 K and 20000 kPa rises to the surface (100 kPa, 300 K). Find its volume there.
+<div class="theory-final">[Final Answer: &asymp; 2143 mL &asymp; 2.14 L]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A balloon of 2 L at 100 kPa and 300 K rises to where P = 50 kPa and T = 290 K. Find its new volume.
+<div class="theory-final">[Final Answer: &asymp; 3.87 L]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A tire reads 200 kPa at 300 K. After driving (friction warms it to 310 K) at constant volume, what does it read?
+<div class="theory-final">[Final Answer: &asymp; 206.7 kPa]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Sketch how Boyle, Charles and Gay-Lussac combine (with Avogadro) into PV = nRT.
+<div class="theory-final">[Final Answer: PV &prop; nT &rArr; PV = nRT with R the constant of proportionality]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain why blocking a bicycle pump&rsquo;s outlet and pushing the handle makes it hard to push. <em>(Cross-topic: links to Physics Topic 09 &mdash; pressure; and Topic 04 &mdash; forces.)</em>
+<div class="theory-final">[Final Answer: volume falls &rArr; Boyle &rArr; pressure rises &rArr; it pushes back on the piston]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (1/V).</strong> Halve the volume, double the pressure &mdash; inverse proportionality.
+<span class="distractor-note">A (V) is Charles-style direct thinking; C, D square the relationship.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>2. C (400 kPa).</strong> P&#8322; = 200 x 1/0.5 = 400.
+<span class="distractor-note">A (100) halves; B (200) ignores the change; D (800) doubles twice.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (T).</strong> Heat it (Kelvin!) and it expands proportionally.
+<span class="distractor-note">B inverts; C, D square.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>4. C (4 L).</strong> V&#8322; = 2 x 600/300 = 4 (T doubled &rArr; V doubled).
+<span class="distractor-note">A (1) halves; B (2) ignores the heating; D (8) squares.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>5. A (volume).</strong> Sealed rigid container &rArr; V fixed &rArr; P &prop; T.
+<span class="distractor-note">B (constant P) is Charles; C (constant T) is Boyle; D is incidental.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule (what each holds fixed).</span></div>
+
+<div class="explanation"><strong>6. A (PV = nRT).</strong> The merger of all three laws plus Avogadro.
+<span class="distractor-note">B is just a rearrangement missing... actually algebraically same but the STANDARD form is A; C drops n; D mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>7. C (Kelvin).</strong> Proportionalities only hold on the absolute scale.
+<span class="distractor-note">A, B break the math (negative or zero &ldquo;proportional&rdquo; values); D guarantees errors.</span>
+<span class="rel">Where to re-learn: Section 1, &ldquo;why Charles needs Kelvin&rdquo;; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>8. A (273.15 K).</strong> K = C + 273.15.
+<span class="distractor-note">B (300) is 27&deg;C; C (0) is absolute zero; D (100) is the Celsius boiling point.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Worked Example 2 style.</span></div>
+
+<div class="explanation"><strong>9. A (22.4 L).</strong> The STP anchor for one mole.
+<span class="distractor-note">B, C mis-place the decimal; D (1 L) is far too small.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Worked Example 4.</span></div>
+
+<div class="explanation"><strong>10. A (8.31 J/mol&middot;K).</strong> The SI value of R.
+<span class="distractor-note">B (9.8) is g; C (6.67&times;10&#8315;&sup9;) is G; D (3&times;10&#8308;) is light-speed&rsquo;s cousin.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>11. A (pressure decreases).</strong> Lower outside pressure &rArr; the gas expands until pressures match (Boyle).
+<span class="distractor-note">B (increases) would COMPRESS it; C is unphysical; D is false.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>12. A (temperature).</strong> That is Boyle&rsquo;s law&rsquo;s statement.
+<span class="distractor-note">B, C name the constants of the OTHER laws.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. A (pressure).</strong> Charles&rsquo;s law.
+<span class="distractor-note">B, C name other laws&rsquo; constants.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>14. B (300 K).</strong> 27 + 273 = 300 (JAMB convention).
+<span class="distractor-note">A (273) is 0&deg;C; C (327) mis-adds; D (546) doubles.</span>
+<span class="rel">Where to re-learn: Section 1, Kelvin conversion.</span></div>
+
+<div class="explanation"><strong>15. D (stays the same).</strong> V &prop; T/P: doubling T doubles the numerator, doubling P doubles the denominator &mdash; they cancel.
+<span class="distractor-note">A, B, C each assume only ONE variable changed.</span>
+<span class="rel">Where to re-learn: Section 2, combined law logic.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 225 kPa.</strong> P&#8322; = 150 x 3/2 = 225 (Boyle: PV constant &rArr; 450 = P&#8322; x 2).
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 6.67 L.</strong> V&#8322; = 5 x 400/300 = 6.67 (Charles, in KELVIN).
+<span class="distractor-note">Error: using 127/27 &asymp; 4.7 &rArr; V = 23.5 L &mdash; the Celsius trap in raw form.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T3. 2.13 L.</strong> V&#8322; = P&#8321;V&#8321;T&#8322;/(T&#8321;P&#8322;) = (200 x 1 x 320)/(300 x 100) = 64000/30000 = 2.13.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T4. &asymp; 2143 mL.</strong> V&#8322; = (20000 x 10 x 300)/(280 x 100) = 60,000,000/28,000 &asymp; 2143 mL.
+<span class="rel">Where to re-learn: Section 2, Worked Example 6 (scuba safety).</span></div>
+
+<div class="explanation"><strong>T5. &asymp; 3.87 L.</strong> V&#8322; = (100 x 2 x 290)/(300 x 50) = 58000/15000 = 3.87.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T6. &asymp; 206.7 kPa.</strong> Gay-Lussac: P&#8322; = 200 x 310/300 = 206.67.
+<span class="rel">Where to re-learn: Section 1, Gay-Lussac; the tire-warming fact is real (check pressures cold!).</span></div>
+
+<div class="explanation"><strong>T7. PV &prop; nT.</strong> Boyle gives P &prop; 1/V (T fixed); Charles V &prop; T (P fixed); Gay-Lussac P &prop; T (V fixed); Avogadro V &prop; n. Merging: V &prop; nT/P &rArr; PV = nRT with R the proportionality constant (8.31 J/mol&middot;K). &#8718;
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Blocking the outlet fixes the number of moles AND (briefly) the volume you are trying to reduce. Boyle: halving V doubles P. The trapped air&rsquo;s rising pressure pushes back on the piston &mdash; and by Newton&rsquo;s third law (Physics Topic 04), the piston feels an equal push. The harder you push, the smaller V gets and the stronger the reply.
+<span class="rel">Where to re-learn: Section 1, Boyle; cross-reference Physics Topic 09 (pressure) and Topic 04 (action&ndash;reaction).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T14:17:21Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 12 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- gas law explorer ---- */
+  function glRun() {
+    var mode = document.getElementById("gl-mode").value;
+    var p = parseFloat(document.getElementById("gl-p").value);
+    var v = parseInt(document.getElementById("gl-v").value, 10) / 10;
+    var t = parseFloat(document.getElementById("gl-t").value);
+    var out = document.getElementById("gl-out");
+    var pv = document.getElementById("gl-p-val"), vv = document.getElementById("gl-v-val"), tv = document.getElementById("gl-t-val");
+    if (pv) pv.textContent = p;
+    if (vv) vv.textContent = v.toFixed(1);
+    if (tv) tv.textContent = t;
+    if ([p, v, t].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var msg;
+    if (mode === "boyle") msg = "Boyle check (T held): PV = " + (p * v).toFixed(1) + " kPa·L — constant.";
+    else if (mode === "charles") msg = "Charles check (P held): V/T = " + (v / t).toFixed(5) + " L/K — constant.";
+    else msg = "Gay-Lussac check (V held): P/T = " + (p / t).toFixed(4) + " kPa/K — constant.";
+    out.textContent = msg;
+  }
+  ["gl-mode", "gl-p", "gl-v", "gl-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", glRun); el.addEventListener("change", glRun); }
+  });
+  window.JAMB.onDefault(glRun);
+
+  /* ---- ideal gas calculator ---- */
+  function igRun() {
+    var n = parseInt(document.getElementById("ig-n").value, 10) / 10;
+    var t = parseFloat(document.getElementById("ig-t").value);
+    var pkpa = parseFloat(document.getElementById("ig-p").value);
+    var out = document.getElementById("ig-out");
+    var nv = document.getElementById("ig-n-val"), tv = document.getElementById("ig-t-val"), pv = document.getElementById("ig-p-val");
+    if (nv) nv.textContent = n.toFixed(1);
+    if (tv) tv.textContent = t;
+    if (pv) pv.textContent = pkpa;
+    if ([n, t, pkpa].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var R = 8.31;
+    var vM3 = n * R * t / (pkpa * 1000); /* Pa */
+    var vL = vM3 * 1000;
+    out.textContent = "V = nRT/P = " + vM3.toFixed(4) + " m\u00B3 = " + vL.toFixed(1) + " L" +
+      (Math.abs(t - 273) < 1 && Math.abs(pkpa - 101) < 1 && Math.abs(n - 1) < 0.05 ?
+        "  (\u2248 22.4 L: the STP anchor \u2713)" : "");
+  }
+  ["ig-n", "ig-t", "ig-p"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", igRun);
+  });
+  window.JAMB.onDefault(igRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["100 kPa", "200 kPa", "400 kPa", "800 kPa"], 2,
+      ["That halves the pressure.",
+       "That ignores the compression.",
+       "Correct: P\u2082 = 200 \u00D7 1/0.5 = 400 kPa (Boyle).",
+       "That doubles twice."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0.5 mol", "1 mol", "2 mol", "0.25 mol"], 0,
+      ["Correct: 11.2 L is half of 22.4 L \u21D2 0.5 mol.",
+       "That is the full 22.4 L.",
+       "That is 44.8 L.",
+       "That is 5.6 L."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Doubles (Celsius ratio 127/27)", "Increases by factor 400/300 \u2248 1.33", "Stays the same", "Decreases"], 1,
+      ["The Celsius trap: ratios must use KELVIN.",
+       "Correct: 400/300 = 4/3 \u21D2 V \u00D7 1.33 (Charles in absolute temperature).",
+       "Heating at constant pressure always expands a gas.",
+       "That is cooling."]);
+  }
+})();
+</script>
+</body>
+</html>

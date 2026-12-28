@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 13 &mdash; Heat Transfer, Latent Heat &amp; Vapours</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 9, 2027</div>
+  <div class="kicker">Physics &middot; Topic 13 of 23</div>
+  <h1>Heat Transfer, Latent Heat &amp; Vapours</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Heat versus temperature, and the three ways heat moves: conduction, convection, radiation.</li>
+  <li>Sensible heat Q = mc&Delta;T and why water&rsquo;s specific heat capacity (4200 J/kg&middot;K) is so high.</li>
+  <li>Latent heat Q = mL &mdash; the &ldquo;hidden&rdquo; energy that melts and boils without changing temperature.</li>
+  <li>Calorimetry: the method of mixtures (heat lost = heat gained) and finding unknown specific heat capacities.</li>
+  <li>Conduction maths Q/t = kA&Delta;T/L and the Stefan&ndash;Boltzmann radiation law P = e&sigma;AT<sup>4</sup>.</li>
+  <li>Evaporation versus boiling, saturated vapour pressure, and real devices (Thermos flask, cooling, greenhouse).</li>
+</ul>
+
+<div class="rules-box">
+<h3>Constants you must memorise for this topic</h3>
+<pre>Specific heat capacity of water    c_w   = 4200 J/kg&middot;K
+Specific heat capacity of ice      c_ice = 2100 J/kg&middot;K
+Specific heat capacity of copper   c_cu  = 385 J/kg&middot;K
+Latent heat of FUSION of ice       L_f   = 336000 J/kg = 336 kJ/kg
+Latent heat of VAPORISATION of water  L_v = 2260000 J/kg = 2260 kJ/kg
+Stefan&ndash;Boltzmann constant        &sigma; = 5.67 &times; 10<sup>&minus;8</sup> W/m<sup>2</sup>&middot;K<sup>4</sup>
+1 calorie = 4.2 joules</pre>
+<p>Why memorise these: JAMB expects you to plug them straight into Q = mc&Delta;T, Q = mL,
+Q/t = kA&Delta;T/L and P = e&sigma;AT<sup>4</sup>. A wrong constant silently corrupts every answer.</p>
+</div>
+
+<h2>1. Heat, temperature &amp; the three modes of transfer</h2>
+<p><strong>Heat</strong> is energy in transit; <strong>temperature</strong> measures the average kinetic energy of
+particles. Heat always flows spontaneously from the HOTTER body to the COLDER one until they reach the
+same temperature (thermal equilibrium). It never flows cold &rarr; hot on its own &mdash; that would violate
+the second law of thermodynamics.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Three Modes of Heat Transfer</h3>
+<pre>CONDUCTION  : energy passed particle-to-particle (and by free electrons) in a SOLID.
+              No bulk movement of material.  Q/t = kA&Delta;T/L
+CONVECTION  : energy carried by the BULK MOVEMENT of a FLUID (liquid or gas).
+              Warm fluid expands -&gt; less dense -&gt; rises; cool fluid sinks.
+RADIATION   : energy carried by INFRA-RED electro-magnetic waves.
+              Needs NO material medium -&gt; crosses a vacuum.  P = e&sigma;AT&#8308;</pre>
+<p>Why radiation is the odd one out: conduction and convection need particles to pass energy along,
+so they cannot cross a vacuum. Radiation is an electromagnetic wave (like light), so it travels
+through empty space &mdash; that is how the Sun&rsquo;s heat reaches Earth.</p>
+</div>
+
+<svg viewBox="0 0 640 210" role="img" aria-label="The three modes of heat transfer" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f78166"/>
+    </marker>
+    <linearGradient id="hc-rod" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f85149"/><stop offset="1" stop-color="#58a6ff"/>
+    </linearGradient>
+  </defs>
+
+  <text x="105" y="22" text-anchor="middle" fill="#f78166" font-size="14" font-family="Consolas,monospace">Conduction</text>
+  <rect x="30" y="60" width="150" height="26" fill="url(#hc-rod)" rx="3"/>
+  <text x="34" y="54" fill="#f85149" font-size="11" font-family="Consolas,monospace">HOT</text>
+  <text x="176" y="54" text-anchor="end" fill="#58a6ff" font-size="11" font-family="Consolas,monospace">COLD</text>
+  <line x1="48" y1="73" x2="72" y2="73" stroke="#0d1117" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="92" y1="73" x2="116" y2="73" stroke="#0d1117" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="136" y1="73" x2="160" y2="73" stroke="#0d1117" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="105" y="112" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">Vibrations + free electrons</text>
+  <text x="105" y="128" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">pass energy along the rod.</text>
+  <text x="105" y="150" text-anchor="middle" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">Solids only (no flow).</text>
+
+  <text x="325" y="22" text-anchor="middle" fill="#f78166" font-size="14" font-family="Consolas,monospace">Convection</text>
+  <rect x="270" y="45" width="110" height="95" fill="none" stroke="#8b949e" stroke-width="2"/>
+  <rect x="272" y="75" width="106" height="63" fill="rgba(88,166,255,0.30)"/>
+  <path d="M298,132 C286,104 296,88 318,86" fill="none" stroke="#f85149" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M352,86 C364,96 364,124 348,134" fill="none" stroke="#58a6ff" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="325" y="156" text-anchor="middle" fill="#f85149" font-size="11" font-family="Consolas,monospace">heat source</text>
+  <text x="325" y="176" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">Warm rises, cool sinks:</text>
+  <text x="325" y="192" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">currents in fluids.</text>
+
+  <text x="540" y="22" text-anchor="middle" fill="#f78166" font-size="14" font-family="Consolas,monospace">Radiation</text>
+  <circle cx="486" cy="92" r="20" fill="#f85149"/>
+  <text x="486" y="96" text-anchor="middle" fill="#0d1117" font-size="10" font-family="Consolas,monospace">HOT</text>
+  <path d="M512,82 q9,5 0,10 q9,5 0,10" fill="none" stroke="#f78166" stroke-width="2"/>
+  <path d="M518,72 q11,6 0,12 q11,6 0,12" fill="none" stroke="#f78166" stroke-width="2" opacity="0.8"/>
+  <path d="M512,102 q9,5 0,10 q9,5 0,10" fill="none" stroke="#f78166" stroke-width="2" opacity="0.6"/>
+  <line x1="560" y1="55" x2="560" y2="130" stroke="#8b949e" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="592" y="92" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">vacuum</text>
+  <text x="540" y="156" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">Infra-red waves cross</text>
+  <text x="540" y="172" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">empty space &mdash; no</text>
+  <text x="540" y="188" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">medium needed.</text>
+</svg>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> saying &ldquo;heat and temperature are the same thing.&rdquo;
+<br><span class="w-label">Wrong answer:</span> &ldquo;A cup of boiling water and a swimming pool at 40&deg;C have the same temperature, so the same heat content.&rdquo;
+<br><strong>Why it is wrong:</strong> temperature is energy <em>per particle</em>; heat (thermal energy) is the <em>total</em>.
+The pool at 40&deg;C holds vastly more internal energy than the cup at 100&deg;C because it has far more molecules.
+Heat also <em>flows</em>; temperature is a <em>state</em>. Keep the two distinct.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; modes of transfer</div>
+  <p class="small">Which mode(s) of heat transfer CANNOT occur in a vacuum?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Sensible heat &amp; specific heat capacity</h2>
+<p><strong>Sensible heat</strong> is the energy that changes a substance&rsquo;s TEMPERATURE (you can &ldquo;sense&rdquo;
+it on a thermometer). The amount depends on mass, the material&rsquo;s specific heat capacity, and the
+temperature change:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Q = mc&Delta;T</h3>
+<pre>Q  = mass (kg) &times; specific heat capacity c (J/kg&middot;K) &times; temperature change &Delta;T (K or &deg;C)
+Note: a CHANGE of 1&deg;C = a change of 1 K, so &Delta;T may be in either.</pre>
+<p>Why water&rsquo;s c is so high (4200 J/kg&middot;K): water molecules hydrogen-bond, so much energy goes into
+loosening bonds rather than speeding up particles. That is why water is the world&rsquo;s coolant and why
+oceans moderate climate &mdash; they absorb huge heat for a small temperature rise. c tells you how
+&ldquo;stubborn&rdquo; a material is about changing temperature.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; heating water (sensible heat)</h4>
+<ol class="steps">
+  <li>Heat 2 kg of water from 20&deg;C to 100&deg;C. c<sub>w</sub> = 4200 J/kg&middot;K.</li>
+  <li>&Delta;T = 100 &minus; 20 = 80 K.</li>
+  <li><span class="mono">Q = mc&Delta;T = 2 &times; 4200 &times; 80 = 672000 J</span>.</li>
+</ol>
+<div class="final-line">Q = 672000 J = 672 kJ</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using grams instead of kilograms (or mixing units) in Q = mc&Delta;T.
+<br><span class="w-label">Wrong answer:</span> &ldquo;200 g of water &rArr; Q = 200 &times; 4200 &times; &Delta;T&rdquo; (mass left in grams).
+<br><strong>Why it is wrong:</strong> c is per KILOGRAM. Convert mass to kg first (200 g = 0.2 kg), or your Q is
+1000&times; too big. Watch the units on every single calculation.
+</div>
+
+<h2>3. Latent heat &amp; phase change</h2>
+<p><strong>Latent heat</strong> (&ldquo;hidden heat&rdquo;) is the energy absorbed or released during a CHANGE OF STATE
+at CONSTANT temperature. Melting ice absorbs energy but stays at 0&deg;C; boiling water absorbs energy but
+stays at 100&deg;C. The energy does not raise temperature &mdash; it breaks the bonds holding the phase together.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Q = mL (latent heat)</h3>
+<pre>MELTING / FREEZING  (fusion):  Q = m &times; L_f ,  L_f(ice) = 336000 J/kg
+BOILING / CONDENSING (vapour):  Q = m &times; L_v ,  L_v(water) = 2260000 J/kg
+During the change, TEMPERATURE IS CONSTANT (all energy goes into bonds).</pre>
+<p>Why L<sub>v</sub> &gg; L<sub>f</sub>: to boil, you must pull molecules completely APART (into gas); to melt, you
+only loosen them (solid &rarr; liquid). Separating fully takes far more energy &mdash; about 6.7&times; as much for water.
+This is why steam burns are far worse than boiling-water burns: condensing steam dumps 2260 kJ/kg back into
+your skin before it even starts cooling.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; melting ice (latent heat of fusion)</h4>
+<ol class="steps">
+  <li>Melt 0.5 kg of ice already at 0&deg;C. L<sub>f</sub> = 336000 J/kg.</li>
+  <li><span class="mono">Q = mL_f = 0.5 &times; 336000 = 168000 J</span>.</li>
+  <li>Temperature stays at 0&deg;C throughout the melting.</li>
+</ol>
+<div class="final-line">Q = 168000 J = 168 kJ (at 0&deg;C, constant)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; boiling water (latent heat of vaporisation)</h4>
+<ol class="steps">
+  <li>Vaporise 0.3 kg of water already at 100&deg;C. L<sub>v</sub> = 2260000 J/kg.</li>
+  <li><span class="mono">Q = mL_v = 0.3 &times; 2260000 = 678000 J</span>.</li>
+</ol>
+<div class="final-line">Q = 678000 J = 678 kJ (at 100&deg;C, constant)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; the capstone: ice at &minus;10&deg;C &rarr; steam at 100&deg;C</h4>
+<ol class="steps">
+  <li>100 g = 0.1 kg of ice at &minus;10&deg;C is turned into steam at 100&deg;C. FOUR stages:</li>
+  <li><span class="mono">1. Warm ice: Q&#8321; = mc_ice&Delta;T = 0.1 &times; 2100 &times; 10 = 2100 J</span>.</li>
+  <li><span class="mono">2. Melt ice: Q&#8322; = mL_f = 0.1 &times; 336000 = 33600 J</span>.</li>
+  <li><span class="mono">3. Warm water: Q&#8323; = mc_w&Delta;T = 0.1 &times; 4200 &times; 100 = 42000 J</span>.</li>
+  <li><span class="mono">4. Boil: Q&#8324; = mL_v = 0.1 &times; 2260000 = 226000 J</span>.</li>
+  <li><span class="mono">Total = 2100 + 33600 + 42000 + 226000 = 303700 J</span>.</li>
+</ol>
+<div class="final-line">Q = 303700 J &asymp; 303.7 kJ (boiling is by far the biggest stage)</div>
+</div>
+
+<div class="widget" id="w-curve">
+  <div class="widget-title">Try it: heating-curve explorer (1 kg of water/ice)</div>
+  <svg viewBox="0 0 600 300" role="img" aria-label="Heating curve with melting and boiling plateaus" style="width:100%;height:auto;max-width:100%">
+    <line x1="50" y1="260" x2="592" y2="260" stroke="#8b949e" stroke-width="1.5"/>
+    <line x1="50" y1="20" x2="50" y2="260" stroke="#8b949e" stroke-width="1.5"/>
+    <line x1="221" y1="260" x2="221" y2="20" stroke="#30363d" stroke-width="1"/>
+    <line x1="392" y1="260" x2="392" y2="20" stroke="#30363d" stroke-width="1"/>
+    <line x1="563" y1="260" x2="563" y2="20" stroke="#30363d" stroke-width="1"/>
+    <line x1="50" y1="225.7" x2="592" y2="225.7" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3"/>
+    <line x1="50" y1="54.3" x2="592" y2="54.3" stroke="#30363d" stroke-width="1" stroke-dasharray="3 3"/>
+    <text x="50" y="278" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">0</text>
+    <text x="221" y="278" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">1000</text>
+    <text x="392" y="278" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">2000</text>
+    <text x="563" y="278" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">3000</text>
+    <text x="320" y="296" text-anchor="middle" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Energy added (kJ)</text>
+    <text x="44" y="264" text-anchor="end" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">&minus;20</text>
+    <text x="44" y="229" text-anchor="end" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">0</text>
+    <text x="44" y="58" text-anchor="end" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">100</text>
+    <text x="44" y="24" text-anchor="end" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">120</text>
+    <text x="16" y="150" text-anchor="middle" fill="#9db1c4" font-size="12" font-family="Consolas,monospace" transform="rotate(-90 16 150)">Temperature (&deg;C)</text>
+    <polyline points="50,260 57.2,225.7 114.6,225.7 186.3,54.3 572.8,54.3 579.7,20"
+              fill="none" stroke="#f78166" stroke-width="2.5"/>
+    <text x="86" y="218" text-anchor="middle" fill="#58a6ff" font-size="10" font-family="Consolas,monospace">melting 0&deg;C (L&#8342; = 336 kJ)</text>
+    <text x="380" y="46" text-anchor="middle" fill="#58a6ff" font-size="10" font-family="Consolas,monospace">boiling 100&deg;C (L&#8345; = 2260 kJ)</text>
+    <line id="hc-vline" x1="50" y1="260" x2="50" y2="20" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle id="hc-dot" cx="50" cy="260" r="6" fill="#3fb950" stroke="#0d1117" stroke-width="1.5"/>
+  </svg>
+  <label>Energy added: <span id="hc-e-val">0</span> kJ
+    <input type="range" id="hc-e" min="0" max="3100" step="10" value="0" style="width:52%;vertical-align:middle"></label>
+  <div class="widget-out">Temperature: <strong id="hc-t-val">&minus;20.0</strong> &deg;C &mdash; <span id="hc-stage">Ice warming (&minus;20 &rarr; 0 &deg;C)</span></div>
+  <div class="widget-hint">Drag the slider. The two FLAT plateaus are latent heat: energy goes in but temperature refuses to rise while ice melts or water boils.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding mc&Delta;T and mL together while forgetting a stage, or using the wrong L.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Ice at &minus;10&deg;C &rarr; water at 20&deg;C: Q = mL_f + mc&Delta;T = 33600 + (0.1&times;4200&times;20).&rdquo; (skipped warming the ICE from &minus;10 to 0).
+<br><strong>Why it is wrong:</strong> every temperature change needs mc&Delta;T with the RIGHT c (ice = 2100, water = 4200),
+and every phase change needs mL with the RIGHT L (fusion 336000, vapourisation 2260000). Map the path on the
+heating curve first, then add stage by stage. Missing a stage is the single most common latent-heat error.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; latent heat of fusion</div>
+  <p class="small">How much heat melts 2 kg of ice at 0&deg;C? (L<sub>f</sub> = 336 kJ/kg)</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Calorimetry &amp; the method of mixtures</h2>
+<p><strong>Calorimetry</strong> measures heat exchange. The master principle is conservation of energy: in an
+insulated system, the heat lost by the hot objects EQUALS the heat gained by the cold ones. When a phase
+change is involved, you must add the latent-heat (mL) terms too.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Heat Lost = Heat Gained</h3>
+<pre>MIXTURES (insulated):   heat LOST by hot body = heat GAINED by cold body
+IF a phase change occurs:  add the mL term for that body as well.
+The unknown final temperature T is found by setting the two sides equal.
+FIND AN UNKNOWN c:        c = Q / (m&middot;&Delta;T)  using the heat that body exchanged.
+ALWAYS use KILOGRAMS (L is in J/kg) and the RIGHT c (ice 2100, water 4200).</pre>
+<p>Why the container matters: a real calorimeter cup also gains/loses heat (its &ldquo;water equivalent&rdquo;).
+JAMB problems usually say &ldquo;neglect the container&rdquo; &mdash; if they do, ignore it; if they give a water
+equivalent, add m<sub>cup</sub>c<sub>w</sub>&Delta;T to that side.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; mixing two masses of water</h4>
+<ol class="steps">
+  <li>0.1 kg of water at 90&deg;C is mixed with 0.2 kg at 20&deg;C. Find the final temperature T.</li>
+  <li><span class="mono">Heat lost = heat gained: 0.1 &times; 4200 &times; (90 &minus; T) = 0.2 &times; 4200 &times; (T &minus; 20)</span>.</li>
+  <li>Cancel 4200: <span class="mono">0.1(90 &minus; T) = 0.2(T &minus; 20) &rarr; 9 &minus; 0.1T = 0.2T &minus; 4</span>.</li>
+  <li><span class="mono">13 = 0.3T &rarr; T = 43.3&deg;C</span>.</li>
+</ol>
+<div class="final-line">T &asymp; 43.3&deg;C (closer to the larger mass, as expected)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; ice dropped into warm water</h4>
+<ol class="steps">
+  <li>0.05 kg of ice at 0&deg;C is added to 0.2 kg of water at 50&deg;C. Does all the ice melt? Find T.</li>
+  <li>Heat to melt all ice = <span class="mono">0.05 &times; 336000 = 16800 J</span>; heat water can give cooling to 0&deg;C = <span class="mono">0.2 &times; 4200 &times; 50 = 42000 J</span>. Since 42000 &gt; 16800, ALL the ice melts.</li>
+  <li><span class="mono">0.2 &times; 4200 &times; (50 &minus; T) = 16800 + 0.05 &times; 4200 &times; (T &minus; 0)</span>.</li>
+  <li><span class="mono">840(50 &minus; T) = 16800 + 210T &rarr; 42000 &minus; 840T = 16800 + 210T &rarr; 25200 = 1050T</span>.</li>
+</ol>
+<div class="final-line">T = 24&deg;C</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; hot metal into water</h4>
+<ol class="steps">
+  <li>0.15 kg of copper (c = 385) at 200&deg;C is dropped into 0.5 kg of water at 20&deg;C. Find T.</li>
+  <li><span class="mono">0.15 &times; 385 &times; (200 &minus; T) = 0.5 &times; 4200 &times; (T &minus; 20)</span>.</li>
+  <li><span class="mono">57.75(200 &minus; T) = 2100(T &minus; 20) &rarr; 11550 &minus; 57.75T = 2100T &minus; 42000</span>.</li>
+  <li><span class="mono">53550 = 2157.75T &rarr; T = 24.8&deg;C</span>.</li>
+</ol>
+<div class="final-line">T &asymp; 24.8&deg;C (water&rsquo;s big c and big mass keep T low)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; finding an unknown specific heat capacity</h4>
+<ol class="steps">
+  <li>0.1 kg of solid at 250&deg;C is placed in 0.2 kg of water at 20&deg;C; the mixture settles at 30&deg;C. Find c of the solid.</li>
+  <li><span class="mono">Heat lost by solid = heat gained by water: 0.1 &times; c &times; (250 &minus; 30) = 0.2 &times; 4200 &times; (30 &minus; 20)</span>.</li>
+  <li><span class="mono">0.1 &times; c &times; 220 = 840 &times; 10 = 8400 &rarr; 22c = 8400</span>.</li>
+</ol>
+<div class="final-line">c &asymp; 382 J/kg&middot;K (copper-like)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> forgetting the latent-heat term when a phase change happens in a mixture.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Ice at 0&deg;C into water: 0.2&times;4200&times;(50&minus;T) = 0.05&times;4200&times;(T&minus;0)&rdquo; &mdash; the ice&rsquo;s melting (mL<sub>f</sub>) is missing.
+<br><strong>Why it is wrong:</strong> the ice must ABSORB 16800 J just to melt before its melt-water can warm. Omit mL<sub>f</sub>
+and you predict a far too-high final temperature. Always ask: &ldquo;does anything change state here?&rdquo; If yes, add mL.
+</div>
+
+<h2>5. Conduction: the maths of heat flow</h2>
+<p>In conduction, heat flows down a temperature gradient through a material. The rate depends on the
+material&rsquo;s thermal conductivity k, the cross-sectional area A, the temperature difference &Delta;T, and the
+length L of the conduction path:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Q/t = kA&Delta;T/L</h3>
+<pre>Q/t = rate of heat flow (watts, W)
+k   = thermal conductivity (W/m&middot;K) &mdash; a property of the MATERIAL
+A   = cross-sectional area (m&sup2);  &Delta;T = temperature difference (K);  L = length/thickness (m)
+Rearranged for conductivity:  k = (Q&middot;L)/(A&middot;&Delta;T&middot;t)</pre>
+<p>Why thick rods conduct less: doubling L halves the rate (more material for the energy to cross). Why
+metals win: free electrons carry energy rapidly, so metals have high k (copper 385, steel &asymp; 50) while
+wood, plastic and air have very low k &mdash; which is why they are insulators. Air trapped in fibrous
+insulation (glass wool, foam) is the real insulator, because still air barely conducts.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; heat flow along a copper rod</h4>
+<ol class="steps">
+  <li>Copper rod (k = 385), L = 0.5 m, A = 0.002 m&sup2;, ends held at 100&deg;C and 20&deg;C.</li>
+  <li>&Delta;T = 100 &minus; 20 = 80 K.</li>
+  <li><span class="mono">Q/t = kA&Delta;T/L = 385 &times; 0.002 &times; 80 / 0.5 = 123.2 W</span>.</li>
+</ol>
+<div class="final-line">Q/t = 123.2 W</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; finding thermal conductivity</h4>
+<ol class="steps">
+  <li>6000 J conducts through a slab (A = 0.01 m&sup2;, L = 0.2 m) in 100 s with &Delta;T = 50&deg;C across it.</li>
+  <li><span class="mono">k = QL/(A&Delta;T t) = 6000 &times; 0.2 / (0.01 &times; 50 &times; 100)</span>.</li>
+  <li><span class="mono">= 1200 / 50 = 24 W/m&middot;K</span>.</li>
+</ol>
+<div class="final-line">k = 24 W/m&middot;K</div>
+</div>
+
+<div class="widget" id="w-cond">
+  <div class="widget-title">Try it: conduction calculator (Q/t = kA&Delta;T/L)</div>
+  <label>k: <span id="cd-k-val">385</span> W/m&middot;K
+    <input type="range" id="cd-k" min="10" max="400" step="5" value="385" style="width:30%;vertical-align:middle"></label>
+  <label>A: <span id="cd-A-val">0.0020</span> m&sup2;
+    <input type="range" id="cd-A" min="1" max="100" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <label>&Delta;T: <span id="cd-dT-val">80</span> K
+    <input type="range" id="cd-dT" min="1" max="200" step="1" value="80" style="width:30%;vertical-align:middle"></label>
+  <label>L: <span id="cd-L-val">0.5</span> m
+    <input type="range" id="cd-L" min="1" max="20" step="1" value="5" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="cd-out">Q/t = k&middot;A&middot;&Delta;T/L = 123.2 W</div>
+  <div class="widget-hint">Defaults are a copper rod. Double &Delta;T or halve L and the heat-flow rate doubles &mdash; the formula is linear in both.</div>
+</div>
+
+<h2>6. Radiation &amp; the Stefan&ndash;Boltzmann law</h2>
+<p>Every object radiates infrared energy. The Stefan&ndash;Boltzmann law gives the power emitted by a surface
+of area A, emissivity e, at ABSOLUTE temperature T:</p>
+
+<div class="rules-box">
+<h3>Key Rule: P = e&sigma;AT<sup>4</sup></h3>
+<pre>P = e&sigma;AT&#8308;   (radiated power, watts)
+e = emissivity (0 to 1); a perfect blackbody has e = 1; a good reflector has e &asymp; 0
+&sigma; = 5.67 &times; 10<sup>&minus;8</sup> W/m<sup>2</sup>&middot;K<sup>4</sup>
+T MUST be in KELVIN.  NET exchange with surroundings at T&#8320;: P_net = e&sigma;A(T&#8308; &minus; T&#8320;&#8308;)</pre>
+<p>Why T<sup>4</sup> matters so much: radiated power is a FOURTH power of temperature. Doubling T multiplies
+the power by 2<sup>4</sup> = 16. That is why a blacksmith&rsquo;s metal glows orange only when very hot, and why
+radiation dominates heat loss at high temperatures. Emissivity e captures &ldquo;how black&rdquo; a surface is:
+matt black (e&asymp;1) radiates and absorbs best; shiny silver (e&asymp;0) radiates and absorbs worst &mdash; the
+principle behind the Thermos flask&rsquo;s silvering.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 11 &mdash; power radiated by a blackbody</h4>
+<ol class="steps">
+  <li>A black surface (e = 1), A = 0.02 m&sup2;, at 500&deg;C = 773 K.</li>
+  <li><span class="mono">P = &sigma;AT&#8308; = 5.67&times;10<sup>&minus;8</sup> &times; 0.02 &times; 773<sup>4</sup></span>.</li>
+  <li><span class="mono">773<sup>4</sup> &asymp; 3.57&times;10<sup>11</sup>, so P &asymp; 5.67&times;10<sup>&minus;8</sup> &times; 0.02 &times; 3.57&times;10<sup>11</sup></span>.</li>
+</ol>
+<div class="final-line">P &asymp; 404.9 W</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 12 &mdash; comparing radiated power</h4>
+<ol class="steps">
+  <li>Two identical spheres at 800 K and 400 K. Ratio of radiated power?</li>
+  <li><span class="mono">P&#8321;/P&#8322; = (T&#8321;/T&#8322;)&#8308; = (800/400)&#8308; = 2&#8308;</span>.</li>
+</ol>
+<div class="final-line">Ratio = 16 (the hotter sphere radiates 16&times; the power)</div>
+</div>
+
+<div class="widget" id="w-rad">
+  <div class="widget-title">Try it: radiation power (P = e&sigma;AT<sup>4</sup>)</div>
+  <label>e: <span id="rd-e-val">1.00</span>
+    <input type="range" id="rd-e" min="0" max="100" step="1" value="100" style="width:30%;vertical-align:middle"></label>
+  <label>A: <span id="rd-A-val">0.020</span> m&sup2;
+    <input type="range" id="rd-A" min="1" max="100" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <label>T: <span id="rd-T-val">773</span> K
+    <input type="range" id="rd-T" min="100" max="1500" step="1" value="773" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="rd-out">P = e&middot;&sigma;&middot;A&middot;T&#8308; = 404.9 W</div>
+  <div class="widget-hint">A = 0.02 m&sup2;, T = 773 K (500 &deg;C), perfect blackbody. Because P &prop; T&#8308;, nudging T up swings the power wildly.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using Celsius instead of Kelvin in P = e&sigma;AT<sup>4</sup>.
+<br><span class="w-label">Wrong answer:</span> &ldquo;T = 500 (&deg;C) &rArr; P = e&sigma;A(500)<sup>4</sup>&rdquo; instead of (773)<sup>4</sup>.
+<br><strong>Why it is wrong:</strong> the law is derived for ABSOLUTE temperature; T = 0 K must give P = 0. In Celsius,
+500&deg;C is not &ldquo;273&times; more hot&rdquo; than 0&deg;C. Convert to Kelvin (K = &deg;C + 273) BEFORE raising to the fourth power.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; Stefan&ndash;Boltzmann scaling</div>
+  <p class="small">If the absolute temperature of a blackbody is TRIPLED, its radiated power becomes&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<h2>7. Vapours: evaporation, boiling &amp; real devices</h2>
+<p><strong>Evaporation</strong> and <strong>boiling</strong> both turn liquid into gas, but they differ in where and
+when they happen. Understanding the difference explains sweating, desert pots, refrigerators and cooking
+at altitude.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Evaporation vs Boiling &amp; Saturated Vapour Pressure</h3>
+<pre>EVAPORATION: surface phenomenon; occurs at ALL temperatures;
+             fastest molecules escape -&gt; the leftovers lose energy -&gt; COOLING.
+             Rate rises with temperature, surface area, wind; falls with humidity.
+BOILING:     bulk phenomenon; occurs at ONE temperature (boiling point) where
+             saturated vapour pressure = external pressure; bubbles form inside.
+SATURATED VAPOUR PRESSURE: depends ONLY on temperature &amp; the liquid&rsquo;s nature,
+             NOT on volume or amount of liquid; it RISES as temperature rises.</pre>
+<p>Why boiling point drops on mountains: at altitude the atmospheric pressure is lower, so the liquid&rsquo;s
+vapour pressure matches it at a LOWER temperature &mdash; water boils below 100&deg;C, so food cooks slower.
+Why evaporation cools: the escaping molecules are the most energetic, so the average (temperature) of those
+left behind falls. Sweat, desert coolers (earthen pots) and fridges all exploit this.</p>
+</div>
+
+<div class="rules-box">
+<h3>Key Rule: How Real Devices Beat All Three Modes</h3>
+<pre>THERMOS (Dewar) flask:
+  vacuum gap        -&gt; no particles -&gt; stops CONDUCTION and CONVECTION
+  silvered surfaces -&gt; reflect infrared -&gt; stops RADIATION (both in and out)
+  tight stopper     -&gt; stops evaporation and convection currents
+GREENHOUSE: glass lets visible light IN, but traps the infra-red RADIATED back by plants/soil.
+EVAPORATIVE COOLING: fast molecules leave -&gt; cooler liquid remains (sweat, desert pot, fridge).</pre>
+<p>Why a Thermos keeps hot things hot AND cold things cold: the same barrier works in reverse. The vacuum
+and silvering block heat from entering a cold flask and from leaving a hot one &mdash; radiation is stopped in
+both directions by the reflective silvering.</p>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Heat energy flows spontaneously from a region of
+<ul class="options"><li>A. lower to higher temperature</li><li>B. higher to lower temperature</li><li>C. equal temperature</li><li>D. any direction at random</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The heat required to raise 1 kg of water by 10&deg;C (c = 4200 J/kg&middot;K) is
+<ul class="options"><li>A. 4200 J</li><li>B. 42000 J</li><li>C. 420 J</li><li>D. 8400 J</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Conduction is the dominant mode of heat transfer in
+<ul class="options"><li>A. solids</li><li>B. liquids</li><li>C. gases</li><li>D. a vacuum</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Convection can occur in
+<ul class="options"><li>A. solids only</li><li>B. fluids (liquids and gases)</li><li>C. metals only</li><li>D. a vacuum</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Which mode of heat transfer needs NO material medium?
+<ul class="options"><li>A. Conduction</li><li>B. Radiation</li><li>C. Convection</li><li>D. All three</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The latent heat of fusion of ice is approximately
+<ul class="options"><li>A. 336 kJ/kg</li><li>B. 2260 kJ/kg</li><li>C. 4200 J/kg</li><li>D. 2100 J/kg</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> While ice is melting at 0&deg;C, its temperature
+<ul class="options"><li>A. rises</li><li>B. falls</li><li>C. remains constant</li><li>D. fluctuates</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The heat to vaporise 0.1 kg of water at 100&deg;C (L<sub>v</sub> = 2260 kJ/kg) is
+<ul class="options"><li>A. 226000 J</li><li>B. 22600 J</li><li>C. 452000 J</li><li>D. 226 J</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The SI unit of specific heat capacity is
+<ul class="options"><li>A. J/kg&middot;K</li><li>B. J/kg</li><li>C. W/m&sup2;&middot;K</li><li>D. J&middot;K/kg</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The Stefan&ndash;Boltzmann constant &sigma; equals
+<ul class="options"><li>A. 5.67&times;10<sup>&minus;8</sup> W/m&sup2;&middot;K<sup>4</sup></li><li>B. 9.81 W/m&sup2;&middot;K<sup>4</sup></li><li>C. 6.67&times;10<sup>&minus;11</sup> W/m&sup2;&middot;K<sup>4</sup></li><li>D. 3&times;10<sup>8</sup> W/m&sup2;&middot;K<sup>4</sup></li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> If the absolute temperature of a blackbody doubles, the radiated power becomes
+<ul class="options"><li>A. 2 times</li><li>B. 4 times</li><li>C. 8 times</li><li>D. 16 times</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Using Q = mc&Delta;T with c = 4200, m = 2 kg, &Delta;T = 5 K, the heat is
+<ul class="options"><li>A. 21000 J</li><li>B. 42000 J</li><li>C. 8400 J</li><li>D. 1050 J</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The saturated vapour pressure of a liquid depends on
+<ul class="options"><li>A. temperature and the nature of the liquid</li><li>B. the volume of the container</li><li>C. the amount of liquid</li><li>D. the colour of the liquid</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Evaporation of a liquid from its surface causes
+<ul class="options"><li>A. heating</li><li>B. cooling</li><li>C. no temperature change</li><li>D. freezing</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A Thermos (Dewar) flask reduces heat transfer by
+<ul class="options"><li>A. conduction only</li><li>B. convection only</li><li>C. radiation only</li><li>D. all three modes</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Calculate the heat required to convert 200 g of ice at &minus;20&deg;C to water at 30&deg;C. <em>(c<sub>ice</sub> = 2100, L<sub>f</sub> = 336000, c<sub>w</sub> = 4200.)</em>
+<div class="theory-final">[Final Answer: 100800 J = 100.8 kJ]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> 300 g of water at 80&deg;C is mixed with 200 g at 30&deg;C. Find the final temperature.
+<div class="theory-final">[Final Answer: 60&deg;C]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A steel rod (k = 50 W/m&middot;K), L = 1 m, A = 0.005 m&sup2;, has its ends at 100&deg;C and 0&deg;C. Find the rate of heat flow.
+<div class="theory-final">[Final Answer: 25 W]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> 12000 J is conducted through a slab (A = 0.02 m&sup2;, L = 0.3 m) in 200 s with &Delta;T = 40&deg;C. Find the thermal conductivity k.
+<div class="theory-final">[Final Answer: 22.5 W/m&middot;K]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A radiator (e = 0.8, A = 0.5 m&sup2;) operates at 400 K. Find the power it radiates.
+<div class="theory-final">[Final Answer: &asymp; 580.6 W]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the heat to raise 100 g of water from 25&deg;C to 100&deg;C and then vaporise it completely. <em>(Multi-concept: sensible + latent.)</em>
+<div class="theory-final">[Final Answer: 257500 J = 257.5 kJ]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> 100 g of ice at 0&deg;C is added to 400 g of water at 25&deg;C. Find the final temperature.
+<div class="theory-final">[Final Answer: 4&deg;C]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Two identical spheres radiate at 600 K and 300 K. Find the ratio of their radiated powers. <em>(Cross-topic: links to Physics Topic 16 &mdash; the electromagnetic spectrum and infrared.)</em>
+<div class="theory-final">[Final Answer: 16]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (higher to lower temperature).</strong> Heat flows spontaneously hot &rarr; cold; the reverse would violate the second law.
+<span class="distractor-note">A is the reverse; C is equilibrium (no net flow); D is not how heat behaves.</span>
+<span class="rel">Where to re-learn: Section 1, intro.</span></div>
+
+<div class="explanation"><strong>2. B (42000 J).</strong> Q = mc&Delta;T = 1 &times; 4200 &times; 10 = 42000 J.
+<span class="distractor-note">A drops a factor of 10; C drops 100; D doubles.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (solids).</strong> Conduction passes energy particle-to-particle (and via free electrons), which suits the rigid lattice of a solid.
+<span class="distractor-note">B, C describe convection; D is impossible for conduction (no particles).</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>4. B (fluids).</strong> Convection needs bulk movement, so only liquids and gases (fluids) can convect.
+<span class="distractor-note">A (solids) conduct; C is too narrow; D (vacuum) cannot convect.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. B (radiation).</strong> Radiation is an electromagnetic wave, so it crosses a vacuum ( sunlight reaching Earth).
+<span class="distractor-note">A, C need a medium; D is false.</span>
+<span class="rel">Where to re-learn: Section 1, diagram and Key Rule.</span></div>
+
+<div class="explanation"><strong>6. A (336 kJ/kg).</strong> L<sub>f</sub>(ice) = 336000 J/kg = 336 kJ/kg.
+<span class="distractor-note">B (2260) is L<sub>v</sub>; C (4200) is c<sub>w</sub>; D (2100) is c<sub>ice</sub>.</span>
+<span class="rel">Where to re-learn: Constants box; Section 3.</span></div>
+
+<div class="explanation"><strong>7. C (remains constant).</strong> During melting the absorbed energy breaks bonds (latent heat), so T stays at 0&deg;C until all ice melts.
+<span class="distractor-note">A, B, D all imply a temperature change, which does not happen mid-phase-change.</span>
+<span class="rel">Where to re-learn: Section 3, heating-curve plateaus.</span></div>
+
+<div class="explanation"><strong>8. A (226000 J).</strong> Q = mL<sub>v</sub> = 0.1 &times; 2260000 = 226000 J.
+<span class="distractor-note">B drops a factor of 10; C doubles; D confuses kJ with J.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>9. A (J/kg&middot;K).</strong> From c = Q/(m&Delta;T): joules per kilogram per kelvin.
+<span class="distractor-note">B omits the kelvin; C is a heat-flux unit; D inverts.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>10. A (5.67&times;10<sup>&minus;8</sup>).</strong> The Stefan&ndash;Boltzmann constant in SI.
+<span class="distractor-note">B (9.81) is g; C (6.67&times;10<sup>&minus;11</sup>) is G; D (3&times;10<sup>8</sup>) is the speed of light&rsquo;s scale.</span>
+<span class="rel">Where to re-learn: Constants box; Section 6.</span></div>
+
+<div class="explanation"><strong>11. D (16 times).</strong> P &prop; T<sup>4</sup>, so doubling T gives 2<sup>4</sup> = 16.
+<span class="distractor-note">A is T<sup>1</sup>; B is T<sup>2</sup>; C is T<sup>3</sup> &mdash; each forgets the fourth power.</span>
+<span class="rel">Where to re-learn: Section 6, Worked Example 12; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>12. B (42000 J).</strong> Q = 2 &times; 4200 &times; 5 = 42000 J.
+<span class="distractor-note">A halves; C mis-multiplies; D is unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Q = mc&Delta;T.</span></div>
+
+<div class="explanation"><strong>13. A (temperature &amp; nature of liquid).</strong> Saturated vapour pressure is set by temperature and the liquid&rsquo;s identity, not by volume or amount.
+<span class="distractor-note">B, C are distractors (pressure is independent of container volume/quantity); D is irrelevant.</span>
+<span class="rel">Where to re-learn: Section 7, Key Rule.</span></div>
+
+<div class="explanation"><strong>14. B (cooling).</strong> The fastest molecules escape, lowering the average energy (temperature) of those left behind.
+<span class="distractor-note">A (heating) is the opposite; C, D are false.</span>
+<span class="rel">Where to re-learn: Section 7, evaporation.</span></div>
+
+<div class="explanation"><strong>15. D (all three modes).</strong> The vacuum stops conduction and convection; silvering reflects radiation; the stopper stops evaporation.
+<span class="distractor-note">A, B, C each name only one mode &mdash; the flask attacks all of them.</span>
+<span class="rel">Where to re-learn: Section 7, Thermos rule box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 100800 J = 100.8 kJ.</strong> Three stages: warm ice 0.2&times;2100&times;20 = 8400 J; melt 0.2&times;336000 = 67200 J; warm water 0.2&times;4200&times;30 = 25200 J. Sum = 100800 J.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4 (stage-by-stage method).</span></div>
+
+<div class="explanation"><strong>T2. 60&deg;C.</strong> T = (m&#8321;T&#8321; + m&#8322;T&#8322;)/(m&#8321;+m&#8322;) = (300&times;80 + 200&times;30)/500 = 30000/500 = 60.
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. 25 W.</strong> Q/t = kA&Delta;T/L = 50 &times; 0.005 &times; 100 / 1 = 25 W.
+<span class="rel">Where to re-learn: Section 5, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>T4. 22.5 W/m&middot;K.</strong> k = QL/(A&Delta;T t) = 12000 &times; 0.3 / (0.02 &times; 40 &times; 200) = 3600/160 = 22.5.
+<span class="rel">Where to re-learn: Section 5, Worked Example 10.</span></div>
+
+<div class="explanation"><strong>T5. &asymp; 580.6 W.</strong> P = e&sigma;AT<sup>4</sup> = 0.8 &times; 5.67&times;10<sup>&minus;8</sup> &times; 0.5 &times; 400<sup>4</sup> = 580.6 W (T in KELVIN).
+<span class="rel">Where to re-learn: Section 6, Worked Example 11.</span></div>
+
+<div class="explanation"><strong>T6. 257500 J = 257.5 kJ.</strong> Warm 0.1&times;4200&times;75 = 31500 J; vaporise 0.1&times;2260000 = 226000 J; total 257500 J.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4; Section 4.</span></div>
+
+<div class="explanation"><strong>T7. 4&deg;C.</strong> Heat lost by water = melt + warm melt-water: 0.4&times;4200&times;(25&minus;T) = 0.1&times;336000 + 0.1&times;4200&times;T &rarr; 42000 &minus; 1680T = 33600 + 420T &rarr; 8400 = 2100T &rarr; T = 4.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T8. 16.</strong> P&#8321;/P&#8322; = (T&#8321;/T&#8322;)<sup>4</sup> = (600/300)<sup>4</sup> = 2<sup>4</sup> = 16.
+<span class="rel">Where to re-learn: Section 6, Worked Example 12; cross-reference Physics Topic 16 (infrared).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T18:18:47Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 13 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- heating-curve explorer (1 kg of water/ice) ----
+     Energy breakpoints (kJ) and temperatures (degC):
+     ice -20->0 (42), melt (336) -> 378, water 0->100 (420) -> 798,
+     boil (2260) -> 3058, steam 100->120 (~40) -> 3098. */
+  var EKB = [0, 42, 378, 798, 3058, 3098];
+  var TKB = [-20, 0, 0, 100, 100, 120];
+  var STAGES = [
+    "Ice warming (\u221220 \u2192 0 \u00B0C)",
+    "Melting plateau (ice + water at 0 \u00B0C)",
+    "Water warming (0 \u2192 100 \u00B0C)",
+    "Boiling plateau (water + steam at 100 \u00B0C)",
+    "Steam warming (100 \u2192 120 \u00B0C)"
+  ];
+  function tempAt(e) {
+    if (e <= EKB[0]) return TKB[0];
+    for (var i = 0; i < EKB.length - 1; i++) {
+      if (e <= EKB[i + 1]) {
+        var span = EKB[i + 1] - EKB[i];
+        if (span === 0) return TKB[i + 1];
+        return TKB[i] + ((e - EKB[i]) / span) * (TKB[i + 1] - TKB[i]);
+      }
+    }
+    return TKB[TKB.length - 1];
+  }
+  function stageAt(e) {
+    if (e < 42) return 0;
+    if (e < 378) return 1;
+    if (e < 798) return 2;
+    if (e < 3058) return 3;
+    return 4;
+  }
+  function hcRun() {
+    var el = document.getElementById("hc-e");
+    if (!el) return;
+    var e = parseFloat(el.value);
+    var t = tempAt(e);
+    var s = stageAt(e);
+    var ev = document.getElementById("hc-e-val");
+    var tv = document.getElementById("hc-t-val");
+    var sv = document.getElementById("hc-stage");
+    if (ev) ev.textContent = e.toFixed(0);
+    if (tv) tv.textContent = t.toFixed(1);
+    if (sv) sv.textContent = STAGES[s];
+    var x = 50 + (e / 3100) * 530;
+    var y = 20 + ((120 - t) / 140) * 240;
+    var dot = document.getElementById("hc-dot");
+    var vl = document.getElementById("hc-vline");
+    if (dot) { dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1)); }
+    if (vl) { vl.setAttribute("x1", x.toFixed(1)); vl.setAttribute("x2", x.toFixed(1)); }
+  }
+  var hc = document.getElementById("hc-e");
+  if (hc) hc.addEventListener("input", hcRun);
+  window.JAMB.onDefault(hcRun);
+
+  /* ---- conduction calculator Q/t = kA*dT/L ---- */
+  function condRun() {
+    var k = parseFloat(document.getElementById("cd-k").value);
+    var A = parseInt(document.getElementById("cd-A").value, 10) / 10000;
+    var dT = parseFloat(document.getElementById("cd-dT").value);
+    var L = parseInt(document.getElementById("cd-L").value, 10) / 10;
+    var kv = document.getElementById("cd-k-val"), Av = document.getElementById("cd-A-val"),
+        dTv = document.getElementById("cd-dT-val"), Lv = document.getElementById("cd-L-val"),
+        out = document.getElementById("cd-out");
+    if (kv) kv.textContent = k;
+    if (Av) Av.textContent = A.toFixed(4);
+    if (dTv) dTv.textContent = dT;
+    if (Lv) Lv.textContent = L.toFixed(1);
+    if ([k, A, dT, L].some(isNaN)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var Q = k * A * dT / L;
+    if (out) out.textContent = "Q/t = k\u00B7A\u00B7\u0394T/L = " + Q.toFixed(1) + " W";
+  }
+  ["cd-k", "cd-A", "cd-dT", "cd-L"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", condRun);
+  });
+  window.JAMB.onDefault(condRun);
+
+  /* ---- radiation calculator P = e*sigma*A*T^4 ---- */
+  function radRun() {
+    var e = parseInt(document.getElementById("rd-e").value, 10) / 100;
+    var A = parseInt(document.getElementById("rd-A").value, 10) / 1000;
+    var T = parseFloat(document.getElementById("rd-T").value);
+    var ev = document.getElementById("rd-e-val"), Av = document.getElementById("rd-A-val"),
+        Tv = document.getElementById("rd-T-val"), out = document.getElementById("rd-out");
+    if (ev) ev.textContent = e.toFixed(2);
+    if (Av) Av.textContent = A.toFixed(3);
+    if (Tv) Tv.textContent = T;
+    if ([e, A, T].some(isNaN)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var sigma = 5.67e-8;
+    var P = e * sigma * A * Math.pow(T, 4);
+    if (out) out.textContent = "P = e\u00B7\u03C3\u00B7A\u00B7T\u2074 = " + P.toFixed(1) + " W";
+  }
+  ["rd-e", "rd-A", "rd-T"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", radRun);
+  });
+  window.JAMB.onDefault(radRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Conduction only", "Convection only", "Radiation only", "Conduction and convection"], 3,
+      ["Conduction needs particles, but so does convection \u2014 both are blocked.",
+       "Convection is blocked, but conduction is blocked too.",
+       "Radiation is the ONE mode that CAN cross a vacuum.",
+       "Correct: conduction and convection both need a medium; radiation does not."]);
+    window.JAMB.mcq("mini-check-2",
+      ["672 kJ", "168 kJ", "336 kJ", "672 J"], 0,
+      ["Correct: Q = mL\u1DA0 = 2 \u00D7 336 = 672 kJ.",
+       "That is the value for 0.5 kg (0.5 \u00D7 336 = 168 kJ).",
+       "That is the value for 1 kg.",
+       "That confuses kJ with J (off by 1000)."]);
+    window.JAMB.mcq("mini-check-3",
+      ["3 times", "9 times", "27 times", "81 times"], 3,
+      ["That is T\u00B9 (linear), not T\u2074.",
+       "That is T\u00B2.",
+       "That is T\u00B3.",
+       "Correct: P \u221D T\u2074, so 3\u2074 = 81."]);
+  }
+})();
+</script>
+</body>
+</html>

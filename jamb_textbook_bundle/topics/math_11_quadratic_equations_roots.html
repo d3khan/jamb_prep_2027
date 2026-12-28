@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 11 — Quadratic Equations &amp; Roots</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 6, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 11 of 22</div>
+  <h1>Quadratic Equations &amp; Roots</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The quadratic formula &mdash; and where it comes from (completing the square, once).</li>
+  <li>The discriminant b<sup>2</sup> &minus; 4ac: one number that predicts TWO distinct roots, ONE repeated root, or NO real roots.</li>
+  <li>Vieta&rsquo;s shortcuts: sum of roots = &minus;b/a, product = c/a &mdash; used without solving.</li>
+  <li>Building equations from given roots, and finding an unknown root from a product.</li>
+  <li>Completing the square as a second solving route (and for minima/maxima later).</li>
+</ul>
+
+<h2>1. The quadratic formula</h2>
+<p>Any quadratic <span class="mono">ax<sup>2</sup> + bx + c = 0</span> (a &ne; 0) has roots:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Quadratic Formula</h3>
+<pre>x = [-b &plusmn; &radic;(b^2 - 4ac)] / (2a)</pre>
+<p>Where it comes from (one derivation, then you never need to memorise blindly):
+complete the square on ax<sup>2</sup> + bx + c = 0 &rArr; (x + b/2a)<sup>2</sup> = (b<sup>2</sup> &minus; 4ac)/4a<sup>2</sup>
+&rArr; take square roots &rArr; solve for x. The &plusmn; produces the two roots.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; x<sup>2</sup> &minus; 5x + 6 = 0</h4>
+<ol class="steps">
+  <li>a = 1, b = &minus;5, c = 6.</li>
+  <li>Discriminant: <span class="mono">(&minus;5)<sup>2</sup> &minus; 4(1)(6) = 25 &minus; 24 = 1</span>.</li>
+  <li><span class="mono">x = [5 &plusmn; &radic;1]/2 = (5 + 1)/2 or (5 &minus; 1)/2</span>.</li>
+</ol>
+<div class="final-line">x = 3 or x = 2 &nbsp;(check: 9 &minus; 15 + 6 = 0 &#10003;; 4 &minus; 10 + 6 = 0 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Equal roots: x<sup>2</sup> + 4x + 4 = 0</h4>
+<ol class="steps">
+  <li>Discriminant: <span class="mono">16 &minus; 16 = 0</span>.</li>
+  <li><span class="mono">x = &minus;4/2 = &minus;2</span> (the &plusmn; part vanishes &mdash; one repeated root).</li>
+</ol>
+<div class="final-line">x = &minus;2 (double root); note x<sup>2</sup>+4x+4 = (x+2)<sup>2</sup></div>
+</div>
+
+<h2>2. The discriminant: one number, three fates</h2>
+<div class="rules-box">
+<h3>Key Rule: D = b<sup>2</sup> &minus; 4ac</h3>
+<pre>D > 0   ->  two DISTINCT real roots   (parabola crosses the x-axis twice)
+D = 0   ->  ONE repeated real root    (parabola touches at its vertex)
+D < 0   ->  NO real roots             (parabola misses the axis; roots are complex)</pre>
+<p>Why the square root decides everything: if D &lt; 0 there is no real number whose square is D,
+so &radic;D leaves the real line. The &plusmn; only matters when D &gt; 0.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Classifying without solving: x<sup>2</sup> + x + 1 = 0</h4>
+<ol class="steps">
+  <li><span class="mono">D = 1<sup>2</sup> &minus; 4(1)(1) = 1 &minus; 4 = &minus;3</span>.</li>
+  <li>D &lt; 0 &rArr; no real roots (the solutions are complex: x = (&minus;1 &plusmn; i&radic;3)/2).</li>
+</ol>
+<div class="final-line">D = &minus;3 &rArr; no real roots</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> sign errors inside the discriminant: &ldquo;for x<sup>2</sup> &minus; 5x + 6, D = &minus;25 &minus; 24&rdquo;.<br>
+<span class="w-label">Wrong answer:</span> D = &minus;49 &rArr; &ldquo;no real roots&rdquo; (but the roots are 2 and 3!).<br>
+<strong>Why it is wrong:</strong> b = &minus;5, so b<sup>2</sup> = (&minus;5)<sup>2</sup> = <strong>+25</strong>, not &minus;25.
+Square the WHOLE signed coefficient, parentheses and all. When in doubt, factor instead &mdash;
+x<sup>2</sup>&minus;5x+6 = (x&minus;2)(x&minus;3) shows the roots immediately.
+</div>
+
+<div class="widget" id="w-quad">
+  <div class="widget-title">Try it: quadratic explorer (parabola + roots + discriminant)</div>
+  <label>a: <span id="qq-a-val">1</span><input type="range" id="qq-a" min="-3" max="3" step="1" value="1" style="width:30%;vertical-align:middle"></label>
+  <label>b: <span id="qq-b-val">-5</span><input type="range" id="qq-b" min="-8" max="8" step="1" value="-5" style="width:30%;vertical-align:middle"></label>
+  <label>c: <span id="qq-c-val">6</span><input type="range" id="qq-c" min="-8" max="8" step="1" value="6" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="qq-out">D = 1 > 0: two distinct real roots x = 3, x = 2</div>
+  <div class="widget-hint">Drag the sliders: watch D cross zero as the parabola slides onto the x-axis (a &ne; 0 required).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; discriminant</div>
+  <p class="small">What is the discriminant of x<sup>2</sup> + 4x + 4 = 0, and what does it tell you?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>3. Vieta&rsquo;s shortcuts: sum and product of roots</h2>
+<p>For <span class="mono">ax<sup>2</sup> + bx + c = 0</span> with roots &alpha;, &beta;:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Sum and Product</h3>
+<pre>&alpha; + &beta; = -b/a        &alpha;&beta; = c/a</pre>
+<p>Why: a(x &minus; &alpha;)(x &minus; &beta;) expands to ax<sup>2</sup> &minus; a(&alpha;+&beta;)x + a&alpha;&beta;.
+Matching coefficients with ax<sup>2</sup> + bx + c gives b = &minus;a(&alpha;+&beta;) and c = a&alpha;&beta;.</p>
+<p>Uses: check solved roots instantly; find the second root when one is known
+(&beta; = (c/a) &divide; &alpha;); build equations from roots; compute &alpha;<sup>2</sup>+&beta;<sup>2</sup>
+= (&alpha;+&beta;)<sup>2</sup> &minus; 2&alpha;&beta; without finding the roots at all.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Roots of 2x<sup>2</sup> &minus; 7x + 3 = 0</h4>
+<ol class="steps">
+  <li>Formula: D = 49 &minus; 24 = 25; <span class="mono">x = [7 &plusmn; 5]/4</span> &rArr; x = 3 or x = 1/2.</li>
+  <li>Vieta check: sum = 7/2 = 3.5 and 3 + 0.5 = 3.5 &#10003;; product = 3/2 = 1.5 and 3 x 0.5 = 1.5 &#10003;.</li>
+</ol>
+<div class="final-line">x = 3, x = 1/2 &nbsp;(sum 7/2, product 3/2)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Finding the other root</h4>
+<p>One root of <span class="mono">x<sup>2</sup> + px + 12 = 0</span> is 3. Find the other.</p>
+<ol class="steps">
+  <li>Product of roots = c/a = 12.</li>
+  <li>Other root = 12 &divide; 3 = <span class="mono">4</span>.</li>
+</ol>
+<div class="final-line">Other root = 4 (and p = &minus;(3+4) = &minus;7)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Equation from roots</h4>
+<p>Form the quadratic equation with roots 2 and &minus;5.</p>
+<ol class="steps">
+  <li>Sum = 2 + (&minus;5) = &minus;3; product = 2 x (&minus;5) = &minus;10.</li>
+  <li>Standard form: <span class="mono">x<sup>2</sup> &minus; (sum)x + product = 0</span> &rArr; <span class="mono">x<sup>2</sup> + 3x &minus; 10 = 0</span>.</li>
+</ol>
+<div class="final-line">x<sup>2</sup> + 3x &minus; 10 = 0 &nbsp;(check: (x&minus;2)(x+5) = x<sup>2</sup>+3x&minus;10 &#10003;)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using +b/a for the sum of roots.<br>
+<span class="w-label">Wrong answer:</span> for x<sup>2</sup> &minus; 6x + 8, &ldquo;sum = &minus;6&rdquo;.<br>
+<strong>Why it is wrong:</strong> the formula is &minus;b/a; here b = &minus;6, so &minus;b = +6 and the sum is +6
+(roots 2 and 4 confirm: 2 + 4 = 6). Write &minus;(&minus;6) explicitly to keep the two negatives visible.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; Vieta</div>
+  <p class="small">The sum of the roots of x<sup>2</sup> &minus; 6x + 8 = 0 is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Completing the square</h2>
+<p>The second solving route &mdash; and the bridge to Topic 19 (maxima/minima). For
+<span class="mono">x<sup>2</sup> + 6x + 5 = 0</span>:</p>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; x<sup>2</sup> + 6x + 5 = 0</h4>
+<ol class="steps">
+  <li>Move the constant: <span class="mono">x<sup>2</sup> + 6x = &minus;5</span>.</li>
+  <li>Half of 6 is 3; square it: 9. Add 9 to both sides: <span class="mono">x<sup>2</sup> + 6x + 9 = 4</span>.</li>
+  <li>Left side is a perfect square: <span class="mono">(x + 3)<sup>2</sup> = 4</span>.</li>
+  <li>Square-root both sides: <span class="mono">x + 3 = &plusmn;2</span>.</li>
+</ol>
+<div class="final-line">x = &minus;1 or x = &minus;5</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Completing the square with a = 1, odd b: x<sup>2</sup> &minus; 6x + 4 = 0</h4>
+<ol class="steps">
+  <li><span class="mono">x<sup>2</sup> &minus; 6x = &minus;4</span>; half of &minus;6 is &minus;3, squared is 9.</li>
+  <li><span class="mono">(x &minus; 3)<sup>2</sup> = &minus;4 + 9 = 5</span> &rArr; <span class="mono">x &minus; 3 = &plusmn;&radic;5</span>.</li>
+</ol>
+<div class="final-line">x = 3 &plusmn; &radic;5 &nbsp(&asymp; 5.236 or 0.764)</div>
+</div>
+
+<div class="tip-box">
+<strong>When to use which method:</strong> factorise when the roots are obvious small integers;
+use the formula whenever factoring stalls (it always works); use Vieta to CHECK or to
+answer sum/product questions without solving; complete the square when the question asks for
+minimum/maximum values or the vertex form.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; product shortcut</div>
+  <p class="small">One root of x<sup>2</sup> + px + 12 = 0 is 3. The other root is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The roots of <span class="mono">x<sup>2</sup> &minus; 5x + 6 = 0</span> are
+<ul class="options"><li>A. 2 and 3</li><li>B. &minus;2 and &minus;3</li><li>C. 1 and 6</li><li>D. &minus;1 and &minus;6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The discriminant of <span class="mono">x<sup>2</sup> + 4x + 4 = 0</span> is
+<ul class="options"><li>A. 0</li><li>B. 16</li><li>C. &minus;16</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> When the discriminant is greater than zero, the equation has
+<ul class="options"><li>A. two distinct real roots</li><li>B. one repeated root</li><li>C. no real roots</li><li>D. infinitely many roots</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The discriminant of <span class="mono">x<sup>2</sup> + x + 1 = 0</span> is
+<ul class="options"><li>A. &minus;3</li><li>B. 3</li><li>C. 5</li><li>D. &minus;5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The sum of the roots of <span class="mono">x<sup>2</sup> &minus; 6x + 8 = 0</span> is
+<ul class="options"><li>A. &minus;6</li><li>B. 6</li><li>C. 8</li><li>D. &minus;8</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The product of the roots of <span class="mono">2x<sup>2</sup> + 3x &minus; 5 = 0</span> is
+<ul class="options"><li>A. &minus;5/2</li><li>B. 5/2</li><li>C. &minus;3/2</li><li>D. 3/2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A quadratic equation has EQUAL roots when its discriminant is
+<ul class="options"><li>A. 0</li><li>B. positive</li><li>C. negative</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The roots of <span class="mono">x<sup>2</sup> &minus; 9 = 0</span> are
+<ul class="options"><li>A. 3 and &minus;3</li><li>B. 9 and &minus;9</li><li>C. 3 only</li><li>D. &minus;3 only</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The equation with roots 2 and &minus;5 is
+<ul class="options"><li>A. x<sup>2</sup> + 3x &minus; 10 = 0</li><li>B. x<sup>2</sup> &minus; 3x &minus; 10 = 0</li><li>C. x<sup>2</sup> + 3x + 10 = 0</li><li>D. x<sup>2</sup> &minus; 3x + 10 = 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The discriminant of <span class="mono">2x<sup>2</sup> &minus; 4x + 2 = 0</span> is
+<ul class="options"><li>A. 0</li><li>B. 8</li><li>C. &minus;8</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> If one root of <span class="mono">x<sup>2</sup> + px + 12 = 0</span> is 3, the other root is
+<ul class="options"><li>A. 4</li><li>B. &minus;4</li><li>C. 9</li><li>D. 15</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The equation <span class="mono">x<sup>2</sup> + 2x + 5 = 0</span> has
+<ul class="options"><li>A. two distinct real roots</li><li>B. no real roots (complex)</li><li>C. one repeated root</li><li>D. root zero</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The sum of the roots of <span class="mono">3x<sup>2</sup> &minus; 7x + 2 = 0</span> is
+<ul class="options"><li>A. 7/3</li><li>B. &minus;7/3</li><li>C. 2/3</li><li>D. &minus;2/3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The equation with roots 1/2 and 3 is
+<ul class="options"><li>A. 2x<sup>2</sup> &minus; 7x + 3 = 0</li><li>B. x<sup>2</sup> &minus; 7x + 3 = 0</li><li>C. 2x<sup>2</sup> + 7x &minus; 3 = 0</li><li>D. x<sup>2</sup> + 7x + 3 = 0</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The equation <span class="mono">x<sup>2</sup> &minus; 4x + 4 = 0</span> has
+<ul class="options"><li>A. two distinct real roots</li><li>B. one repeated root</li><li>C. no real roots</li><li>D. root 4</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Solve <span class="mono">x<sup>2</sup> &minus; 7x + 12 = 0</span>.
+<div class="theory-final">[Final Answer: x = 3 or x = 4]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Solve <span class="mono">2x<sup>2</sup> &minus; 5x &minus; 3 = 0</span> by the formula.
+<div class="theory-final">[Final Answer: x = 3 or x = &minus;1/2]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Without solving, state the nature of the roots of <span class="mono">3x<sup>2</sup> + 4x + 2 = 0</span>.
+<div class="theory-final">[Final Answer: D = &minus;8 &lt; 0, no real roots]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Form the quadratic equation with roots 2 and &minus;3.
+<div class="theory-final">[Final Answer: x<sup>2</sup> + x &minus; 6 = 0]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find k so that <span class="mono">x<sup>2</sup> + kx + 9 = 0</span> has equal roots. <em>(Multi-concept: discriminant = 0 condition.)</em>
+<div class="theory-final">[Final Answer: k = &plusmn;6]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> For <span class="mono">x<sup>2</sup> &minus; 3x + 1 = 0</span>, find the sum of the SQUARES of the roots without solving. <em>(Multi-concept: Vieta + identity.)</em>
+<div class="theory-final">[Final Answer: 7]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Show that for roots &alpha;, &beta; of x<sup>2</sup> + px + q = 0: &alpha; + &beta; = &minus;p and &alpha;&beta; = q.
+<div class="theory-final">[Final Answer: proven by expanding a(x&minus;&alpha;)(x&minus;&beta;)]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Solve <span class="mono">x<sup>2</sup> &minus; 6x + 4 = 0</span> by completing the square, giving surd answers. <em>(Cross-topic: links to Topic 03 &mdash; surds.)</em>
+<div class="theory-final">[Final Answer: x = 3 &plusmn; &radic;5]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (2 and 3).</strong> (x&minus;2)(x&minus;3) = x<sup>2</sup>&minus;5x+6; or formula: D = 1, x = (5&plusmn;1)/2.
+<span class="distractor-note">B flips both signs; C uses the constant pair without checking the middle term; D flips signs of C.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (0).</strong> D = 16 &minus; 16 = 0 &rArr; one repeated root (x = &minus;2).
+<span class="distractor-note">B (16) forgets the &minus;4ac; C (&minus;16) subtracts wrongly; D (8) halves somewhere.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. A.</strong> D &gt; 0 &rArr; &radic;D is a positive real, and &plusmn; gives two different roots.
+<span class="distractor-note">B is the D = 0 case; C is D &lt; 0; D is impossible for a quadratic.</span>
+<span class="rel">Where to re-learn: Section 2, discriminant table.</span></div>
+
+<div class="explanation"><strong>4. A (&minus;3).</strong> D = 1 &minus; 4 = &minus;3 &rArr; no real roots.
+<span class="distractor-note">B (3) drops the sign; C (5) adds 4ac; D (&minus;5) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>5. B (6).</strong> Sum = &minus;b/a = &minus;(&minus;6)/1 = 6 (roots 2 and 4 confirm).
+<span class="distractor-note">A (&minus;6) forgets the formula&rsquo;s own minus; C (8) is the product; D (&minus;8) both wrong.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 4 and mistake box.</span></div>
+
+<div class="explanation"><strong>6. A (&minus;5/2).</strong> Product = c/a = &minus;5/2.
+<span class="distractor-note">B (5/2) sign slip; C (&minus;3/2) uses b; D (3/2) both wrong.</span>
+<span class="rel">Where to re-learn: Section 3, product formula.</span></div>
+
+<div class="explanation"><strong>7. A (0).</strong> D = 0 collapses the &plusmn; branch &rArr; one repeated root at the vertex.
+<span class="distractor-note">B gives two roots; C gives none; D (1) is just a positive number.</span>
+<span class="rel">Where to re-learn: Section 2, discriminant table.</span></div>
+
+<div class="explanation"><strong>8. A (3 and &minus;3).</strong> x<sup>2</sup> = 9 &rArr; x = &plusmn;3 (BOTH signs &mdash; the square root has two real values).
+<span class="distractor-note">B uses &plusmn;9; C and D keep only one sign &mdash; the classic &ldquo;lost negative root&rdquo; error.</span>
+<span class="rel">Where to re-learn: Section 1 (formula with &plusmn;); Topic 03 (square roots).</span></div>
+
+<div class="explanation"><strong>9. A (x<sup>2</sup> + 3x &minus; 10 = 0).</strong> Sum = &minus;3, product = &minus;10 &rArr; x<sup>2</sup> &minus; (&minus;3)x + (&minus;10) = x<sup>2</sup> + 3x &minus; 10.
+<span class="distractor-note">B flips the sum sign; C flips the product sign; D flips both.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>10. A (0).</strong> D = 16 &minus; 4(2)(2) = 16 &minus; 16 = 0 (double root x = 1).
+<span class="distractor-note">B (8) forgets the factor 2 in 4ac; C (&minus;8) sign slip; D (16) ignores &minus;4ac.</span>
+<span class="rel">Where to re-learn: Section 2; note 2x<sup>2</sup>&minus;4x+2 = 2(x&minus;1)<sup>2</sup>.</span></div>
+
+<div class="explanation"><strong>11. A (4).</strong> Product = 12 &rArr; other root = 12/3 = 4.
+<span class="distractor-note">B (&minus;4) sign slip; C (9) is 3<sup>2</sup>; D (15) is 12 + 3.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>12. B (no real roots).</strong> D = 4 &minus; 20 = &minus;16 &lt; 0.
+<span class="distractor-note">A requires D &gt; 0; C requires D = 0; D (root zero) would need c = 0.</span>
+<span class="rel">Where to re-learn: Section 2, discriminant table.</span></div>
+
+<div class="explanation"><strong>13. A (7/3).</strong> Sum = &minus;b/a = &minus;(&minus;7)/3 = 7/3.
+<span class="distractor-note">B (&minus;7/3) drops the formula minus; C (2/3) uses c; D (&minus;2/3) both wrong.</span>
+<span class="rel">Where to re-learn: Section 3, sum formula.</span></div>
+
+<div class="explanation"><strong>14. A (2x<sup>2</sup> &minus; 7x + 3 = 0).</strong> (x &minus; 1/2)(x &minus; 3) = x<sup>2</sup> &minus; 3.5x + 1.5; multiply by 2: 2x<sup>2</sup> &minus; 7x + 3.
+<span class="distractor-note">B forgets the x2 clearing the fraction; C and D flip signs.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; Worked Example 4 verifies these roots.</span></div>
+
+<div class="explanation"><strong>15. B (one repeated root).</strong> D = 16 &minus; 16 = 0; x<sup>2</sup>&minus;4x+4 = (x&minus;2)<sup>2</sup> &rArr; x = 2 twice.
+<span class="distractor-note">A needs D &gt; 0; C needs D &lt; 0; D (root 4) is wrong &mdash; the root is 2.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. x = 3 or x = 4.</strong> (x&minus;3)(x&minus;4) = x<sup>2</sup>&minus;7x+12; or D = 49&minus;48 = 1, x = (7&plusmn;1)/2.
+<span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T2. x = 3 or x = &minus;1/2.</strong> D = 25 + 24 = 49; x = [5 &plusmn; 7]/4 &rArr; 12/4 = 3 or &minus;2/4 = &minus;1/2. Vieta check: sum 5/2 = &minus;b/a = 5/2 &#10003;; product &minus;3/2 = c/a &#10003;.
+<span class="rel">Where to re-learn: Section 1 + Section 3 check habit.</span></div>
+
+<div class="explanation"><strong>T3. No real roots.</strong> D = 16 &minus; 24 = &minus;8 &lt; 0.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3 style.</span></div>
+
+<div class="explanation"><strong>T4. x<sup>2</sup> + x &minus; 6 = 0.</strong> Sum = &minus;1, product = &minus;6 &rArr; x<sup>2</sup> &minus; (&minus;1)x + (&minus;6) = x<sup>2</sup> + x &minus; 6. Check (x&minus;2)(x+3) &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T5. k = &plusmn;6.</strong> Equal roots &hArr; D = 0: k<sup>2</sup> &minus; 36 = 0 &rArr; k = &plusmn;6. (k = 6 gives root &minus;3; k = &minus;6 gives root +3 &mdash; both valid.)
+<span class="distractor-note">Error: reporting only k = 6 and missing the negative branch of k<sup>2</sup> = 36.</span>
+<span class="rel">Where to re-learn: Section 2 (D = 0) + Topic 03 (square roots have two signs).</span></div>
+
+<div class="explanation"><strong>T6. 7.</strong> &alpha;+&beta; = 3, &alpha;&beta; = 1. &alpha;<sup>2</sup>+&beta;<sup>2</sup> = (&alpha;+&beta;)<sup>2</sup> &minus; 2&alpha;&beta; = 9 &minus; 2 = 7.
+<span class="rel">Where to re-learn: Section 3, Vieta uses; the identity from Topic 05/19 toolkit.</span></div>
+
+<div class="explanation"><strong>T7. Proof.</strong> a(x&minus;&alpha;)(x&minus;&beta;) = ax<sup>2</sup> &minus; a(&alpha;+&beta;)x + a&alpha;&beta;. Match with ax<sup>2</sup> + bx + c (a = 1 here): b = &minus;(&alpha;+&beta;) &rArr; &alpha;+&beta; = &minus;b = &minus;p; c = &alpha;&beta; = q. &#8718;
+<span class="rel">Where to re-learn: Section 3, &ldquo;why&rdquo; paragraph.</span></div>
+
+<div class="explanation"><strong>T8. x = 3 &plusmn; &radic;5.</strong> x<sup>2</sup>&minus;6x = &minus;4; add 9: (x&minus;3)<sup>2</sup> = 5; x &minus; 3 = &plusmn;&radic;5. Decimal check: 3 + 2.236 = 5.236; (5.236)<sup>2</sup> &minus; 6(5.236) + 4 &asymp; 0 &#10003;.
+<span class="rel">Where to re-learn: Section 4, Worked Example 8; cross-reference Topic 03 (surd arithmetic).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:53:56Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 11 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- quadratic explorer ---- */
+  function qqRun() {
+    var a = parseFloat(document.getElementById("qq-a").value);
+    var b = parseFloat(document.getElementById("qq-b").value);
+    var c = parseFloat(document.getElementById("qq-c").value);
+    var out = document.getElementById("qq-out");
+    ["qq-a", "qq-b", "qq-c"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [a, b, c][i];
+    });
+    if (a === 0) { out.textContent = "a = 0: not a quadratic (it is linear). Move the a slider."; return; }
+    var D = b * b - 4 * a * c;
+    var msg = "D = b\u00B2 \u2212 4ac = " + D;
+    if (D > 0) {
+      var r = Math.sqrt(D);
+      var x1 = (-b + r) / (2 * a), x2 = (-b - r) / (2 * a);
+      msg += " > 0: two distinct real roots  x = " + x1.toFixed(4).replace(/\.?0+$/, "") +
+        " and x = " + x2.toFixed(4).replace(/\.?0+$/, "");
+    } else if (D === 0) {
+      msg += " = 0: one repeated root  x = " + (-b / (2 * a));
+    } else {
+      msg += " < 0: no real roots (complex: x = [" + (-b) + " \u00B1 i\u221A" + (-D) + "]/" + (2 * a) + ")";
+    }
+    msg += "\nSum = " + (-b / a) + ", product = " + (c / a);
+    out.textContent = msg;
+  }
+  ["qq-a", "qq-b", "qq-c"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", qqRun);
+  });
+  window.JAMB.onDefault(qqRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["D = 0, one repeated root (x = \u22122)", "D = 16, two distinct roots", "D = \u221216, no real roots", "D = 8, one root"], 0,
+      ["Correct: 16 \u2212 16 = 0, so x = \u22122 twice; (x+2)\u00B2.",
+       "That forgets the \u22124ac term.",
+       "That subtracts in the wrong order.",
+       "That halves somewhere."]);
+    window.JAMB.mcq("mini-check-2",
+      ["\u22126", "6", "8", "\u22128"], 1,
+      ["That drops the formula's own minus sign.",
+       "Correct: \u2212b/a = \u2212(\u22126)/1 = 6 (roots 2 and 4).",
+       "That is the product of the roots.",
+       "That is the negative product."]);
+    window.JAMB.mcq("mini-check-3",
+      ["4", "\u22124", "9", "15"], 0,
+      ["Correct: product = 12, so other root = 12/3 = 4.",
+       "Sign slip \u2014 3 \u00D7 (\u22124) = \u221212, not 12.",
+       "That is 3\u00B2.",
+       "That adds 12 + 3."]);
+  }
+})();
+</script>
+</body>
+</html>

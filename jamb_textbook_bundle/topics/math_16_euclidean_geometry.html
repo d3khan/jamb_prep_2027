@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 16 — Euclidean Geometry: Angles, Triangles &amp; Polygons</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 14, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 16 of 22</div>
+  <h1>Euclidean Geometry: Angles, Triangles &amp; Polygons</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The angle facts that do ALL the work: straight line 180&deg;, point 360&deg;, vertically opposite equal.</li>
+  <li>Parallel lines cut by a transversal: corresponding (F), alternate (Z), co-interior (C) angles.</li>
+  <li>Triangles: angle sum 180&deg;, isosceles shortcuts, and the exterior-angle theorem.</li>
+  <li>Polygons: interior angle sum (n&minus;2) x 180&deg;, exterior angles always 360&deg;.</li>
+  <li>Regular polygons: one formula for every interior/exterior angle.</li>
+</ul>
+
+<h2>1. The basic angle facts</h2>
+<div class="rules-box">
+<h3>Key Rule: The Four Basic Facts</h3>
+<pre>1. Angles on a straight line add to 180&deg;
+2. Angles at a point add to 360&deg;
+3. Vertically opposite angles are EQUAL (the X-crossing)
+4. Parallel lines: corresponding angles equal (F-shape),
+   alternate angles equal (Z-shape),
+   co-interior (allied) angles add to 180&deg; (C-shape)</pre>
+<p>Why vertically opposite are equal: if angles a and b sit on a straight line with c between,
+then a + c = 180 and c + b = 180, so a = b. Two &ldquo;supplements of the same angle&rdquo; are equal.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Straight line and point</h4>
+<ol class="steps">
+  <li>On a straight line, one angle is 65&deg;: the other is <span class="mono">180 &minus; 65 = 115&deg;</span>.</li>
+  <li>At a point, three angles are 100&deg;, 80&deg;, 90&deg;: the fourth is <span class="mono">360 &minus; 270 = 90&deg;</span>.</li>
+</ol>
+<div class="final-line">115&deg; and 90&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Parallel lines with a transversal</h4>
+<p>Two parallel lines are cut by a transversal. One co-interior angle is 110&deg;.</p>
+<ol class="steps">
+  <li>Co-interior angles add to 180&deg;: the partner is <span class="mono">180 &minus; 110 = 70&deg;</span>.</li>
+  <li>The alternate to that 70&deg; is also 70&deg;; the corresponding to 110&deg; is 110&deg;.</li>
+</ol>
+<div class="final-line">Partners: 70&deg; (co-interior/alternate), 110&deg; (corresponding)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> treating co-interior angles as EQUAL (like corresponding) instead of supplementary.
+<br><span class="w-label">Wrong answer:</span> &ldquo;co-interior to 110&deg; is 110&deg;&rdquo; &mdash; but 110 + 110 = 220 &ne; 180.
+<br><strong>Why it is wrong:</strong> the C-shape angles sit BETWEEN the parallels on the SAME side;
+they must close the gap to a straight line, so they ADD to 180&deg;. Only corresponding (F) and
+alternate (Z) angles are equal. Quick check: your two answers must sum to 180 (co-interior) or
+be identical (F/Z).
+</div>
+
+<div class="widget" id="w-parallel">
+  <div class="widget-title">Try it: parallel-lines transversal explorer</div>
+  <label>Cut angle: <span id="pl-a-val">65&deg;</span>
+    <input type="range" id="pl-a" min="10" max="170" step="1" value="65" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="pl-out">Corresponding = 65, alternate = 65, co-interior = 115</div>
+  <div class="widget-hint">Drag the angle: watch corresponding/alternate track it exactly while co-interior mirrors it (sum stays 180).</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; straight line</div>
+  <p class="small">An angle on a straight line is 118&deg;. Its partner is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Triangles</h2>
+<div class="rules-box">
+<h3>Key Rule: Triangle Facts</h3>
+<pre>Angle sum:        every triangle&rsquo;s interior angles add to 180&deg;
+Isosceles:        the two base angles are EQUAL
+                  (apex a  ->  each base = (180 &minus; a)/2)
+Exterior angle:   = the SUM of the two opposite interior angles
+                  (= 180 &minus; its own adjacent interior)</pre>
+<p>Why the sum is 180&deg;: tear the three corners off any triangle and place them side by side &mdash;
+they form a straight line. Why exterior = sum of opposites: exterior + adjacent = 180, and
+adjacent + two opposites = 180, so exterior = opposites&rsquo; sum.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Missing triangle angle</h4>
+<p>Two angles of a triangle are 65&deg; and 45&deg;.</p>
+<ol class="steps">
+  <li><span class="mono">Third = 180 &minus; (65 + 45) = 180 &minus; 110 = 70&deg;</span>.</li>
+</ol>
+<div class="final-line">70&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Isosceles triangle</h4>
+<p>An isosceles triangle has apex angle 40&deg;. Find each base angle.</p>
+<ol class="steps">
+  <li>Base angles are equal: <span class="mono">each = (180 &minus; 40)/2 = 140/2 = 70&deg;</span>.</li>
+</ol>
+<div class="final-line">Each base angle = 70&deg; (check: 70 + 70 + 40 = 180 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Exterior angle theorem</h4>
+<p>Two opposite interior angles are 50&deg; and 70&deg;. The exterior angle at the third vertex is&hellip;</p>
+<ol class="steps">
+  <li><span class="mono">Exterior = 50 + 70 = 120&deg;</span>.</li>
+  <li>Cross-check: third interior = 180 &minus; 120 = 60&deg;; exterior = 180 &minus; 60 = 120&deg;. &#10003;</li>
+</ol>
+<div class="final-line">120&deg;</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> in an isosceles triangle with base angles 70&deg; each, reporting the apex as 70&deg; (&ldquo;they are all equal&rdquo;).
+<br><span class="w-label">Wrong answer:</span> 70&deg; apex &mdash; but 70 + 70 + 70 = 210 &ne; 180.
+<br><strong>Why it is wrong:</strong> only the TWO BASE angles are equal; the apex is whatever is left:
+180 &minus; 140 = 40&deg;. Always finish with the 180&deg; check.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; triangle sum</div>
+  <p class="small">A triangle has angles 90&deg; and 35&deg;. The third angle is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Polygons</h2>
+<div class="rules-box">
+<h3>Key Rule: Polygon Angle Formulas</h3>
+<pre>Sum of interior angles (n sides) = (n &minus; 2) x 180&deg;
+Sum of exterior angles (ANY polygon) = 360&deg;
+Regular polygon:
+   each interior angle = (n &minus; 2) x 180 / n
+   each exterior angle = 360 / n
+   interior + exterior = 180&deg;</pre>
+<p>Why (n &minus; 2) x 180: draw diagonals from ONE vertex &mdash; an n-gon splits into exactly
+(n &minus; 2) triangles, each contributing 180&deg;. A hexagon: 4 triangles = 720&deg;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Sums and regular angles</h4>
+<ol class="steps">
+  <li>Pentagon (n = 5): sum = <span class="mono">(5 &minus; 2) x 180 = 540&deg;</span>; each regular angle = <span class="mono">540/5 = 108&deg;</span>.</li>
+  <li>Hexagon (n = 6): sum = <span class="mono">4 x 180 = 720&deg;</span>; each = <span class="mono">720/6 = 120&deg;</span>.</li>
+  <li>Decagon (n = 10): each = <span class="mono">(8 x 180)/10 = 144&deg;</span>; exterior = <span class="mono">360/10 = 36&deg;</span> (144 + 36 = 180 &#10003;).</li>
+</ol>
+<div class="final-line">Pentagon 108&deg;, hexagon 120&deg;, decagon 144&deg; (regular)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Working BACKWARDS from an angle</h4>
+<p>A regular polygon has each interior angle 144&deg;. How many sides?</p>
+<ol class="steps">
+  <li>Exterior = <span class="mono">180 &minus; 144 = 36&deg;</span>.</li>
+  <li>n = <span class="mono">360/36 = 10</span> sides (a decagon).</li>
+  <li>Check: (10&minus;2) x 180 / 10 = 1440/10 = 144 &#10003;.</li>
+</ol>
+<div class="final-line">10 sides</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Angle-ratio triangle</h4>
+<p>A triangle&rsquo;s angles are in the ratio 1 : 2 : 3. Find the largest.</p>
+<ol class="steps">
+  <li>Total parts: <span class="mono">1 + 2 + 3 = 6</span>; one part = <span class="mono">180/6 = 30&deg;</span>.</li>
+  <li>Angles: 30&deg;, 60&deg;, 90&deg; &mdash; largest is <span class="mono">90&deg;</span> (a right triangle in disguise).</li>
+</ol>
+<div class="final-line">90&deg;</div>
+</div>
+
+<div class="widget" id="w-poly">
+  <div class="widget-title">Try it: polygon explorer</div>
+  <label>Sides n: <span id="po-n-val">6</span>
+    <input type="range" id="po-n" min="3" max="20" step="1" value="6" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="po-out">n = 6: interior sum = 720, each regular interior = 120, each exterior = 60</div>
+  <div class="widget-hint">Drag n: the interior sum grows by 180&deg; per side, while the exterior angles ALWAYS total 360&deg;.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; polygon sum</div>
+  <p class="small">The sum of interior angles of an octagon (n = 8) is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> An angle on a straight line is 118&deg;. Its partner angle is
+<ul class="options"><li>A. 62&deg;</li><li>B. 72&deg;</li><li>C. 52&deg;</li><li>D. 242&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Three angles at a point are 90&deg;, 100&deg; and 70&deg;. The fourth is
+<ul class="options"><li>A. 100&deg;</li><li>B. 90&deg;</li><li>C. 80&deg;</li><li>D. 110&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The vertically opposite angle to 125&deg; is
+<ul class="options"><li>A. 55&deg;</li><li>B. 125&deg;</li><li>C. 235&deg;</li><li>D. 65&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Two parallel lines are cut by a transversal. A co-interior angle to 75&deg; is
+<ul class="options"><li>A. 75&deg;</li><li>B. 105&deg;</li><li>C. 15&deg;</li><li>D. 285&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A triangle has angles 90&deg; and 35&deg;. The third angle is
+<ul class="options"><li>A. 55&deg;</li><li>B. 65&deg;</li><li>C. 45&deg;</li><li>D. 125&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> An isosceles triangle has base angles 70&deg; each. The apex angle is
+<ul class="options"><li>A. 40&deg;</li><li>B. 70&deg;</li><li>C. 110&deg;</li><li>D. 35&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> An exterior angle is 110&deg; and one opposite interior angle is 60&deg;. The other opposite interior angle is
+<ul class="options"><li>A. 50&deg;</li><li>B. 60&deg;</li><li>C. 70&deg;</li><li>D. 170&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The sum of the interior angles of an octagon is
+<ul class="options"><li>A. 720&deg;</li><li>B. 900&deg;</li><li>C. 1080&deg;</li><li>D. 1440&deg;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Each interior angle of a regular pentagon is
+<ul class="options"><li>A. 72&deg;</li><li>B. 90&deg;</li><li>C. 108&deg;</li><li>D. 120&deg;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Parallel lines are cut by a transversal. The corresponding angle to 55&deg; is
+<ul class="options"><li>A. 55&deg;</li><li>B. 125&deg;</li><li>C. 35&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The alternate angle to 80&deg; (parallel lines) is
+<ul class="options"><li>A. 80&deg;</li><li>B. 100&deg;</li><li>C. 10&deg;</li><li>D. 170&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Each interior angle of a regular decagon is
+<ul class="options"><li>A. 120&deg;</li><li>B. 135&deg;</li><li>C. 144&deg;</li><li>D. 150&deg;</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Each exterior angle of a regular hexagon is
+<ul class="options"><li>A. 60&deg;</li><li>B. 120&deg;</li><li>C. 30&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A triangle&rsquo;s angles are in the ratio 1 : 2 : 3. The largest angle is
+<ul class="options"><li>A. 90&deg;</li><li>B. 60&deg;</li><li>C. 30&deg;</li><li>D. 45&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A polygon has interior angle sum 1260&deg;. It has
+<ul class="options"><li>A. 9 sides</li><li>B. 8 sides</li><li>C. 7 sides</li><li>D. 10 sides</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Two parallel lines are cut by a transversal; one angle is 115&deg;. Find its corresponding, alternate and co-interior partners.
+<div class="theory-final">[Final Answer: corresponding = 115&deg;, alternate = 115&deg;, co-interior = 65&deg;]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> An isosceles triangle has apex angle 36&deg;. Find each base angle.
+<div class="theory-final">[Final Answer: 72&deg; each]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A regular polygon has each interior angle 144&deg;. Find the number of sides. <em>(Multi-concept: exterior-angle route.)</em>
+<div class="theory-final">[Final Answer: 10 sides]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the sum of the interior angles of a 12-sided polygon.
+<div class="theory-final">[Final Answer: 1800&deg;]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A triangle has angles x, x and 40&deg;. Find x.
+<div class="theory-final">[Final Answer: 70&deg;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find each exterior and interior angle of a regular pentagon.
+<div class="theory-final">[Final Answer: exterior = 72&deg;, interior = 108&deg;]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Find each interior angle of a regular octagon.
+<div class="theory-final">[Final Answer: 135&deg;]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Two co-interior angles between parallel lines are in the ratio 1 : 3. Find both angles. <em>(Cross-topic: links to Topic 07 &mdash; ratio equations; and Topic 12 &mdash; simultaneous-style reasoning.)</em>
+<div class="theory-final">[Final Answer: 45&deg; and 135&deg;]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (62&deg;).</strong> 180 &minus; 118 = 62.
+<span class="distractor-note">B (72) mis-subtracts; C (52) mis-borrows; D (242) adds instead of subtracting.</span>
+<span class="rel">Where to re-learn: Section 1, fact 1; Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (100&deg;).</strong> 360 &minus; (90 + 100 + 70) = 360 &minus; 260 = 100.
+<span class="distractor-note">B (90) repeats a known angle; C (80) mis-adds; D (110) mis-subtracts.</span>
+<span class="rel">Where to re-learn: Section 1, fact 2; Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. B (125&deg;).</strong> Vertically opposite angles are EQUAL.
+<span class="distractor-note">A (55) is the supplement; C (235) adds 180 + 55; D (65) is the co-interior-style partner.</span>
+<span class="rel">Where to re-learn: Section 1, fact 3 and its &ldquo;why&rdquo;.</span></div>
+
+<div class="explanation"><strong>4. B (105&deg;).</strong> Co-interior angles add to 180: 180 &minus; 75 = 105.
+<span class="distractor-note">A (75) treats them as equal (the F/Z habit); C (15) mis-subtracts; D (285) adds 180 + 105-style.</span>
+<span class="rel">Where to re-learn: Section 1, fact 4 and its mistake box.</span></div>
+
+<div class="explanation"><strong>5. A (55&deg;).</strong> 180 &minus; (90 + 35) = 55.
+<span class="distractor-note">B (65) mis-adds; C (45) mis-subtracts; D (125) is 90 + 35.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>6. A (40&deg;).</strong> 180 &minus; (70 + 70) = 40.
+<span class="distractor-note">B (70) is the &ldquo;all equal&rdquo; trap (sums to 210); C (110) is 180 &minus; 70; D (35) halves wrongly.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 and its mistake box.</span></div>
+
+<div class="explanation"><strong>7. A (50&deg;).</strong> Exterior = sum of opposite interiors: other = 110 &minus; 60 = 50.
+<span class="distractor-note">B (60) repeats; C (70) mis-subtracts; D (170) is 110 + 60.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (exterior theorem).</span></div>
+
+<div class="explanation"><strong>8. C (1080&deg;).</strong> (8 &minus; 2) x 180 = 6 x 180 = 1080.
+<span class="distractor-note">A (720) is the hexagon; B (900) is n = 7; D (1440) is n = 10.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>9. C (108&deg;).</strong> (5 &minus; 2) x 180 / 5 = 540/5 = 108.
+<span class="distractor-note">A (72) is the EXTERIOR; B (90) is unrelated; D (120) is the hexagon&rsquo;s interior.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>10. A (55&deg;).</strong> Corresponding angles (F-shape) are EQUAL.
+<span class="distractor-note">B (125) is the co-interior partner; C (35) mis-subtracts; D (90) invents a right angle.</span>
+<span class="rel">Where to re-learn: Section 1, fact 4.</span></div>
+
+<div class="explanation"><strong>11. A (80&deg;).</strong> Alternate angles (Z-shape) are EQUAL.
+<span class="distractor-note">B (100) is the supplementary partner; C (10) and D (170) mis-subtract.</span>
+<span class="rel">Where to re-learn: Section 1, fact 4; Worked Example 2.</span></div>
+
+<div class="explanation"><strong>12. C (144&deg;).</strong> (10 &minus; 2) x 180 / 10 = 1440/10 = 144.
+<span class="distractor-note">A (120) is the hexagon; B (135) is the octagon; D (150) is the dodecagon.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>13. A (60&deg;).</strong> Exterior = 360/n = 360/6 = 60. (Check: interior 120 + exterior 60 = 180 &#10003;.)
+<span class="distractor-note">B (120) is the interior; C (30) is 360/12; D (90) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule (exterior = 360/n).</span></div>
+
+<div class="explanation"><strong>14. A (90&deg;).</strong> Parts: 180/6 = 30; angles 30, 60, 90.
+<span class="distractor-note">B (60) is the middle angle; C (30) is the smallest; D (45) assumes a 1:1:2 style ratio.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>15. A (9 sides).</strong> (n &minus; 2) x 180 = 1260 &rArr; n &minus; 2 = 7 &rArr; n = 9.
+<span class="distractor-note">B (8) gives 1080; C (7) gives 900; D (10) gives 1440.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 (working backwards).</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 115&deg;, 115&deg;, 65&deg;.</strong> Corresponding = equal = 115&deg;; alternate = equal = 115&deg;; co-interior = 180 &minus; 115 = 65&deg;.
+<span class="rel">Where to re-learn: Section 1, fact 4; Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T2. 72&deg; each.</strong> (180 &minus; 36)/2 = 144/2 = 72. Check: 72 + 72 + 36 = 180 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. 10 sides.</strong> Exterior = 180 &minus; 144 = 36&deg;; n = 360/36 = 10. Check: (10&minus;2)x180/10 = 144 &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T4. 1800&deg;.</strong> (12 &minus; 2) x 180 = 10 x 180 = 1800.
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>T5. x = 70&deg;.</strong> 2x + 40 = 180 &rArr; 2x = 140 &rArr; x = 70.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 pattern.</span></div>
+
+<div class="explanation"><strong>T6. Exterior 72&deg;, interior 108&deg;.</strong> Exterior = 360/5 = 72; interior = 180 &minus; 72 = 108 (or 540/5).
+<span class="rel">Where to re-learn: Section 3, Key Rule; Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T7. 135&deg;.</strong> (8 &minus; 2) x 180 / 8 = 1080/8 = 135. (Exterior = 45; 135 + 45 = 180 &#10003;.)
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T8. 45&deg; and 135&deg;.</strong> Co-interior angles sum to 180; ratio 1:3 &rArr; 4 parts &rArr; one part = 45. Angles: 45&deg; and 3 x 45 = 135&deg;. Check: 45 + 135 = 180 &#10003;.
+<span class="rel">Where to re-learn: Section 1, fact 4; cross-reference Topic 07 (ratio/linear equations).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:36:31Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 16 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- parallel-lines transversal explorer ---- */
+  function plRun() {
+    var a = parseFloat(document.getElementById("pl-a").value);
+    var out = document.getElementById("pl-out");
+    var av = document.getElementById("pl-a-val");
+    if (av) av.textContent = a + "\u00B0";
+    if (isNaN(a)) { out.textContent = "Drag the slider."; return; }
+    out.textContent = "Corresponding = " + a + "\u00B0 (F-shape, equal),  alternate = " + a +
+      "\u00B0 (Z-shape, equal),  co-interior = " + (180 - a) + "\u00B0 (C-shape, sums to 180)";
+  }
+  var plA = document.getElementById("pl-a");
+  if (plA) plA.addEventListener("input", plRun);
+  window.JAMB.onDefault(plRun);
+
+  /* ---- polygon explorer ---- */
+  function poRun() {
+    var n = parseInt(document.getElementById("po-n").value, 10);
+    var out = document.getElementById("po-out");
+    var nv = document.getElementById("po-n-val");
+    if (nv) nv.textContent = n;
+    if (isNaN(n) || n < 3) { out.textContent = "n must be at least 3."; return; }
+    var sum = (n - 2) * 180;
+    var inte = sum / n;
+    var ext = 360 / n;
+    out.textContent = "n = " + n + ": interior sum = " + sum + "\u00B0, each regular interior = " +
+      inte.toFixed(2).replace(/\.?0+$/, "") + "\u00B0, each exterior = " +
+      ext.toFixed(2).replace(/\.?0+$/, "") + "\u00B0  (exterior sum always 360\u00B0)";
+  }
+  var poN = document.getElementById("po-n");
+  if (poN) poN.addEventListener("input", poRun);
+  window.JAMB.onDefault(poRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["62\u00B0", "72\u00B0", "52\u00B0", "242\u00B0"], 0,
+      ["Correct: 180 \u2212 118 = 62\u00B0.",
+       "That mis-subtracts.",
+       "That mis-borrows.",
+       "That adds instead of subtracting."]);
+    window.JAMB.mcq("mini-check-2",
+      ["55\u00B0", "65\u00B0", "45\u00B0", "125\u00B0"], 0,
+      ["Correct: 180 \u2212 125 = 55\u00B0.",
+       "That mis-adds the two known angles.",
+       "That mis-subtracts.",
+       "That adds 90 + 35."]);
+    window.JAMB.mcq("mini-check-3",
+      ["720\u00B0", "900\u00B0", "1080\u00B0", "1440\u00B0"], 2,
+      ["That is the hexagon (n = 6).",
+       "That is the heptagon (n = 7).",
+       "Correct: (8 \u2212 2) \u00D7 180 = 1080\u00B0.",
+       "That is the decagon (n = 10)."]);
+  }
+})();
+</script>
+</body>
+</html>

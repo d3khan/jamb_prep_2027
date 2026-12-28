@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 02 — Scalars, Vectors &amp; Vector Resolution</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 28, 2026</div>
+  <div class="kicker">Physics &middot; Topic 02 of 23</div>
+  <h1>Scalars, Vectors &amp; Vector Resolution</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Scalars (size only) vs vectors (size AND direction) &mdash; and the classification traps.</li>
+  <li>Vector addition: triangle/parallelogram law, and why 3 + 4 gives 5 or 7 or anything between.</li>
+  <li>Resolution: splitting a vector into perpendicular components (the workhorse of all mechanics).</li>
+  <li>Dot product (gives angles) and cross product (gives perpendicularity/turning).</li>
+  <li>Unit vectors, subtraction, and the 3-4-5 / 5-12-13 / 60&deg; special cases.</li>
+</ul>
+
+<h2>1. Scalars and vectors</h2>
+<p>A <strong>scalar</strong> is fully described by a number and unit (mass = 5 kg). A <strong>vector</strong>
+needs a number, unit AND direction (velocity = 5 m/s NORTH). Direction is not optional for vectors.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Classification and the Addition Rules</h3>
+<pre>Scalars: mass, time, speed, distance, temperature, energy, work, power, density
+Vectors:  displacement, velocity, acceleration, force, momentum, impulse, E and B fields
+
+Scalars add arithmetically:      3 kg + 4 kg = 7 kg (always)
+Vectors add GEOMETRICALLY:       3 + 4 can be anything from |3-4| = 1 to 3+4 = 7
+                                 (perpendicular: &radic;(3&sup2;+4&sup2;) = 5)</pre>
+<p>Why the range: the parallelogram law &mdash; the resultant depends on the ANGLE between them.
+Same direction &rarr; maximum (7); opposite &rarr; minimum (1); perpendicular &rarr; Pythagoras (5).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Perpendicular vectors: 3 and 4</h4>
+<ol class="steps">
+  <li>Perpendicular &rArr; right triangle &rArr; R = <span class="mono">&radic;(3<sup>2</sup> + 4<sup>2</sup>) = &radic;25 = 5</span>.</li>
+  <li>The classic 3-4-5 triangle &mdash; memorise it; JAMB reuses it constantly.</li>
+</ol>
+<div class="final-line">R = 5 (at angle tan&#8315;&sup1;(3/4) = 36.87&deg; from the 4-vector)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Displacement vs distance</h4>
+<ol class="steps">
+  <li>Walk 3 m east then 4 m north: DISTANCE (scalar) = 3 + 4 = <span class="mono">7 m</span>.</li>
+  <li>DISPLACEMENT (vector) = straight-line from start to finish = <span class="mono">5 m</span>, bearing 036.87&deg;.</li>
+</ol>
+<div class="final-line">Distance 7 m; displacement 5 m &mdash; different quantities, different rules</div>
+</div>
+
+<div class="widget" id="w-vecadd">
+  <div class="widget-title">Try it: vector addition explorer (parallelogram law)</div>
+  <label>A magnitude: <span id="va-a-val">3</span><input type="range" id="va-a" min="0" max="10" step="1" value="3" style="width:35%;vertical-align:middle"></label>
+  <label>B magnitude: <span id="va-b-val">4</span><input type="range" id="va-b" min="0" max="10" step="1" value="4" style="width:35%;vertical-align:middle"></label>
+  <label>Angle between: <span id="va-t-val">90&deg;</span><input type="range" id="va-t" min="0" max="180" step="5" value="90" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="va-out">R = √(3² + 4²) = 5.00 at 53.13° from A</div>
+  <div class="widget-hint">Drag the angle: 0&deg; gives R = A+B (max), 180&deg; gives |A−B| (min), 90&deg; gives Pythagoras. Watch the range rule live.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; classification</div>
+  <p class="small">Which of these is a VECTOR?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Resolution: breaking vectors into components</h2>
+<p>Resolution is vector addition run backwards: replacing ONE vector with TWO perpendicular ones
+that do the same job. For a vector of magnitude V at angle &theta; from the x-axis:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Components</h3>
+<pre>Vx = V cos&theta;     (horizontal / adjacent component)
+Vy = V sin&theta;     (vertical / opposite component)
+Check:  V = &radic;(Vx&sup2; + Vy&sup2;);  &theta; = tan&#8315;&sup1;(Vy/Vx)</pre>
+<p>Why cos goes with x: &theta; is measured FROM the x-axis, so the x-component is the side
+ADJACENT to the angle &mdash; adjacent/hypotenuse = cos. The y-component is opposite &mdash; sin.
+(Mnemonic: cos touches the axis the angle is measured from.)</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Resolving 10 N at 60&deg;</h4>
+<ol class="steps">
+  <li><span class="mono">Fx = 10 cos 60&deg; = 10 x 0.5 = 5 N</span>.</li>
+  <li><span class="mono">Fy = 10 sin 60&deg; = 10 x 0.866 = 8.66 N</span>.</li>
+  <li>Check: <span class="mono">&radic;(5<sup>2</sup> + 8.66<sup>2</sup>) = &radic;(25 + 75) = 10</span>. &#10003;</li>
+</ol>
+<div class="final-line">Fx = 5 N, Fy = 8.66 N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; 6 N at 30&deg;</h4>
+<ol class="steps">
+  <li><span class="mono">Fx = 6 cos 30&deg; = 6 x 0.866 = 5.196 N</span>; <span class="mono">Fy = 6 sin 30&deg; = 3 N</span>.</li>
+</ol>
+<div class="final-line">Fx = 5.196 N, Fy = 3 N</div>
+</div>
+
+<div class="widget" id="w-resolve">
+  <div class="widget-title">Try it: component resolver</div>
+  <label>Magnitude: <span id="rs-m-val">10</span><input type="range" id="rs-m" min="1" max="50" step="1" value="10" style="width:40%;vertical-align:middle"></label>
+  <label>Angle from x-axis: <span id="rs-t-val">60&deg;</span><input type="range" id="rs-t" min="0" max="90" step="1" value="60" style="width:40%;vertical-align:middle"></label>
+  <div class="widget-out" id="rs-out">Fx = 5.00, Fy = 8.66; check √(Fx²+Fy²) = 10.00</div>
+  <div class="widget-hint">At 0&deg; everything sits on x (Fy = 0); at 90&deg; everything sits on y (Fx = 0). The check row always reassembles the original.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> swapping sin and cos: &ldquo;Fx = 10 sin 60&deg;&rdquo;.
+<br><span class="w-label">Wrong answer:</span> Fx = 8.66, Fy = 5 (components swapped).
+<br><strong>Why it is wrong:</strong> the angle is measured FROM the x-axis, so the x-component is
+ADJACENT &rArr; cos. Sanity check with the limit &theta; &rarr; 0: a vector along x must have Fx = V and
+Fy = 0; cos 0 = 1 gives that, sin 0 = 0 does the opposite. Limits catch swaps instantly.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; resolution</div>
+  <p class="small">A 10 N force acts at 30&deg; to the horizontal. Its VERTICAL component is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Products: dot and cross</h2>
+<div class="rules-box">
+<h3>Key Rule: The Two Products</h3>
+<pre>Dot (scalar) product:   a &middot; b = |a||b| cos&theta;  -> a NUMBER
+                        components: a&middot;b = ax bx + ay by
+                        a &perp; b  &hArr;  a &middot; b = 0
+Cross (vector) product: |a x b| = |a||b| sin&theta; -> a VECTOR (&perp; to both)
+                        parallel vectors: a x b = 0</pre>
+<p>Uses: dot products find ANGLES (work = F&middot;d = Fd cos&theta;); cross products find
+TURNING (moment/torque = r x F) and perpendicularity tests.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Perpendicularity test with the dot product</h4>
+<ol class="steps">
+  <li>a = (3, 4), b = (4, &minus;3).</li>
+  <li><span class="mono">a &middot; b = 3(4) + 4(&minus;3) = 12 &minus; 12 = 0</span> &rArr; <span class="mono">a &perp; b</span>.</li>
+</ol>
+<div class="final-line">Dot product zero &rArr; the vectors are perpendicular</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Angle from the dot product</h4>
+<ol class="steps">
+  <li>a = (1, 0), b = (1, 1). |a| = 1, |b| = &radic;2, a&middot;b = 1.</li>
+  <li><span class="mono">cos&theta; = 1/(1 x &radic;2) = 0.7071</span> &rArr; <span class="mono">&theta; = 45&deg;</span>.</li>
+</ol>
+<div class="final-line">&theta; = 45&deg;</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Parallelogram law: 5 and 8 at 60&deg;</h4>
+<ol class="steps">
+  <li><span class="mono">R<sup>2</sup> = A<sup>2</sup> + B<sup>2</sup> + 2AB cos&theta; = 25 + 64 + 2(5)(8)(0.5)</span>.</li>
+  <li><span class="mono">R<sup>2</sup> = 89 + 40 = 129</span> &rArr; <span class="mono">R = &radic;129 &asymp; 11.36</span>.</li>
+</ol>
+<div class="final-line">R &asymp; 11.36 (the +2AB cos&theta; term vanishes only at 90&deg;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Subtraction and unit vectors</h4>
+<ol class="steps">
+  <li>a &minus; b with a = (5, 2), b = (3, 1): <span class="mono">(2, 1)</span>, magnitude <span class="mono">&radic;5 &asymp; 2.236</span>. (Subtract = add the negative.)</li>
+  <li>Unit vector of (3, 4): divide by magnitude 5 &rArr; <span class="mono">(0.6, 0.8)</span> &mdash; magnitude 1 by construction.</li>
+</ol>
+<div class="final-line">a &minus; b = (2, 1); &nbsp;&ucirc; = (0.6, 0.8)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding vector magnitudes as scalars: &ldquo;5 N east + 5 N north = 10 N&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 10 N.
+<br><strong>Why it is wrong:</strong> perpendicular vectors combine by Pythagoras:
+<span class="mono">&radic;(5<sup>2</sup> + 5<sup>2</sup>) = 5&radic;2 &asymp; 7.07 N</span>. Scalar addition is
+only valid for COLLINEAR vectors in the same direction.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; products</div>
+  <p class="small">If a &middot; b = 0 (and neither vector is zero), then a and b are&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Which of these is a vector quantity?
+<ul class="options"><li>A. speed</li><li>B. temperature</li><li>C. mass</li><li>D. force</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The resultant of two perpendicular vectors of magnitudes 3 and 4 is
+<ul class="options"><li>A. 7</li><li>B. 5</li><li>C. 12</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> A 10 N force acts at 30&deg; to the horizontal. Its vertical component is
+<ul class="options"><li>A. 8.66 N</li><li>B. 5 N</li><li>C. 10 N</li><li>D. 30 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The dot product of (2, 3) and (4, &minus;1) is
+<ul class="options"><li>A. 5</li><li>B. 11</li><li>C. &minus;5</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A unit vector has magnitude
+<ul class="options"><li>A. 0</li><li>B. 1</li><li>C. 2</li><li>D. any value</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The resultant of 6 N and 8 N acting at right angles is
+<ul class="options"><li>A. 14 N</li><li>B. 10 N</li><li>C. 2 N</li><li>D. 48 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Which of these is a scalar?
+<ul class="options"><li>A. velocity</li><li>B. force</li><li>C. displacement</li><li>D. mass</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Two 5 N vectors act at 120&deg; to each other. Their resultant is
+<ul class="options"><li>A. 10 N</li><li>B. 5 N</li><li>C. 8.66 N</li><li>D. 0 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Vector subtraction a &minus; b is equivalent to
+<ul class="options"><li>A. a + (&minus;b)</li><li>B. b &minus; a</li><li>C. a &times; b</li><li>D. &minus;(a + b)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A vector with components (5, 12) has magnitude
+<ul class="options"><li>A. 13</li><li>B. 17</li><li>C. 7</li><li>D. 60</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Two equal vectors of magnitude v at 90&deg; have resultant
+<ul class="options"><li>A. v</li><li>B. v&radic;2</li><li>C. 2v</li><li>D. v/&radic;2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The cross product of two PARALLEL vectors is
+<ul class="options"><li>A. maximum</li><li>B. zero</li><li>C. 1</li><li>D. undefined</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The horizontal component of an 8 N force at 45&deg; is (to 2 d.p.)
+<ul class="options"><li>A. 5.66 N</li><li>B. 8 N</li><li>C. 4 N</li><li>D. 11.31 N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A walker goes 3 km east then 4 km north. Her displacement bearing (from north) is (to 2 d.p.)
+<ul class="options"><li>A. 36.87&deg;</li><li>B. 53.13&deg;</li><li>C. 45&deg;</li><li>D. 30&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Quantities that add like ordinary numbers (scalar arithmetic) are
+<ul class="options"><li>A. forces</li><li>B. velocities</li><li>C. any vectors</li><li>D. scalars</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the angle between (1, 1) and (1, 0) using the dot product.
+<div class="theory-final">[Final Answer: 45&deg;]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Resolve a 20 N force at 30&deg; to the horizontal into components.
+<div class="theory-final">[Final Answer: Fx = 17.32 N, Fy = 10 N]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Show that (3, 4) and (&minus;4, 3) are perpendicular using the dot product.
+<div class="theory-final">[Final Answer: 3(&minus;4) + 4(3) = 0]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the resultant of 6 and 8 acting at 60&deg; (parallelogram law).
+<div class="theory-final">[Final Answer: &radic;148 &asymp; 12.17]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the unit vector in the direction of (6, 8).
+<div class="theory-final">[Final Answer: (0.6, 0.8)]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the resultant of 5 N and 12 N acting at right angles.
+<div class="theory-final">[Final Answer: 13 N]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Two vectors of equal magnitude v have a resultant of the same magnitude v. Find the angle between them. <em>(Multi-concept: parallelogram law solved for the angle.)</em>
+<div class="theory-final">[Final Answer: 120&deg;]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Are (2, &minus;1) and (3, 6) perpendicular? Justify with the dot product. <em>(Cross-topic: links to Mathematics Topic 13 &mdash; coordinate geometry; and Topic 14 &mdash; trig ratios.)</em>
+<div class="theory-final">[Final Answer: yes; 2(3) + (&minus;1)(6) = 0]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. D (force).</strong> Force has magnitude AND direction &rArr; vector. Speed, temperature and mass are size-only.
+<span class="distractor-note">A, B, C are all scalars &mdash; the classic &ldquo;speed vs velocity&rdquo; pair to keep straight.</span>
+<span class="rel">Where to re-learn: Section 1, classification table.</span></div>
+
+<div class="explanation"><strong>2. B (5).</strong> Perpendicular &rArr; &radic;(9 + 16) = 5 (3-4-5).
+<span class="distractor-note">A (7) is scalar addition; C (12) multiplies; D (1) is the opposite-direction minimum.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. B (5 N).</strong> Vertical = OPPOSITE component = 10 sin 30&deg; = 10 x 0.5 = 5.
+<span class="distractor-note">A (8.66) is 10 cos 30 (the horizontal component &mdash; the sin/cos swap trap); C is the whole force; D multiplies by the angle.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule and its mistake box.</span></div>
+
+<div class="explanation"><strong>4. A (5).</strong> 2(4) + 3(&minus;1) = 8 &minus; 3 = 5.
+<span class="distractor-note">B (11) adds the product terms ignoring the sign; C (&minus;5) sign slip; D (1) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 3, dot product components.</span></div>
+
+<div class="explanation"><strong>5. B (1).</strong> &ldquo;Unit&rdquo; means magnitude exactly 1 &mdash; it carries direction only.
+<span class="distractor-note">A (0) is the zero vector; C (2) and D are arbitrary.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>6. B (10 N).</strong> &radic;(36 + 64) = &radic;100 = 10 (6-8-10 triangle).
+<span class="distractor-note">A (14) is scalar addition; C (2) is the difference; D (48) multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, perpendicular rule.</span></div>
+
+<div class="explanation"><strong>7. D (mass).</strong> Mass has no direction. Velocity, force and displacement all do.
+<span class="distractor-note">A, B, C are vectors &mdash; note displacement (vector) vs distance (scalar) in Worked Example 2.</span>
+<span class="rel">Where to re-learn: Section 1, classification table.</span></div>
+
+<div class="explanation"><strong>8. B (5 N).</strong> R = 2v cos(&theta;/2) = 2(5)cos 60&deg; = 10 x 0.5 = 5. (Or components: the y-parts cancel, x-parts give 5 + 5cos120&deg;... = 5.)
+<span class="distractor-note">A (10) assumes collinear; C (8.66) is 10 sin 60 (the component, not the resultant); D (0) is the 180&deg; case.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 (parallelogram law).</span></div>
+
+<div class="explanation"><strong>9. A (a + (&minus;b)).</strong> Subtracting a vector = adding its negative (flip the arrow, keep the length).
+<span class="distractor-note">B reverses the order; C is a product; D negates the sum.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>10. A (13).</strong> &radic;(25 + 144) = &radic;169 = 13 (5-12-13).
+<span class="distractor-note">B (17) is 5 + 12 (scalar trap); C (7) is 12 &minus; 5; D (60) multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, perpendicular rule.</span></div>
+
+<div class="explanation"><strong>11. B (v&radic;2).</strong> &radic;(v&sup2; + v&sup2;) = v&radic;2 &asymp; 1.414v.
+<span class="distractor-note">A (v) forgets the second vector; C (2v) is scalar addition; D divides.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 pattern.</span></div>
+
+<div class="explanation"><strong>12. B (zero).</strong> |a x b| = |a||b| sin&theta; and sin 0&deg; = 0 for parallel vectors.
+<span class="distractor-note">A (maximum) is the PERPENDICULAR case (sin 90 = 1); C (1) assumes unit vectors; D is false &mdash; it is defined, just zero.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. A (5.66 N).</strong> 8 cos 45&deg; = 8 x 0.7071 = 5.657.
+<span class="distractor-note">B (8) is the whole force; C (4) halves wrongly; D (11.31) is 8&radic;2 (multiplies instead).</span>
+<span class="rel">Where to re-learn: Section 2, components.</span></div>
+
+<div class="explanation"><strong>14. A (36.87&deg;).</strong> Bearing from north: tan&theta; = east/north = 3/4 &rArr; &theta; = 36.87&deg; &rArr; bearing 036.87&deg;.
+<span class="distractor-note">B (53.13) is the angle from EAST (the complement &mdash; bearings measure from NORTH); C (45) assumes equal legs; D (30) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; Mathematics Topic 18 (bearings).</span></div>
+
+<div class="explanation"><strong>15. D (scalars).</strong> Only scalars add arithmetically; vectors need geometry (angle-dependent).
+<span class="distractor-note">A, B, C are all vectors &mdash; their sums depend on direction.</span>
+<span class="rel">Where to re-learn: Section 1, addition rules box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 45&deg;.</strong> a&middot;b = 1(1) + 1(0) = 1; |a| = 1, |b| = &radic;2; cos&theta; = 1/&radic;2 &rArr; &theta; = 45&deg;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T2. Fx = 17.32 N, Fy = 10 N.</strong> Fx = 20 cos 30&deg; = 20 x 0.866 = 17.32; Fy = 20 sin 30&deg; = 10. Check: &radic;(17.32&sup2; + 10&sup2;) = 20 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T3. Perpendicular.</strong> a&middot;b = 3(&minus;4) + 4(3) = &minus;12 + 12 = 0 &rArr; a &perp; b.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T4. &radic;148 &asymp; 12.17.</strong> R&sup2; = 36 + 64 + 2(6)(8)cos 60&deg; = 100 + 48 = 148.
+<span class="distractor-note">Error: using cos 60 = 1 (collinear habit) giving R = 14, or forgetting the cross term entirely giving 10.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T5. (0.6, 0.8).</strong> |(6,8)| = 10; divide each component by 10. Check: &radic;(0.36 + 0.64) = 1 &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T6. 13 N.</strong> &radic;(25 + 144) = 13 (5-12-13 triangle).
+<span class="rel">Where to re-learn: Section 1, perpendicular rule.</span></div>
+
+<div class="explanation"><strong>T7. 120&deg;.</strong> R = 2v cos(&theta;/2) = v &rArr; cos(&theta;/2) = 1/2 &rArr; &theta;/2 = 60&deg; &rArr; &theta; = 120&deg;. (Check: three vectors at 120&deg; would sum to zero &mdash; the same geometry.)
+<span class="rel">Where to re-learn: Section 3, parallelogram law; Q8 above uses the same formula.</span></div>
+
+<div class="explanation"><strong>T8. Yes, perpendicular.</strong> a&middot;b = 2(3) + (&minus;1)(6) = 6 &minus; 6 = 0.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5; cross-reference Mathematics Topic 13 (gradients: product of perpendicular gradients = &minus;1 &mdash; same idea in slope language).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:42:03Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 02 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- vector addition explorer ---- */
+  function vaRun() {
+    var A = parseFloat(document.getElementById("va-a").value);
+    var B = parseFloat(document.getElementById("va-b").value);
+    var t = parseFloat(document.getElementById("va-t").value);
+    var out = document.getElementById("va-out");
+    ["va-a", "va-b", "va-t"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [A, B, t + "\u00B0"][i];
+    });
+    if ([A, B, t].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
+    var r = t * Math.PI / 180;
+    var R = Math.sqrt(A * A + B * B + 2 * A * B * Math.cos(r));
+    var ang = (A === 0 || R === 0) ? 0 :
+      Math.atan2(B * Math.sin(r), A + B * Math.cos(r)) * 180 / Math.PI;
+    out.textContent = "R = \u221A(" + A + "\u00B2 + " + B + "\u00B2 + 2AB cos" + t + "\u00B0) = " +
+      R.toFixed(2) + (R > 0 ? " at " + ang.toFixed(1) + "\u00B0 from A" : "") +
+      (t === 0 ? "  (same direction: maximum R = A+B)" :
+       t === 180 ? "  (opposite: minimum R = |A\u2212B|" :
+       t === 90 ? "  (perpendicular: Pythagoras)" : ""));
+  }
+  ["va-a", "va-b", "va-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", vaRun);
+  });
+  window.JAMB.onDefault(vaRun);
+
+  /* ---- component resolver ---- */
+  function rsRun() {
+    var m = parseFloat(document.getElementById("rs-m").value);
+    var t = parseFloat(document.getElementById("rs-t").value);
+    var out = document.getElementById("rs-out");
+    var mv = document.getElementById("rs-m-val"), tv = document.getElementById("rs-t-val");
+    if (mv) mv.textContent = m;
+    if (tv) tv.textContent = t + "\u00B0";
+    if (isNaN(m) || isNaN(t)) { out.textContent = "Drag the sliders."; return; }
+    var r = t * Math.PI / 180;
+    var fx = m * Math.cos(r), fy = m * Math.sin(r);
+    out.textContent = "Fx = " + fx.toFixed(2) + ", Fy = " + fy.toFixed(2) +
+      ";  check \u221A(Fx\u00B2+Fy\u00B2) = " + Math.hypot(fx, fy).toFixed(2) +
+      (t === 0 ? "  (all on x)" : t === 90 ? "  (all on y)" : "");
+  }
+  ["rs-m", "rs-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", rsRun);
+  });
+  window.JAMB.onDefault(rsRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Speed", "Temperature", "Mass", "Force"], 3,
+      ["Speed is size-only \u2014 velocity is the vector.",
+       "Temperature has no direction.",
+       "Mass is size-only.",
+       "Correct: force needs magnitude AND direction."]);
+    window.JAMB.mcq("mini-check-2",
+      ["8.66 N", "5 N", "10 N", "30 N"], 1,
+      ["That is the horizontal component (10 cos 30) \u2014 the sin/cos swap trap.",
+       "Correct: vertical = opposite = 10 sin 30\u00B0 = 5 N.",
+       "That is the whole force.",
+       "That multiplies by the angle."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Parallel", "Perpendicular", "Equal", "Opposite"], 1,
+      ["Parallel vectors give a MAXIMUM dot product (|a||b|).",
+       "Correct: a\u00B7b = |a||b|cos\u03B8 = 0 \u21D2 cos\u03B8 = 0 \u21D2 \u03B8 = 90\u00B0.",
+       "Equal vectors give |a|\u00B2, not 0.",
+       "Opposite vectors give \u2212|a||b|."]);
+  }
+})();
+</script>
+</body>
+</html>

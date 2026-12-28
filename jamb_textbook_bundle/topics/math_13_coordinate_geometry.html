@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 13 — Coordinate Geometry: Straight Lines, Distance &amp; Circles</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 8 - Jan 9, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 13 of 22</div>
+  <h1>Coordinate Geometry: Straight Lines, Distance &amp; Circles</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Distance and midpoint formulas &mdash; both are one-liners once you see the Pythagoras picture.</li>
+  <li>Gradient (slope): rise over run, and the vertical-line special case.</li>
+  <li>Building line equations: y = mx + c, two-point form, intercepts.</li>
+  <li>Parallel (equal gradients) and perpendicular (gradients multiply to &minus;1) lines.</li>
+  <li>Circles: centre-radius form, general form, and completing the square to find the centre.</li>
+</ul>
+
+<h2>1. Distance and midpoint <span class="sub-date-badge" title="Study date: Jan 8, 2027">Jan 8</span></h2>
+<p>Every point is an address (x, y): how far across, then how far up. The distance between two
+points is just Pythagoras&rsquo; theorem in disguise &mdash; the segment is the hypotenuse of a
+right triangle with legs &Delta;x and &Delta;y.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Distance and Midpoint</h3>
+<pre>Distance:  d = &radic;[(x&#8322;&minus;x&#8321;)&sup2; + (y&#8322;&minus;y&#8321;)&sup2;]
+Midpoint:  M = ((x&#8321;+x&#8322;)/2 , (y&#8321;+y&#8322;)/2)</pre>
+<p>Why distance works: draw the horizontal leg (|&Delta;x|) and vertical leg (|&Delta;y|); the segment
+between the points is the hypotenuse, so d&sup2; = &Delta;x&sup2; + &Delta;y&sup2;. The midpoint simply
+averages each coordinate &mdash; half-way across AND half-way up.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Distance: (1, 2) to (4, 6)</h4>
+<ol class="steps">
+  <li>&Delta;x = 4 &minus; 1 = 3; &Delta;y = 6 &minus; 2 = 4.</li>
+  <li><span class="mono">d = &radic;(3<sup>2</sup> + 4<sup>2</sup>) = &radic;(9 + 16) = &radic;25 = 5</span> (the classic 3-4-5 triangle).</li>
+</ol>
+<div class="final-line">Distance = 5</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Midpoint of (1, 2) and (4, 6)</h4>
+<ol class="steps">
+  <li>Average the x&rsquo;s: (1 + 4)/2 = 2.5.</li>
+  <li>Average the y&rsquo;s: (2 + 6)/2 = 4.</li>
+</ol>
+<div class="final-line">Midpoint = (2.5, 4)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding instead of rooting: &ldquo;distance = 9 + 16 = 25&rdquo;.
+<br><span class="w-label">Wrong answer:</span> 25.
+<br><strong>Why it is wrong:</strong> 25 is d<sup>2</sup>, not d. The formula has a square ROOT over the
+sum of squares. Sanity check: distance should be comparable to the coordinate gaps (3 and 4 here),
+so 5 is plausible and 25 is not.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; distance</div>
+  <p class="small">What is the distance from (0, 0) to (3, 4)?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Gradient (slope) <span class="sub-date-badge" title="Study date: Jan 8, 2027">Jan 8</span></h2>
+<div class="rules-box">
+<h3>Key Rule: Gradient</h3>
+<pre>m = (y&#8322; &minus; y&#8321;) / (x&#8322; &minus; x&#8321;)   =  rise / run</pre>
+<p>m &gt; 0: line climbs to the right. m &lt; 0: it falls. m = 0: horizontal.
+m undefined: VERTICAL line (x&#8322; = x&#8321;, division by zero) &mdash; e.g. the line x = 5.</p>
+<p>From y = mx + c, the gradient is simply the coefficient of x, and c is where the line
+crosses the y-axis (set x = 0).</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Gradient of the line through (1, 2) and (4, 6)</h4>
+<ol class="steps">
+  <li><span class="mono">m = (6 &minus; 2)/(4 &minus; 1) = 4/3</span>.</li>
+  <li>Reading: for every 3 steps right, climb 4 &mdash; consistent with the distance triangle above.</li>
+</ol>
+<div class="final-line">m = 4/3</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Equation from gradient and a point: m = 3 through (1, 2)</h4>
+<ol class="steps">
+  <li>Start from <span class="mono">y = mx + c</span>: <span class="mono">2 = 3(1) + c</span> &rArr; <span class="mono">c = &minus;1</span>.</li>
+</ol>
+<div class="final-line">y = 3x &minus; 1 &nbsp;(check: x = 2 &rArr; y = 5 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Parallel and perpendicular</h4>
+<ol class="steps">
+  <li>Parallel to <span class="mono">y = 2x + 1</span>: SAME gradient &rArr; m = 2.</li>
+  <li>Perpendicular to it: gradients multiply to &minus;1 &rArr; m&#8341; = &minus;1/2 (check: 2 x (&minus;1/2) = &minus;1 &#10003;).</li>
+</ol>
+<div class="final-line">Parallel: m = 2 &nbsp;&nbsp; Perpendicular: m = &minus;1/2</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> &ldquo;perpendicular means the negative gradient&rdquo;: m&#8341; = &minus;2 for m = 2.
+<br><span class="w-label">Wrong answer:</span> &minus;2 (product 2 x &minus;2 = &minus;4, not &minus;1).
+<br><strong>Why it is wrong:</strong> perpendicularity requires the NEGATIVE RECIPROCAL: flip AND
+negate. The product test (m&#8321; m&#8322; = &minus;1) catches every slip in one multiplication.
+</div>
+
+<div class="widget" id="w-line">
+  <div class="widget-title">Try it: line lab (gradient, equation, parallel/perpendicular)</div>
+  <label>Point 1: (<input type="number" id="ll-x1" value="1" size="3">, <input type="number" id="ll-y1" value="2" size="3">)
+  &nbsp; Point 2: (<input type="number" id="ll-x2" value="4" size="3">, <input type="number" id="ll-y2" value="6" size="3">)</label>
+  <button type="button" id="ll-go" class="primary">Analyse</button>
+  <div class="widget-out" id="ll-out">m = 4/3; y = (4/3)x + 2/3; perpendicular m = -3/4</div>
+  <div class="widget-hint">Set x&#8322; = x&#8321; to see the vertical-line (undefined gradient) case.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; perpendicular</div>
+  <p class="small">What is the gradient of a line perpendicular to y = 2x + 1?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Circles <span class="sub-date-badge" title="Study date: Jan 9, 2027">Jan 9</span></h2>
+<p>A circle is &ldquo;all points at a fixed distance (radius r) from a centre (h, k)&rdquo;.
+That definition IS the distance formula, squared:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Circle Forms</h3>
+<pre>Centre-radius form:  (x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2;
+Centre (0,0):        x&sup2; + y&sup2; = r&sup2;
+General form:        x&sup2; + y&sup2; + Dx + Ey + F = 0
+                     centre = (&minus;D/2, &minus;E/2),  r&sup2; = (D/2)&sup2; + (E/2)&sup2; &minus; F</pre>
+<p>Note the SIGNS in (x &minus; h): the centre&rsquo;s coordinate appears SUBTRACTED.
+(x &minus; 3)<sup>2</sup> means h = +3, not &minus;3 &mdash; the single most common circle sign error.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; General to centre-radius: x<sup>2</sup> + y<sup>2</sup> &minus; 4x + 2y &minus; 4 = 0</h4>
+<ol class="steps">
+  <li>D = &minus;4, E = +2, F = &minus;4. Centre = (&minus;D/2, &minus;E/2) = (2, &minus;1).</li>
+  <li>r<sup>2</sup> = (D/2)<sup>2</sup> + (E/2)<sup>2</sup> &minus; F = 4 + 1 + 4 = 9 &rArr; r = 3.</li>
+  <li>Or complete the square: (x&minus;2)<sup>2</sup> + (y+1)<sup>2</sup> = 9.</li>
+</ol>
+<div class="final-line">Centre (2, &minus;1), radius 3 &nbsp;(check: (5, &minus;1) lies on it: 3<sup>2</sup> + 0 = 9 &#10003;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Reading centre-radius form: x<sup>2</sup> + y<sup>2</sup> = 25</h4>
+<ol class="steps">
+  <li>Compare with x<sup>2</sup> + y<sup>2</sup> = r<sup>2</sup>: centre (0, 0), r<sup>2</sup> = 25 &rArr; r = 5.</li>
+  <li>x-intercepts: set y = 0 &rArr; x = &plusmn;5.</li>
+</ol>
+<div class="final-line">Centre (0,0), radius 5; crosses the x-axis at (&plusmn;5, 0)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reading the centre of (x &minus; 3)<sup>2</sup> + (y + 2)<sup>2</sup> = 9 as (&minus;3, 2).
+<br><span class="w-label">Wrong answer:</span> centre (&minus;3, 2).
+<br><strong>Why it is wrong:</strong> the form is (x &minus; h)<sup>2</sup> + (y &minus; k)<sup>2</sup> = r<sup>2</sup>.
+&ldquo;x &minus; 3&rdquo; gives h = +3; &ldquo;y + 2&rdquo; = &ldquo;y &minus; (&minus;2)&rdquo; gives k = &minus;2. Centre is (3, &minus;2).
+Flip the sign inside the bracket, then read.
+</div>
+
+<div class="widget" id="w-circle">
+  <div class="widget-title">Try it: circle lab (general form &rarr; centre &amp; radius)</div>
+  <label>x<sup>2</sup> + y<sup>2</sup> +
+    <input type="number" id="cl-d" value="-4" size="4"> x +
+    <input type="number" id="cl-e" value="2" size="4"> y +
+    <input type="number" id="cl-f" value="-4" size="4"> = 0</label>
+  <button type="button" id="cl-go" class="primary">Find centre &amp; radius</button>
+  <div class="widget-out" id="cl-out">Centre (2, -1), radius 3</div>
+  <div class="widget-hint">Try D=E=F=0 (circle at origin), or make r&sup2; negative to see the &ldquo;no real circle&rdquo; warning.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; circle signs</div>
+  <p class="small">What is the centre of (x &minus; 3)<sup>2</sup> + (y + 2)<sup>2</sup> = 9?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The distance from (0, 0) to (3, 4) is
+<ul class="options"><li>A. 5</li><li>B. 7</li><li>C. 25</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The midpoint of (2, 3) and (6, 7) is
+<ul class="options"><li>A. (4, 5)</li><li>B. (3, 4)</li><li>C. (8, 10)</li><li>D. (4, 4)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The gradient of y = 3x &minus; 4 is
+<ul class="options"><li>A. 3</li><li>B. &minus;4</li><li>C. 4</li><li>D. &minus;3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The line through (0, 0) and (2, 6) is
+<ul class="options"><li>A. y = 3x</li><li>B. y = 2x</li><li>C. y = 6x</li><li>D. y = x + 3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A line perpendicular to y = 2x + 1 has gradient
+<ul class="options"><li>A. &minus;1/2</li><li>B. 1/2</li><li>C. &minus;2</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The circle x<sup>2</sup> + y<sup>2</sup> = 16 has radius
+<ul class="options"><li>A. 4</li><li>B. 16</li><li>C. 2</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The centre of (x &minus; 3)<sup>2</sup> + (y + 2)<sup>2</sup> = 9 is
+<ul class="options"><li>A. (3, &minus;2)</li><li>B. (&minus;3, 2)</li><li>C. (3, 2)</li><li>D. (&minus;3, &minus;2)</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The gradient of 3x + 4y = 12 is
+<ul class="options"><li>A. &minus;3/4</li><li>B. 3/4</li><li>C. 4/3</li><li>D. &minus;4/3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The distance from (1, 1) to (4, 5) is
+<ul class="options"><li>A. 5</li><li>B. 7</li><li>C. 4</li><li>D. 3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The line parallel to y = 2x + 1 through (0, 5) is
+<ul class="options"><li>A. y = 2x + 5</li><li>B. y = 2x &minus; 5</li><li>C. y = 5x + 2</li><li>D. y = &minus;x/2 + 5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The circle x<sup>2</sup> + y<sup>2</sup> &minus; 6x = 0 has centre and radius
+<ul class="options"><li>A. (3, 0), r = 3</li><li>B. (0, 3), r = 3</li><li>C. (&minus;3, 0), r = 3</li><li>D. (3, 0), r = 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The y-intercept of y = 2x &minus; 6 is
+<ul class="options"><li>A. &minus;6</li><li>B. 6</li><li>C. 2</li><li>D. &minus;3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The gradient of the line through (1, 2) and (1, 8) is
+<ul class="options"><li>A. 0</li><li>B. undefined (vertical line)</li><li>C. 1</li><li>D. 6</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The circle with centre (1, 2) and radius 3 is
+<ul class="options"><li>A. (x &minus; 1)<sup>2</sup> + (y &minus; 2)<sup>2</sup> = 9</li><li>B. (x + 1)<sup>2</sup> + (y + 2)<sup>2</sup> = 9</li><li>C. (x &minus; 1)<sup>2</sup> + (y &minus; 2)<sup>2</sup> = 3</li><li>D. (x &minus; 2)<sup>2</sup> + (y &minus; 1)<sup>2</sup> = 9</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The line 2x &minus; 3y = 6 crosses the x-axis at
+<ul class="options"><li>A. x = 3</li><li>B. x = 2</li><li>C. x = &minus;3</li><li>D. x = 6</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Find the distance between (1, 1) and (5, 4).
+<div class="theory-final">[Final Answer: 5]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the midpoint of (&minus;2, 3) and (4, &minus;1).
+<div class="theory-final">[Final Answer: (1, 1)]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the equation of the line through (2, 5) and (4, 9).
+<div class="theory-final">[Final Answer: y = 2x + 1]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the gradient of a line perpendicular to y = &minus;x + 3.
+<div class="theory-final">[Final Answer: 1]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the centre and radius of x<sup>2</sup> + y<sup>2</sup> + 4x &minus; 6y &minus; 12 = 0. <em>(Multi-concept: general-to-centre conversion.)</em>
+<div class="theory-final">[Final Answer: centre (&minus;2, 3), radius 5]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the point of intersection of y = 2x + 1 and y = &minus;x + 4.
+<div class="theory-final">[Final Answer: (1, 3)]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Find the x-intercepts of the circle x<sup>2</sup> + y<sup>2</sup> &minus; 6x + 5 = 0.
+<div class="theory-final">[Final Answer: x = 1 and x = 5]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the equation of the line through (1, 4) parallel to 2x + y = 7. <em>(Cross-topic: links to Topic 12 &mdash; simultaneous equations find intersections of such lines.)</em>
+<div class="theory-final">[Final Answer: 2x + y = 6 (i.e. y = &minus;2x + 6)]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (5).</strong> &radic;(3<sup>2</sup> + 4<sup>2</sup>) = &radic;25 = 5.
+<span class="distractor-note">B (7) adds 3 + 4; C (25) forgets the square root; D (1) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 and its mistake box.</span></div>
+
+<div class="explanation"><strong>2. A ((4, 5)).</strong> ((2+6)/2, (3+7)/2) = (4, 5).
+<span class="distractor-note">B halves instead of averaging properly; C (8, 10) adds; D (4, 4) averages x but not y.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. A (3).</strong> In y = mx + c, m is the coefficient of x.
+<span class="distractor-note">B (&minus;4) is the y-intercept; C and D misread signs.</span>
+<span class="rel">Where to re-learn: Section 2, gradient from y = mx + c.</span></div>
+
+<div class="explanation"><strong>4. A (y = 3x).</strong> m = (6&minus;0)/(2&minus;0) = 3; passes through origin &rArr; c = 0.
+<span class="distractor-note">B (y = 2x) mis-divides; C (y = 6x) uses the y-coordinate as gradient; D adds an intercept that does not exist.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>5. A (&minus;1/2).</strong> Perpendicular gradients multiply to &minus;1: 2 x (&minus;1/2) = &minus;1.
+<span class="distractor-note">B (1/2) negates wrongly; C (&minus;2) is the negative (not reciprocal); D (2) is parallel.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 and its mistake box.</span></div>
+
+<div class="explanation"><strong>6. A (4).</strong> r<sup>2</sup> = 16 &rArr; r = 4.
+<span class="distractor-note">B (16) reports r<sup>2</sup>; C (2) is &radic;... half; D (8) halves wrongly.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>7. A ((3, &minus;2)).</strong> (x &minus; 3) &rArr; h = 3; (y + 2) = (y &minus; (&minus;2)) &rArr; k = &minus;2.
+<span class="distractor-note">B flips both signs; C flips only y; D flips both the wrong way.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule sign note; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>8. A (&minus;3/4).</strong> Rearrange: 4y = &minus;3x + 12 &rArr; y = (&minus;3/4)x + 3 &rArr; m = &minus;3/4.
+<span class="distractor-note">B (3/4) drops the sign; C (4/3) is the reciprocal; D (&minus;4/3) is the negative reciprocal (perpendicular, not the line itself).</span>
+<span class="rel">Where to re-learn: Section 2 (gradient from general form).</span></div>
+
+<div class="explanation"><strong>9. A (5).</strong> &Delta;x = 3, &Delta;y = 4 &rArr; &radic;25 = 5 (3-4-5 again).
+<span class="distractor-note">B (7) adds; C (4) and D (3) report single legs.</span>
+<span class="rel">Where to re-learn: Section 1, distance formula.</span></div>
+
+<div class="explanation"><strong>10. A (y = 2x + 5).</strong> Parallel &rArr; same m = 2; through (0, 5) &rArr; c = 5.
+<span class="distractor-note">B flips c; C swaps m and c; D uses the perpendicular gradient.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>11. A ((3, 0), r = 3).</strong> D = &minus;6, E = 0, F = 0: centre = (3, 0); r<sup>2</sup> = 9 + 0 &minus; 0 = 9 &rArr; r = 3. Check: (6, 0) satisfies 36 &minus; 36 = 0 &#10003;.
+<span class="distractor-note">B swaps the centre; C flips the sign of h; D reports the diameter as radius.</span>
+<span class="rel">Where to re-learn: Section 3, general-form formulas.</span></div>
+
+<div class="explanation"><strong>12. A (&minus;6).</strong> Set x = 0: y = &minus;6.
+<span class="distractor-note">B (6) sign slip; C (2) is the gradient; D (&minus;3) is the x-intercept (set y = 0: 2x = 6 &rArr; x = 3... note &minus;3 is wrong even for that).</span>
+<span class="rel">Where to re-learn: Section 2 (intercepts: set the other variable to 0).</span></div>
+
+<div class="explanation"><strong>13. B (undefined).</strong> x&#8322; &minus; x&#8321; = 1 &minus; 1 = 0 &rArr; division by zero &rArr; vertical line x = 1.
+<span class="distractor-note">A (0) is for HORIZONTAL lines (y&#8322; = y&#8321;); C (1) and D (6) misuse the coordinates.</span>
+<span class="rel">Where to re-learn: Section 2, vertical-line case.</span></div>
+
+<div class="explanation"><strong>14. A.</strong> Centre (h, k) = (1, 2) &rArr; (x &minus; 1)<sup>2</sup> + (y &minus; 2)<sup>2</sup> = r<sup>2</sup> = 9.
+<span class="distractor-note">B flips the centre signs; C uses r instead of r<sup>2</sup>; D swaps h and k.</span>
+<span class="rel">Where to re-learn: Section 3, centre-radius form.</span></div>
+
+<div class="explanation"><strong>15. A (x = 3).</strong> x-axis &rArr; y = 0: 2x = 6 &rArr; x = 3.
+<span class="distractor-note">The y-intercept is &minus;2 (set x = 0: &minus;3y = 6), so B (2) and C (&minus;3) are intercept confusions; D (6) forgets to divide by 2.</span>
+<span class="rel">Where to re-learn: Section 2 (intercepts); Worked Example 7 pattern.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 5.</strong> &Delta;x = 4, &Delta;y = 3 &rArr; &radic;(16 + 9) = &radic;25 = 5 (3-4-5 triangle again).
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. (1, 1).</strong> ((&minus;2+4)/2, (3&minus;1)/2) = (2/2, 2/2) = (1, 1).
+<span class="distractor-note">Error: (&minus;2 + 4)/2 mis-signed as (&minus;2&minus;4)/2 = &minus;3.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T3. y = 2x + 1.</strong> m = (9&minus;5)/(4&minus;2) = 2; c = 5 &minus; 2(2) = 1. Check (4, 9): 2(4) + 1 = 9 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 1.</strong> m = &minus;1; perpendicular: m&#8341; = &minus;1/(&minus;1) = 1. Check product: (&minus;1)(1) = &minus;1 &#10003;.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T5. Centre (&minus;2, 3), radius 5.</strong> D = 4, E = &minus;6, F = &minus;12. Centre = (&minus;4/2, 6/2) = (&minus;2, 3). r<sup>2</sup> = (4/2)<sup>2</sup> + (&minus;6/2)<sup>2</sup> &minus; (&minus;12) = 4 + 9 + 12 = 25 &rArr; r = 5.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T6. (1, 3).</strong> 2x + 1 = &minus;x + 4 &rArr; 3x = 3 &rArr; x = 1; y = 2(1) + 1 = 3. Verify in the second: &minus;1 + 4 = 3 &#10003;.
+<span class="rel">Where to re-learn: Topic 12 (intersection = simultaneous equations); Section 2.</span></div>
+
+<div class="explanation"><strong>T7. x = 1 and x = 5.</strong> Set y = 0: x<sup>2</sup> &minus; 6x + 5 = 0 &rArr; (x&minus;1)(x&minus;5) = 0.
+<span class="rel">Where to re-learn: Section 3 (intercepts via substitution); Topic 11 (factoring).</span></div>
+
+<div class="explanation"><strong>T8. 2x + y = 6.</strong> Parallel keeps the gradient: 2x + y = 7 has m = &minus;2. Through (1, 4): 2(1) + 4 = 6 &rArr; the constant is 6. So 2x + y = 6, i.e. y = &minus;2x + 6.
+<span class="distractor-note">Error: changing the gradient too (perpendicular instead of parallel).</span>
+<span class="rel">Where to re-learn: Section 2, parallel lines; cross-reference Topic 12.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:10:18Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 13 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  function frac(n, d) {
+    if (d === 0) return "undefined";
+    function g(a, b) { return b ? g(b, a % b) : a; }
+    var sign = (n < 0) !== (d < 0) ? "-" : "";
+    n = Math.abs(n); d = Math.abs(d);
+    var k = g(n, d) || 1;
+    n /= k; d /= k;
+    if (d === 1) return sign + n;
+    return sign + n + "/" + d;
+  }
+
+  /* ---- line lab ---- */
+  function llRun() {
+    var x1 = parseFloat(document.getElementById("ll-x1").value);
+    var y1 = parseFloat(document.getElementById("ll-y1").value);
+    var x2 = parseFloat(document.getElementById("ll-x2").value);
+    var y2 = parseFloat(document.getElementById("ll-y2").value);
+    var out = document.getElementById("ll-out");
+    if ([x1, y1, x2, y2].some(isNaN)) { out.textContent = "Enter four coordinates."; return; }
+    if (x1 === x2) {
+      out.textContent = "x\u2081 = x\u2082 = " + x1 + ": VERTICAL line x = " + x1 + " (gradient undefined).";
+      return;
+    }
+    var mNum = y2 - y1, mDen = x2 - x1;
+    var m = mNum / mDen;
+    var c = y1 - m * x1;
+    var msg = "m = " + frac(mNum, mDen) + ";  y = " + frac(mNum, mDen) + "x";
+    if (c !== 0) msg += (c > 0 ? " + " : " \u2212 ") + Math.abs(c);
+    msg += ";  distance = " + Math.hypot(x2 - x1, y2 - y1).toFixed(4).replace(/\.?0+$/, "");
+    msg += ";  perpendicular m = " + frac(-mDen, mNum);
+    out.textContent = msg;
+  }
+  var llGo = document.getElementById("ll-go");
+  if (llGo) llGo.addEventListener("click", llRun);
+  window.JAMB.onDefault(llRun);
+
+  /* ---- circle lab ---- */
+  function clRun() {
+    var D = parseFloat(document.getElementById("cl-d").value);
+    var E = parseFloat(document.getElementById("cl-e").value);
+    var F = parseFloat(document.getElementById("cl-f").value);
+    var out = document.getElementById("cl-out");
+    if ([D, E, F].some(isNaN)) { out.textContent = "Enter D, E, F."; return; }
+    var h = -D / 2, k = -E / 2;
+    var r2 = (D / 2) * (D / 2) + (E / 2) * (E / 2) - F;
+    if (r2 < 0) {
+      out.textContent = "r\u00B2 = " + r2 + " < 0: no real circle (imaginary radius).";
+      return;
+    }
+    var r = Math.sqrt(r2);
+    out.textContent = "Centre (" + h + ", " + k + "), radius " +
+      (Number.isInteger(r) ? r : r.toFixed(4).replace(/\.?0+$/, "")) +
+      "   [(x \u2212 " + h + ")\u00B2 + (y \u2212 " + k + ")\u00B2 = " + r2 + "]";
+  }
+  var clGo = document.getElementById("cl-go");
+  if (clGo) clGo.addEventListener("click", clRun);
+  window.JAMB.onDefault(clRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["5", "7", "25", "1"], 0,
+      ["Correct: \u221A(9 + 16) = \u221A25 = 5.",
+       "That adds 3 + 4 instead of rooting the sum of squares.",
+       "That is d\u00B2 \u2014 the formula has a square root.",
+       "Unrelated."]);
+    window.JAMB.mcq("mini-check-2",
+      ["\u22121/2", "1/2", "\u22122", "2"], 0,
+      ["Correct: 2 \u00D7 (\u22121/2) = \u22121 (negative reciprocal).",
+       "That negates wrongly \u2014 the product must be \u22121.",
+       "That is the negative, not the negative RECIPROCAL.",
+       "That is the parallel gradient."]);
+    window.JAMB.mcq("mini-check-3",
+      ["(3, \u22122)", "(\u22123, 2)", "(3, 2)", "(\u22123, \u22122)"], 0,
+      ["Correct: (x \u2212 3) \u21D2 h = +3; (y + 2) = (y \u2212 (\u22122)) \u21D2 k = \u22122.",
+       "That flips both signs \u2014 the classic circle error.",
+       "That flips only the y sign.",
+       "That flips both the wrong way."]);
+  }
+})();
+</script>
+</body>
+</html>

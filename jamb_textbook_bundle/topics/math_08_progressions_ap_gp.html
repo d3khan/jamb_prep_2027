@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 08 — Progressions (A.P. &amp; G.P.)</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 3, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 08 of 22</div>
+  <h1>Progressions (A.P. &amp; G.P.)</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Arithmetic Progression: common difference, the T<sub>n</sub> formula, and where it comes from.</li>
+  <li>Sum of an A.P.: the &ldquo;first + last&rdquo; trick Gauss used as a boy.</li>
+  <li>Geometric Progression: common ratio, T<sub>n</sub>, and the finite sum formula.</li>
+  <li>Arithmetic and geometric means (the middle terms that link two numbers).</li>
+  <li>Working backwards: finding a and d from two given terms.</li>
+</ul>
+
+<h2>1. Arithmetic Progression (A.P.)</h2>
+<p>An <strong>A.P.</strong> is a list where each term is the previous term plus a fixed
+<strong>common difference</strong> d: 3, 7, 11, 15, &hellip; (d = 4). The first term is a.</p>
+
+<div class="rules-box">
+<h3>Key Rule: A.P. Formulas</h3>
+<pre>T_n = a + (n - 1)d          (the n-th term)
+S_n = n/2 [2a + (n - 1)d]   (sum of first n terms)
+    = n/2 (first + last)     (equivalent form)</pre>
+<p>Why T<sub>n</sub> = a + (n&minus;1)d? To REACH the n-th term you add d exactly (n &minus; 1) times
+&mdash; you start at a, you do not add d to the first term. That &ldquo;&minus;1&rdquo; is the
+off-by-one trap this whole topic is famous for.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; The 10th term: 3, 7, 11, &hellip;</h4>
+<ol class="steps">
+  <li>a = 3, d = 7 &minus; 3 = 4, n = 10.</li>
+  <li><span class="mono">T<sub>10</sub> = 3 + (10 &minus; 1) x 4 = 3 + 36 = 39</span>.</li>
+</ol>
+<div class="final-line">T<sub>10</sub> = 39</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Sum of 10 terms</h4>
+<ol class="steps">
+  <li><span class="mono">S<sub>10</sub> = 10/2 [2(3) + (10 &minus; 1)4] = 5 [6 + 36] = 5 x 42</span>.</li>
+</ol>
+<div class="final-line">S<sub>10</sub> = 210</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> the off-by-one: writing T<sub>n</sub> = a + nd.<br>
+<span class="w-label">Wrong answer:</span> for 3, 7, 11, &hellip; &ldquo;T<sub>10</sub> = 3 + 10x4 = 43&rdquo;.<br>
+<strong>Why it is wrong:</strong> T<sub>1</sub> = a with NO addition. The count of additions from
+T<sub>1</sub> to T<sub>10</sub> is 9, not 10. Sanity-check any formula against T<sub>1</sub>:
+a + (1&minus;1)d = a &#10003;, while a + 1x d = 7 &ne; 3 &#10007;.
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Finding a and d from two terms</h4>
+<p>The 3rd term of an A.P. is 10 and the 6th term is 19. Find a and d.</p>
+<ol class="steps">
+  <li><span class="mono">a + 2d = 10</span> and <span class="mono">a + 5d = 19</span>.</li>
+  <li>Subtract: <span class="mono">3d = 9</span> &rArr; <span class="mono">d = 3</span>.</li>
+  <li>Back-substitute: <span class="mono">a = 10 &minus; 2(3) = 4</span>.</li>
+</ol>
+<div class="final-line">a = 4, d = 3 (sequence: 4, 7, 10, 13, 16, 19, &hellip; &#10003;)</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; off-by-one</div>
+  <p class="small">What is the 8th term of the A.P. 7, 10, 13, &hellip;?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Geometric Progression (G.P.)</h2>
+<p>A <strong>G.P.</strong> multiplies each term by a fixed <strong>common ratio</strong> r:
+2, 6, 18, 54, &hellip; (r = 6/2 = 3). Division (not subtraction) finds r &mdash; and r must be the
+SAME for every consecutive pair.</p>
+
+<div class="rules-box">
+<h3>Key Rule: G.P. Formulas</h3>
+<pre>T_n = a r^(n-1)                    (the n-th term)
+S_n = a(r^n - 1)/(r - 1),  r != 1  (finite sum)
+S_infinity = a/(1 - r),     |r| < 1 (infinite sum, converges)</pre>
+<p>Why T<sub>n</sub> = ar<sup>n&minus;1</sup>? Same off-by-one logic: you multiply by r exactly
+(n &minus; 1) times to reach the n-th term. Check: T<sub>1</sub> = ar<sup>0</sup> = a &#10003;.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; The 5th term: 2, 6, 18, &hellip;</h4>
+<ol class="steps">
+  <li>a = 2, r = 3, n = 5.</li>
+  <li><span class="mono">T<sub>5</sub> = 2 x 3<sup>4</sup> = 2 x 81 = 162</span>.</li>
+</ol>
+<div class="final-line">T<sub>5</sub> = 162</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Finite sum: 2 + 6 + 18 + 54 (4 terms)</h4>
+<ol class="steps">
+  <li><span class="mono">S<sub>4</sub> = 2(3<sup>4</sup> &minus; 1)/(3 &minus; 1) = 2 x 80 / 2 = 80</span>.</li>
+  <li>Check by adding: 2 + 6 + 18 + 54 = 80. &#10003;</li>
+</ol>
+<div class="final-line">S<sub>4</sub> = 80</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using r<sup>n</sup> instead of r<sup>n&minus;1</sup> in T<sub>n</sub>.<br>
+<span class="w-label">Wrong answer:</span> &ldquo;T<sub>5</sub> = 2 x 3<sup>5</sup> = 486&rdquo;.<br>
+<strong>Why it is wrong:</strong> T<sub>1</sub> would then be 2 x 3 = 6, contradicting the given
+first term. Always test your formula at n = 1 before trusting it at n = 5.
+</div>
+
+<div class="widget" id="w-prog">
+  <div class="widget-title">Try it: progression explorer (A.P. and G.P.)</div>
+  <label>Type:
+    <select id="pg-type"><option value="ap">A.P. (add d)</option><option value="gp">G.P. (multiply by r)</option></select>
+  </label>
+  <label>a: <input type="number" id="pg-a" value="3" size="4"></label>
+  <label>d or r: <span id="pg-d-val">4</span>
+    <input type="range" id="pg-d" min="-6" max="6" step="1" value="4" style="width:40%;vertical-align:middle"></label>
+  <label>n: <span id="pg-n-val">6</span>
+    <input type="range" id="pg-n" min="1" max="12" step="1" value="6" style="width:40%;vertical-align:middle"></label>
+  <button type="button" id="pg-go" class="primary">Generate</button>
+  <div class="widget-out" id="pg-out"></div>
+  <div class="widget-hint">For G.P. keep |d(r)| &lt; 1 to see the sum converge; drag it to 1+ and watch the sum explode.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; G.P. ratio</div>
+  <p class="small">What is the common ratio of 3, 6, 12, 24, &hellip;?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Means: arithmetic and geometric</h2>
+<p>The <strong>arithmetic mean</strong> of two numbers is their average &mdash; the middle term of a
+3-term A.P. The <strong>geometric mean</strong> is the square root of the product &mdash; the middle
+term of a 3-term G.P.</p>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; A.M. and G.M.</h4>
+<ol class="steps">
+  <li>A.M. of 7 and 19: <span class="mono">(7 + 19)/2 = 13</span>. Check A.P.: 7, 13, 19 (d = 6). &#10003;</li>
+  <li>G.M. of 4 and 16: <span class="mono">&radic;(4 x 16) = &radic;64 = 8</span>. Check G.P.: 4, 8, 16 (r = 2). &#10003;</li>
+</ol>
+<div class="final-line">A.M.(7, 19) = 13; &nbsp; G.M.(4, 16) = 8</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; T<sub>n</sub> formula from a pattern</h4>
+<p>Find the n-th term of 5, 8, 11, 14, &hellip;</p>
+<ol class="steps">
+  <li>a = 5, d = 3 &rArr; <span class="mono">T<sub>n</sub> = 5 + (n&minus;1)3 = 3n + 2</span>.</li>
+  <li>Check: n = 4 &rarr; 3(4) + 2 = 14. &#10003;</li>
+</ol>
+<div class="final-line">T<sub>n</sub> = 3n + 2</div>
+</div>
+
+<div class="tip-box">
+<strong>Quick-sum gem:</strong> the sum of the first n positive integers is n(n+1)/2.
+So 1 + 2 + &hellip; + 20 = 20 x 21 / 2 = 210, and the sum of the first 10 even numbers
+(2 + 4 + &hellip; + 20) is 2(1 + 2 + &hellip; + 10) = 2 x 55 = 110. Factor out the common
+difference before summing.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; means</div>
+  <p class="small">What is the geometric mean of 9 and 16?</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The common difference of the A.P. 5, 9, 13, &hellip; is
+<ul class="options"><li>A. 3</li><li>B. 4</li><li>C. 5</li><li>D. 9</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The 20th term of the A.P. with a = 2, d = 3 is
+<ul class="options"><li>A. 59</li><li>B. 62</li><li>C. 57</li><li>D. 60</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The sum of the first 15 terms of the A.P. 1, 3, 5, &hellip; is
+<ul class="options"><li>A. 225</li><li>B. 240</li><li>C. 210</li><li>D. 230</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The common ratio of the G.P. 3, 6, 12, &hellip; is
+<ul class="options"><li>A. 2</li><li>B. 3</li><li>C. 6</li><li>D. 1/2</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The 6th term of the G.P. with a = 1, r = 2 is
+<ul class="options"><li>A. 16</li><li>B. 32</li><li>C. 64</li><li>D. 12</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The sum of the first 8 terms of the G.P. 1, 2, 4, &hellip; is
+<ul class="options"><li>A. 128</li><li>B. 255</li><li>C. 256</li><li>D. 511</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> The 11th term of the A.P. 4, 9, 14, &hellip; is
+<ul class="options"><li>A. 54</li><li>B. 59</li><li>C. 49</li><li>D. 55</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Which of these is a G.P.?
+<ul class="options"><li>A. 2, 4, 8, 16</li><li>B. 2, 4, 6, 8</li><li>C. 1, 4, 9, 16</li><li>D. 3, 6, 9, 12</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The sum of the first 10 positive even numbers is
+<ul class="options"><li>A. 110</li><li>B. 100</li><li>C. 120</li><li>D. 90</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> The n-th term of the A.P. 7, 10, 13, &hellip; is T<sub>n</sub> = 3n + 4. The 8th term is
+<ul class="options"><li>A. 28</li><li>B. 25</li><li>C. 31</li><li>D. 24</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The geometric mean of 9 and 16 is
+<ul class="options"><li>A. 12.5</li><li>B. 12</li><li>C. 25</li><li>D. 10</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> If the 3rd term of an A.P. is 10 and the 6th term is 19, then
+<ul class="options"><li>A. a = 4, d = 3</li><li>B. a = 3, d = 4</li><li>C. a = 4, d = 4</li><li>D. a = 1, d = 3</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> The sum of the first 5 terms of the G.P. 3, 6, 12, &hellip; is
+<ul class="options"><li>A. 93</li><li>B. 96</li><li>C. 48</li><li>D. 63</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The A.P. with T<sub>n</sub> = 4n &minus; 1 starts with
+<ul class="options"><li>A. 3, 7, 11, &hellip;</li><li>B. 4, 7, 10, &hellip;</li><li>C. 3, 4, 5, &hellip;</li><li>D. 1, 4, 7, &hellip;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> How many terms does the A.P. 3, 7, 11, &hellip;, 95 have?
+<ul class="options"><li>A. 24</li><li>B. 23</li><li>C. 25</li><li>D. 22</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> For the A.P. 8, 5, 2, &hellip;: find d and T<sub>15</sub>.
+<div class="theory-final">[Final Answer: d = &minus;3; T<sub>15</sub> = &minus;34]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the sum of the first 12 terms of the A.P. with a = 5, d = 3.
+<div class="theory-final">[Final Answer: 258]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the 7th term of the G.P. 5, 15, 45, &hellip;
+<div class="theory-final">[Final Answer: 3645]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Find the sum of 20 terms of the A.P. 2, 5, 8, &hellip;
+<div class="theory-final">[Final Answer: 610]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Find the geometric mean of 6 and 24.
+<div class="theory-final">[Final Answer: 12]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> An A.P. has T<sub>4</sub> = 13 and T<sub>9</sub> = 28. Find a, d and T<sub>20</sub>. <em>(Multi-concept: two-term recovery then extension.)</em>
+<div class="theory-final">[Final Answer: a = 4, d = 3, T<sub>20</sub> = 61]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> The G.P. 4, 2, 1, 1/2, &hellip; converges. Find its sum to infinity. <em>(Cross-topic: links to Physics Topic 14 &mdash; damped oscillations decay geometrically.)</em>
+<div class="theory-final">[Final Answer: 8]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Find the sum of the first 6 terms of the G.P. 2, 6, 18, &hellip;
+<div class="theory-final">[Final Answer: 728]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (4).</strong> d = 9 &minus; 5 = 4 (and 13 &minus; 9 = 4 confirms).
+<span class="distractor-note">A (3) is the first term&rsquo;s neighbour count error; C (5) is the first term; D (9) is the second term.</span>
+<span class="rel">Where to re-learn: Section 1, common difference definition.</span></div>
+
+<div class="explanation"><strong>2. A (59).</strong> T<sub>20</sub> = 2 + 19 x 3 = 59.
+<span class="distractor-note">B (62) uses 2 + 20x3 (the off-by-one); C (57) uses 18 additions; D (60) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1 and its mistake box.</span></div>
+
+<div class="explanation"><strong>3. A (225).</strong> S<sub>15</sub> = 15/2 [2(1) + 14(2)] = 15/2 x 30 = 225. (It is also 15<sup>2</sup> &mdash; the sum of the first n odd numbers is n<sup>2</sup>.)
+<span class="distractor-note">B (240) and D (230) mis-apply the formula; C (210) is S<sub>14</sub>-style.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2; the odd-number gem in Section 3&rsquo;s tip box style.</span></div>
+
+<div class="explanation"><strong>4. A (2).</strong> r = 6/3 = 2 (and 12/6 = 2 confirms).
+<span class="distractor-note">B (3) is the first term; C (6) is the second term; D (1/2) inverts the division.</span>
+<span class="rel">Where to re-learn: Section 2, common ratio by division.</span></div>
+
+<div class="explanation"><strong>5. B (32).</strong> T<sub>6</sub> = 1 x 2<sup>5</sup> = 32.
+<span class="distractor-note">A (16) uses 2<sup>4</sup> (off-by-one the other way); C (64) uses 2<sup>6</sup>; D (12) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4; test at n = 1.</span></div>
+
+<div class="explanation"><strong>6. B (255).</strong> S<sub>8</sub> = (2<sup>8</sup> &minus; 1)/(2 &minus; 1) = 255. Check: 1+2+4+8+16+32+64+128 = 255.
+<span class="distractor-note">A (128) is T<sub>8</sub>, not the sum; C (256) is 2<sup>8</sup> (forgets the &minus;1); D (511) is S<sub>9</sub>.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>7. A (54).</strong> T<sub>11</sub> = 4 + 10 x 5 = 54.
+<span class="distractor-note">B (59) uses 11 additions (off-by-one); C (49) uses 9; D (55) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 1, T<sub>n</sub> formula.</span></div>
+
+<div class="explanation"><strong>8. A (2, 4, 8, 16).</strong> Constant ratio: 4/2 = 8/4 = 16/8 = 2.
+<span class="distractor-note">B and D are A.P.s (constant DIFFERENCE); C is the squares 1, 4, 9, 16 &mdash; ratios 4, 2.25, 1.78 are not constant.</span>
+<span class="rel">Where to re-learn: Section 2, G.P. definition; Section 1 for A.P. contrast.</span></div>
+
+<div class="explanation"><strong>9. A (110).</strong> 2 + 4 + &hellip; + 20: 10 terms, S = 10/2 (2 + 20) = 110. Or 2(1+2+&hellip;+10) = 2 x 55 = 110.
+<span class="distractor-note">B (100) sums 2..18; C (120) mis-counts terms; D (90) is 2x45.</span>
+<span class="rel">Where to re-learn: Section 3, tip box (factor out the common difference).</span></div>
+
+<div class="explanation"><strong>10. A (28).</strong> T<sub>8</sub> = 3(8) + 4 = 28. Verify directly: a = 7, d = 3 &rArr; 7 + 7x3 = 28 &#10003;.
+<span class="distractor-note">B (25) is T<sub>7</sub>; C (31) is T<sub>9</sub>; D (24) mis-evaluates the formula.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 (T<sub>n</sub> from pattern).</span></div>
+
+<div class="explanation"><strong>11. B (12).</strong> G.M. = &radic;(9 x 16) = &radic;144 = 12. Check G.P.: 9, 12, 16 with r = 4/3 = 16/12. &#10003;
+<span class="distractor-note">A (12.5) is the A.M. (9+16)/2 = 12.5; C (25) is the product; D (10) mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; A.M. vs G.M. distinction.</span></div>
+
+<div class="explanation"><strong>12. A (a = 4, d = 3).</strong> a + 2d = 10, a + 5d = 19 &rArr; 3d = 9 &rArr; d = 3 &rArr; a = 4. Sequence 4, 7, 10, 13, 16, 19 fits.
+<span class="distractor-note">B swaps a and d; C and D fail the T<sub>3</sub> = 10 check.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>13. A (93).</strong> S<sub>5</sub> = 3(2<sup>5</sup> &minus; 1)/(2 &minus; 1) = 3 x 31 = 93. Check: 3+6+12+24+48 = 93.
+<span class="distractor-note">B (96) is 3 x 32 (no &minus;1); C (48) is T<sub>5</sub>; D (63) is S<sub>4</sub>-style.</span>
+<span class="rel">Where to re-learn: Section 2, finite sum formula.</span></div>
+
+<div class="explanation"><strong>14. A (3, 7, 11, &hellip;).</strong> T<sub>1</sub> = 4(1) &minus; 1 = 3; T<sub>2</sub> = 7; d = 4.
+<span class="distractor-note">B starts at 4 (uses n = 1.25-style error); C and D mis-substitute.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>15. A (24).</strong> 95 = 3 + (n&minus;1)4 &rArr; 92 = 4(n&minus;1) &rArr; n&minus;1 = 23 &rArr; n = 24.
+<span class="distractor-note">B (23) stops at n&minus;1 (the classic off-by-one); C (25) adds one too many; D (22) mis-divides.</span>
+<span class="rel">Where to re-learn: Section 1, T<sub>n</sub> formula solved for n.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. d = &minus;3; T<sub>15</sub> = &minus;34.</strong> d = 5 &minus; 8 = &minus;3. T<sub>15</sub> = 8 + 14(&minus;3) = 8 &minus; 42 = &minus;34.
+<span class="distractor-note">Error: treating a decreasing A.P. as increasing (d = +3 gives T<sub>15</sub> = 50).</span>
+<span class="rel">Where to re-learn: Section 1; negative d is perfectly legal.</span></div>
+
+<div class="explanation"><strong>T2. 258.</strong> S<sub>12</sub> = 12/2 [2(5) + 11(3)] = 6 [10 + 33] = 6 x 43 = 258.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>T3. 3645.</strong> r = 15/5 = 3; T<sub>7</sub> = 5 x 3<sup>6</sup> = 5 x 729 = 3645.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 610.</strong> S<sub>20</sub> = 20/2 [2(2) + 19(3)] = 10 [4 + 57] = 610.
+<span class="rel">Where to re-learn: Section 1, sum formula.</span></div>
+
+<div class="explanation"><strong>T5. 12.</strong> G.M. = &radic;(6 x 24) = &radic;144 = 12. Check: 6, 12, 24 with r = 2. &#10003;
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T6. a = 4, d = 3, T<sub>20</sub> = 61.</strong> T<sub>9</sub> &minus; T<sub>4</sub> = 5d = 15 &rArr; d = 3. a = T<sub>4</sub> &minus; 3d = 13 &minus; 9 = 4. T<sub>20</sub> = 4 + 19x3 = 61.
+<span class="rel">Where to re-learn: Section 1, Worked Example 3 (two-term recovery).</span></div>
+
+<div class="explanation"><strong>T7. 8.</strong> |r| = 1/2 &lt; 1, so the infinite sum converges: S&#8339; = a/(1&minus;r) = 4/(1 &minus; 1/2) = 8. Partial sums: 4, 6, 7, 7.5, 7.75 &rarr; approaching 8.
+<span class="rel">Where to re-learn: Section 2, infinite-sum formula; cross-reference Physics Topic 14 (damped oscillation).</span></div>
+
+<div class="explanation"><strong>T8. 728.</strong> S<sub>6</sub> = 2(3<sup>6</sup> &minus; 1)/(3 &minus; 1) = 2 x 728/2... carefully: 3<sup>6</sup> = 729, so 2 x 728 / 2 = 728. Check: 2+6+18+54+162+486 = 728.
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (always verify by adding).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:23:41Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 08 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- progression explorer ---- */
+  function pgRun() {
+    var type = document.getElementById("pg-type").value;
+    var a = parseFloat(document.getElementById("pg-a").value);
+    var d = parseFloat(document.getElementById("pg-d").value);
+    var n = parseInt(document.getElementById("pg-n").value, 10);
+    var out = document.getElementById("pg-out");
+    var dv = document.getElementById("pg-d-val"), nv = document.getElementById("pg-n-val");
+    if (dv) dv.textContent = d;
+    if (nv) nv.textContent = n;
+    if (isNaN(a) || isNaN(d) || isNaN(n) || n < 1) { out.textContent = "Enter valid a, d/r and n >= 1."; return; }
+    var terms = [], s = 0;
+    for (var i = 0; i < n; i++) {
+      var t = type === "ap" ? a + i * d : a * Math.pow(d, i);
+      terms.push(Math.round(t * 1e6) / 1e6);
+      s += t;
+    }
+    var shown = terms.slice(0, 10).join(", ") + (terms.length > 10 ? ", ..." : "");
+    var extra = "";
+    if (type === "gp" && Math.abs(d) < 1 && d !== 0) {
+      extra = "  (infinite sum would converge to " + (a / (1 - d)) + ")";
+    } else if (type === "gp") {
+      extra = "  (|r| >= 1: infinite sum diverges)";
+    }
+    out.textContent = shown + "\nT" + n + " = " + terms[terms.length - 1] +
+      ";  S" + n + " = " + (Math.round(s * 1e6) / 1e6) + extra;
+  }
+  ["pg-type", "pg-a", "pg-d", "pg-n"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", pgRun); el.addEventListener("change", pgRun); }
+  });
+  var pgGo = document.getElementById("pg-go");
+  if (pgGo) pgGo.addEventListener("click", pgRun);
+  window.JAMB.onDefault(pgRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["25", "28", "31", "24"], 1,
+      ["That is T_7 (7 + 6x3 = 25) \u2014 off by one.",
+       "Correct: T_8 = 7 + 7x3 = 28.",
+       "That is T_9 (7 + 8x3 = 31).",
+       "That uses 6 additions."]);
+    window.JAMB.mcq("mini-check-2",
+      ["3", "2", "1/2", "6"], 1,
+      ["That is the first term.",
+       "Correct: r = 6/3 = 2 (and 12/6 = 2 confirms).",
+       "That inverts the division.",
+       "That is the last shown term."]);
+    window.JAMB.mcq("mini-check-3",
+      ["12.5", "12", "144", "25"], 1,
+      ["That is the arithmetic mean (9+16)/2.",
+       "Correct: G.M. = \u221A(9x16) = \u221A144 = 12.",
+       "That is the product, not the mean.",
+       "That is 5^2 \u2014 unrelated."]);
+  }
+})();
+</script>
+</body>
+</html>

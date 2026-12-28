@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 03 — Indices, Logarithms &amp; Surds</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Dec 29, 2026</div>
+  <div class="kicker">Mathematics &middot; Topic 03 of 22</div>
+  <h1>Indices, Logarithms &amp; Surds</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The five index laws &mdash; and <em>why</em> each one is true, not just how to apply it.</li>
+  <li>Negative and fractional indices: what <span class="mono">2<sup>-3</sup></span> and <span class="mono">8<sup>1/3</sup></span> really mean.</li>
+  <li>Logarithms as &ldquo;the power you raise to&rdquo;, their laws, and changing bases.</li>
+  <li>Surds: simplifying <span class="mono">&radic;50</span>, adding <span class="mono">&radic;12 + &radic;27</span>, and rationalising denominators.</li>
+  <li>Solving exponential equations by matching bases or using logs.</li>
+</ul>
+
+<h2>1. The index laws (and why they work)</h2>
+<p>An index (or exponent) counts <em>how many times</em> to multiply the base:
+<span class="mono">2<sup>3</sup> = 2 x 2 x 2 = 8</span>. Every law below is just this counting
+idea rearranged &mdash; derive them, don&rsquo;t memorise them cold.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Five Index Laws</h3>
+<pre>a^m x a^n = a^(m+n)        (multiply: ADD powers — count them all)
+a^m / a^n  = a^(m-n)        (divide: CANCEL common factors)
+(a^m)^n    = a^(m x n)      (power of a power: MULTIPLY the counts)
+a^0        = 1              (any non-zero number to the zero power)
+a^(-n)     = 1 / a^n        (negative: RECIPROCAL)</pre>
+<p>Why <span class="mono">a^m / a^n = a^(m-n)</span>? Write it out:
+<span class="mono">(a x a x ... m times) / (a x a x ... n times)</span>. The bottom cancels
+<span class="math">n</span> of the top factors, leaving <span class="math">m &minus; n</span>.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Multiply: 2<sup>3</sup> &times; 2<sup>4</sup></h4>
+<ol class="steps">
+  <li>Same base &rArr; add powers: <span class="mono">2<sup>3+4</sup> = 2<sup>7</sup></span>.</li>
+  <li>Check by counting: 8 x 16 = 128 = 2<sup>7</sup>. &#10003;</li>
+</ol>
+<div class="final-line">2<sup>3</sup> &times; 2<sup>4</sup> = 2<sup>7</sup> = 128</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Divide: 3<sup>5</sup> &divide; 3<sup>2</sup></h4>
+<ol class="steps">
+  <li>Same base &rArr; subtract powers: <span class="mono">3<sup>5-2</sup> = 3<sup>3</sup></span>.</li>
+  <li>Check: 243 &divide; 9 = 27 = 3<sup>3</sup>. &#10003;</li>
+</ol>
+<div class="final-line">3<sup>5</sup> &divide; 3<sup>2</sup> = 3<sup>3</sup> = 27</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Power of a power: (2<sup>3</sup>)<sup>2</sup></h4>
+<ol class="steps">
+  <li>Multiply the powers: <span class="mono">2<sup>3x2</sup> = 2<sup>6</sup> = 64</span>.</li>
+  <li>Check: (8)<sup>2</sup> = 64. &#10003;</li>
+</ol>
+<div class="final-line">(2<sup>3</sup>)<sup>2</sup> = 2<sup>6</sup> = 64</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> multiplying instead of adding when bases are the same.<br>
+<span class="w-label">Wrong answer:</span> <span class="mono">2<sup>3</sup> x 2<sup>4</sup> = 2<sup>12</sup> = 4096</span>.<br>
+<strong>Why it is wrong:</strong> multiplication of same-base powers <em>combines</em> the counts
+(3 threes times 4 twos is 7 factors total), so powers ADD: 2<sup>7</sup> = 128.
+Multiplying powers (12) is the rule for <em>power of a power</em>, not for products.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; pick the right law</div>
+  <p class="small">Simplify <span class="mono">x<sup>2</sup> &times; x<sup>3</sup></span>.</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Zero, negative and fractional indices</h2>
+<p>The laws above don&rsquo;t care whether the exponent is 0, negative, or a fraction &mdash;
+that&rsquo;s what makes them powerful. Two definitions extend the meaning:</p>
+<ul>
+  <li><span class="mono">a<sup>0</sup> = 1</span> (any <span class="math">a &ne; 0</span>). Why?
+      <span class="mono">a<sup>3</sup> &divide; a<sup>3</sup> = a<sup>0</sup></span>, and any number
+      divided by itself is 1.</li>
+  <li><span class="mono">a<sup>&minus;n</sup> = 1/a<sup>n</sup></span>. Why?
+      <span class="mono">a<sup>2</sup> &divide; a<sup>5</sup> = a<sup>-3</sup></span> by the subtraction
+      law, but directly it is <span class="mono">1/(a x a x a) = 1/a<sup>3</sup></span>. Same thing.</li>
+</ul>
+<p>A fractional index means a root: <span class="mono">a<sup>1/n</sup></span> is the number which,
+multiplied by itself <span class="math">n</span> times, gives <span class="math">a</span>. So
+<span class="mono">8<sup>1/3</sup> = &radic;3 of 8 = 2</span> because 2 x 2 x 2 = 8.</p>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Negative index: 5<sup>&minus;2</sup></h4>
+<ol class="steps">
+  <li>Negative &rArr; reciprocal: <span class="mono">5<sup>-2</sup> = 1/5<sup>2</sup> = 1/25</span>.</li>
+  <li>As a decimal: <span class="mono">0.04</span>.</li>
+</ol>
+<div class="final-line">5<sup>&minus;2</sup> = 1/25 = 0.04</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Fractional indices: 8<sup>1/3</sup>, 16<sup>1/4</sup>, 27<sup>2/3</sup></h4>
+<ol class="steps">
+  <li><span class="mono">8<sup>1/3</sup> = &radic;3(8) = 2</span> (2 cubed is 8).</li>
+  <li><span class="mono">16<sup>1/4</sup> = &#8308;&radic;(16) = 2</span> (2 to the 4th is 16).</li>
+  <li><span class="mono">27<sup>2/3</sup></span>: the denominator 3 is the root, the numerator 2 is the power:
+      <span class="mono">(&radic;3(27))<sup>2</sup> = 3<sup>2</sup> = 9</span>.</li>
+</ol>
+<div class="final-line">8<sup>1/3</sup> = 2, &nbsp;16<sup>1/4</sup> = 2, &nbsp;27<sup>2/3</sup> = 9</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Mixed: 4<sup>3/2</sup></h4>
+<ol class="steps">
+  <li>Root first (smaller numbers): <span class="mono">&radic;4 = 2</span>.</li>
+  <li>Then power: <span class="mono">2<sup>3</sup> = 8</span>.</li>
+</ol>
+<div class="final-line">4<sup>3/2</sup> = 8</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reading <span class="mono">5<sup>-2</sup></span> as &ldquo;minus 25&rdquo; or &ldquo;&minus;10&rdquo;.<br>
+<span class="w-label">Wrong answer:</span> &minus;25 (applying the negative to the result) or &minus;10 (multiplying).<br>
+<strong>Why it is wrong:</strong> a negative index takes the <em>reciprocal</em>, keeping the sign
+positive: <span class="mono">1/25 = 0.04</span>. The minus belongs to the exponent, not to the value.
+</div>
+
+<div class="widget" id="w-index">
+  <div class="widget-title">Try it: index explorer</div>
+  <label>Base: <input type="number" id="ix-a" value="2" size="4"></label>
+  <label>Exponent: <span id="ix-k-val">3</span>
+    <input type="range" id="ix-k" min="-4" max="6" step="0.5" value="3" style="width:50%;vertical-align:middle"></label>
+  <button type="button" id="ix-go" class="primary">Evaluate</button>
+  <div class="widget-out" id="ix-out">2^3 = 8</div>
+  <div class="widget-hint">Slide the exponent through 0, negatives and fractions to see the laws in action.</div>
+</div>
+
+<h2>3. Logarithms: asking &ldquo;what power?&rdquo;</h2>
+<p>A logarithm is an index in disguise. <span class="mono">log<sub>b</sub>(N) = x</span> means exactly
+<span class="mono">b<sup>x</sup> = N</span>. It answers: <em>&ldquo;b raised to what power gives N?&rdquo;</em></p>
+<ul>
+  <li><span class="mono">log<sub>10</sub>(1000) = 3</span> because 10<sup>3</sup> = 1000.</li>
+  <li><span class="mono">log<sub>2</sub>(32) = 5</span> because 2<sup>5</sup> = 32.</li>
+  <li><span class="mono">log<sub>10</sub>(0.01) = &minus;2</span> because 10<sup>&minus;2</sup> = 1/100.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key Rule: The Log Laws (they ARE the index laws)</h3>
+<pre>log(ab)   = log a + log b     (product  -> sum)
+log(a/b)  = log a - log b     (quotient -> difference)
+log(a^n)  = n log a           (power    -> multiplier)
+log_b(b)  = 1   and   log_b(1) = 0
+b^(log_b x) = x               (the inverse identity)</pre>
+<p>Example of why: <span class="mono">log(2) + log(5) = log(2 x 5) = log(10) = 1</span>.
+Check: 0.3010 + 0.6990 = 1.0000. &#10003;</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Reading logs directly</h4>
+<ol class="steps">
+  <li><span class="mono">log<sub>10</sub>(1000)</span>: 10 to what power is 1000? 10<sup>3</sup>. &rArr; <span class="mono">3</span>.</li>
+  <li><span class="mono">log<sub>2</sub>(32)</span>: 2 to what power is 32? 2<sup>5</sup>. &rArr; <span class="mono">5</span>.</li>
+  <li><span class="mono">log<sub>10</sub>(0.01)</span>: 10 to what power is 0.01? 10<sup>&minus;2</sup>. &rArr; <span class="mono">&minus;2</span>.</li>
+</ol>
+<div class="final-line">log&sub;10&;(1000) = 3, &nbsp;log&sub;2&;(32) = 5, &nbsp;log&sub;10&;(0.01) = &minus;2</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Using log(2) = 0.3010: find log(8)</h4>
+<ol class="steps">
+  <li>8 = 2<sup>3</sup>, so <span class="mono">log(8) = log(2<sup>3</sup>) = 3 log(2)</span>.</li>
+  <li><span class="mono">3 x 0.3010 = 0.9030</span>.</li>
+</ol>
+<div class="final-line">log(8) = 0.9030 &nbsp;(check: a calculator gives 0.90309)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; log(5) from log(2)</h4>
+<ol class="steps">
+  <li>5 = 10/2, so <span class="mono">log(5) = log(10) &minus; log(2) = 1 &minus; 0.3010</span>.</li>
+</ol>
+<div class="final-line">log(5) = 0.6990 &nbsp;(check: 0.3010 + 0.6990 = 1 = log(10) &#10003;)</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> splitting a log over addition: <span class="mono">log(a + b) = log a + log b</span>.<br>
+<span class="w-label">Wrong answer:</span> log(2 + 5) = log 2 + log 5 = 1, so &ldquo;log(7) = 1&rdquo;.<br>
+<strong>Why it is wrong:</strong> the product law applies to <em>multiplication inside</em>, never to
+addition. log(7) &asymp; 0.845, not 1. There is no log law for a sum &mdash; ever.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; log or not log?</div>
+  <p class="small">Which statement is TRUE?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Surds: roots that won&rsquo;t terminate</h2>
+<p>A <strong>surd</strong> is a root written exactly, like <span class="mono">&radic;2</span> or
+<span class="mono">&radic;50</span>, instead of as a rounded decimal. The game is to simplify:
+pull out every perfect-square factor.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Simplifying Surds</h3>
+<pre>&radic;(ab) = &radic;a x &radic;b          (split factors)
+&radic;(a^2 b) = a&radic;b            (pull out the square)
+only LIKE surds add:  2&radic;3 + 3&radic;3 = 5&radic;3   (but &radic;2 + &radic;3 does NOT simplify)</pre>
+<p>Why <span class="mono">&radic;12 + &radic;27 = 5&radic;3</span>?
+<span class="mono">&radic;12 = &radic;(4x3) = 2&radic;3</span> and
+<span class="mono">&radic;27 = &radic;(9x3) = 3&radic;3</span>; now they are like terms:
+2 + 3 = 5 copies of <span class="mono">&radic;3</span>.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Simplify &radic;50</h4>
+<ol class="steps">
+  <li>Find the largest square factor: <span class="mono">50 = 25 x 2</span>.</li>
+  <li><span class="mono">&radic;50 = &radic;25 x &radic;2 = 5&radic;2</span>.</li>
+  <li>Decimal check: 5 x 1.4142 &asymp; 7.071 = &radic;50. &#10003;</li>
+</ol>
+<div class="final-line">&radic;50 = 5&radic;2 &asymp; 7.0711</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 11 &mdash; Adding surds: &radic;12 + &radic;27</h4>
+<ol class="steps">
+  <li><span class="mono">&radic;12 = &radic;(4 x 3) = 2&radic;3</span>.</li>
+  <li><span class="mono">&radic;27 = &radic;(9 x 3) = 3&radic;3</span>.</li>
+  <li><span class="mono">2&radic;3 + 3&radic;3 = 5&radic;3</span>.</li>
+</ol>
+<div class="final-line">&radic;12 + &radic;27 = 5&radic;3 &asymp; 8.6603</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 12 &mdash; Rationalising: 1/&radic;5</h4>
+<ol class="steps">
+  <li>Multiply top and bottom by <span class="mono">&radic;5</span>:
+      <span class="mono">(1 x &radic;5)/(&radic;5 x &radic;5) = &radic;5/5</span>.</li>
+  <li>Decimal check: 1 &divide; 2.2361 &asymp; 0.4472 = 2.2361/5. &#10003;</li>
+</ol>
+<div class="final-line">1/&radic;5 = &radic;5/5 &asymp; 0.4472</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> adding surds as if they were plain numbers: <span class="mono">&radic;2 + &radic;3 = &radic;5</span>.<br>
+<span class="w-label">Wrong answer:</span> &radic;5 &asymp; 2.236.<br>
+<strong>Why it is wrong:</strong> &radic;2 &asymp; 1.414 and &radic;3 &asymp; 1.732, so the true sum is
+&asymp; 3.146, while &radic;5 &asymp; 2.236. Different roots are &ldquo;different units&rdquo; &mdash;
+you cannot add them, just as you cannot add 2 metres to 3 seconds.
+</div>
+
+<div class="widget" id="w-surd">
+  <div class="widget-title">Try it: surd simplifier</div>
+  <label>&radic;<input type="number" id="su-n" value="72" min="1" size="5"></label>
+  <button type="button" id="su-go" class="primary">Simplify</button>
+  <div class="widget-out" id="su-out">&radic;72 = 6&radic;2 &asymp; 8.4853</div>
+  <div class="widget-hint">Try 48, 72, 200 &mdash; watch the largest square factor get pulled out.</div>
+</div>
+
+<h2>5. Solving exponential equations</h2>
+<p>Two tools: <strong>match the bases</strong> (when both sides can be written with the same base)
+and <strong>take logs</strong> (when they cannot).</p>
+
+<div class="example">
+<h4>Worked Example 13 &mdash; Matching bases: 3<sup>x</sup> = 81</h4>
+<ol class="steps">
+  <li>Write 81 as a power of 3: <span class="mono">81 = 3<sup>4</sup></span>.</li>
+  <li>So <span class="mono">3<sup>x</sup> = 3<sup>4</sup></span> &rArr; <span class="mono">x = 4</span>.</li>
+</ol>
+<div class="final-line">x = 4</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 14 &mdash; Matching bases with an expression: 2<sup>(x+1)</sup> = 32</h4>
+<ol class="steps">
+  <li><span class="mono">32 = 2<sup>5</sup></span>, so <span class="mono">x + 1 = 5</span>.</li>
+</ol>
+<div class="final-line">x = 4</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 15 &mdash; Substitution trick: 4<sup>x</sup> &minus; 2<sup>x</sup> &minus; 6 = 0</h4>
+<ol class="steps">
+  <li>Write <span class="mono">4<sup>x</sup> = (2<sup>2</sup>)<sup>x</sup> = (2<sup>x</sup>)<sup>2</sup></span>.</li>
+  <li>Let <span class="math">y = 2<sup>x</sup></span>: the equation becomes <span class="mono">y<sup>2</sup> &minus; y &minus; 6 = 0</span>.</li>
+  <li>Factor: <span class="mono">(y &minus; 3)(y + 2) = 0</span> &rArr; <span class="mono">y = 3</span> or <span class="mono">y = &minus;2</span>.</li>
+  <li><span class="mono">2<sup>x</sup></span> is never negative, so reject <span class="math">y = &minus;2</span>.</li>
+  <li><span class="mono">2<sup>x</sup> = 3</span> &rArr; <span class="mono">x = log&sub;2(3) &asymp; 1.5850</span>.</li>
+</ol>
+<div class="final-line">x = log&sub;2(3) &asymp; 1.5850</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; solve it</div>
+  <p class="small">Solve <span class="mono">5<sup>(x+2)</sup> &minus; 5<sup>x</sup> = 120</span>. (Hint: factor out 5<sup>x</sup>.)</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Simplify <span class="mono">a<sup>3</sup> &times; a<sup>4</sup></span>.
+<ul class="options"><li>A. a<sup>7</sup></li><li>B. a<sup>12</sup></li><li>C. a<sup>1</sup></li><li>D. 2a<sup>7</sup></li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> Simplify <span class="mono">(x<sup>2</sup>)<sup>3</sup></span>.
+<ul class="options"><li>A. x<sup>5</sup></li><li>B. x<sup>6</sup></li><li>C. x<sup>8</sup></li><li>D. x<sup>9</sup></li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Evaluate <span class="mono">5<sup>&minus;2</sup></span>.
+<ul class="options"><li>A. &minus;25</li><li>B. &minus;10</li><li>C. 0.04</li><li>D. 25</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Evaluate <span class="mono">64<sup>1/2</sup></span>.
+<ul class="options"><li>A. 4</li><li>B. 8</li><li>C. 16</li><li>D. 32</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Evaluate <span class="mono">81<sup>3/4</sup></span>.
+<ul class="options"><li>A. 9</li><li>B. 18</li><li>C. 27</li><li>D. 54</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Evaluate <span class="mono">log<sub>10</sub>(10000)</span>.
+<ul class="options"><li>A. 2</li><li>B. 3</li><li>C. 4</li><li>D. 5</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Evaluate <span class="mono">log<sub>2</sub>(64)</span>.
+<ul class="options"><li>A. 5</li><li>B. 6</li><li>C. 7</li><li>D. 8</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> If <span class="mono">log<sub>10</sub>(x) = 2</span>, then <span class="math">x</span> equals
+<ul class="options"><li>A. 10</li><li>B. 20</li><li>C. 100</li><li>D. 1000</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Given <span class="mono">log(5) + log(20)</span> (base 10), the value is
+<ul class="options"><li>A. 2</li><li>B. 25</li><li>C. 10</li><li>D. 5</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Simplify <span class="mono">&radic;72</span>.
+<ul class="options"><li>A. 2&radic;18</li><li>B. 6&radic;2</li><li>C. 8&radic;3</li><li>D. 36&radic;2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Simplify <span class="mono">&radic;48 &minus; &radic;12</span>. <em>(Multi-concept: two simplifications then subtraction.)</em>
+<ul class="options"><li>A. &radic;36</li><li>B. 2&radic;3</li><li>C. 3&radic;2</li><li>D. 2&radic;6</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> If <span class="mono">2<sup>x</sup> = 1/32</span>, then <span class="math">x</span> equals
+<ul class="options"><li>A. 5</li><li>B. &minus;5</li><li>C. &minus;6</li><li>D. 25</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Evaluate <span class="mono">(27/8)<sup>2/3</sup></span>.
+<ul class="options"><li>A. 3/2</li><li>B. 9/4</li><li>C. 27/4</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Given <span class="mono">log(2) = 0.3010</span> and <span class="mono">log(3) = 0.4771</span>, find <span class="mono">log(6)</span>.
+<ul class="options"><li>A. 0.7781</li><li>B. 0.1761</li><li>C. 1.5843</li><li>D. 0.6990</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> <span class="mono">10<sup>log(7)</sup></span> equals <em>(base-10 log)</em>
+<ul class="options"><li>A. 7</li><li>B. 10</li><li>C. log(7)</li><li>D. 70</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Solve <span class="mono">3<sup>(2x&minus;1)</sup> = 81</span>.
+<div class="theory-final">[Final Answer: x = 2.5]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Solve <span class="mono">5<sup>(x+2)</sup> &minus; 5<sup>x</sup> = 120</span>.
+<div class="theory-final">[Final Answer: x = 1]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Simplify <span class="mono">(16a<sup>6</sup>b<sup>&minus;4</sup>)<sup>1/2</sup></span>.
+<div class="theory-final">[Final Answer: 4a<sup>3</sup>/b<sup>2</sup>]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Evaluate <span class="mono">log<sub>2</sub>(1/8) + log<sub>2</sub>(32)</span>.
+<div class="theory-final">[Final Answer: 2]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Rationalise <span class="mono">6/&radic;3</span> and give the exact simplified surd form.
+<div class="theory-final">[Final Answer: 2&radic;3]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Given <span class="mono">log(2) = 0.3010</span>, find <span class="mono">log(5)</span> without a calculator.
+<div class="theory-final">[Final Answer: 0.6990]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Simplify <span class="mono">(&radic;50 &times; &radic;8) / &radic;2</span>. <em>(Multi-concept: surd multiplication and division.)</em>
+<div class="theory-final">[Final Answer: 10&radic;2]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Solve <span class="mono">4<sup>x</sup> &minus; 2<sup>x</sup> &minus; 6 = 0</span>, giving your answer to 4 decimal places. <em>(Cross-topic: links to Topic 11 &mdash; quadratic equations via substitution.)</em>
+<div class="theory-final">[Final Answer: x = log&#8322;(3) &asymp; 1.5850]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (a<sup>7</sup>).</strong> Same base &rArr; add powers: 3 + 4 = 7.
+<span class="distractor-note">B (a<sup>12</sup>) multiplies the powers &mdash; that is the power-of-a-power rule; C (a<sup>1</sup>) subtracts; D (2a<sup>7</sup>) invents a coefficient that indices never create.</span>
+<span class="rel">Where to re-learn: Section 1, first law and its mistake box.</span></div>
+
+<div class="explanation"><strong>2. B (x<sup>6</sup>).</strong> Power of a power &rArr; multiply: 2 x 3 = 6.
+<span class="distractor-note">A (x<sup>5</sup>) adds; C (x<sup>8</sup>) and D (x<sup>9</sup>) are unrelated slips.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>3. C (0.04).</strong> Negative index &rArr; reciprocal: 1/25 = 0.04.
+<span class="distractor-note">A (&minus;25) applies the minus to the value; B (&minus;10) multiplies; D (25) forgets the reciprocal entirely.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4 and its mistake box.</span></div>
+
+<div class="explanation"><strong>4. B (8).</strong> 64<sup>1/2</sup> is the square root of 64.
+<span class="distractor-note">A (4) is 64<sup>1/3</sup>; C (16) is 64<sup>2/3</sup>-style error; D (32) halves once too often.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>5. C (27).</strong> 81<sup>1/4</sup> = 3 (root first), then 3<sup>3</sup> = 27.
+<span class="distractor-note">A (9) stops at 81<sup>1/2</sup>; B (18) doubles wrongly; D (54) is 2 x 27.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (27<sup>2/3</sup> case) and Worked Example 6.</span></div>
+
+<div class="explanation"><strong>6. C (4).</strong> 10<sup>4</sup> = 10000.
+<span class="distractor-note">A (2) counts zeros wrong; B (3) is log(1000); D (5) is log(100000).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>7. B (6).</strong> 2<sup>6</sup> = 64.
+<span class="distractor-note">A (5) is log&sub;2(32); C (7) is log&sub;2(128); D (8) is log&sub;2(256).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>8. C (100).</strong> log&sub;10(x) = 2 means 10<sup>2</sup> = x = 100.
+<span class="distractor-note">A (10) is log = 1; B (20) multiplies; D (1000) is log = 3.</span>
+<span class="rel">Where to re-learn: Section 3 (log as &ldquo;what power?&rdquo;).</span></div>
+
+<div class="explanation"><strong>9. A (2).</strong> log(5) + log(20) = log(100) = 2.
+<span class="distractor-note">B (25) is 5 x 20 without the log; C (10) mis-adds; D (5) is one factor alone.</span>
+<span class="rel">Where to re-learn: Section 3, product law and Worked Example 8 style.</span></div>
+
+<div class="explanation"><strong>10. B (6&radic;2).</strong> 72 = 36 x 2; &radic;36 = 6, so &radic;72 = 6&radic;2 &asymp; 8.485.
+<span class="distractor-note">A (2&radic;18) is a valid but unsimplified form (18 still has factor 9); C (8&radic;3) is &radic;192; D (36&radic;2) squares instead of rooting.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 10.</span></div>
+
+<div class="explanation"><strong>11. B (2&radic;3).</strong> &radic;48 = 4&radic;3, &radic;12 = 2&radic;3; 4&radic;3 &minus; 2&radic;3 = 2&radic;3 &asymp; 3.464.
+<span class="distractor-note">A (&radic;36 = 6) subtracts inside the root &mdash; &radic;a &minus; &radic;b &ne; &radic;(a&minus;b); C (3&radic;2) and D (2&radic;6) mis-factor.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 11 and the &ldquo;adding surds&rdquo; mistake box.</span></div>
+
+<div class="explanation"><strong>12. B (&minus;5).</strong> 1/32 = 2<sup>&minus;5</sup>.
+<span class="distractor-note">A (5) ignores the reciprocal; C (&minus;6) off-by-one; D (25) is 5<sup>2</sup>-style confusion.</span>
+<span class="rel">Where to re-learn: Section 2, negative index rule.</span></div>
+
+<div class="explanation"><strong>13. B (9/4).</strong> (27/8)<sup>1/3</sup> = 3/2, then squared = 9/4 = 2.25.
+<span class="distractor-note">A (3/2) forgets the square; C (27/4) squares only the denominator; D (2) is unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 6 (root-then-power order).</span></div>
+
+<div class="explanation"><strong>14. A (0.7781).</strong> 6 = 2 x 3 &rArr; log(6) = log(2) + log(3) = 0.3010 + 0.4771 = 0.7781.
+<span class="distractor-note">B (0.1761) subtracts; C (1.5843) is log&sub;2(3); D (0.6990) is log(5).</span>
+<span class="rel">Where to re-learn: Section 3, product law; Worked Example 8.</span></div>
+
+<div class="explanation"><strong>15. A (7).</strong> The inverse identity: b<sup>log_b(x)</sup> = x, so 10<sup>log(7)</sup> = 7.
+<span class="distractor-note">B (10) confuses the base; C (log 7) is the exponent, not the result; D (70) multiplies by 10.</span>
+<span class="rel">Where to re-learn: Section 3, last line of the log laws box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. x = 2.5.</strong> 81 = 3<sup>4</sup> &rArr; 2x &minus; 1 = 4 &rArr; 2x = 5 &rArr; x = 2.5. Check: 3<sup>(2(2.5)&minus;1)</sup> = 3<sup>4</sup> = 81. &#10003;
+<span class="rel">Where to re-learn: Section 5, Worked Example 13.</span></div>
+
+<div class="explanation"><strong>T2. x = 1.</strong> Factor: 5<sup>x</sup>(5<sup>2</sup> &minus; 1) = 5<sup>x</sup> x 24 = 120 &rArr; 5<sup>x</sup> = 5 &rArr; x = 1.
+<span class="rel">Where to re-learn: Section 5, substitution/factoring technique (Worked Example 15).</span></div>
+
+<div class="explanation"><strong>T3. 4a<sup>3</sup>/b<sup>2</sup>.</strong> Apply the 1/2 power to each factor: 16<sup>1/2</sup> = 4; (a<sup>6</sup>)<sup>1/2</sup> = a<sup>3</sup>; (b<sup>&minus;4</sup>)<sup>1/2</sup> = b<sup>&minus;2</sup> = 1/b<sup>2</sup>.
+<span class="rel">Where to re-learn: Sections 1&ndash;2 (power of a product; negative indices).</span></div>
+
+<div class="explanation"><strong>T4. 2.</strong> log&sub;2(1/8) = &minus;3 (since 2<sup>&minus;3</sup> = 1/8) and log&sub;2(32) = 5; &minus;3 + 5 = 2. (Or combine first: log&sub;2(32/8) = log&sub;2(4) = 2.)
+<span class="rel">Where to re-learn: Section 3, quotient law and negative logs.</span></div>
+
+<div class="explanation"><strong>T5. 2&radic;3.</strong> 6/&radic;3 = 6&radic;3/3 = 2&radic;3 &asymp; 3.464.
+<span class="rel">Where to re-learn: Section 4, Worked Example 12 (rationalising).</span></div>
+
+<div class="explanation"><strong>T6. 0.6990.</strong> 5 = 10/2 &rArr; log(5) = log(10) &minus; log(2) = 1 &minus; 0.3010 = 0.6990.
+<span class="rel">Where to re-learn: Section 3, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>T7. 10&radic;2.</strong> &radic;50 x &radic;8 = &radic;400 = 20; 20/&radic;2 = 20&radic;2/2 = 10&radic;2 &asymp; 14.142.
+<span class="rel">Where to re-learn: Section 4, surd multiplication and rationalising.</span></div>
+
+<div class="explanation"><strong>T8. x = log&#8322;(3) &asymp; 1.5850.</strong> Let y = 2<sup>x</sup>: y<sup>2</sup> &minus; y &minus; 6 = 0 &rArr; (y&minus;3)(y+2) = 0. Reject y = &minus;2 (2<sup>x</sup> &gt; 0 always). 2<sup>x</sup> = 3 &rArr; x = log&#8322;(3) = log(3)/log(2) &asymp; 1.5850.
+<span class="distractor-note">Common error: keeping y = &minus;2 and reporting a &ldquo;solution&rdquo; &mdash; impossible for a positive base.</span>
+<span class="rel">Where to re-learn: Section 5, Worked Example 15; cross-reference Topic 11 (quadratic equations).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:51:50Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 03 widgets — self-contained, offline, no fetch().
+   Each widget runs its default example on load (JAMB.onDefault). */
+(function () {
+  "use strict";
+
+  /* ---- index explorer (slider-driven) ---- */
+  function ixRun() {
+    var a = parseFloat(document.getElementById("ix-a").value);
+    var k = parseFloat(document.getElementById("ix-k").value);
+    var out = document.getElementById("ix-out");
+    var kv = document.getElementById("ix-k-val");
+    if (kv) kv.textContent = k;
+    if (isNaN(a) || isNaN(k) || a === 0) { out.textContent = "Enter a non-zero base."; return; }
+    var v = Math.pow(a, k);
+    var note = "";
+    if (k === 0) note = "  (a^0 = 1 for any a != 0)";
+    else if (k < 0) note = "  (negative index = reciprocal: " + a + "^" + k + " = 1/" + a + "^" + (-k) + ")";
+    else if (k !== Math.floor(k)) note = "  (fractional index = root + power)";
+    var vs = (Math.abs(v) < 1e-4 || Math.abs(v) >= 1e6) ? v.toExponential(4) : String(Math.round(v * 1e6) / 1e6);
+    out.textContent = a + "^" + k + " = " + vs + note;
+  }
+  var ixGo = document.getElementById("ix-go");
+  if (ixGo) ixGo.addEventListener("click", ixRun);
+  var ixK = document.getElementById("ix-k");
+  if (ixK) ixK.addEventListener("input", ixRun);
+  window.JAMB.onDefault(ixRun);
+
+  /* ---- surd simplifier ---- */
+  function suRun() {
+    var n = parseInt(document.getElementById("su-n").value, 10);
+    var out = document.getElementById("su-out");
+    if (isNaN(n) || n < 1) { out.textContent = "Enter a positive integer."; return; }
+    var outside = 1, m = n;
+    for (var f = 2; f * f <= m; f++) {
+      while (m % (f * f) === 0) { m /= f * f; outside *= f; }
+    }
+    var dec = Math.sqrt(n);
+    var text = (outside === 1 ? "" : outside) + (m === 1 ? "" : "\u221A" + m) +
+      " \u2248 " + dec.toFixed(4);
+    out.innerHTML = "\u221A" + n + " = " + text;
+  }
+  var suGo = document.getElementById("su-go");
+  if (suGo) suGo.addEventListener("click", suRun);
+  window.JAMB.onDefault(suRun);
+
+  /* ---- in-between mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["x^5", "x^6", "2x^5", "x^9"], 0,
+      ["Correct: same base -> add powers: 2 + 3 = 5.",
+       "That multiplies the powers — the power-of-a-power rule.",
+       "Indices never create coefficients.",
+       "That adds 2+3 twice over."]);
+    window.JAMB.mcq("mini-check-2",
+      ["log(2+5) = log 2 + log 5", "log(2 x 5) = log 2 + log 5", "log(8/2) = log 8 / log 2", "log(2^3) = (log 2)^3"], 1,
+      ["The sum law does not exist — logs never split over addition.",
+       "Correct: the product law turns multiplication inside into addition outside.",
+       "The quotient law gives log 8 - log 2, not a division of logs.",
+       "The power law gives 3 log 2, not the cube of log 2."]);
+    window.JAMB.mcq("mini-check-3",
+      ["x = 0", "x = 1", "x = 2", "x = 5"], 1,
+      ["5^(0+2) - 5^0 = 24, not 120.",
+       "Correct: 5^x(25 - 1) = 120 -> 5^x = 5 -> x = 1.",
+       "5^(2+2) - 5^2 = 600, too big.",
+       "That is the value of 5^x before solving."]);
+  }
+})();
+</script>
+</body>
+</html>

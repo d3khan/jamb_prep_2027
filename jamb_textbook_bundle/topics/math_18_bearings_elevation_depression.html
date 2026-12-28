@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics 18 — Bearings &amp; Angles of Elevation/Depression</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 16, 2027</div>
+  <div class="kicker">Mathematics &middot; Topic 18 of 22</div>
+  <h1>Bearings &amp; Angles of Elevation/Depression</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>True bearings: three digits, measured CLOCKWISE from North, always.</li>
+  <li>Compass points (N 60&deg; E style) and how to convert them to true bearings.</li>
+  <li>Back bearings: the reverse direction (&plusmn;180&deg;).</li>
+  <li>Angles of elevation and depression &mdash; and why they are equal (alternate angles).</li>
+  <li>The standard right-triangle setup: tan for height/distance, sin for slopes, and the 30-60-90 / 45-45-90 / 3-4-5 / 5-12-13 shortcuts.</li>
+</ul>
+
+<h2>1. Bearings</h2>
+<div class="rules-box">
+<h3>Key Rule: True Bearings</h3>
+<pre>A bearing is written as THREE digits (045, not 45)
+measured CLOCKWISE from NORTH (000)
+  North = 000/360,  East = 090,  South = 180,  West = 270
+Back bearing (reverse direction): add 180 if < 180, subtract 180 if > 180
+Compass points:  N 60&deg; E = 060;  S 30&deg; W = 180 + 30 = 210;
+                 S 40&deg; E = 180 - 40 = 140;  N 70&deg; W = 360 - 70 = 290</pre>
+<p>Why clockwise from north: it is the surveying/maritime convention &mdash; one fixed rule so every
+map reader means the same direction. Maths &ldquo;angle from east&rdquo; habit does NOT apply here.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Back bearings</h4>
+<ol class="steps">
+  <li>On a bearing of 045&deg;, the return bearing is <span class="mono">045 + 180 = 225&deg;</span>.</li>
+  <li>On a bearing of 225&deg;, the return is <span class="mono">225 &minus; 180 = 045&deg;</span>.</li>
+</ol>
+<div class="final-line">045 &harr; 225 (they differ by exactly 180&deg;)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Compass to true bearing</h4>
+<ol class="steps">
+  <li>N 60&deg; E: start North, turn 60&deg; toward East &rArr; <span class="mono">060&deg;</span>.</li>
+  <li>S 30&deg; W: start South (180), turn 30&deg; toward West &rArr; <span class="mono">210&deg;</span>.</li>
+  <li>S 40&deg; E: start South (180), turn 40&deg; toward East (i.e. BACK toward 090) &rArr; <span class="mono">140&deg;</span>.</li>
+</ol>
+<div class="final-line">N60E = 060; &nbsp;S30W = 210; &nbsp;S40E = 140</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reading S 40&deg; E as 220&deg; (adding 40 to 180 instead of subtracting).
+<br><span class="w-label">Wrong answer:</span> 220&deg;.
+<br><strong>Why it is wrong:</strong> from South, &ldquo;toward East&rdquo; means turning BACK toward 090&deg;
+(clockwise numbers DECREASE from 180 to 090). Draw the eight-point compass and count the actual
+turn: S(180) &rarr; E(090) is counter-clockwise on the number line, so 180 &minus; 40 = 140&deg;.
+</div>
+
+<div class="widget" id="w-bearing">
+  <div class="widget-title">Try it: bearing compass</div>
+  <label>Bearing: <span id="br-val">045&deg;</span>
+    <input type="range" id="br" min="0" max="359" step="1" value="45" style="width:55%;vertical-align:middle"></label>
+  <div class="widget-out" id="br-out">Bearing 045 = North-East; back bearing 225</div>
+  <div class="widget-hint">Drag through 000, 090, 180, 270 to lock in the four cardinal directions.</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; back bearing</div>
+  <p class="small">The back bearing of 120&deg; is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Angles of elevation and depression</h2>
+<div class="rules-box">
+<h3>Key Rule: The Two Angles</h3>
+<pre>Angle of ELEVATION: up from the HORIZONTAL at the observer, to the object
+Angle of DEPRESSION: down from the HORIZONTAL at the top, to the object
+They are EQUAL for the same pair of points (alternate angles, parallel horizontals)</pre>
+<p>The working triangle is always right-angled: horizontal side (adjacent), vertical side
+(opposite), line of sight (hypotenuse). Pick the ratio by what you know:</p>
+<pre>know opposite + adjacent  -> tan(&theta;) = opp/adj
+know hypotenuse + one leg -> sin or cos
+height from distance:     h = d tan(&theta;)
+distance from height:     d = h / tan(&theta;)</pre>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Elevation: tree height</h4>
+<p>From 50 m away, the angle of elevation of a tree top is 30&deg;.</p>
+<ol class="steps">
+  <li><span class="mono">tan 30&deg; = h/50</span> &rArr; <span class="mono">h = 50 tan 30&deg; = 50/&radic;3 &asymp; 28.87 m</span>.</li>
+</ol>
+<div class="final-line">Height &asymp; 28.87 m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Depression: cliff and boat</h4>
+<p>From a clifftop 30 m high, a boat is seen at an angle of depression of 30&deg;. How far is the boat from the foot of the cliff?</p>
+<ol class="steps">
+  <li>Depression = elevation (alternate angles): the boat sees the top at 30&deg;.</li>
+  <li><span class="mono">tan 30&deg; = 30/d</span> &rArr; <span class="mono">d = 30/tan 30&deg; = 30&radic;3 &asymp; 51.96 m</span>.</li>
+</ol>
+<div class="final-line">Distance &asymp; 51.96 m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; The special-triangle shortcuts</h4>
+<ol class="steps">
+  <li>45&deg; elevation: opposite = adjacent (45-45-90). Distance 20 &rArr; height 20.</li>
+  <li>3-4-5: height 3, distance 4 &rArr; elevation = atan(3/4) &asymp; 36.87&deg;.</li>
+  <li>5-12-13: height 12, distance 5 &rArr; elevation = atan(12/5) &asymp; 67.38&deg;.</li>
+  <li>60&deg; elevation, height 30 &rArr; distance = 30/&radic;3 = 10&radic;3 &asymp; 17.32 m.</li>
+</ol>
+<div class="final-line">Recognise 30-60-90, 45-45-90, 3-4-5, 5-12-13 and skip the calculator</div>
+</div>
+
+<div class="widget" id="w-elev">
+  <div class="widget-title">Try it: elevation/depression side-view explorer</div>
+  <label>Distance to foot: <span id="el-d-val">50</span> m
+    <input type="range" id="el-d" min="5" max="100" step="1" value="50" style="width:45%;vertical-align:middle"></label>
+  <label>Angle: <span id="el-t-val">30&deg;</span>
+    <input type="range" id="el-t" min="5" max="85" step="1" value="30" style="width:45%;vertical-align:middle"></label>
+  <div class="widget-out" id="el-out">Height = 50 tan 30 = 28.87 m; line of sight = 57.74 m</div>
+  <div class="widget-hint">Watch height = d tan&theta; and sight = d/cos&theta; update live; at 45&deg; height equals distance.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using the depression angle as if it were measured from the VERTICAL at the top.
+<br><span class="w-label">Wrong answer:</span> writing tan(60&deg;) = d/30 for a 30&deg; depression (mixing up which angle sits where).
+<br><strong>Why it is wrong:</strong> BOTH angles are measured from the HORIZONTAL. The cleanest route:
+convert depression to the equal elevation at the object FIRST (Worked Example 4), then use one
+plain right triangle. One triangle, one angle, no sign confusion.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; elevation</div>
+  <p class="small">From 30 m away, the angle of elevation of a pole top is 45&deg;. The pole&rsquo;s height is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; compass conversion</div>
+  <p class="small">The bearing S 20&deg; W equals&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The back bearing of 120&deg; is
+<ul class="options"><li>A. 300&deg;</li><li>B. 060&deg;</li><li>C. 240&deg;</li><li>D. 120&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> N 45&deg; E as a true bearing is
+<ul class="options"><li>A. 045&deg;</li><li>B. 135&deg;</li><li>C. 225&deg;</li><li>D. 315&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> S 20&deg; W as a true bearing is
+<ul class="options"><li>A. 160&deg;</li><li>B. 200&deg;</li><li>C. 340&deg;</li><li>D. 020&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">4.</span> The angle of elevation of a tower top is 45&deg; from 30 m away. The tower&rsquo;s height is
+<ul class="options"><li>A. 30 m</li><li>B. 15 m</li><li>C. 42.4 m</li><li>D. 60 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The angle of depression from the top of a cliff to a boat EQUALS the angle of elevation from the boat to the top because
+<ul class="options"><li>A. they are alternate angles between parallel horizontals</li><li>B. they are complementary</li><li>C. they are vertically opposite</li><li>D. they are always 90&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> A bearing of 090&deg; points
+<ul class="options"><li>A. East</li><li>B. South</li><li>C. West</li><li>D. North</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A pole 20 m high has its top seen at 60&deg; elevation. The horizontal distance is (to 2 d.p.)
+<ul class="options"><li>A. 34.64 m</li><li>B. 20 m</li><li>C. 40 m</li><li>D. 11.55 m</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">8.</span> The back bearing of 315&deg; is
+<ul class="options"><li>A. 135&deg;</li><li>B. 225&deg;</li><li>C. 045&deg;</li><li>D. 315&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Height 5 m at distance 12 m gives an elevation of (to 2 d.p.)
+<ul class="options"><li>A. 22.62&deg;</li><li>B. 67.38&deg;</li><li>C. 26.57&deg;</li><li>D. 45&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> N 70&deg; E as a true bearing is
+<ul class="options"><li>A. 070&deg;</li><li>B. 110&deg;</li><li>C. 250&deg;</li><li>D. 290&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> A 30 m tower is seen at 60&deg; elevation. The distance from its foot is (to 2 d.p.)
+<ul class="options"><li>A. 17.32 m</li><li>B. 51.96 m</li><li>C. 30 m</li><li>D. 60 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A bearing of 270&deg; points
+<ul class="options"><li>A. West</li><li>B. East</li><li>C. North</li><li>D. South</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Height 3 m at distance 4 m gives an elevation of (to 2 d.p.)
+<ul class="options"><li>A. 36.87&deg;</li><li>B. 53.13&deg;</li><li>C. 45&deg;</li><li>D. 30&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> From a 30 m cliff, a boat is at 30&deg; depression. Its distance from the foot is (to 2 d.p.)
+<ul class="options"><li>A. 51.96 m</li><li>B. 30 m</li><li>C. 17.32 m</li><li>D. 103.92 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The difference between bearings 045&deg; and 135&deg; is
+<ul class="options"><li>A. 90&deg;</li><li>B. 45&deg;</li><li>C. 180&deg;</li><li>D. 135&deg;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A ship sails 30 km east, then 40 km north. Find its displacement from the start and its bearing (to 1 d.p.).
+<div class="theory-final">[Final Answer: 50 km on bearing 037&deg;]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> From 40 m away, the angle of elevation of a tower top is 60&deg;. Find the tower&rsquo;s height (to 2 d.p.).
+<div class="theory-final">[Final Answer: 69.28 m]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the back bearing of 087&deg;.
+<div class="theory-final">[Final Answer: 267&deg;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A 20 m ladder leans at 60&deg; to the ground. How high up the wall does it reach? (to 2 d.p.) <em>(Multi-concept: sin for the opposite side.)</em>
+<div class="theory-final">[Final Answer: 17.32 m]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Convert S 40&deg; E to a true bearing, and find the angle between bearings N 60&deg; E and S 30&deg; W.
+<div class="theory-final">[Final Answer: 140&deg;; the two bearings differ by 150&deg;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> A plane flies 10 km on bearing 060&deg;, then 10 km on bearing 150&deg;. Find its straight-line distance from the start. <em>(Cross-topic: links to Topic 14 &mdash; the path turns 90&deg;, so Pythagoras/sine rule applies.)</em>
+<div class="theory-final">[Final Answer: 10&radic;2 &asymp; 14.14 km]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> From the near bank of a river, a tree on the far bank is seen at 45&deg; elevation; from a point 20 m further back, at 30&deg;. Find the river&rsquo;s width (to 2 d.p.).
+<div class="theory-final">[Final Answer: 20/(&radic;3 &minus; 1) &asymp; 27.32 m]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> From a point, a flagpole top is seen at 60&deg; elevation; from a point 40 m further back, at 30&deg;. Find the pole&rsquo;s height and the first distance.
+<div class="theory-final">[Final Answer: first distance = 20 m; height = 20&radic;3 &asymp; 34.64 m]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (300&deg;).</strong> 120 + 180 = 300.
+<span class="distractor-note">B (060) subtracts 60... no: 120 &minus; 180 wraps to 300, not 060; C (240) adds 120; D copies.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (045&deg;).</strong> From North, turn 45&deg; toward East &rArr; 045.
+<span class="distractor-note">B (135) is S 45 E; C (225) is S 45 W; D (315) is N 45 W.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>3. B (200&deg;).</strong> From South (180), turn 20&deg; toward West (increasing toward 270) &rArr; 200.
+<span class="distractor-note">A (160) turns toward East instead; C (340) is N 20 W; D (020) is N 20 E.</span>
+<span class="rel">Where to re-learn: Section 1, compass rule; the S40E mistake box shows the same trap.</span></div>
+
+<div class="explanation"><strong>4. A (30 m).</strong> tan 45 = 1 &rArr; height = distance = 30 (45-45-90).
+<span class="distractor-note">B (15) halves; C (42.4) is 30&radic;2 (the HYPOTENUSE, a classic mix-up); D (60) doubles.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (45 shortcut).</span></div>
+
+<div class="explanation"><strong>5. A.</strong> The two horizontal lines (at top and bottom) are parallel; the line of sight is the transversal &rArr; alternate angles equal.
+<span class="distractor-note">B (complementary) would sum to 90; C (vertically opposite) needs an X-crossing; D is false.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule; Topic 16 (alternate angles).</span></div>
+
+<div class="explanation"><strong>6. A (East).</strong> Clockwise from North: 090 is a quarter-turn = East.
+<span class="distractor-note">B (South) is 180; C (West) is 270; D (North) is 000.</span>
+<span class="rel">Where to re-learn: Section 1, cardinal directions.</span></div>
+
+<div class="explanation"><strong>7. D (11.55 m).</strong> The pole is the OPPOSITE side, the distance the ADJACENT: tan 60&deg; = 20/d &rArr; d = 20/tan 60&deg; = 20/&radic;3 &asymp; 11.55 m.
+<span class="distractor-note">A (34.64) is 20&radic;3 &mdash; that MULTIPLIES by tan 60 instead of dividing (it would be the height at distance 20); B (20) assumes 45&deg;; C (40) doubles.</span>
+<span class="rel">Where to re-learn: Section 2, d = h/tan&theta; and Worked Example 5.</span></div>
+
+<div class="explanation"><strong>8. A (135&deg;).</strong> 315 &minus; 180 = 135.
+<span class="distractor-note">B (225) adds; C (045) is the complement-ish trap; D copies.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>9. A (22.62&deg;).</strong> tan &theta; = 5/12 &rArr; &theta; = atan(0.4167) &asymp; 22.62&deg; (5-12-13 family).
+<span class="distractor-note">B (67.38) is atan(12/5) &mdash; the COMPLEMENT (swapped opp/adj); C (26.57) is atan(1/2); D (45) needs equal legs.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>10. A (070&deg;).</strong> N 70 E &rArr; 070.
+<span class="distractor-note">B (110) is S 70 E; C (250) is S 70 W; D (290) is N 70 W.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>11. A (17.32 m).</strong> d = 30/tan 60 = 30/&radic;3 = 10&radic;3 &asymp; 17.32.
+<span class="distractor-note">B (51.96) is 30&radic;3 (multiplies instead of divides); C (30) assumes 45&deg;; D (60) doubles.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (60&deg; case).</span></div>
+
+<div class="explanation"><strong>12. A (West).</strong> 270 = three-quarter turn clockwise from North = West.
+<span class="distractor-note">B (East) is 090; C (North) is 000; D (South) is 180.</span>
+<span class="rel">Where to re-learn: Section 1, cardinal directions.</span></div>
+
+<div class="explanation"><strong>13. A (36.87&deg;).</strong> tan &theta; = 3/4 &rArr; &theta; &asymp; 36.87&deg; (3-4-5 family).
+<span class="distractor-note">B (53.13) is the complement (4/3); C (45) needs 3 = 4; D (30) needs ratio 1/&radic;3.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 5 (3-4-5).</span></div>
+
+<div class="explanation"><strong>14. A (51.96 m).</strong> d = 30/tan 30 = 30&radic;3 &asymp; 51.96.
+<span class="distractor-note">B (30) assumes 45&deg;; C (17.32) is 30/&radic;3 (divides by tan 60 instead); D (103.92) doubles.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>15. A (90&deg;).</strong> 135 &minus; 45 = 90 (the angle between the two directions).
+<span class="distractor-note">B (45) halves; C (180) is the back-bearing difference; D (135) is one bearing alone.</span>
+<span class="rel">Where to re-learn: Section 1, bearing arithmetic.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 50 km on bearing 037&deg;.</strong> Displacement = &radic;(30&sup2; + 40&sup2;) = 50 (3-4-5 scaled). Bearing: tan &theta; = east/north = 30/40 &rArr; &theta; &asymp; 36.87&deg; &rArr; 037&deg; (1 d.p.).
+<span class="distractor-note">Error: computing atan(40/30) = 53.13 and reporting 053 &mdash; bearings measure from NORTH, so the EAST component goes on top.</span>
+<span class="rel">Where to re-learn: Section 1 + Topic 14 (tan ratios).</span></div>
+
+<div class="explanation"><strong>T2. 69.28 m.</strong> h = 40 tan 60 = 40&radic;3 &asymp; 69.28.
+<span class="rel">Where to re-learn: Section 2, Worked Example 3 pattern.</span></div>
+
+<div class="explanation"><strong>T3. 267&deg;.</strong> 87 + 180 = 267.
+<span class="rel">Where to re-learn: Section 1, back-bearing rule.</span></div>
+
+<div class="explanation"><strong>T4. 17.32 m.</strong> Height = 20 sin 60 = 20 x (&radic;3/2) = 10&radic;3 &asymp; 17.32 (the ladder is the hypotenuse).
+<span class="distractor-note">Error: using tan (which would need the horizontal distance, not the ladder length).</span>
+<span class="rel">Where to re-learn: Section 2, ratio selection (hypotenuse known &rArr; sin/cos).</span></div>
+
+<div class="explanation"><strong>T5. 140&deg;; difference 150&deg;.</strong> S 40 E = 180 &minus; 40 = 140. N 60 E = 060; S 30 W = 210; |210 &minus; 60| = 150.
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T6. 10&radic;2 &asymp; 14.14 km.</strong> Bearing 060 then 150: the turn between them is 90&deg;, so the two legs are perpendicular: distance = &radic;(10&sup2; + 10&sup2;) = 10&radic;2.
+<span class="rel">Where to re-learn: Section 1 (bearing differences) + Pythagoras; cross-reference Topic 14 (sine rule).</span></div>
+
+<div class="explanation"><strong>T7. &asymp; 27.32 m.</strong> Let width = d (near bank to tree). h = d tan 45 = d. From 20 m back: h = (d + 20) tan 30 = (d+20)/&radic;3. So d&radic;3 = d + 20 &rArr; d(&radic;3 &minus; 1) = 20 &rArr; d = 20/(&radic;3 &minus; 1) = 10(&radic;3 + 1) &asymp; 27.32.
+<span class="distractor-note">Error: setting the two heights equal to each other instead of to the SAME tree height.</span>
+<span class="rel">Where to re-learn: Section 2 (two-triangle setup); Topic 12 (solving for the unknown).</span></div>
+
+<div class="explanation"><strong>T8. First distance 20 m; height 20&radic;3 &asymp; 34.64 m.</strong> h = d tan 60 = d&radic;3; h = (d + 40) tan 30 = (d+40)/&radic;3. So 3d = d + 40 &rArr; d = 20; h = 20&radic;3.
+<span class="rel">Where to re-learn: Section 2, two-triangle method (same as T7).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T11:49:16Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Topic 18 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- bearing compass ---- */
+  function brRun() {
+    var b = parseInt(document.getElementById("br").value, 10);
+    var out = document.getElementById("br-out");
+    var bv = document.getElementById("br-val");
+    if (bv) bv.textContent = ("00" + b).slice(-3) + "\u00B0";
+    if (isNaN(b)) { out.textContent = "Drag the slider."; return; }
+    var back = (b + 180) % 360;
+    var names = ["North", "NNE", "NE", "ENE", "East", "ESE", "SE", "SSE",
+      "South", "SSW", "SW", "WSW", "West", "WNW", "NW", "NNW"];
+    var name = names[Math.round(b / 22.5) % 16];
+    out.textContent = "Bearing " + ("00" + b).slice(-3) + "\u00B0 \u2248 " + name +
+      ";  back bearing " + ("00" + back).slice(-3) + "\u00B0";
+  }
+  var brEl = document.getElementById("br");
+  if (brEl) brEl.addEventListener("input", brRun);
+  window.JAMB.onDefault(brRun);
+
+  /* ---- elevation side-view explorer ---- */
+  function elRun() {
+    var d = parseFloat(document.getElementById("el-d").value);
+    var t = parseFloat(document.getElementById("el-t").value);
+    var out = document.getElementById("el-out");
+    var dv = document.getElementById("el-d-val"), tv = document.getElementById("el-t-val");
+    if (dv) dv.textContent = d;
+    if (tv) tv.textContent = t + "\u00B0";
+    if (isNaN(d) || isNaN(t)) { out.textContent = "Drag the sliders."; return; }
+    var r = t * Math.PI / 180;
+    var h = d * Math.tan(r);
+    var sight = d / Math.cos(r);
+    out.textContent = "Height = " + d + " tan " + t + "\u00B0 = " + h.toFixed(2) +
+      " m;  line of sight = " + sight.toFixed(2) + " m" +
+      (t === 45 ? "  (45\u00B0: height = distance)" : "");
+  }
+  ["el-d", "el-t"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", elRun);
+  });
+  window.JAMB.onDefault(elRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["300\u00B0", "060\u00B0", "240\u00B0", "120\u00B0"], 0,
+      ["Correct: 120 + 180 = 300 (add 180 when the bearing is below 180).",
+       "That subtracts 60 \u2014 the back bearing differs by exactly 180\u00B0.",
+       "That adds 120.",
+       "That copies the original."]);
+    window.JAMB.mcq("mini-check-2",
+      ["30 m", "15 m", "42.4 m", "60 m"], 0,
+      ["Correct: tan 45\u00B0 = 1 \u21D2 height = distance = 30 m.",
+       "That halves it.",
+       "That is 30\u221A2 \u2014 the hypotenuse, not the height.",
+       "That doubles it."]);
+    window.JAMB.mcq("mini-check-3",
+      ["200\u00B0", "160\u00B0", "340\u00B0", "020\u00B0"], 0,
+      ["Correct: from South (180\u00B0) turn 20\u00B0 toward West (toward 270\u00B0) \u21D2 200\u00B0.",
+       "That turns toward East instead.",
+       "That is N 20\u00B0 W.",
+       "That is N 20\u00B0 E."]);
+  }
+})();
+</script>
+</body>
+</html>

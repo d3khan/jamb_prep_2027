@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 07 &mdash; Basic Programming, Algorithms &amp; Flowcharts</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 3, 2027</div>
+  <div class="kicker">Computer Studies &middot; Topic 07 of 7</div>
+  <h1>Basic Programming, Algorithms &amp; Flowcharts</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Programs, algorithms, flowcharts, and pseudocode.</li>
+  <li>The program development cycle.</li>
+  <li>Flowchart symbols and how to read them.</li>
+  <li>Basic programming constructs &mdash; input, output, assignment, selection, loops.</li>
+</ul>
+
+<div class="rules-box">
+<h3>Key ideas: programming &amp; algorithms</h3>
+<pre>PROGRAM        a set of instructions that tells a computer what to do
+ALGORITHM      a step-by-step procedure to solve a problem
+FLOWCHART      a diagram of an algorithm using standard symbols
+PSEUDOCODE     an algorithm written in plain, code-like English
+SOURCE CODE    the program written in a programming language</pre>
+<p>JAMB questions ask about flowchart symbols, algorithm features, and the program development cycle.</p>
+</div>
+
+<h2>1. Programs &amp; algorithms</h2>
+<p>A <strong>program</strong> is a set of instructions that tells a computer what to do. Before coding, you design an
+<strong>algorithm</strong> &mdash; a clear, step-by-step procedure to solve the problem.</p>
+
+<div class="rules-box">
+<h3>Key Rule: features of a good algorithm</h3>
+<pre>FINITE   it ends after a definite number of steps
+DEFINITE each step is clear and unambiguous
+EFFECTIVE each step can be carried out
+INPUT    it takes input
+OUTPUT   it produces output</pre>
+</div>
+
+<table class="phon">
+<tr><th>Stage</th><th>What happens</th></tr>
+<tr><td>Problem definition</td><td>state exactly what the program must do</td></tr>
+<tr><td>Algorithm design</td><td>write the step-by-step solution (flowchart/pseudocode)</td></tr>
+<tr><td>Coding</td><td>write the program in a programming language</td></tr>
+<tr><td>Testing &amp; debugging</td><td>run it and fix errors</td></tr>
+<tr><td>Documentation &amp; maintenance</td><td>write guides; update as needed</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: compile vs interpret</h3>
+<pre>A COMPILER translates the whole source code at once into machine code.
+An INTERPRETER translates and runs one line at a time.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 1 &mdash; algorithms</h4>
+<p><strong>Question:</strong> Which is NOT a feature of a good algorithm?</p>
+<ol class="steps">
+  <li>A good algorithm is finite, definite, effective, with input and output.</li>
+  <li>&ldquo;It never ends&rdquo; violates finiteness &mdash; so that is not a feature.</li>
+</ol>
+<div class="final-line">Answer: it never ends / infinite loop</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; algorithms</div>
+  <p class="small">Which symbol means &ldquo;start or end&rdquo; in a flowchart?</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Flowcharts &amp; pseudocode</h2>
+<p>A <strong>flowchart</strong> draws an algorithm using standard symbols so the logic is easy to see.</p>
+
+<table class="phon">
+<tr><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>Oval (rounded)</td><td>Start / End (terminator)</td></tr>
+<tr><td>Parallelogram</td><td>Input / Output</td></tr>
+<tr><td>Rectangle</td><td>Process / calculation</td></tr>
+<tr><td>Diamond</td><td>Decision (Yes/No)</td></tr>
+<tr><td>Arrow</td><td>Flow direction</td></tr>
+<tr><td>Small circle</td><td>Connector / join</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: flowchart flow</h3>
+<pre>Flowcharts generally run top-to-bottom (or left-to-right), following the arrows.
+A decision diamond has exits labelled Yes and No.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 2 &mdash; flowchart symbols</h4>
+<p><strong>Question:</strong> Which flowchart symbol shows a decision?</p>
+<ol class="steps">
+  <li>A decision (a Yes/No question) is drawn as a diamond.</li>
+</ol>
+<div class="final-line">Answer: diamond</div>
+</div>
+
+<p><strong>Pseudocode</strong> is an algorithm written in plain, code-like English &mdash; not a real programming language.
+Example (add two numbers):</p>
+<pre>READ a, b
+sum &lt;- a + b
+PRINT sum</pre>
+
+<div class="rules-box">
+<h3>Key Rule: pseudocode is language-independent</h3>
+<pre>Pseudocode uses everyday words (READ, PRINT, IF, THEN, ELSE, WHILE) so it can be
+turned into any programming language.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 3 &mdash; pseudocode</h4>
+<p><strong>Question:</strong> What does PRINT sum do?</p>
+<ol class="steps">
+  <li>PRINT displays output to the user.</li>
+  <li>It shows the value of sum.</li>
+</ol>
+<div class="final-line">Answer: it displays/outputs the value of sum</div>
+</div>
+
+<h2>3. Basic programming constructs</h2>
+<p>Most programs are built from a few core constructs:</p>
+
+<table class="phon">
+<tr><th>Construct</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Variable</td><td>named storage whose value can change</td><td>age = 15</td></tr>
+<tr><td>Constant</td><td>named storage whose value stays fixed</td><td>PI = 3.14</td></tr>
+<tr><td>Assignment</td><td>store a value in a variable</td><td>x &lt;- 10</td></tr>
+<tr><td>Input</td><td>read data into a variable</td><td>READ name</td></tr>
+<tr><td>Output</td><td>display data</td><td>PRINT name</td></tr>
+<tr><td>Selection</td><td>choose between paths (IF/THEN/ELSE)</td><td>IF mark &gt;= 50 THEN PRINT &ldquo;pass&rdquo;</td></tr>
+<tr><td>Repetition</td><td>repeat a block (loop)</td><td>WHILE count &lt; 5 DO ...</td></tr>
+</table>
+
+<div class="rules-box">
+<h3>Key Rule: selection chooses a path</h3>
+<pre>IF condition THEN do-A ELSE do-B lets the program take different actions
+depending on whether the condition is true or false.</pre>
+</div>
+
+<div class="example">
+<h4>Model Question 4 &mdash; constructs</h4>
+<p><strong>Question:</strong> Which construct repeats a block of instructions?</p>
+<ol class="steps">
+  <li>Repetition (a loop) repeats instructions; selection chooses one path.</li>
+</ol>
+<div class="final-line">Answer: repetition (loop)</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; constructs</div>
+  <p class="small">Which construct chooses between two paths based on a condition?</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> A program is:
+<ul class="options"><li>A. hardware</li><li>B. instructions that tell the computer what to do</li><li>C. a printer</li><li>D. a network</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> An algorithm is:
+<ul class="options"><li>A. a programming language</li><li>B. a step-by-step procedure to solve a problem</li><li>C. a computer</li><li>D. a network</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Which is NOT a feature of a good algorithm?
+<ul class="options"><li>A. it is finite (ends)</li><li>B. each step is clear</li><li>C. it loops forever</li><li>D. it produces output</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Which flowchart symbol shows a decision?
+<ul class="options"><li>A. oval</li><li>B. rectangle</li><li>C. diamond</li><li>D. parallelogram</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> A parallelogram in a flowchart means:
+<ul class="options"><li>A. start/end</li><li>B. input/output</li><li>C. process</li><li>D. decision</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Pseudocode is:
+<ul class="options"><li>A. a real programming language</li><li>B. code-like English, language-independent</li><li>C. machine code</li><li>D. hardware</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A compiler translates:
+<ul class="options"><li>A. one line at a time</li><li>B. the whole source code at once</li><li>C. pseudocode only</li><li>D. nothing</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> An interpreter translates:
+<ul class="options"><li>A. the whole program at once</li><li>B. one line at a time</li><li>C. nothing</li><li>D. hardware</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A variable:
+<ul class="options"><li>A. never changes</li><li>B. holds a value that can change</li><li>C. is hardware</li><li>D. is a flowchart</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Assignment means:
+<ul class="options"><li>A. printing output</li><li>B. storing a value in a variable</li><li>C. ending the program</li><li>D. reading input</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> Selection (IF/THEN/ELSE):
+<ul class="options"><li>A. repeats instructions</li><li>B. chooses between paths</li><li>C. ends the program</li><li>D. reads input only</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> Repetition (a loop):
+<ul class="options"><li>A. chooses one path</li><li>B. repeats a block of instructions</li><li>C. ends the program</li><li>D. reads input</li></un>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Which is an output construct?
+<ul class="options"><li>A. READ</li><li>B. PRINT</li><li>C. IF</li><li>D. WHILE</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> The program development stage where errors are fixed is:
+<ul class="options"><li>A. coding</li><li>B. testing &amp; debugging</li><li>C. documentation</li><li>D. problem definition</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> A flowchart&rsquo;s arrows show:
+<ul class="options"><li>A. input data</li><li>B. flow direction</li><li>C. memory size</li><li>D. output text</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Define program, algorithm, flowchart, pseudocode.
+<div class="theory-final">[Final Answer: Program = instructions for the computer; Algorithm = step-by-step problem solution; Flowchart = diagram of an algorithm; Pseudocode = code-like English algorithm.]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> List five features of a good algorithm.
+<div class="theory-final">[Final Answer: finite, definite, effective, input, output.]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Name five flowchart symbols and what each means.
+<div class="theory-final">[Final Answer: Oval = start/end; Parallelogram = input/output; Rectangle = process; Diamond = decision; Arrow = flow direction (also circle = connector).]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> Distinguish a compiler from an interpreter.
+<div class="theory-final">[Final Answer: Compiler = translates whole source code at once; Interpreter = translates and runs one line at a time.]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> Write pseudocode to read two numbers and print their sum.
+<div class="theory-final">[Final Answer: READ a, b; sum &lt;- a + b; PRINT sum.]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Distinguish a variable from a constant.
+<div class="theory-final">[Final Answer: Variable = named storage whose value can change; Constant = value stays fixed.]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Explain selection (IF/THEN/ELSE) with an example.
+<div class="theory-final">[Final Answer: Selection chooses between paths based on a condition; e.g. IF mark &gt;= 50 THEN PRINT &ldquo;pass&rdquo; ELSE PRINT &ldquo;fail&rdquo;.]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> List the program development stages in order.
+<div class="theory-final">[Final Answer: problem definition &rarr; algorithm design &rarr; coding &rarr; testing &amp; debugging &rarr; documentation &amp; maintenance.]</div></div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (instructions that tell the computer what to do).</strong> Program = instructions for the computer. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>2. B (a step-by-step procedure to solve a problem).</strong> Algorithm = step-by-step problem solution. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>3. C (it loops forever).</strong> A good algorithm must be finite (end) &mdash; looping forever is not a feature. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>4. C (diamond).</strong> A decision (Yes/No) is drawn as a diamond. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>5. B (input/output).</strong> A parallelogram shows input/output. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>6. B (code-like English, language-independent).</strong> Pseudocode is not a real language. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>7. B (the whole source code at once).</strong> A compiler translates all at once. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>8. B (one line at a time).</strong> An interpreter translates and runs line by line. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>9. B (holds a value that can change).</strong> A variable&rsquo;s value can change. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>10. B (storing a value in a variable).</strong> Assignment = x &lt;- 10. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>11. B (chooses between paths).</strong> Selection picks one path based on a condition. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>12. B (repeats a block of instructions).</strong> Repetition/loop repeats instructions. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>13. B (PRINT).</strong> PRINT displays output. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>14. B (testing &amp; debugging).</strong> Errors are found and fixed during testing/debugging. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>15. B (flow direction).</strong> Arrows show the direction of flow. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1.</strong> Program = instructions for the computer; Algorithm = step-by-step problem solution; Flowchart = diagram of an algorithm; Pseudocode = code-like English algorithm. <span class="rel">Where to re-learn: introduction.</span></div>
+
+<div class="explanation"><strong>T2.</strong> finite, definite, effective, input, output. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T3.</strong> Oval = start/end; Parallelogram = input/output; Rectangle = process; Diamond = decision; Arrow = flow direction (also circle = connector). <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T4.</strong> Compiler = translates whole source code at once; Interpreter = translates and runs one line at a time. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<div class="explanation"><strong>T5.</strong> READ a, b; sum &lt;- a + b; PRINT sum. <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>T6.</strong> Variable = named storage whose value can change; Constant = value stays fixed. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T7.</strong> Selection chooses between paths based on a condition; e.g. IF mark &gt;= 50 THEN PRINT &ldquo;pass&rdquo; ELSE PRINT &ldquo;fail&rdquo;. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>T8.</strong> problem definition &rarr; algorithm design &rarr; coding &rarr; testing &amp; debugging &rarr; documentation &amp; maintenance. <span class="rel">Where to re-learn: Section 1.</span></div>
+
+<h3>Mini-check answers</h3>
+
+<div class="explanation"><strong>Mini-check 1.</strong> oval &mdash; it shows start/end (terminator). <span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>Mini-check 2.</strong> selection &mdash; it chooses between paths based on a condition. <span class="rel">Where to re-learn: Section 3.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-28T02:17:56Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* CS 07 widgets &mdash; self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["rectangle", "diamond", "oval", "parallelogram"], 2,
+      ["rectangle = process.",
+       "diamond = decision.",
+       "Correct: oval = start/end (terminator).",
+       "parallelogram = input/output."]);
+    window.JAMB.mcq("mini-check-2",
+      ["repetition", "selection", "input", "output"], 1,
+      ["repetition = loops.",
+       "Correct: selection chooses between paths based on a condition.",
+       "input = reads data.",
+       "output = displays data."]);
+    if (window.JAMB.onDefault) window.JAMB.onDefault();
+  }
+})();
+</script>
+</body>
+</html>

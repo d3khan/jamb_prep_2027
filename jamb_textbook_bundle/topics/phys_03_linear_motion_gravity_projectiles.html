@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 03 — Linear Motion, Gravity &amp; Projectiles</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Dec 29 - Dec 30, 2026</div>
+  <div class="kicker">Physics &middot; Topic 03 of 23</div>
+  <h1>Linear Motion, Gravity &amp; Projectiles</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>The four equations of uniform acceleration (SUVAT) &mdash; and which one to pick for any question.</li>
+  <li>Reading velocity&ndash;time graphs: slope = acceleration, area = displacement.</li>
+  <li>Free fall: g &asymp; 10 m/s&sup2; (JAMB convention), and why mass never matters in a vacuum.</li>
+  <li>Projectiles: the horizontal/vertical independence that makes 45&deg; the maximum-range angle.</li>
+  <li>Range, maximum height and time-of-flight formulas &mdash; derived, not memorised blind.</li>
+</ul>
+
+<h2>1. Uniform acceleration: the SUVAT equations <span class="sub-date-badge" title="Study date: Dec 29, 2026">Dec 29</span></h2>
+<p>When acceleration is CONSTANT, five quantities (u, v, a, s, t) are linked by four equations.
+Each equation OMITS one variable &mdash; list what you know and what is missing, and the equation picks itself.</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Four SUVAT Equations (g = 10 m/s&sup2; by JAMB convention)</h3>
+<pre>v = u + at              (omits s)
+s = ut + &frac12;at&sup2;          (omits v)
+v&sup2; = u&sup2; + 2as           (omits t)
+s = &frac12;(u + v)t          (omits a)
+Plus: average velocity = (u + v)/2  (uniform acceleration only)</pre>
+<p>Why v&sup2; = u&sup2; + 2as: substitute t = (v&minus;u)/a from the first equation into s = &frac12;(u+v)t
+and simplify. Every SUVAT equation is algebra on these two &mdash; derive once, trust forever.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Picking the right equation</h4>
+<p>A car starts from rest (u = 0) and accelerates at 2 m/s&sup2; for 3 s. Find v and s.</p>
+<ol class="steps">
+  <li>v: know u, a, t; want v; s is the missing quantity &rArr; use <span class="mono">v = u + at = 0 + 2(3) = 6 m/s</span>.</li>
+  <li>s: know u, a, t; want s; v is missing &rArr; use <span class="mono">s = ut + &frac12;at&sup2; = 0 + &frac12;(2)(9) = 9 m</span>.</li>
+</ol>
+<div class="final-line">v = 6 m/s, s = 9 m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Free fall from 45 m</h4>
+<p>A stone is dropped (u = 0) from 45 m; g = 10 m/s&sup2;. Find the fall time and landing speed.</p>
+<ol class="steps">
+  <li>Time: s = &frac12;gt&sup2; &rArr; <span class="mono">45 = 5t&sup2;</span> &rArr; <span class="mono">t&sup2; = 9</span> &rArr; <span class="mono">t = 3 s</span>.</li>
+  <li>Speed: <span class="mono">v = gt = 10(3) = 30 m/s</span>.</li>
+  <li>Check with v&sup2; = 2gs: <span class="mono">&radic;(2 x 10 x 45) = &radic;900 = 30</span>. &#10003;</li>
+</ol>
+<div class="final-line">t = 3 s; v = 30 m/s</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Deceleration to a stop</h4>
+<p>A car at 30 m/s brakes at 5 m/s&sup2;. Find the stopping time and distance.</p>
+<ol class="steps">
+  <li>Time: v = 0 &rArr; <span class="mono">0 = 30 &minus; 5t</span> &rArr; <span class="mono">t = 6 s</span>.</li>
+  <li>Distance: <span class="mono">s = &frac12;(u+v)t = &frac12;(30)(6) = 90 m</span> (or v&sup2; = u&sup2; + 2as &rArr; 0 = 900 &minus; 10s &rArr; s = 90).</li>
+</ol>
+<div class="final-line">t = 6 s; s = 90 m</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> sign errors on deceleration: writing a = +5 for a braking car.
+<br><span class="w-label">Wrong answer:</span> &ldquo;0 = 30 + 5t &rArr; t = &minus;6 s&rdquo; (negative time &mdash; nonsense).
+<br><strong>Why it is wrong:</strong> choose the initial velocity direction as POSITIVE; then a
+deceleration is NEGATIVE (a = &minus;5). Negative time is the signal that a sign was flipped.
+</div>
+
+<h2>2. Velocity&ndash;time graphs</h2>
+<div class="rules-box">
+<h3>Key Rule: Graph Reading</h3>
+<pre>Slope of v-t graph      = acceleration
+Area under v-t graph    = displacement
+Slope of s-t graph      = velocity
+Area under a-t graph    = change in velocity</pre>
+<p>Why area = displacement: distance = speed x time, and on a v-t graph that product IS the
+rectangle/triangle area. A triangle (uniform accel from rest) gives &frac12; x base x height =
+&frac12; x t x v &mdash; exactly s = &frac12;vt for average-velocity motion.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Triangle area</h4>
+<p>A body accelerates uniformly from 0 to 10 m/s in 4 s. Find the displacement from the graph.</p>
+<ol class="steps">
+  <li>Area of triangle = <span class="mono">&frac12; x 4 x 10 = 20 m</span>.</li>
+  <li>Cross-check: average velocity = (0+10)/2 = 5 m/s; s = 5 x 4 = 20 m. &#10003;</li>
+</ol>
+<div class="final-line">Displacement = 20 m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Slope = acceleration</h4>
+<p>On a v-t graph, velocity rises from 0 to 20 m/s over 5 s.</p>
+<ol class="steps">
+  <li><span class="mono">a = &Delta;v/&Delta;t = 20/5 = 4 m/s&sup2;</span>.</li>
+</ol>
+<div class="final-line">a = 4 m/s&sup2;</div>
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; graph meaning</div>
+  <p class="small">The AREA under a velocity&ndash;time graph gives&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>3. Free fall and gravity</h2>
+<p>In free fall (no air resistance), EVERY object accelerates at the same g &mdash; 9.8 m/s&sup2;
+precisely, but JAMB uses <strong>g = 10 m/s&sup2;</strong> unless stated. Mass cancels out of
+F = mg = ma, so a feather and a stone fall together in a vacuum.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Free-Fall Set (u = 0, downward positive)</h3>
+<pre>v = gt
+h = &frac12;gt&sup2;
+v&sup2; = 2gh</pre>
+<p>Upward-thrown objects: same equations with a = &minus;g; at the TOP, v = 0; time up = time down
+(symmetric flight); landing speed = launch speed.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Ball thrown up at 20 m/s</h4>
+<ol class="steps">
+  <li>Time to top: <span class="mono">0 = 20 &minus; 10t</span> &rArr; <span class="mono">t = 2 s</span>.</li>
+  <li>Max height: <span class="mono">v&sup2; = u&sup2; &minus; 2gh</span> &rArr; <span class="mono">0 = 400 &minus; 20h</span> &rArr; <span class="mono">h = 20 m</span>.</li>
+  <li>Total flight: <span class="mono">2 x 2 = 4 s</span> (symmetry).</li>
+</ol>
+<div class="final-line">Top at 2 s; h(max) = 20 m; total flight 4 s</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Stone dropped from 80 m</h4>
+<ol class="steps">
+  <li><span class="mono">80 = 5t&sup2;</span> &rArr; <span class="mono">t = 4 s</span>.</li>
+  <li><span class="mono">v = 10(4) = 40 m/s</span>; check <span class="mono">&radic;(2x10x80) = &radic;1600 = 40</span>. &#10003;</li>
+</ol>
+<div class="final-line">t = 4 s; v = 40 m/s</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> believing heavier objects fall faster.
+<br><span class="w-label">Wrong answer:</span> &ldquo;the 5 kg stone lands before the 1 kg stone&rdquo;.
+<br><strong>Why it is wrong:</strong> F = mg and F = ma give ma = mg &rArr; a = g &mdash; mass CANCELS.
+In a vacuum, all objects fall identically (the Apollo 15 hammer-and-feather demonstration).
+Air resistance is the only reason they differ in real life.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; free fall</div>
+  <p class="small">A stone is dropped from 45 m (g = 10 m/s&sup2;). It lands after&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Projectiles <span class="sub-date-badge" title="Study date: Dec 30, 2026">Dec 30</span></h2>
+<p>A projectile is thrown at an angle. The ONE idea that unlocks everything: <strong>horizontal and
+vertical motions are INDEPENDENT</strong>. Horizontally: no acceleration (gravity is vertical), so
+vx stays constant. Vertically: ordinary free fall with a = &minus;g. Time is the bridge linking them.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Projectile Formulas (launch speed u at angle &theta;, landing at same level)</h3>
+<pre>Components:      ux = u cos&theta;   (constant all flight)
+                 uy = u sin&theta;   (changes at &minus;g)
+Time to top:     t_up = u sin&theta; / g      (vy = 0 there)
+Max height:      H = u&sup2; sin&sup2;&theta; / (2g)
+Total flight:    T = 2u sin&theta; / g        (symmetry: up-time = down-time)
+Range:           R = ux x T = u&sup2; sin 2&theta; / g
+Max range angle: 45&deg;  (sin 2&theta; is largest at 2&theta; = 90&deg;)</pre>
+<p>Why R &prop; sin 2&theta;: R = u&sup2; (2 sin&theta; cos&theta;)/g using the double-angle identity
+(Maths Topic 14). Complementary angles (30&deg; and 60&deg;) give the SAME range because
+sin 60&deg; = sin 120&deg; = &radic;3/2.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Full projectile analysis: 20 m/s at 45&deg;, g = 10</h4>
+<ol class="steps">
+  <li>Components: <span class="mono">ux = 20 cos 45&deg; = 14.14 m/s</span>; <span class="mono">uy = 20 sin 45&deg; = 14.14 m/s</span>.</li>
+  <li>Time to top: <span class="mono">14.14/10 = 1.414 s</span>; total flight <span class="mono">T = 2.83 s</span>.</li>
+  <li>Max height: <span class="mono">H = uy&sup2;/(2g) = 200/20 = 10 m</span>.</li>
+  <li>Range: <span class="mono">R = ux x T = 14.14 x 2.83 = 40 m</span> (or u&sup2; sin 90&deg;/g = 400/10 = 40).</li>
+</ol>
+<div class="final-line">H = 10 m; R = 40 m; T = 2.83 s</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 9 &mdash; 30&deg; launch: 40 m/s, g = 10</h4>
+<ol class="steps">
+  <li><span class="mono">uy = 40 sin 30&deg; = 20 m/s</span>; <span class="mono">ux = 40 cos 30&deg; = 34.64 m/s</span>.</li>
+  <li><span class="mono">H = 20&sup2;/20 = 20 m</span>; <span class="mono">T = 2(20)/10 = 4 s</span>; <span class="mono">R = 34.64 x 4 = 138.56 m</span>.</li>
+</ol>
+<div class="final-line">H = 20 m; T = 4 s; R &asymp; 138.6 m</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 10 &mdash; Complementary angles, same range</h4>
+<ol class="steps">
+  <li>30&deg;: sin 2&theta; = sin 60&deg; = 0.866. 60&deg;: sin 120&deg; = 0.866. Same R at the same u.</li>
+  <li>But the 60&deg; shot goes HIGHER and stays up LONGER (bigger uy), covering the same ground more loftily.</li>
+</ol>
+<div class="final-line">30&deg; and 60&deg; give identical range; 60&deg; gives greater H and T</div>
+</div>
+
+<div class="widget" id="w-proj">
+  <div class="widget-title">Try it: projectile explorer (live trajectory)</div>
+  <label>Speed u: <span id="pj-u-val">20</span> m/s
+    <input type="range" id="pj-u" min="5" max="50" step="1" value="20" style="width:38%;vertical-align:middle"></label>
+  <label>Angle &theta;: <span id="pj-t-val">45&deg;</span>
+    <input type="range" id="pj-t" min="5" max="85" step="1" value="45" style="width:38%;vertical-align:middle"></label>
+  <label>g: <span id="pj-g-val">10</span> m/s&sup2;
+    <input type="range" id="pj-g" min="1" max="25" step="1" value="10" style="width:38%;vertical-align:middle"></label>
+  <div class="svgwrap" id="pj-svgwrap"></div>
+  <div class="widget-out" id="pj-out">H = 10.0 m; R = 40.0 m; T = 2.83 s</div>
+  <div class="widget-hint">Drag &theta;: range peaks at 45&deg;; 30&deg; and 60&deg; match. Drop g to 1 and watch the trajectory stretch &mdash; the Moon would love this.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> letting the horizontal velocity &ldquo;run out&rdquo;: assuming the projectile slows down horizontally as it rises.
+<br><span class="w-label">Wrong answer:</span> &ldquo;vx decreases at the top&rdquo; (it does not &mdash; gravity is purely vertical).
+<br><strong>Why it is wrong:</strong> with no air resistance, NOTHING acts horizontally, so ux is
+constant for the whole flight. At the top, only vy = 0; the projectile still moves horizontally at
+ux. (With air resistance the story changes &mdash; but JAMB problems say &ldquo;ignore air resistance&rdquo;.)
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; projectile facts</div>
+  <p class="small">At the maximum height of a projectile (no air resistance), the velocity is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> A body from rest accelerates at 2 m/s&sup2; for 5 s. Its final velocity is
+<ul class="options"><li>A. 5 m/s</li><li>B. 10 m/s</li><li>C. 25 m/s</li><li>D. 50 m/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> With u = 4 m/s, a = 2 m/s&sup2;, t = 3 s, the distance is
+<ul class="options"><li>A. 21 m</li><li>B. 18 m</li><li>C. 30 m</li><li>D. 12 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> A stone falls from rest (g = 10 m/s&sup2;). After 3 s its speed is
+<ul class="options"><li>A. 10 m/s</li><li>B. 20 m/s</li><li>C. 30 m/s</li><li>D. 90 m/s</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">4.</span> That stone has fallen (g = 10 m/s&sup2;)
+<ul class="options"><li>A. 15 m</li><li>B. 30 m</li><li>C. 45 m</li><li>D. 90 m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">5.</span> From rest with a = 10 m/s&sup2; over 20 m, the final speed is
+<ul class="options"><li>A. 20 m/s</li><li>B. 40 m/s</li><li>C. 10 m/s</li><li>D. 200 m/s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The angle for MAXIMUM range (same level, no air resistance) is
+<ul class="options"><li>A. 30&deg;</li><li>B. 45&deg;</li><li>C. 60&deg;</li><li>D. 90&deg;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A 25 m/s projectile at 30&deg; has vertical component
+<ul class="options"><li>A. 21.65 m/s</li><li>B. 12.5 m/s</li><li>C. 25 m/s</li><li>D. 6.25 m/s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> That projectile (25 m/s at 30&deg;, g = 10) takes to reach the top:
+<ul class="options"><li>A. 1.25 s</li><li>B. 2.5 s</li><li>C. 1.0 s</li><li>D. 0.5 s</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> Maximum height of a 20 m/s projectile at 45&deg; (g = 10) is
+<ul class="options"><li>A. 10 m</li><li>B. 20 m</li><li>C. 5 m</li><li>D. 40 m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> Its range (same data) is
+<ul class="options"><li>A. 20 m</li><li>B. 40 m</li><li>C. 80 m</li><li>D. 10 m</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The SLOPE of a velocity&ndash;time graph gives
+<ul class="options"><li>A. distance</li><li>B. acceleration</li><li>C. displacement</li><li>D. force</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> The AREA under a velocity&ndash;time graph gives
+<ul class="options"><li>A. acceleration</li><li>B. displacement</li><li>C. velocity</li><li>D. force</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A ball thrown up at 20 m/s (g = 10) reaches the top in
+<ul class="options"><li>A. 1 s</li><li>B. 2 s</li><li>C. 4 s</li><li>D. 0.5 s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">14.</span> Its TOTAL flight time is
+<ul class="options"><li>A. 2 s</li><li>B. 4 s</li><li>C. 6 s</li><li>D. 8 s</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> In flight (no air resistance), the horizontal velocity of a projectile is
+<ul class="options"><li>A. increasing</li><li>B. decreasing</li><li>C. constant</li><li>D. zero</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A body starts at 5 m/s with acceleration 2 m/s&sup2;. Find v and s after 4 s.
+<div class="theory-final">[Final Answer: v = 13 m/s; s = 36 m]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> A 40 m/s projectile is launched at 30&deg; (g = 10). Find H, T and R. <em>(Multi-concept: full projectile analysis.)</em>
+<div class="theory-final">[Final Answer: H = 20 m; T = 4 s; R &asymp; 138.6 m]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A car decelerating from 20 m/s at 4 m/s&sup2; stops after&hellip; (find t and s).
+<div class="theory-final">[Final Answer: t = 5 s; s = 50 m]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A ball is thrown vertically up at 15 m/s (g = 10). Find the time to the top, the maximum height, and the total flight time.
+<div class="theory-final">[Final Answer: 1.5 s; 11.25 m; 3 s]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A feather and a stone are dropped from 20 m in a vacuum (g = 10). How long does each take? Explain why they are equal.
+<div class="theory-final">[Final Answer: 2 s each; mass cancels in ma = mg]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Derive H = u&sup2;sin&sup2;&theta;/(2g) from v&sup2; = u&sup2; + 2as, and check it for a straight-up throw at 10 m/s (g = 10).
+<div class="theory-final">[Final Answer: H = 5 m for the check]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> Derive R = u&sup2;sin2&theta;/g and compute R for u = 10 m/s at 45&deg; (g = 10).
+<div class="theory-final">[Final Answer: R = 10 m]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> A stone is dropped from 80 m (g = 10). Find the fall time and landing speed. <em>(Cross-topic: links to Physics Topic 02 &mdash; vectors in free fall; and Topic 19 &mdash; differentiation of s(t).)</em>
+<div class="theory-final">[Final Answer: t = 4 s; v = 40 m/s]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (10 m/s).</strong> v = u + at = 0 + 2(5) = 10.
+<span class="distractor-note">A (5) is t alone; C (25) is &frac12;at&sup2;... no, that is the distance formula misread; D (50) is at&sup2;.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>2. A (21 m).</strong> s = ut + &frac12;at&sup2; = 12 + &frac12;(2)(9) = 12 + 9 = 21.
+<span class="distractor-note">B (18) forgets the ut term; C (30) is ut + at&sup2;; D (12) is ut alone.</span>
+<span class="rel">Where to re-learn: Section 1, SUVAT table.</span></div>
+
+<div class="explanation"><strong>3. C (30 m/s).</strong> v = gt = 10(3) = 30.
+<span class="distractor-note">A (10) is one second of fall; B (20) is two seconds; D (90) is &frac12;gt&sup2;... no, that is the distance (45) doubled.</span>
+<span class="rel">Where to re-learn: Section 3, free-fall set.</span></div>
+
+<div class="explanation"><strong>4. C (45 m).</strong> h = &frac12;gt&sup2; = 5(9) = 45.
+<span class="distractor-note">A (15) is &frac12;gt; B (30) is gt&sup2;/... ; D (90) doubles.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>5. A (20 m/s).</strong> v&sup2; = 2as = 2(10)(20) = 400 &rArr; v = 20.
+<span class="distractor-note">B (40) forgets the root; C (10) is &radic;... ; D (200) is v&sup2; itself.</span>
+<span class="rel">Where to re-learn: Section 1, v&sup2; = u&sup2; + 2as.</span></div>
+
+<div class="explanation"><strong>6. B (45&deg;).</strong> R &prop; sin 2&theta;, maximised when 2&theta; = 90&deg;.
+<span class="distractor-note">A and C give sin 60&deg; = sin 120&deg; = 0.866 (same, less than 1); D (90&deg;) gives sin 180&deg; = 0 &mdash; straight up, zero range.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule and Worked Example 10.</span></div>
+
+<div class="explanation"><strong>7. B (12.5 m/s).</strong> uy = 25 sin 30&deg; = 25 x 0.5 = 12.5.
+<span class="distractor-note">A (21.65) is 25 cos 30 (the horizontal component &mdash; the swap trap); C is the whole speed; D halves twice.</span>
+<span class="rel">Where to re-learn: Section 4, components; Physics Topic 02 resolution.</span></div>
+
+<div class="explanation"><strong>8. A (1.25 s).</strong> t = uy/g = 12.5/10 = 1.25.
+<span class="distractor-note">B (2.5) is the TOTAL flight (double); C (1.0) and D (0.5) mis-divide.</span>
+<span class="rel">Where to re-learn: Section 4, time-to-top formula.</span></div>
+
+<div class="explanation"><strong>9. A (10 m).</strong> H = u&sup2;sin&sup2;&theta;/(2g) = 400 x 0.5/20 = 10.
+<span class="distractor-note">B (20) forgets the &frac12;... that is u&sup2;sin&sup2;&theta;/g; C (5) halves twice; D (40) is the range.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>10. B (40 m).</strong> R = u&sup2;sin90&deg;/g = 400/10 = 40.
+<span class="distractor-note">A (20) is H; C (80) doubles; D (10) is H.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>11. B (acceleration).</strong> Slope = &Delta;v/&Delta;t = acceleration by definition.
+<span class="distractor-note">A and C confuse slope with AREA; D (force) needs mass (F = ma), not just the graph.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>12. B (displacement).</strong> Area = v x t = distance/displacement.
+<span class="distractor-note">A (acceleration) is the slope; C (velocity) is the axis itself; D needs mass.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>13. B (2 s).</strong> t = u/g = 20/10 = 2 (at the top v = 0).
+<span class="distractor-note">A (1) halves; C (4) is the TOTAL flight; D (0.5) quarters.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>14. B (4 s).</strong> Symmetry: 2 x 2 = 4.
+<span class="distractor-note">A (2) is the up-leg only; C (6) and D (8) mis-add.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 (symmetric flight).</span></div>
+
+<div class="explanation"><strong>15. C (constant).</strong> No horizontal force &rArr; no horizontal acceleration &rArr; ux unchanged.
+<span class="distractor-note">A and B imagine gravity acting sideways; D (zero) confuses the TOP (where only vy = 0, vx &ne; 0).</span>
+<span class="rel">Where to re-learn: Section 4, independence principle and its mistake box.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. v = 13 m/s; s = 36 m.</strong> v = 5 + 2(4) = 13. s = 5(4) + &frac12;(2)(16) = 20 + 16 = 36. Check: s = &frac12;(5+13)(4) = 36 &#10003;.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. H = 20 m; T = 4 s; R &asymp; 138.6 m.</strong> uy = 20, ux = 34.64. H = 400/20 = 20. T = 40/10 = 4. R = 34.64 x 4 = 138.56.
+<span class="rel">Where to re-learn: Section 4, Worked Example 9.</span></div>
+
+<div class="explanation"><strong>T3. t = 5 s; s = 50 m.</strong> 0 = 20 &minus; 4t &rArr; t = 5. s = &frac12;(20)(5) = 50 (or v&sup2; = u&sup2; + 2as &rArr; 0 = 400 &minus; 8s &rArr; s = 50).
+<span class="rel">Where to re-learn: Section 1, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T4. 1.5 s; 11.25 m; 3 s.</strong> t(top) = 15/10 = 1.5. H = 15&sup2;/20 = 225/20 = 11.25. Total = 3 s.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 pattern.</span></div>
+
+<div class="explanation"><strong>T5. 2 s each.</strong> t = &radic;(2h/g) = &radic;4 = 2 for BOTH. Mass cancels: ma = mg &rArr; a = g regardless of m.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7 and its mistake box.</span></div>
+
+<div class="explanation"><strong>T6. H = 5 m check.</strong> At the top vy = 0: 0 = uy&sup2; &minus; 2gH &rArr; H = uy&sup2;/(2g) = u&sup2;sin&sup2;&theta;/(2g). Straight up (90&deg;): H = 100/20 = 5 m.
+<span class="rel">Where to re-learn: Section 4, Key Rule derivation.</span></div>
+
+<div class="explanation"><strong>T7. R = 10 m.</strong> R = ux x T = u cos&theta; x 2u sin&theta;/g = u&sup2;(2 sin&theta;cos&theta;)/g = u&sup2;sin2&theta;/g. At 45&deg;, u=10: 100 x 1/10 = 10.
+<span class="rel">Where to re-learn: Section 4, Key Rule; double-angle identity from Maths Topic 14.</span></div>
+
+<div class="explanation"><strong>T8. t = 4 s; v = 40 m/s.</strong> 80 = 5t&sup2; &rArr; t = 4. v = gt = 40; check &radic;(2x10x80) = 40 &#10003;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7; cross-reference Maths Topic 19 (s = &frac12;gt&sup2; differentiates to v = gt).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:00:12Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 03 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- projectile explorer with live SVG trajectory ---- */
+  function pjRun() {
+    var u = parseFloat(document.getElementById("pj-u").value);
+    var t = parseFloat(document.getElementById("pj-t").value);
+    var g = parseFloat(document.getElementById("pj-g").value);
+    var out = document.getElementById("pj-out");
+    var wrap = document.getElementById("pj-svgwrap");
+    ["pj-u", "pj-t", "pj-g"].forEach(function (id, i) {
+      var el = document.getElementById(id + "-val");
+      if (el) el.textContent = [u, t + "\u00B0", g][i];
+    });
+    if ([u, t, g].some(isNaN) || g <= 0) { out.textContent = "Set valid u, angle and g > 0."; return; }
+    var r = t * Math.PI / 180;
+    var ux = u * Math.cos(r), uy = u * Math.sin(r);
+    var T = 2 * uy / g;
+    var H = uy * uy / (2 * g);
+    var R = ux * T;
+    out.textContent = "H = " + H.toFixed(2) + " m;  R = " + R.toFixed(2) +
+      " m;  T = " + T.toFixed(2) + " s" +
+      (Math.abs(t - 45) < 0.5 ? "  (45\u00B0: maximum range)" : "") +
+      ((t === 30 || t === 60) ? "  (complementary-angle pair: same range)" : "");
+    /* draw trajectory */
+    if (wrap) {
+      var W = 460, Ht = 200, pad = 30;
+      var scale = Math.min((W - 2 * pad) / Math.max(R, 1), (Ht - 2 * pad) / Math.max(H, 1));
+      var pts = [];
+      for (var i = 0; i <= 40; i++) {
+        var tt = T * i / 40;
+        var x = ux * tt, y = uy * tt - 0.5 * g * tt * tt;
+        pts.push((pad + x * scale).toFixed(1) + "," + (Ht - pad - y * scale).toFixed(1));
+      }
+      wrap.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" width="' + W + '" role="img" aria-label="Projectile trajectory">' +
+        '<line x1="' + pad + '" y1="' + (Ht - pad) + '" x2="' + (W - 10) + '" y2="' + (Ht - pad) + '" stroke="#9db1c4" stroke-width="1"/>' +
+        '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#f78166" stroke-width="2"/>' +
+        '<circle cx="' + (pad + (R / 2) * scale).toFixed(1) + '" cy="' + (Ht - pad - H * scale).toFixed(1) + '" r="3" fill="#3fb950"/>' +
+        '<text x="' + (pad + (R / 2) * scale).toFixed(1) + '" y="' + (Ht - pad - H * scale - 8).toFixed(1) + '" fill="#3fb950" font-size="10" text-anchor="middle" font-family="Consolas,monospace">H=' + H.toFixed(1) + 'm</text>' +
+        '<text x="' + (pad + R * scale).toFixed(1) + '" y="' + (Ht - pad + 14) + '" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">R=' + R.toFixed(1) + 'm</text>' +
+        '</svg>';
+    }
+  }
+  ["pj-u", "pj-t", "pj-g"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", pjRun);
+  });
+  window.JAMB.onDefault(pjRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["Acceleration", "Displacement", "Velocity", "Force"], 1,
+      ["That is the SLOPE.",
+       "Correct: area = v \u00D7 t = displacement (Worked Example 4).",
+       "Velocity is the axis itself.",
+       "Force needs mass (F = ma)."]);
+    window.JAMB.mcq("mini-check-2",
+      ["2 s", "3 s", "4.5 s", "9 s"], 1,
+      ["That is \u221A(2\u00B7... halved wrongly.",
+       "Correct: 45 = 5t\u00B2 \u21D2 t\u00B2 = 9 \u21D2 t = 3 s.",
+       "That is \u221A(2h) without dividing by g.",
+       "That is t\u00B2 itself."]);
+    window.JAMB.mcq("mini-check-3",
+      ["Zero", "Horizontal only (ux, constant)", "Maximum", "Vertically downward"], 1,
+      ["Only the VERTICAL component is zero at the top.",
+       "Correct: gravity is vertical, so vx is untouched \u2014 the projectile still moves horizontally.",
+       "Speed is at its MINIMUM there (ux only).",
+       "That is the acceleration's direction, not the velocity's."]);
+  }
+})();
+</script>
+</body>
+</html>

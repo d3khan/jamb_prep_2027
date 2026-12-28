@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 23 &mdash; Introductory Electronics &amp; Logic Gates</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 25, 2027</div>
+  <div class="kicker">Physics &middot; Topic 23 of 23</div>
+  <h1>Introductory Electronics &amp; Logic Gates</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Semiconductors: intrinsic vs extrinsic, n-type (donor) and p-type (acceptor) doping, the p&ndash;n junction.</li>
+  <li>The diode: one-way conduction (forward bias) and the series resistor that sets its current.</li>
+  <li>Transistors and rectification: amplification/switching, half-wave vs full-wave (bridge) rectifiers.</li>
+  <li>Logic gates AND, OR, NOT, NAND, NOR, XOR &mdash; their symbols, truth tables and Boolean expressions.</li>
+  <li>Boolean algebra: simplification, De Morgan&rsquo;s laws, and counting truth-table rows (2<sup>n</sup>) and functions (2<sup>2<sup>n</sup></sup>).</li>
+</ul>
+
+<div class="rules-box">
+<h3>Core ideas and formulas for this topic</h3>
+<pre>Truth-table rows for n inputs:          2&#8319;
+Distinct Boolean functions of n inputs: 2^(2&#8319;)
+Gates:   AND (&middot;)   OR (+)   NOT (&prime;)   NAND = (AND)&prime;   NOR = (OR)&prime;   XOR (A&oplus;B)
+De Morgan:  (A&middot;B)&prime; = A&prime; + B&prime;   ;   (A + B)&prime; = A&prime;&middot;B&prime;
+Diode:      silicon drop &asymp; 0.7 V; conducts in FORWARD bias only
+Series resistor:  R = (V<sub>s</sub> &minus; V<sub>d</sub>) / I</pre>
+<p>Why digital uses only 0 and 1: logic gates operate on two voltage levels (LOW = 0, HIGH = 1), which noise
+cannot corrupt the way it corrupts a continuously-varying analogue signal. That robustness is why every computer
+is built from billions of these binary switches.</p>
+</div>
+
+<h2>1. Semiconductors &amp; the diode</h2>
+<p>A <strong>semiconductor</strong> (silicon, germanium) conducts better than an insulator but worse than a metal,
+and &mdash; crucially &mdash; its conductivity can be tuned by DOPING (adding tiny impurities):</p>
+
+<div class="rules-box">
+<h3>Key Rule: n-type, p-type and the p&ndash;n junction</h3>
+<pre>INTRINSIC: pure semiconductor (few free carriers).
+n-TYPE: doped with PENTAVALENT (donor, e.g. phosphorus) -&gt; extra ELECTRONS (majority).
+p-TYPE: doped with TRIVALENT (acceptor, e.g. boron)     -&gt; HOLES (majority).
+p&ndash;n JUNCTION (diode): conducts in FORWARD bias (anode +, cathode &minus;),
+                        blocks in REVERSE bias. Silicon turn-on &asymp; 0.7 V.</pre>
+<p>Why doping works: silicon has 4 valence electrons (covalent bonds). A 5-valence donor leaves a free electron
+(n-type); a 3-valence acceptor leaves a free HOLE (p-type). When the two meet, electrons fill holes near the
+junction forming a depletion layer; forward bias shrinks it (current flows), reverse bias widens it (blocked).</p>
+</div>
+
+<svg viewBox="0 0 480 170" role="img" aria-label="Diode in a series circuit with battery and resistor" style="width:100%;height:auto;max-width:100%">
+  <line x1="70" y1="45" x2="170" y2="45" stroke="#8b949e" stroke-width="2"/>
+  <polygon points="170,35 170,55 195,45" fill="#3fb950"/>
+  <line x1="195" y1="35" x2="195" y2="55" stroke="#3fb950" stroke-width="2.5"/>
+  <text x="182" y="28" text-anchor="middle" fill="#3fb950" font-size="10" font-family="Consolas,monospace">diode</text>
+  <line x1="195" y1="45" x2="270" y2="45" stroke="#8b949e" stroke-width="2"/>
+  <rect x="270" y="37" width="60" height="16" fill="#1c2333" stroke="#f78166" stroke-width="2"/>
+  <text x="300" y="28" text-anchor="middle" fill="#f78166" font-size="10" font-family="Consolas,monospace">R</text>
+  <line x1="330" y1="45" x2="410" y2="45" stroke="#8b949e" stroke-width="2"/>
+  <line x1="410" y1="45" x2="410" y2="125" stroke="#8b949e" stroke-width="2"/>
+  <line x1="410" y1="125" x2="70" y2="125" stroke="#8b949e" stroke-width="2"/>
+  <line x1="70" y1="125" x2="70" y2="45" stroke="#8b949e" stroke-width="2"/>
+  <line x1="200" y1="115" x2="200" y2="135" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="210" y1="120" x2="210" y2="130" stroke="#e6edf3" stroke-width="4"/>
+  <line x1="230" y1="115" x2="230" y2="135" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="240" y1="120" x2="240" y2="130" stroke="#e6edf3" stroke-width="4"/>
+  <text x="220" y="150" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">battery (V<sub>s</sub>)</text>
+  <text x="118" y="38" fill="#58a6ff" font-size="11" font-family="Consolas,monospace">I &rarr;</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: The Series Resistor Sets the Diode Current</h3>
+<pre>Once forward-biased, the diode holds ~0.7 V (silicon) across itself.
+The REST of the supply falls across R, so:
+   I = (V<sub>s</sub> &minus; V<sub>d</sub>) / R      and      R = (V<sub>s</sub> &minus; V<sub>d</sub>) / I
+Without R, the current runs away and destroys the diode.</pre>
+<p>Why subtract the diode drop: the diode is not a resistor &mdash; it clamps its own voltage at ~0.7 V. Ohm&rsquo;s
+law then applies to the RESISTOR, which sees the supply minus that clamp. Forgetting to subtract 0.7 V overestimates
+the current (and underestimates R) by a noticeable margin on low-voltage supplies.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; diode circuit current</h4>
+<ol class="steps">
+  <li>A silicon diode (0.7 V drop) is in series with R = 100 &Omega; across a 5 V battery.</li>
+  <li><span class="mono">Voltage across R = 5 &minus; 0.7 = 4.3 V</span>.</li>
+  <li><span class="mono">I = 4.3/100 = 0.043 A = 43 mA</span>.</li>
+</ol>
+<div class="final-line">I = 43 mA</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> reversing the bias rule, or forgetting the diode drop.
+<br><span class="w-label">Wrong answer:</span> &ldquo;A diode conducts in reverse bias&rdquo; or &ldquo;I = 5/100 = 50 mA&rdquo; (ignoring the 0.7 V).
+<br><strong>Why it is wrong:</strong> a diode conducts only in FORWARD bias (current into the anode). And the resistor
+sees the supply MINUS the ~0.7 V diode clamp, giving 43 mA, not 50 mA. On a 5 V supply that is a 14% error.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; diode conduction</div>
+  <p class="small">A silicon diode conducts current mainly when it is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Transistors &amp; rectification</h2>
+<p>A <strong>transistor</strong> is three layers of semiconductor (n&ndash;p&ndash;n or p&ndash;n&ndash;p) with two
+junctions. A tiny current into the BASE controls a much larger current from collector to emitter &mdash; giving
+<strong>amplification</strong> or, switched fully on/off, the <strong>binary</strong> action at the heart of digital
+circuits. <strong>Rectification</strong> is the conversion of a.c. to d.c. using diodes:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Transistor Action &amp; Rectifier Types</h3>
+<pre>Transistor: small base current I_B controls large collector current I_C (I_C = &beta; I_B).
+            Uses: AMPLIFIER (linear region) or SWITCH (cut-off / saturation).
+HALF-WAVE rectifier: 1 diode; passes only one half-cycle; ripply, inefficient.
+FULL-WAVE (bridge):  4 diodes; uses both half-cycles; smoother, efficient.
+Regulated d.c. = transformer + bridge rectifier + smoothing capacitor + voltage regulator.</pre>
+<p>Why a bridge needs four diodes: the diodes steer both half-cycles through the load in the SAME direction. In
+a centre-tap full-wave rectifier only two diodes are needed, but the bridge wastes no centre-tapped transformer,
+so four diodes in a bridge is the common full-wave arrangement.</p>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> calling a half-wave rectifier &ldquo;full-wave,&rdquo; or thinking a transistor amplifies energy.
+<br><span class="w-label">Wrong answer:</span> &ldquo;A half-wave rectifier uses both halves of the a.c. cycle.&rdquo;
+<br><strong>Why it is wrong:</strong> HALF-wave uses only ONE half-cycle (one diode); FULL-wave (bridge) uses BOTH
+(hence four diodes). And a transistor does not create energy &mdash; a small base signal CONTROLS a larger current
+drawn from the supply; the gain comes from the power source, not the transistor.
+</div>
+
+<h2>3. Logic gates &amp; truth tables</h2>
+<p>A <strong>logic gate</strong> is a digital circuit that outputs 0 or 1 according to a rule on its inputs. The
+rule is listed completely by a <strong>truth table</strong>. With n inputs there are 2<sup>n</sup> rows (every
+input combination), and the basic gates are AND, OR and NOT &mdash; NAND, NOR and XOR are built from them:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Six Gates and Their Truth Tables</h3>
+<pre>AND (F = A&middot;B):   output 1 only when BOTH inputs are 1.
+OR  (F = A + B):   output 1 when AT LEAST ONE input is 1.
+NOT (F = A&prime;):   inverts (1&rarr;0, 0&rarr;1).  [single input]
+NAND = (A&middot;B)&prime;:  output 0 only when BOTH inputs are 1.
+NOR  = (A + B)&prime;:   output 1 only when BOTH inputs are 0.
+XOR  (A&oplus;B):      output 1 when the inputs are DIFFERENT.
+
+ A B | AND  OR  NAND NOR  XOR  NOT-A
+ 0 0 |  0   0    1    1    0    1
+ 0 1 |  0   0    1    0    1    1
+ 1 0 |  0   0    1    0    1    0
+ 1 1 |  1   1    0    0    0    0</pre>
+<p>Why NAND and NOR are called &ldquo;universal&rdquo;: any gate &mdash; indeed any digital circuit &mdash; can be
+built from NAND gates alone (or NOR alone). That is why a chip fab standardises on one universal gate: fewer
+different parts, cheaper and faster manufacturing.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; rows in a truth table</h4>
+<ol class="steps">
+  <li>How many rows does the truth table of a 3-input gate have?</li>
+  <li><span class="mono">rows = 2&#8319; = 2 &times; 2 &times; 2 = 8</span>.</li>
+</ol>
+<div class="final-line">8 rows (A, B, C run through all 8 combinations)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; evaluating a NAND gate</h4>
+<ol class="steps">
+  <li>NAND outputs 0 only when BOTH inputs are 1; otherwise 1.</li>
+  <li><span class="mono">NAND(1, 1) = 0;  NAND(1, 0) = 1;  NAND(0, 0) = 1</span>.</li>
+</ol>
+<div class="final-line">NAND(1,1) = 0; NAND(1,0) = 1</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; a 4-input truth table</h4>
+<ol class="steps">
+  <li>How many rows for a 4-input gate?</li>
+  <li><span class="mono">rows = 2<sup>4</sup> = 16</span>.</li>
+</ol>
+<div class="final-line">16 rows</div>
+</div>
+
+<div class="widget" id="w-gate">
+  <div class="widget-title">Try it: logic gate explorer</div>
+  <label>Gate:
+    <select id="lg-gate">
+      <option value="AND">AND (F = A&middot;B)</option>
+      <option value="OR">OR (F = A + B)</option>
+      <option value="NAND">NAND (F = (A&middot;B)&prime;)</option>
+      <option value="NOR">NOR (F = (A + B)&prime;)</option>
+      <option value="XOR">XOR (F = A&oplus;B)</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="lg-a"> A = <span id="lg-a-val">0</span></label>
+  <label><input type="checkbox" id="lg-b"> B = <span id="lg-b-val">0</span></label>
+  <div class="widget-out" id="lg-out">F = 0 (A=0, B=0, AND)</div>
+  <div class="widget-hint">Tick A and B to walk the truth table live. NOT is the single-input inverter F = A&prime;.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> confusing AND&rsquo;s &ldquo;both&rdquo; rule with OR&rsquo;s &ldquo;at least one&rdquo; rule.
+<br><span class="w-label">Wrong answer:</span> &ldquo;An AND gate outputs 1 when either input is 1.&rdquo;
+<br><strong>Why it is wrong:</strong> AND needs ALL inputs at 1 (1 only for 1&middot;1); OR needs ANY input at 1.
+NAND is the exact inverse of AND (0 only when both are 1), and NOR the inverse of OR (1 only when both are 0).
+Read the truth table row by row until the pattern is automatic.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; AND gate output</div>
+  <p class="small">For an AND gate with A = 1 and B = 0, the output F is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Boolean algebra &amp; circuit design</h2>
+<p>Logic gates map onto <strong>Boolean algebra</strong>: AND is multiplication (&middot;), OR is addition (+),
+and NOT is a prime (&prime;). Expressions simplify with laws like the absorption law, and De Morgan&rsquo;s theorems
+let you convert between NAND/NOR forms. A practical design task &mdash; sizing the series resistor for an LED
+&mdash; uses the same Ohm&rsquo;s law as Section 1:</p>
+
+<div class="rules-box">
+<h3>Key Rule: Boolean Laws and the Function Count</h3>
+<pre>A &middot; 1 = A      A + 0 = A      A &middot; 0 = 0      A + 1 = 1
+A &middot; A = A      A + A = A      A &middot; A&prime; = 0    A + A&prime; = 1
+ABSORPTION:  A + A&middot;B = A
+DE MORGAN:   (A&middot;B)&prime; = A&prime; + B&prime;    (A + B)&prime; = A&prime;&middot;B&prime;
+Counting:  n inputs &rarr; 2&#8319; truth-table rows, and 2^(2&#8319;) distinct Boolean functions.</pre>
+<p>Why absorption matters: A + A&middot;B looks like it needs two gates, but since A&middot;B is already &ldquo;covered&rdquo;
+by A, the whole thing collapses to A &mdash; one wire. Spotting these collapses is how digital designers shrink
+circuits. De Morgan lets you swap an AND-of-inversions for an OR-of-inversions, which is exactly the NAND/NOR
+duality that makes those gates universal.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; evaluating a Boolean expression</h4>
+<ol class="steps">
+  <li>F = A&middot;B + C&prime; for A = 1, B = 0, C = 1.</li>
+  <li><span class="mono">A&middot;B = 1&middot;0 = 0;  C&prime; = 1&prime; = 0</span>.</li>
+  <li><span class="mono">F = 0 + 0 = 0</span>.</li>
+</ol>
+<div class="final-line">F = 0</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; checking De Morgan&rsquo;s law</h4>
+<ol class="steps">
+  <li>Verify (A&middot;B)&prime; = A&prime; + B&prime; for A = 1, B = 0.</li>
+  <li><span class="mono">LHS: A&middot;B = 0, so (A&middot;B)&prime; = 1</span>.</li>
+  <li><span class="mono">RHS: A&prime; = 0, B&prime; = 1, so A&prime; + B&prime; = 0 + 1 = 1</span>. LHS = RHS &check;</li>
+</ol>
+<div class="final-line">Both sides = 1 (law verified)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; counting Boolean functions</h4>
+<ol class="steps">
+  <li>How many distinct Boolean functions exist for 2 inputs?</li>
+  <li><span class="mono">2 inputs &rarr; 2&sup2; = 4 rows; each row&rsquo;s output can be 0 or 1 independently</span>.</li>
+  <li><span class="mono">functions = 2^(2&sup2;) = 16</span>.</li>
+</ol>
+<div class="final-line">16 distinct Boolean functions of 2 variables</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; sizing an LED series resistor</h4>
+<ol class="steps">
+  <li>An LED (2 V drop) runs at 15 mA from a 5 V supply.</li>
+  <li><span class="mono">Voltage across R = 5 &minus; 2 = 3 V</span>.</li>
+  <li><span class="mono">R = 3 / 0.015 = 200 &Omega;</span>.</li>
+</ol>
+<div class="final-line">R = 200 &Omega;</div>
+</div>
+
+<div class="widget" id="w-led">
+  <div class="widget-title">Try it: series resistor for a diode/LED</div>
+  <label>V supply: <span id="ld-v-val">12</span> V
+    <input type="range" id="ld-v" min="1" max="24" step="1" value="12" style="width:30%;vertical-align:middle"></label>
+  <label>V drop: <span id="ld-d-val">2.0</span> V
+    <input type="range" id="ld-d" min="5" max="30" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <label>I: <span id="ld-i-val">20</span> mA
+    <input type="range" id="ld-i" min="1" max="50" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="ld-out">R = (Vs &minus; Vdrop)/I = 500 &Omega;</div>
+  <div class="widget-hint">Defaults: 12 V supply, 2 V LED, 20 mA &rarr; 500 &Omega;. For a silicon diode use a 0.7 V drop.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> miscounting truth-table rows or Boolean functions.
+<br><span class="w-label">Wrong answer:</span> &ldquo;A 3-input gate has 6 rows&rdquo; or &ldquo;2 inputs give 4 functions.&rdquo;
+<br><strong>Why it is wrong:</strong> rows = 2&#8319; (3 inputs &rarr; 8 rows, 4 inputs &rarr; 16). Distinct functions =
+2^(2&#8319;) (2 inputs &rarr; 2&#8308; = 16), because each of the 2&#8319; rows can independently output 0 or 1.
+Rows count INPUT combinations; functions count all possible input&rarr;output maps.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; Boolean simplification</div>
+  <p class="small">The Boolean expression A + A&middot;B simplifies to&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> The output of an AND gate when BOTH inputs are 1 is
+<ul class="options"><li>A. 0</li><li>B. undefined</li><li>C. 1</li><li>D. 2</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">2.</span> An OR gate outputs 1 when
+<ul class="options"><li>A. at least one input is 1</li><li>B. both inputs are 0</li><li>C. both inputs are 1</li><li>D. the inputs are equal</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">3.</span> A NOT gate
+<ul class="options"><li>A. amplifies</li><li>B. adds</li><li>C. ORs</li><li>D. inverts</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">4.</span> A NAND gate is an AND gate followed by a
+<ul class="options"><li>A. OR</li><li>B. NOT</li><li>C. NOR</li><li>D. XOR</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The number of rows in the truth table of a 3-input gate is
+<ul class="options"><li>A. 6</li><li>B. 9</li><li>C. 8</li><li>D. 16</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">6.</span> An XOR gate outputs 1 when its inputs are
+<ul class="options"><li>A. equal</li><li>B. both 1</li><li>C. both 0</li><li>D. different</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">7.</span> A diode conducts current mainly in
+<ul class="options"><li>A. reverse bias</li><li>B. zero bias</li><li>C. forward bias</li><li>D. any bias</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> An n-type semiconductor is doped with
+<ul class="options"><li>A. pentavalent (donor) impurities</li><li>B. trivalent impurities</li><li>C. divalent impurities</li><li>D. no impurities</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> The majority carriers in a p-type semiconductor are
+<ul class="options"><li>A. electrons</li><li>B. protons</li><li>C. holes</li><li>D. neutrons</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">10.</span> By De Morgan&rsquo;s theorem, (A&middot;B)&prime; equals
+<ul class="options"><li>A. A&prime; + B&prime;</li><li>B. A&prime;&middot;B&prime;</li><li>C. A + B</li><li>D. A&middot;B</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The Boolean expression A + A&middot;B simplifies to
+<ul class="options"><li>A. B</li><li>B. A</li><li>C. A&middot;B</li><li>D. 1</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A transistor is mainly used for
+<ul class="options"><li>A. amplification or switching</li><li>B. rectification</li><li>C. insulation</li><li>D. power generation</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A full-wave bridge rectifier uses diodes
+<ul class="options"><li>A. 1</li><li>B. 2</li><li>C. 3</li><li>D. 4</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">14.</span> An LED (2 V drop) running at 10 mA from a 6 V supply needs a series resistor of
+<ul class="options"><li>A. 400 &Omega;</li><li>B. 200 &Omega;</li><li>C. 600 &Omega;</li><li>D. 800 &Omega;</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The number of distinct Boolean functions of 2 inputs is
+<ul class="options"><li>A. 4</li><li>B. 8</li><li>C. 16</li><li>D. 32</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> Write the truth table for a 2-input NAND gate.
+<div class="theory-final">[Final Answer: output is 0 only when A = 1 and B = 1; otherwise 1]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Evaluate F = A&middot;B + C&prime; for A = 1, B = 1, C = 0.
+<div class="theory-final">[Final Answer: 1]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Verify De Morgan&rsquo;s theorem (A&middot;B)&prime; = A&prime; + B&prime; for A = 1, B = 0.
+<div class="theory-final">[Final Answer: both sides = 1]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A silicon diode (0.7 V drop) is in series with R = 200 &Omega; across 10 V. Find the current.
+<div class="theory-final">[Final Answer: 46.5 mA]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> An LED (2 V drop) runs at 20 mA from a 12 V supply. Find the required series resistor.
+<div class="theory-final">[Final Answer: 500 &Omega;]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Simplify the Boolean expression A + A&middot;B.
+<div class="theory-final">[Final Answer: A]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> How many distinct Boolean functions exist for 3 inputs?
+<div class="theory-final">[Final Answer: 256]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain how doping creates n-type and p-type semiconductors and the role of the p&ndash;n junction diode. <em>(Cross-topic: links to Physics Topic 22 &mdash; the atomic/charge carriers underlying conduction.)</em>
+<div class="theory-final">[Final Answer: pentavalent donors add electrons (n-type), trivalent acceptors add holes (p-type); the p&ndash;n junction conducts in forward bias only]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. C (1).</strong> AND outputs 1 only when BOTH inputs are 1.
+<span class="distractor-note">A (0) is the case when an input is 0; B is undefined; D (2) is not binary.</span>
+<span class="rel">Where to re-learn: Section 3, truth table.</span></div>
+
+<div class="explanation"><strong>2. A (at least one input is 1).</strong> OR is true when ANY input is 1.
+<span class="distractor-note">B is NOR-like; C is AND; D describes XNOR.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>3. D (inverts).</strong> NOT (an inverter) turns 1 into 0 and 0 into 1.
+<span class="distractor-note">A (amplify) is a transistor; B, C describe other operations.</span>
+<span class="rel">Where to re-learn: Section 3.</span></div>
+
+<div class="explanation"><strong>4. B (NOT).</strong> NAND = AND followed by NOT (the name says it: NOT-AND).
+<span class="distractor-note">A (OR), C (NOR), D (XOR) are different gates.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>5. C (8).</strong> Rows = 2&#8319; = 2&sup3; = 8.
+<span class="distractor-note">A (6) is 3&times;2; B (9) is 3&sup2;; D (16) is 2&#8308; (4 inputs).</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>6. D (different).</strong> XOR (exclusive OR) is 1 when the inputs differ.
+<span class="distractor-note">A (equal) is XNOR; B, C describe AND/OR cases.</span>
+<span class="rel">Where to re-learn: Section 3, truth table.</span></div>
+
+<div class="explanation"><strong>7. C (forward bias).</strong> A diode conducts only in forward bias (anode positive).
+<span class="distractor-note">A (reverse) BLOCKS; B, D are false.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>8. A (pentavalent donor).</strong> n-type adds 5-valence donors (extra electrons).
+<span class="distractor-note">B (trivalent) makes p-type; C, D are wrong.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. C (holes).</strong> p-type (trivalent acceptor) has holes as majority carriers.
+<span class="distractor-note">A (electrons) is n-type; B, D are nuclear particles, not carriers.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>10. A (A&prime; + B&prime;).</strong> De Morgan: the complement of a product is the SUM of the complements.
+<span class="distractor-note">B keeps the product (wrong); C, D drop the inversion.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>11. B (A).</strong> Absorption: A + A&middot;B = A(1 + B) = A&middot;1 = A.
+<span class="distractor-note">A, C, D fail to factor out A.</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>12. A (amplification or switching).</strong> A small base current controls a large collector current (amplifier) or switches it fully on/off (digital).
+<span class="distractor-note">B (rectification) is the diode&rsquo;s job; C, D are unrelated.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. D (4).</strong> A full-wave bridge rectifier uses four diodes to steer both half-cycles through the load.
+<span class="distractor-note">A (1) is half-wave; B (2) is a centre-tap full-wave; C is not standard.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>14. A (400 &Omega;).</strong> R = (V<sub>s</sub> &minus; V<sub>d</sub>)/I = (6 &minus; 2)/0.010 = 4/0.01 = 400 &Omega;.
+<span class="distractor-note">B (200) uses 20 mA; C (600) forgets to subtract the LED drop; D (800) mis-scales.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>15. C (16).</strong> Functions = 2^(2&#8319;) = 2^(2&sup2;) = 2&#8308; = 16.
+<span class="distractor-note">A (4) is the row count; B, D mis-count.</span>
+<span class="rel">Where to re-learn: Section 4, Worked Example 7.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. NAND truth table.</strong> Output is 0 ONLY when A = 1 and B = 1; otherwise 1. Rows: (0,0)&rarr;1, (0,1)&rarr;1, (1,0)&rarr;1, (1,1)&rarr;0.
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T2. F = 1.</strong> A&middot;B = 1&middot;1 = 1; C&prime; = 0&prime; = 1; F = 1 + 1 = 1.
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. Both sides = 1.</strong> LHS: (1&middot;0)&prime; = 0&prime; = 1. RHS: 1&prime; + 0&prime; = 0 + 1 = 1. Equal, so the law holds.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. 46.5 mA.</strong> I = (V<sub>s</sub> &minus; V<sub>d</sub>)/R = (10 &minus; 0.7)/200 = 9.3/200 = 0.0465 A = 46.5 mA.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T5. 500 &Omega;.</strong> R = (V<sub>s</sub> &minus; V<sub>d</sub>)/I = (12 &minus; 2)/0.020 = 10/0.02 = 500 &Omega;.
+<span class="rel">Where to re-learn: Section 4, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T6. A.</strong> A + A&middot;B = A(1 + B) = A&middot;1 = A (absorption law).
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>T7. 256.</strong> Functions = 2^(2&#8319;) = 2^(2&sup3;) = 2&#8312; = 256. (3 inputs &rarr; 8 rows; each row 0/1 &rarr; 2&#8312; = 256.)
+<span class="rel">Where to re-learn: Section 4, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Pure silicon (4 valence electrons) is a poor conductor. Doping with a PENTAVALENT element (5 valence electrons, e.g. phosphorus) leaves extra free ELECTRONS &rarr; n-type. Doping with a TRIVALENT element (3 valence electrons, e.g. boron) leaves free HOLES &rarr; p-type. At the p&ndash;n junction a depletion layer forms; FORWARD bias narrows it so current flows, REVERSE bias widens it so the diode blocks &mdash; making it a one-way valve for current.
+<span class="rel">Where to re-learn: Section 1, Key Rule and diagram.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T23:00:39Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 23 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+
+  /* ---- logic gate explorer ---- */
+  function gateRun() {
+    var g = document.getElementById("lg-gate");
+    if (!g) return;
+    var gate = g.value;
+    var A = document.getElementById("lg-a").checked ? 1 : 0;
+    var B = document.getElementById("lg-b").checked ? 1 : 0;
+    var av = document.getElementById("lg-a-val"), bv = document.getElementById("lg-b-val"),
+        out = document.getElementById("lg-out");
+    if (av) av.textContent = A;
+    if (bv) bv.textContent = B;
+    var F;
+    if (gate === "AND") F = A & B;
+    else if (gate === "OR") F = A | B;
+    else if (gate === "NAND") F = 1 - (A & B);
+    else if (gate === "NOR") F = 1 - (A | B);
+    else F = A ^ B;
+    if (out) out.textContent = "F = " + F + "  (A=" + A + ", B=" + B + ", " + gate + ")";
+  }
+  ["lg-gate", "lg-a", "lg-b"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", gateRun); el.addEventListener("change", gateRun); }
+  });
+  window.JAMB.onDefault(gateRun);
+
+  /* ---- LED/diode series resistor ---- */
+  function ledRun() {
+    var el = document.getElementById("ld-v");
+    if (!el) return;
+    var Vs = parseFloat(el.value);
+    var Vd = parseInt(document.getElementById("ld-d").value, 10) / 10;
+    var ImA = parseInt(document.getElementById("ld-i").value, 10);
+    var vv = document.getElementById("ld-v-val"), dv = document.getElementById("ld-d-val"),
+        iv = document.getElementById("ld-i-val"), out = document.getElementById("ld-out");
+    if (vv) vv.textContent = Vs;
+    if (dv) dv.textContent = Vd.toFixed(1);
+    if (iv) iv.textContent = ImA;
+    if ([Vs, Vd, ImA].some(isNaN) || ImA === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var R = (Vs - Vd) / (ImA / 1000);
+    if (out) out.textContent = "R = (Vs \u2212 Vdrop)/I = " + R.toFixed(0) + " \u03A9";
+  }
+  ["ld-v", "ld-d", "ld-i"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", ledRun);
+  });
+  window.JAMB.onDefault(ledRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["reverse biased", "forward biased", "unconnected", "always conducting"], 1,
+      ["Reverse bias WIDENS the depletion layer \u2014 it blocks.",
+       "Correct: forward bias narrows the depletion layer so current flows.",
+       "An open circuit carries no current.",
+       "A diode is a ONE-WAY device; it blocks in reverse."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0", "1", "undefined", "2"], 0,
+      ["Correct: AND needs BOTH inputs at 1; B = 0, so F = 0.",
+       "That is the OR rule (at least one).",
+       "Logic is defined for every input pair.",
+       "There is no \u20182\u2019 in binary logic."]);
+    window.JAMB.mcq("mini-check-3",
+      ["B", "A", "A\u00B7B", "1"], 1,
+      ["That drops the A term.",
+       "Correct: A + A\u00B7B = A(1 + B) = A (absorption).",
+       "That keeps only the product.",
+       "That over-simplifies."]);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 20 &mdash; Magnetism, Magnetic Fields &amp; Electromagnetic Induction</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Dates: Jan 20 - Jan 21, 2027</div>
+  <div class="kicker">Physics &middot; Topic 20 of 23</div>
+  <h1>Magnetism, Magnetic Fields &amp; Electromagnetic Induction</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Magnets and poles: like poles repel, unlike attract; field lines run N &rarr; S outside the magnet.</li>
+  <li>Magnetic flux &Phi; = BA cos&theta; (weber) and flux density B = &Phi;/A (tesla).</li>
+  <li>The motor effect: force F = BIL on a current-carrying wire, and Fleming&rsquo;s LEFT-hand rule.</li>
+  <li>Fields made by currents: a coil (B = &mu;&#8320;NI/2r) and a solenoid (B = &mu;&#8320;nI); the electromagnet.</li>
+  <li>Electromagnetic induction: Faraday&rsquo;s law E = N&Delta;&Phi;/&Delta;t, motional EMF E = Blv, and Lenz&rsquo;s law.</li>
+  <li>Generators (mechanical &rarr; electrical) versus motors (electrical &rarr; mechanical).</li>
+</ul>
+
+<div class="rules-box">
+<h3>Constants and core formulas for this topic</h3>
+<pre>Flux:            &Phi; = BA cos&theta;        (weber, Wb)
+Flux density:    B = &Phi;/A             (tesla, T;  1 T = 1 Wb/m&sup2;)
+Force on wire:   F = BIL               (when B &perp; I;  newtons)
+Coil (centre):   B = &mu;&#8320;NI/(2r)
+Solenoid:        B = &mu;&#8320;nI           (n = turns per metre)
+Motional EMF:    E = Blv
+Faraday&rsquo;s law:  E = N &Delta;&Phi;/&Delta;t
+&mu;&#8320; = 4&pi; &times; 10<sup>&minus;7</sup> T&middot;m/A</pre>
+<p>Why &mu;&#8320; appears: it is the magnetic &ldquo;permission constant&rdquo; of free space, linking currents to the
+fields they make. Any calculation of B produced by a current carries &mu;&#8320; = 4&pi;&times;10<sup>&minus;7</sup>;
+forget it and the answer is off by a factor of about a million.</p>
+</div>
+
+<h2>1. Magnets &amp; magnetic fields</h2>
+<p>Every magnet has two poles (N and S). <strong>Like poles repel; unlike poles attract.</strong> The magnetic
+FIELD is the region where a magnetic force is felt. We draw it with field lines that never cross and that run
+from the NORTH pole to the SOUTH pole OUTSIDE the magnet (and S &rarr; N inside):</p>
+
+<svg viewBox="0 0 480 240" role="img" aria-label="Bar magnet field lines from N to S" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9db1c4"/>
+    </marker>
+  </defs>
+  <rect x="150" y="105" width="90" height="50" fill="#f85149"/>
+  <rect x="240" y="105" width="90" height="50" fill="#58a6ff"/>
+  <text x="195" y="137" text-anchor="middle" fill="#0d1117" font-size="20" font-family="Consolas,monospace">N</text>
+  <text x="285" y="137" text-anchor="middle" fill="#0d1117" font-size="20" font-family="Consolas,monospace">S</text>
+  <path d="M150,110 Q240,15 330,110" fill="none" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#fl)"/>
+  <path d="M150,120 Q240,55 330,120" fill="none" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#fl)"/>
+  <path d="M150,140 Q240,185 330,140" fill="none" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#fl)"/>
+  <path d="M150,150 Q240,225 330,150" fill="none" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#fl)"/>
+  <text x="240" y="234" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">field lines: N &rarr; S outside the magnet</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: Poles, Field Lines &amp; Magnetic Materials</h3>
+<pre>Like poles (N-N, S-S) REPEL;  unlike poles (N-S) ATTRACT.
+Field lines: outside a magnet they run N &rarr; S; they never cross.
+Closely-spaced lines = STRONG field;  spread-out lines = weak field.
+FERROMAGNETIC materials (iron, cobalt, nickel) are strongly attracted and
+can be magnetised; an ELECTROMAGNET uses a SOFT IRON core (magnetises and
+demagnetises almost instantly).</pre>
+<p>Why soft iron for electromagnets: a permanent magnet must KEEP its magnetisation (steel is good for that),
+but an electromagnet must switch OFF when the current stops. Soft iron loses its magnetism almost immediately,
+which is exactly what a crane releasing scrap or an electric bell needs.</p>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> drawing field lines from S to N outside the magnet.
+<br><span class="w-label">Wrong answer:</span> &ldquo;Field lines leave the SOUTH pole and enter the NORTH pole.&rdquo;
+<br><strong>Why it is wrong:</strong> by convention, field lines go from NORTH to SOUTH OUTSIDE the magnet (and
+only inside the magnet do they complete the loop S &rarr; N). Reversing them reverses every force direction you
+later work out with Fleming&rsquo;s rules.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; field-line direction</div>
+  <p class="small">Outside a bar magnet, magnetic field lines travel from&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Magnetic flux &amp; flux density</h2>
+<p><strong>Magnetic flux</strong> (&Phi;) counts the field lines passing through a surface; <strong>flux density</strong>
+B (the &ldquo;magnetic field strength&rdquo;, measured in tesla) is the flux per unit area. Only the component
+PERPENDICULAR to the surface counts, hence the cos&theta;:</p>
+
+<div class="rules-box">
+<h3>Key Rule: &Phi; = BA cos&theta; and B = &Phi;/A</h3>
+<pre>&Phi; = B&middot;A&middot;cos&theta;   (weber, Wb)   &theta; = angle between B and the NORMAL to the area
+B = &Phi;/A             (tesla, T;  1 T = 1 Wb/m&sup2; = 1 N/(A&middot;m))
+&theta; = 0&deg; (B &perp; surface): &Phi; = BA (maximum)
+&theta; = 90&deg; (B parallel to surface): &Phi; = 0</pre>
+<p>Why the cosine: flux is the &ldquo;number of lines through&rdquo; the surface. Tilt the surface so the field skims
+along it and fewer lines pierce it &mdash; at 90&deg; none do. This angle dependence is the key to induction:
+ROTATING a coil in a field changes &Phi; and so generates an EMF.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; flux through a surface</h4>
+<ol class="steps">
+  <li>B = 0.5 T perpendicular to A = 0.02 m&sup2; (&theta; = 0&deg;).</li>
+  <li><span class="mono">&Phi; = BA cos&theta; = 0.5 &times; 0.02 &times; 1 = 0.01 Wb</span>.</li>
+</ol>
+<div class="final-line">&Phi; = 0.01 Wb</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; flux at an angle</h4>
+<ol class="steps">
+  <li>B = 0.4 T, A = 0.05 m&sup2;, with &theta; = 60&deg; between B and the normal.</li>
+  <li><span class="mono">&Phi; = BA cos60&deg; = 0.4 &times; 0.05 &times; 0.5 = 0.01 Wb</span>.</li>
+</ol>
+<div class="final-line">&Phi; = 0.01 Wb (cos60&deg; = 0.5 halves it)</div>
+</div>
+
+<h2>3. The motor effect: force on a current-carrying wire</h2>
+<p>A wire carrying a current sitting in a magnetic field experiences a FORCE &mdash; this is the <strong>motor
+effect</strong>, the basis of every electric motor and moving-coil meter. The force is given by F = BIL when the
+wire is perpendicular to the field, and its direction is found with Fleming&rsquo;s LEFT-hand rule:</p>
+
+<svg viewBox="0 0 400 235" role="img" aria-label="Motor effect: force on a current-carrying wire" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9db1c4"/>
+    </marker>
+    <marker id="arF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#f78166"/>
+    </marker>
+  </defs>
+  <rect x="20" y="55" width="42" height="110" fill="#f85149"/>
+  <text x="41" y="116" text-anchor="middle" fill="#0d1117" font-size="18" font-family="Consolas,monospace">N</text>
+  <rect x="338" y="55" width="42" height="110" fill="#58a6ff"/>
+  <text x="359" y="116" text-anchor="middle" fill="#0d1117" font-size="18" font-family="Consolas,monospace">S</text>
+  <line x1="66" y1="80" x2="326" y2="80" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="66" y1="140" x2="326" y2="140" stroke="#9db1c4" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="196" y="72" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">B (field, N &rarr; S)</text>
+  <circle cx="196" cy="110" r="11" fill="#0d1117" stroke="#3fb950" stroke-width="2"/>
+  <circle cx="196" cy="110" r="3" fill="#3fb950"/>
+  <text x="196" y="160" text-anchor="middle" fill="#3fb950" font-size="11" font-family="Consolas,monospace">I (out of page)</text>
+  <line x1="196" y1="99" x2="196" y2="40" stroke="#f78166" stroke-width="2.5" marker-end="url(#arF)"/>
+  <text x="210" y="50" fill="#f78166" font-size="13" font-family="Consolas,monospace">F</text>
+  <text x="200" y="205" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">Fleming LEFT-hand: thumb = F, first = B, second = I</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: F = BIL and Fleming&rsquo;s LEFT-hand Rule</h3>
+<pre>F = B&middot;I&middot;L      (wire perpendicular to B;  F = BIL sin&theta; in general)
+Fleming LEFT hand (MOTORS -> force/motion):
+   FIRST finger  = Field (N to S)
+   seCOND finger = Current (conventional, + to &minus;)
+   THUmb         = Force / motion (thrust)
+Rearranged:  B = F/(IL),  I = F/(BL),  L = F/(BI)</pre>
+<p>Why LEFT for motors: a motor takes current IN and gives motion OUT &mdash; the left hand recalls &ldquo;moLOR&rdquo;
+motion from current. (The RIGHT hand is for GENERATORS, where motion IN gives current OUT.) The force is largest
+when the wire is perpendicular to the field (sin&theta; = 1) and zero when the wire runs ALONG the field.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; force on a wire</h4>
+<ol class="steps">
+  <li>A wire of length 0.3 m carries 2 A perpendicular to a 0.5 T field.</li>
+  <li><span class="mono">F = BIL = 0.5 &times; 2 &times; 0.3 = 0.3 N</span>.</li>
+</ol>
+<div class="final-line">F = 0.3 N</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; finding the flux density</h4>
+<ol class="steps">
+  <li>A 0.1 m wire carrying 4 A feels 0.2 N, perpendicular to the field.</li>
+  <li><span class="mono">B = F/(IL) = 0.2/(4 &times; 0.1) = 0.2/0.4</span>.</li>
+</ol>
+<div class="final-line">B = 0.5 T</div>
+</div>
+
+<div class="widget" id="w-forc">
+  <div class="widget-title">Try it: force on a current-carrying wire (F = BIL)</div>
+  <label>B: <span id="fc-b-val">0.50</span> T
+    <input type="range" id="fc-b" min="1" max="100" step="1" value="50" style="width:30%;vertical-align:middle"></label>
+  <label>I: <span id="fc-i-val">2.0</span> A
+    <input type="range" id="fc-i" min="1" max="200" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <label>L: <span id="fc-l-val">0.30</span> m
+    <input type="range" id="fc-l" min="5" max="100" step="1" value="30" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="fc-out">F = BIL = 0.30 N (B &perp; I)</div>
+  <div class="widget-hint">Defaults: B = 0.5 T, I = 2 A, L = 0.3 m. Double any one quantity and the force doubles &mdash; F is linear in B, I and L.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using the RIGHT hand for a motor (or the LEFT for a generator).
+<br><span class="w-label">Wrong answer:</span> &ldquo;A current-carrying coil in a field turns &mdash; apply Fleming&rsquo;s RIGHT-hand rule to find the force.&rdquo;
+<br><strong>Why it is wrong:</strong> LEFT hand = motor (current in, force out); RIGHT hand = generator (motion in,
+current out). Mixing them flips the predicted direction of motion or induced current by 180&deg;. Mnemonic:
+the LEFT hand is for the moLOR&rsquo;s Motion.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; F = BIL</div>
+  <p class="small">A 0.5 m wire carries 2 A perpendicular to a 0.3 T field. The force is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>4. Fields made by currents: coils, solenoids &amp; electromagnets</h2>
+<p>A moving charge makes a magnetic field, so EVERY current is surrounded by a field. Wrap the current into
+loops and the fields add up: a single circular coil concentrates the field at its centre, and a long stack of
+loops (a SOLENOID) produces a nearly UNIFORM field inside &mdash; exactly like a bar magnet, with a north pole
+at one end and a south pole at the other.</p>
+
+<svg viewBox="0 0 480 190" role="img" aria-label="Solenoid with soft iron core" style="width:100%;height:auto;max-width:100%">
+  <rect x="110" y="82" width="260" height="16" fill="#8b949e" rx="3"/>
+  <text x="240" y="122" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">soft iron core</text>
+  <g fill="none" stroke="#e3b341" stroke-width="2.5">
+    <ellipse cx="130" cy="90" rx="9" ry="30"/><ellipse cx="155" cy="90" rx="9" ry="30"/>
+    <ellipse cx="180" cy="90" rx="9" ry="30"/><ellipse cx="205" cy="90" rx="9" ry="30"/>
+    <ellipse cx="230" cy="90" rx="9" ry="30"/><ellipse cx="255" cy="90" rx="9" ry="30"/>
+    <ellipse cx="280" cy="90" rx="9" ry="30"/><ellipse cx="305" cy="90" rx="9" ry="30"/>
+    <ellipse cx="330" cy="90" rx="9" ry="30"/><ellipse cx="355" cy="90" rx="9" ry="30"/>
+  </g>
+  <text x="92" y="95" text-anchor="middle" fill="#f85149" font-size="15" font-family="Consolas,monospace">S</text>
+  <text x="390" y="95" text-anchor="middle" fill="#58a6ff" font-size="15" font-family="Consolas,monospace">N</text>
+  <text x="240" y="150" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">uniform field inside: B = &mu;&#8320;nI</text>
+  <text x="240" y="170" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">pole sense by the RIGHT-hand grip rule</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: Coil &amp; Solenoid Fields</h3>
+<pre>Centre of a circular coil (N turns, radius r):  B = &mu;&#8320;NI/(2r)
+Inside a long solenoid (n turns per metre):     B = &mu;&#8320;nI   (uniform!)
+Electromagnet strength grows with: MORE TURNS, MORE CURRENT, a SOFT IRON core.
+Right-hand grip rule: fingers curl with the current, THUMB points to the NORTH pole.</pre>
+<p>Why n (turns per metre) and not total turns: inside a solenoid each loop contributes, so the field depends on
+how densely the turns are wound. A 1000-turn metre carries ten times the loop-density of a 100-turn metre and
+makes ten times the field for the same current. Use N (total) only for the centre of a single coil of radius r.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; field at the centre of a coil</h4>
+<ol class="steps">
+  <li>A coil of 100 turns, radius 0.05 m, carries 2 A.</li>
+  <li><span class="mono">B = &mu;&#8320;NI/(2r) = (4&pi;&times;10<sup>&minus;7</sup> &times; 100 &times; 2)/(2 &times; 0.05)</span>.</li>
+  <li><span class="mono">= (1.257&times;10<sup>&minus;6</sup> &times; 200)/0.1 = 2.51&times;10<sup>&minus;3</sup> T</span>.</li>
+</ol>
+<div class="final-line">B &asymp; 2.51 mT</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; field inside a solenoid</h4>
+<ol class="steps">
+  <li>A solenoid with 500 turns/metre carries 2 A.</li>
+  <li><span class="mono">B = &mu;&#8320;nI = 4&pi;&times;10<sup>&minus;7</sup> &times; 500 &times; 2</span>.</li>
+</ol>
+<div class="final-line">B &asymp; 1.26 mT</div>
+</div>
+
+<div class="widget" id="w-sol">
+  <div class="widget-title">Try it: solenoid field (B = &mu;&#8320;nI)</div>
+  <label>n: <span id="sv-n-val">500</span> turns/m
+    <input type="range" id="sv-n" min="50" max="2000" step="50" value="500" style="width:30%;vertical-align:middle"></label>
+  <label>I: <span id="sv-i-val">2.0</span> A
+    <input type="range" id="sv-i" min="1" max="100" step="1" value="20" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="sv-out">B = &mu;&#8320;nI = 1.257 mT</div>
+  <div class="widget-hint">Defaults: 500 turns/m at 2 A. Double n or I and B doubles &mdash; the field is linear in both.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> dropping &mu;&#8320;, or using total turns instead of turns per metre.
+<br><span class="w-label">Wrong answer:</span> &ldquo;B = nI = 500 &times; 2 = 1000 T&rdquo; for the solenoid.
+<br><strong>Why it is wrong:</strong> the field is B = &mu;&#8320;nI &mdash; without &mu;&#8320; = 4&pi;&times;10<sup>&minus;7</sup>
+you overshoot by about a million. And n must be turns PER METRE (turns/m), not the total count, or the density
+is wrong.
+</div>
+
+<h2>5. Electromagnetic induction</h2>
+<p><strong>Faraday&rsquo;s law</strong>: a CHANGE of magnetic flux through a circuit induces an EMF (and, if the
+circuit closes, a current). The faster the change, and the more turns, the bigger the EMF. <strong>Lenz&rsquo;s
+law</strong> gives the direction: the induced current always OPPOSES the change that made it &mdash; a direct
+consequence of energy conservation.</p>
+
+<svg viewBox="0 0 480 200" role="img" aria-label="Magnet moved into a coil induces a current" style="width:100%;height:auto;max-width:100%">
+  <defs>
+    <marker id="arM" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+  <rect x="55" y="78" width="45" height="30" fill="#58a6ff"/>
+  <rect x="100" y="78" width="45" height="30" fill="#f85149"/>
+  <text x="77" y="98" text-anchor="middle" fill="#0d1117" font-size="13" font-family="Consolas,monospace">S</text>
+  <text x="122" y="98" text-anchor="middle" fill="#0d1117" font-size="13" font-family="Consolas,monospace">N</text>
+  <line x1="150" y1="93" x2="205" y2="93" stroke="#3fb950" stroke-width="2.5" marker-end="url(#arM)"/>
+  <text x="178" y="82" text-anchor="middle" fill="#3fb950" font-size="10" font-family="Consolas,monospace">move</text>
+  <g fill="none" stroke="#e3b341" stroke-width="2.5">
+    <ellipse cx="250" cy="93" rx="9" ry="34"/><ellipse cx="272" cy="93" rx="9" ry="34"/>
+    <ellipse cx="294" cy="93" rx="9" ry="34"/><ellipse cx="316" cy="93" rx="9" ry="34"/>
+  </g>
+  <line x1="250" y1="127" x2="250" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <line x1="316" y1="127" x2="316" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <line x1="250" y1="160" x2="360" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <line x1="316" y1="160" x2="360" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <circle cx="385" cy="160" r="20" fill="#0d1117" stroke="#8b949e" stroke-width="2"/>
+  <text x="385" y="166" text-anchor="middle" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">G</text>
+  <line x1="385" y1="160" x2="397" y2="148" stroke="#f78166" stroke-width="2"/>
+  <line x1="385" y1="160" x2="360" y2="160" stroke="#8b949e" stroke-width="2"/>
+  <text x="283" y="40" text-anchor="middle" fill="#9db1c4" font-size="11" font-family="Consolas,monospace">changing flux induces an EMF (galvanometer kicks)</text>
+  <text x="283" y="192" text-anchor="middle" fill="#9db1c4" font-size="10" font-family="Consolas,monospace">Lenz: the induced current opposes the magnet&rsquo;s motion</text>
+</svg>
+
+<div class="rules-box">
+<h3>Key Rule: Faraday&rsquo;s Law &amp; Lenz&rsquo;s Law</h3>
+<pre>Faraday:   E = N &Delta;&Phi;/&Delta;t     (N turns; &Delta;&Phi; change in time &Delta;t; magnitude)
+Motional:  E = B l v          (rod length l swept at speed v, ⊥ to B)
+LENZ:      the induced current OPPOSES the change producing it (energy conservation)
+RIGHT-hand rule (GENERATOR): thumb = motion, first = field, second = induced current</pre>
+<p>Why Lenz is unavoidable: if the induced current HELPED the change, it would grow forever and create energy
+from nothing. Instead it fights the motion (you feel resistance pushing the magnet in), so your mechanical work
+is what becomes electrical energy &mdash; the generator&rsquo;s whole purpose.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; motional EMF (E = Blv)</h4>
+<ol class="steps">
+  <li>A 0.2 m conductor moves at 5 m/s perpendicular to a 0.4 T field.</li>
+  <li><span class="mono">E = Blv = 0.4 &times; 0.2 &times; 5 = 0.4 V</span>.</li>
+</ol>
+<div class="final-line">E = 0.4 V</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 8 &mdash; Faraday&rsquo;s law</h4>
+<ol class="steps">
+  <li>A 200-turn coil sees its flux rise from 2&times;10<sup>&minus;3</sup> Wb to 6&times;10<sup>&minus;3</sup> Wb in 0.1 s.</li>
+  <li>&Delta;&Phi; = 6&times;10<sup>&minus;3</sup> &minus; 2&times;10<sup>&minus;3</sup> = 4&times;10<sup>&minus;3</sup> Wb.</li>
+  <li><span class="mono">E = N&Delta;&Phi;/&Delta;t = 200 &times; 4&times;10<sup>&minus;3</sup> / 0.1 = 8 V</span>.</li>
+</ol>
+<div class="final-line">E = 8 V</div>
+</div>
+
+<div class="widget" id="w-far">
+  <div class="widget-title">Try it: Faraday&rsquo;s law (E = N&Delta;&Phi;/&Delta;t)</div>
+  <label>N: <span id="fd-n-val">200</span> turns
+    <input type="range" id="fd-n" min="10" max="500" step="10" value="200" style="width:30%;vertical-align:middle"></label>
+  <label>&Delta;&Phi;: <span id="fd-dphi-val">4</span> mWb
+    <input type="range" id="fd-dphi" min="1" max="20" step="1" value="4" style="width:30%;vertical-align:middle"></label>
+  <label>&Delta;t: <span id="fd-dt-val">0.10</span> s
+    <input type="range" id="fd-dt" min="1" max="100" step="1" value="10" style="width:30%;vertical-align:middle"></label>
+  <div class="widget-out" id="fd-out">E = N&Delta;&Phi;/&Delta;t = 8.00 V</div>
+  <div class="widget-hint">Defaults: 200 turns, 4 mWb change in 0.10 s. Shrink &Delta;t and the EMF soars &mdash; speed is the whole game in induction.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> expecting an EMF from a STEADY field or steady current.
+<br><span class="w-label">Wrong answer:</span> &ldquo;A coil sitting in a strong constant field has a large induced EMF.&rdquo;
+<br><strong>Why it is wrong:</strong> Faraday&rsquo;s law responds to CHANGE (&Delta;&Phi;/&Delta;t). A constant flux,
+however huge, induces NOTHING. Only a changing field &mdash; a moving magnet, a switching current, a rotating
+coil &mdash; generates an EMF. Steady DC in a stationary coil gives zero EMF.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; when is EMF induced?</div>
+  <p class="small">An EMF is induced in a circuit only when the magnetic flux&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<h2>6. Applications: motors, generators &amp; transformers</h2>
+<p>The same induction physics runs the machines that power industry. A MOTOR converts electrical to mechanical
+energy (force on a current, F = BIL); a GENERATOR does the reverse (induction, E = Blv). A TRANSFORMER links
+two coils by a changing field in an iron core to change AC voltage.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Motor vs Generator vs Transformer</h3>
+<pre>MOTOR:      electrical -> mechanical;  F = BIL;       Fleming LEFT hand.
+GENERATOR:  mechanical -> electrical;  E = Blv;       Fleming RIGHT hand; Lenz sets direction.
+TRANSFORMER: changes AC voltage via mutual induction in a shared iron core:
+             Vs/Vp = Ns/Np  (step-UP if Ns > Np; step-DOWN if Ns < Np).</pre>
+<p>Why transformers need AC: induction requires a CHANGING flux, and only alternating current keeps changing
+direction to induce a continuous EMF in the secondary coil. That is why the grid uses AC and why (Topic 21)
+high-voltage AC transmission slashes I&sup2;R losses.</p>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Two like magnetic poles (N&ndash;N or S&ndash;S) will
+<ul class="options"><li>A. attract</li><li>B. repel</li><li>C. do nothing</li><li>D. destroy each other</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">2.</span> The SI unit of magnetic flux density B is
+<ul class="options"><li>A. weber</li><li>B. henry</li><li>C. tesla</li><li>D. newton</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">3.</span> The SI unit of magnetic flux &Phi; is
+<ul class="options"><li>A. tesla</li><li>B. henry</li><li>C. farad</li><li>D. weber</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">4.</span> A 0.2 m wire carries 3 A perpendicular to a 0.4 T field. The force (F = BIL) is
+<ul class="options"><li>A. 0.24 N</li><li>B. 0.024 N</li><li>C. 2.4 N</li><li>D. 24 N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">5.</span> Outside a magnet, magnetic field lines run from
+<ul class="options"><li>A. north to south</li><li>B. south to north</li><li>C. random directions</li><li>D. the centre outward</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">6.</span> The core of an electromagnet is made of
+<ul class="options"><li>A. copper</li><li>B. plastic</li><li>C. soft iron</li><li>D. aluminium</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Fleming&rsquo;s LEFT-hand rule gives the direction of
+<ul class="options"><li>A. the magnetic field</li><li>B. the force on a current-carrying conductor</li><li>C. the induced current</li><li>D. the flux</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Fleming&rsquo;s RIGHT-hand rule (generator rule) gives the direction of
+<ul class="options"><li>A. the induced current</li><li>B. the force</li><li>C. the field</li><li>D. the flux</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> By Lenz&rsquo;s law, the induced current opposes
+<ul class="options"><li>A. the magnet</li><li>B. the change producing it</li><li>C. gravity</li><li>D. the battery</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A 0.4 m conductor moves at 3 m/s perpendicular to a 0.5 T field. The motional EMF (E = Blv) is
+<ul class="options"><li>A. 0.6 V</li><li>B. 0.06 V</li><li>C. 6 V</li><li>D. 0.12 V</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">11.</span> One tesla is equal to one
+<ul class="options"><li>A. Wb&middot;m</li><li>B. m/Wb</li><li>C. Wb/m&sup2;</li><li>D. Wb/m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">12.</span> To strengthen an electromagnet you should
+<ul class="options"><li>A. reduce the turns</li><li>B. reduce the current</li><li>C. remove the core</li><li>D. increase the turns and the current</li></ul>
+<div class="ans-tag">[Answer: D]</div></div>
+
+<div class="question"><span class="qtag">13.</span> A 100-turn coil&rsquo;s flux changes by 0.02 Wb in 0.5 s. The induced EMF (E = N&Delta;&Phi;/&Delta;t) is
+<ul class="options"><li>A. 4 V</li><li>B. 0.4 V</li><li>C. 40 V</li><li>D. 2 V</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A steady DC in a STATIONARY coil induces
+<ul class="options"><li>A. maximum EMF</li><li>B. an AC EMF</li><li>C. zero EMF</li><li>D. double the EMF</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">15.</span> The device that converts mechanical energy to electrical energy by induction is the
+<ul class="options"><li>A. generator</li><li>B. motor</li><li>C. transformer</li><li>D. electromagnet</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A 0.25 m wire carries 3 A perpendicular to a 0.6 T field. Find the force on it.
+<div class="theory-final">[Final Answer: 0.45 N]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the field at the centre of a 200-turn coil of radius 0.03 m carrying 1.5 A.
+<div class="theory-final">[Final Answer: &asymp; 6.28 mT]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> Find the field inside a solenoid of 1000 turns/metre carrying 3 A.
+<div class="theory-final">[Final Answer: &asymp; 3.77 mT]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A 0.3 m conductor moves at 8 m/s perpendicular to a 0.5 T field. Find the motional EMF.
+<div class="theory-final">[Final Answer: 1.2 V]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A 300-turn coil&rsquo;s flux rises from 1&times;10<sup>&minus;3</sup> Wb to 5&times;10<sup>&minus;3</sup> Wb in 0.2 s. Find the induced EMF.
+<div class="theory-final">[Final Answer: 6 V]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the flux through a 0.04 m&sup2; area placed perpendicular to a 0.3 T field.
+<div class="theory-final">[Final Answer: 0.012 Wb]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A 0.15 m wire carrying 2 A feels a force of 0.3 N. Find the flux density B.
+<div class="theory-final">[Final Answer: 1.0 T]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain Lenz&rsquo;s law and how a generator uses electromagnetic induction to convert mechanical energy into electrical energy. <em>(Cross-topic: links to Physics Topic 21 &mdash; a.c. circuits, where generators and transformers rely on this.)</em>
+<div class="theory-final">[Final Answer: the induced current opposes the change (energy conservation); a generator does work against this opposition, converting mechanical work into electrical energy]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. B (repel).</strong> Like poles repel; unlike poles attract.
+<span class="distractor-note">A describes UNlike poles; C, D are false.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule.</span></div>
+
+<div class="explanation"><strong>2. C (tesla).</strong> Flux density B is measured in tesla (1 T = 1 Wb/m&sup2;).
+<span class="distractor-note">A (weber) is flux; B (henry) is inductance; D (newton) is force.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>3. D (weber).</strong> Magnetic flux &Phi; is measured in weber.
+<span class="distractor-note">A (tesla) is flux density; B (henry) inductance; C (farad) capacitance.</span>
+<span class="rel">Where to re-learn: Section 2.</span></div>
+
+<div class="explanation"><strong>4. A (0.24 N).</strong> F = BIL = 0.4 &times; 3 &times; 0.2 = 0.24 N.
+<span class="distractor-note">B, C, D mis-place powers of ten.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>5. A (north to south).</strong> Outside a magnet, field lines run N &rarr; S (inside they complete the loop S &rarr; N).
+<span class="distractor-note">B is the INSIDE direction; C, D are false.</span>
+<span class="rel">Where to re-learn: Section 1, diagram and mistake box.</span></div>
+
+<div class="explanation"><strong>6. C (soft iron).</strong> Soft iron magnetises and demagnetises almost instantly &mdash; ideal for a switchable electromagnet.
+<span class="distractor-note">A (copper), B (plastic), D (aluminium) are not ferromagnetic.</span>
+<span class="rel">Where to re-learn: Section 1 and Section 4.</span></div>
+
+<div class="explanation"><strong>7. B (force on a current-carrying conductor).</strong> The LEFT hand is for MOTORS: current in, force out.
+<span class="distractor-note">A is set by the poles; C is the RIGHT-hand (generator) rule; D is flux.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule and mistake box.</span></div>
+
+<div class="explanation"><strong>8. A (the induced current).</strong> The RIGHT hand is for GENERATORS: motion in, induced current out.
+<span class="distractor-note">B is the left-hand rule; C, D are not given by the hand rule.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>9. B (the change producing it).</strong> Lenz: the induced current opposes the CHANGE in flux (energy conservation).
+<span class="distractor-note">A is too vague (it opposes the change, not the magnet per se); C, D are irrelevant.</span>
+<span class="rel">Where to re-learn: Section 5, Key Rule.</span></div>
+
+<div class="explanation"><strong>10. A (0.6 V).</strong> E = Blv = 0.5 &times; 0.4 &times; 3 = 0.6 V.
+<span class="distractor-note">B, C mis-place powers of ten; D mis-multiplies.</span>
+<span class="rel">Where to re-learn: Section 5, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>11. C (Wb/m&sup2;).</strong> B = &Phi;/A, so the tesla is weber per square metre.
+<span class="distractor-note">A multiplies; B inverts; D is per metre (that would be a line density).</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>12. D (increase turns and current).</strong> B = &mu;&#8320;nI grows with turn density and current; a soft core multiplies it.
+<span class="distractor-note">A, B weaken it; C removes the core (weakening it).</span>
+<span class="rel">Where to re-learn: Section 4, Key Rule.</span></div>
+
+<div class="explanation"><strong>13. A (4 V).</strong> E = N&Delta;&Phi;/&Delta;t = 100 &times; 0.02/0.5 = 4 V.
+<span class="distractor-note">B, C mis-place powers of ten; D halves.</span>
+<span class="rel">Where to re-learn: Section 5, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>14. C (zero EMF).</strong> Faraday responds to CHANGE; a steady flux, however large, induces nothing.
+<span class="distractor-note">A is the opposite; B would need a changing flux; D is false.</span>
+<span class="rel">Where to re-learn: Section 5, mistake box.</span></div>
+
+<div class="explanation"><strong>15. A (generator).</strong> A generator converts mechanical to electrical energy by induction.
+<span class="distractor-note">B (motor) is the reverse; C (transformer) changes AC voltage; D stores a field.</span>
+<span class="rel">Where to re-learn: Section 6, Key Rule.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. 0.45 N.</strong> F = BIL = 0.6 &times; 3 &times; 0.25 = 0.45 N.
+<span class="rel">Where to re-learn: Section 3, Worked Example 3.</span></div>
+
+<div class="explanation"><strong>T2. &asymp; 6.28 mT.</strong> B = &mu;&#8320;NI/(2r) = (4&pi;&times;10<sup>&minus;7</sup> &times; 200 &times; 1.5)/(2 &times; 0.03) = 6.28&times;10<sup>&minus;3</sup> T.
+<span class="rel">Where to re-learn: Section 4, Worked Example 5.</span></div>
+
+<div class="explanation"><strong>T3. &asymp; 3.77 mT.</strong> B = &mu;&#8320;nI = 4&pi;&times;10<sup>&minus;7</sup> &times; 1000 &times; 3 = 3.77&times;10<sup>&minus;3</sup> T.
+<span class="rel">Where to re-learn: Section 4, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>T4. 1.2 V.</strong> E = Blv = 0.5 &times; 0.3 &times; 8 = 1.2 V.
+<span class="rel">Where to re-learn: Section 5, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T5. 6 V.</strong> &Delta;&Phi; = 5&times;10<sup>&minus;3</sup> &minus; 1&times;10<sup>&minus;3</sup> = 4&times;10<sup>&minus;3</sup> Wb; E = N&Delta;&Phi;/&Delta;t = 300 &times; 4&times;10<sup>&minus;3</sup>/0.2 = 6 V.
+<span class="rel">Where to re-learn: Section 5, Worked Example 8.</span></div>
+
+<div class="explanation"><strong>T6. 0.012 Wb.</strong> &Phi; = BA (perpendicular, &theta; = 0) = 0.3 &times; 0.04 = 0.012 Wb.
+<span class="rel">Where to re-learn: Section 2, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T7. 1.0 T.</strong> B = F/(IL) = 0.3/(2 &times; 0.15) = 0.3/0.3 = 1.0 T.
+<span class="rel">Where to re-learn: Section 3, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> Lenz&rsquo;s law: the induced current always flows so as to OPPOSE the change in flux that produced it (a consequence of energy conservation). In a generator, you must do mechanical work to turn the coil against this opposition; that work becomes electrical energy. The induced EMF is E = N&Delta;&Phi;/&Delta;t, and Fleming&rsquo;s RIGHT-hand rule gives its direction.
+<span class="rel">Where to re-learn: Section 5, Key Rule; Section 6; cross-reference Physics Topic 21.</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T21:52:08Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 20 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var MU0 = 4 * Math.PI * 1e-7;
+
+  /* ---- force on a current-carrying wire ---- */
+  function forcRun() {
+    var el = document.getElementById("fc-b");
+    if (!el) return;
+    var B = parseInt(el.value, 10) / 100;
+    var I = parseInt(document.getElementById("fc-i").value, 10) / 10;
+    var L = parseInt(document.getElementById("fc-l").value, 10) / 100;
+    var bv = document.getElementById("fc-b-val"), iv = document.getElementById("fc-i-val"),
+        lv = document.getElementById("fc-l-val"), out = document.getElementById("fc-out");
+    if (bv) bv.textContent = B.toFixed(2);
+    if (iv) iv.textContent = I.toFixed(1);
+    if (lv) lv.textContent = L.toFixed(2);
+    if ([B, I, L].some(isNaN)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var F = B * I * L;
+    if (out) out.textContent = "F = BIL = " + F.toFixed(2) + " N (B \u22A5 I)";
+  }
+  ["fc-b", "fc-i", "fc-l"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", forcRun);
+  });
+  window.JAMB.onDefault(forcRun);
+
+  /* ---- solenoid field B = mu0 n I ---- */
+  function solRun() {
+    var el = document.getElementById("sv-n");
+    if (!el) return;
+    var n = parseInt(el.value, 10);
+    var I = parseInt(document.getElementById("sv-i").value, 10) / 10;
+    var nv = document.getElementById("sv-n-val"), iv = document.getElementById("sv-i-val"),
+        out = document.getElementById("sv-out");
+    if (nv) nv.textContent = n;
+    if (iv) iv.textContent = I.toFixed(1);
+    if (isNaN(n) || isNaN(I)) { if (out) out.textContent = "Drag the sliders."; return; }
+    var B = MU0 * n * I;
+    if (out) out.textContent = "B = \u03BC\u2080nI = " + (B * 1000).toFixed(3) + " mT";
+  }
+  ["sv-n", "sv-i"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", solRun);
+  });
+  window.JAMB.onDefault(solRun);
+
+  /* ---- Faraday's law E = N dPhi/dt ---- */
+  function farRun() {
+    var el = document.getElementById("fd-n");
+    if (!el) return;
+    var N = parseInt(el.value, 10);
+    var dPhi = parseInt(document.getElementById("fd-dphi").value, 10) / 1000;
+    var dt = parseInt(document.getElementById("fd-dt").value, 10) / 100;
+    var nv = document.getElementById("fd-n-val"), pv = document.getElementById("fd-dphi-val"),
+        tv = document.getElementById("fd-dt-val"), out = document.getElementById("fd-out");
+    if (nv) nv.textContent = N;
+    if (pv) pv.textContent = (dPhi * 1000).toFixed(0);
+    if (tv) tv.textContent = dt.toFixed(2);
+    if (isNaN(N) || isNaN(dPhi) || isNaN(dt) || dt === 0) { if (out) out.textContent = "Drag the sliders."; return; }
+    var E = N * dPhi / dt;
+    if (out) out.textContent = "E = N\u0394\u03A6/\u0394t = " + E.toFixed(2) + " V";
+  }
+  ["fd-n", "fd-dphi", "fd-dt"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", farRun);
+  });
+  window.JAMB.onDefault(farRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["south to north", "north to south", "the centre outward", "random directions"], 1,
+      ["That is the direction INSIDE the magnet.",
+       "Correct: outside a magnet, field lines run N \u2192 S.",
+       "Field lines do not start at the centre.",
+       "Field lines are organised, never random."]);
+    window.JAMB.mcq("mini-check-2",
+      ["0.3 N", "0.03 N", "3 N", "0.15 N"], 0,
+      ["Correct: F = BIL = 0.3 \u00D7 2 \u00D7 0.5 = 0.3 N.",
+       "That drops a factor of 10.",
+       "That gains a factor of 10.",
+       "That omits the current (B \u00D7 L)."]);
+    window.JAMB.mcq("mini-check-3",
+      ["is large", "is constant", "changes", "is zero"], 2,
+      ["Magnitude alone induces nothing \u2014 change does.",
+       "A CONSTANT flux induces ZERO EMF.",
+       "Correct: only a CHANGING flux (\u0394\u03A6/\u0394t \u2260 0) induces an EMF.",
+       "Zero flux can still be changing and still induce."]);
+  }
+})();
+</script>
+</body>
+</html>

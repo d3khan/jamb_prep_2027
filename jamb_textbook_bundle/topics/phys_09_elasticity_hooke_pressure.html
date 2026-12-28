@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics 09 — Elasticity (Hooke's Law) &amp; Pressure</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<div class="page">
+
+<div class="topic-banner">
+  <div class="study-date">Study Date: Jan 5, 2027</div>
+  <div class="kicker">Physics &middot; Topic 09 of 23</div>
+  <h1>Elasticity (Hooke&rsquo;s Law) &amp; Pressure</h1>
+  <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
+</div>
+
+<h2>What you will learn in this topic</h2>
+<ul>
+  <li>Hooke&rsquo;s law F = kx: spring constants, extensions, and the F&ndash;x graph.</li>
+  <li>Elastic vs plastic behaviour: the elastic limit, permanent set, and why springs &ldquo;give out&rdquo;.</li>
+  <li>Stress, strain and Young&rsquo;s modulus for wires &mdash; the material version of springiness.</li>
+  <li>Springs in series (weaker) and parallel (stronger) &mdash; with the formulas and the intuition.</li>
+  <li>Pressure: solids (P = F/A), liquids (P = &rho;gh), hydraulics (Pascal&rsquo;s principle), and why knives are sharp and dams are thick.</li>
+</ul>
+
+<h2>1. Hooke&rsquo;s law and springs</h2>
+<p>Stretch a spring gently and its extension is PROPORTIONAL to the pulling force. Pull too hard
+and the proportionality dies &mdash; that boundary is the elastic limit.</p>
+
+<div class="rules-box">
+<h3>Key Rule: Hooke&rsquo;s Law and Spring Combinations</h3>
+<pre>Hooke's law (within elastic limit):  F = kx
+   k = spring constant (N/m): stiffness;  x = extension from NATURAL length
+Series:   1/k_eq = 1/k1 + 1/k2        (weaker: each spring stretches more)
+Parallel: k_eq = k1 + k2              (stiffer: they share the load)
+F-x graph: straight line through origin; GRADIENT = k (within the limit)
+Elastic energy stored: E = &frac12;kx&sup2; = &frac12;Fx   (area under the F-x line)</pre>
+<p>Why series weakens: the SAME force passes through both springs, so each extends &mdash; total
+extension doubles for the same force &rArr; half the stiffness. Parallel shares the force: each
+spring takes half, extending half as much &rArr; double the stiffness.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 1 &mdash; Finding force and extension</h4>
+<ol class="steps">
+  <li>A spring with k = 200 N/m stretches 0.05 m: <span class="mono">F = 200 x 0.05 = 10 N</span>.</li>
+  <li>Reverse: a 50 N load on k = 1000 N/m extends <span class="mono">x = 50/1000 = 0.05 m = 5 cm</span>.</li>
+</ol>
+<div class="final-line">F = kx both ways</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 2 &mdash; Series and parallel</h4>
+<ol class="steps">
+  <li>Two k = 100 N/m springs IN SERIES: <span class="mono">1/k_eq = 1/100 + 1/100 = 2/100</span> &rArr; <span class="mono">k_eq = 50 N/m</span>.</li>
+  <li>Two k = 100 N/m springs IN PARALLEL: <span class="mono">k_eq = 200 N/m</span>.</li>
+</ol>
+<div class="final-line">Series halves; parallel doubles (for two equal springs)</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 3 &mdash; Energy stored</h4>
+<ol class="steps">
+  <li>k = 200 N/m stretched 0.1 m: <span class="mono">E = &frac12;(200)(0.01) = 1 J</span>.</li>
+  <li>Cross-check: average force over the stretch = (0 + 20)/2 = 10 N; E = 10 x 0.1 = 1 J. &#10003;</li>
+</ol>
+<div class="final-line">E = &frac12;kx&sup2; = 1 J (the triangle area under F&ndash;x)</div>
+</div>
+
+<div class="widget" id="w-hooke">
+  <div class="widget-title">Try it: Hooke&rsquo;s law spring explorer</div>
+  <label>Force: <span id="hk-f-val">10</span> N
+    <input type="range" id="hk-f" min="0" max="100" step="1" value="10" style="width:35%;vertical-align:middle"></label>
+  <label>k: <span id="hk-k-val">200</span> N/m
+    <input type="range" id="hk-k" min="10" max="1000" step="10" value="200" style="width:35%;vertical-align:middle"></label>
+  <div class="widget-out" id="hk-out">x = 0.050 m; stored energy = 0.25 J</div>
+  <div class="widget-hint">Watch x grow linearly with F (that IS Hooke&rsquo;s law) and energy grow as F&sup2; (the &frac12;kx&sup2; square law).</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> measuring x from the STRETCHED length instead of the natural length.
+<br><span class="w-label">Wrong answer:</span> &ldquo;a 30 cm spring under 10 N stretches to 35 cm, so x = 0.35 m&rdquo;.
+<br><strong>Why it is wrong:</strong> x is the EXTENSION (change), not the total length. Here x = 0.05 m.
+F = kx with total length gives nonsense (k would depend on the spring&rsquo;s size, not its material).
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 1 &mdash; Hooke&rsquo;s law</div>
+  <p class="small">Within the elastic limit, a spring&rsquo;s extension is&hellip;</p>
+  <div id="mini-check-1"></div>
+</div>
+
+<h2>2. Stress, strain and Young&rsquo;s modulus</h2>
+<p>A wire is a spring made of material. To compare MATERIALS (not shapes), we normalise:</p>
+
+<div class="rules-box">
+<h3>Key Rule: The Material Triple</h3>
+<pre>Stress = F / A          (Pa; force per unit CROSS-SECTIONAL area)
+Strain = x / L          (dimensionless; extension per unit original length)
+Young's modulus  E = stress / strain = (F/A)/(x/L) = FL/(Ax)
+E measures STIFFNESS of the material itself (steel ~2x10^11 Pa)</pre>
+<p>Why normalise: a thick wire and a thin wire of the same steel have different k, but the same E.
+Stress/strain strips out size and leaves the material&rsquo;s fingerprint.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 4 &mdash; Stress and strain</h4>
+<ol class="steps">
+  <li>1000 N pulls a wire of area 0.01 m&sup2;: <span class="mono">stress = 1000/0.01 = 100,000 Pa = 1&times;10&#8309; Pa</span>.</li>
+  <li>A 2 m wire stretches 2 mm: <span class="mono">strain = 0.002/2 = 0.001</span> (unitless).</li>
+  <li><span class="mono">E = stress/strain = 100,000/0.001 = 1&times;10&#8310; Pa</span>.</li>
+</ol>
+<div class="final-line">Stress 1&times;10&#8309; Pa; strain 1&times;10&#8315;&sup3;; E = 1&times;10&#8310; Pa</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> giving strain a unit (Pa, N/m&sup2;).
+<br><span class="w-label">Wrong answer:</span> &ldquo;strain = 0.001 Pa&rdquo;.
+<br><strong>Why it is wrong:</strong> strain = length/length &mdash; the metres CANCEL. It is a pure number
+(often quoted as % or in microstrain). Stress has units (Pa); strain never does.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 2 &mdash; strain units</div>
+  <p class="small">Strain is&hellip;</p>
+  <div id="mini-check-2"></div>
+</div>
+
+<h2>3. Pressure: solids, liquids, hydraulics</h2>
+<div class="rules-box">
+<h3>Key Rule: The Three Pressure Faces</h3>
+<pre>Solid:      P = F / A          (force per contact area; Pa = N/m&sup2;)
+Liquid:     P(gauge) = &rho; g h   (depth h; acts ALL directions, not just down)
+            P(abs) = P_atm + &rho;gh   (P_atm ~ 1x10^5 Pa)
+Hydraulics: Pascal: pressure spreads UNCHANGED through the fluid:
+            F1/A1 = F2/A2      (small force on small area -> big force on big area)
+1x10^5 Pa supports ~10 m of water; a sharp knife = tiny A = huge P</pre>
+<p>Why liquids push sideways too: molecules slide freely and transmit pressure in all directions
+(Pascal). That is why dam walls are THICKER at the bottom (P &prop; h) and why a liquid&rsquo;s pressure
+at a point ignores the vessel&rsquo;s shape.</p>
+</div>
+
+<div class="example">
+<h4>Worked Example 5 &mdash; Solid pressure</h4>
+<ol class="steps">
+  <li>A 600 N person on two feet of total area 0.3 m&sup2;: <span class="mono">P = 600/0.3 = 2000 Pa</span>.</li>
+  <li>Same person on tiptoes (0.06 m&sup2;): <span class="mono">P = 10,000 Pa</span> &mdash; 5x, same weight, smaller area.</li>
+</ol>
+<div class="final-line">P = F/A: halve the area, double the pressure</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 6 &mdash; Liquid pressure</h4>
+<ol class="steps">
+  <li>Gauge pressure 5 m deep in water (&rho; = 1000, g = 10): <span class="mono">P = 1000 x 10 x 5 = 50,000 Pa</span>.</li>
+  <li>Absolute at 5 m: <span class="mono">1x10&#8309; + 5x10&#8308; = 1.5x10&#8309; Pa</span>.</li>
+  <li>At 10 m the gauge pressure equals 1 atmosphere &mdash; the barometric fact behind suction pumps.</li>
+</ol>
+<div class="final-line">P = &rho;gh; gauge vs absolute is a classic JAMB distinction</div>
+</div>
+
+<div class="example">
+<h4>Worked Example 7 &mdash; Hydraulic lift</h4>
+<ol class="steps">
+  <li>Input piston: 100 N on 0.01 m&sup2; &rArr; <span class="mono">P = 10,000 Pa</span>.</li>
+  <li>That pressure acts on the 0.05 m&sup2; output piston: <span class="mono">F = 10,000 x 0.05 = 500 N</span>.</li>
+  <li>Force multiplication = area ratio (5x here). Energy is NOT created: the small piston moves 5x farther.</li>
+</ol>
+<div class="final-line">F&#8322; = F&#8321; x (A&#8322;/A&#8321;) = 500 N</div>
+</div>
+
+<div class="widget" id="w-press">
+  <div class="widget-title">Try it: pressure calculator (solid / liquid / hydraulic)</div>
+  <label>Mode:
+    <select id="pr-mode">
+      <option value="solid">Solid (P = F/A)</option>
+      <option value="liquid">Liquid (P = &rho;gh)</option>
+      <option value="hydraulic">Hydraulic (F&#8322; = F&#8321;A&#8322;/A&#8321;)</option>
+    </select>
+  </label>
+  <span id="pr-solid">Force: <span id="pr-f-val">600</span> N<input type="range" id="pr-f" min="10" max="2000" step="10" value="600" style="width:30%;vertical-align:middle">
+    Area: <span id="pr-a-val">0.30</span> m&sup2;<input type="range" id="pr-a" min="1" max="200" step="1" value="30" style="width:30%;vertical-align:middle"></span>
+  <span id="pr-liquid" style="display:none">Depth: <span id="pr-h-val">5</span> m<input type="range" id="pr-h" min="1" max="50" step="1" value="5" style="width:30%;vertical-align:middle">
+    &rho;: <span id="pr-rho-val">1000</span> kg/m&sup3;<input type="range" id="pr-rho" min="100" max="13600" step="100" value="1000" style="width:30%;vertical-align:middle"></span>
+  <span id="pr-hydr" style="display:none">F&#8321;: <span id="pr-f1-val">100</span> N<input type="range" id="pr-f1" min="10" max="1000" step="10" value="100" style="width:28%;vertical-align:middle">
+    A&#8321;: <span id="pr-a1-val">0.01</span> m&sup2;<input type="range" id="pr-a1" min="1" max="100" step="1" value="10" style="width:28%;vertical-align:middle">
+    A&#8322;: <span id="pr-a2-val">0.05</span> m&sup2;<input type="range" id="pr-a2" min="1" max="200" step="1" value="50" style="width:28%;vertical-align:middle"></span>
+  <div class="widget-out" id="pr-out">P = 2000 Pa</div>
+  <div class="widget-hint">Switch modes: solids care about AREA, liquids about DEPTH and DENSITY, hydraulics about the AREA RATIO.</div>
+</div>
+
+<div class="mistake">
+<span class="m-label">Mistake:</span> using TOTAL area when the question says &ldquo;on one foot&rdquo; (or vice versa).
+<br><span class="w-label">Wrong answer:</span> halving the pressure by using both feet&rsquo; area when asked for one foot.
+<br><strong>Why it is wrong:</strong> P = F/A uses the area ACTUALLY in contact AND the force that contact
+carries. One foot supports half the weight on half the area &mdash; the pressure is the SAME either way
+(600/0.3 = 300/0.15), but mixed-up figures (full weight on one foot&rsquo;s area) double it wrongly.
+</div>
+
+<div class="mini-check">
+  <div class="mc-title">Mini-check 3 &mdash; liquid pressure</div>
+  <p class="small">Gauge pressure at 10 m depth in water (&rho; = 1000, g = 10) is&hellip;</p>
+  <div id="mini-check-3"></div>
+</div>
+
+<div class="practice-section" id="practice">
+<h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
+
+<div class="question"><span class="qtag">1.</span> Within the elastic limit, a spring&rsquo;s extension is proportional to
+<ul class="options"><li>A. the applied force</li><li>B. the square of the force</li><li>C. the reciprocal of the force</li><li>D. the cube of the force</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">2.</span> A spring with k = 500 N/m stretched 0.04 m exerts
+<ul class="options"><li>A. 12.5 N</li><li>B. 20 N</li><li>C. 0.08 N</li><li>D. 2000 N</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">3.</span> Stress is defined as
+<ul class="options"><li>A. force / area</li><li>B. area / force</li><li>C. force &times; area</li><li>D. force + area</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">4.</span> Strain is
+<ul class="options"><li>A. measured in pascals</li><li>B. dimensionless</li><li>C. measured in N/m</li><li>D. measured in J/m&sup3;</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">5.</span> The SI unit of pressure is the
+<ul class="options"><li>A. newton</li><li>B. pascal</li><li>C. joule</li><li>D. watt</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">6.</span> Pressure in a static liquid depends on
+<ul class="options"><li>A. depth, density and g</li><li>B. depth only</li><li>C. density only</li><li>D. the shape of the vessel</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">7.</span> Two k = 100 N/m springs in PARALLEL give k_eq =
+<ul class="options"><li>A. 50 N/m</li><li>B. 100 N/m</li><li>C. 200 N/m</li><li>D. 400 N/m</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">8.</span> Two k = 100 N/m springs in SERIES give k_eq =
+<ul class="options"><li>A. 50 N/m</li><li>B. 100 N/m</li><li>C. 200 N/m</li><li>D. 25 N/m</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">9.</span> A pressure of 1000 Pa means
+<ul class="options"><li>A. 1000 N per m&sup2;</li><li>B. 1000 N per m</li><li>C. 1000 J</li><li>D. 1000 N</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">10.</span> A body stretched BEYOND its elastic limit
+<ul class="options"><li>A. returns to its original shape</li><li>B. stays permanently deformed</li><li>C. shatters</li><li>D. doubles in length</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">11.</span> The GAUGE pressure at 20 m depth in water (&rho; = 1000, g = 10) is
+<ul class="options"><li>A. 1&times;10&#8309; Pa</li><li>B. 2&times;10&#8309; Pa</li><li>C. 3&times;10&#8309; Pa</li><li>D. 2&times;10&#8308; Pa</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">12.</span> A hydraulic lift has A&#8321; = 0.02 m&sup2;, A&#8322; = 0.4 m&sup2; and F&#8321; = 50 N. The output force F&#8322; is
+<ul class="options"><li>A. 2.5 N</li><li>B. 100 N</li><li>C. 1000 N</li><li>D. 20 N</li></ul>
+<div class="ans-tag">[Answer: C]</div></div>
+
+<div class="question"><span class="qtag">13.</span> Young&rsquo;s modulus is
+<ul class="options"><li>A. stress / strain</li><li>B. strain / stress</li><li>C. stress &times; strain</li><li>D. stress + strain</li></ul>
+<div class="ans-tag">[Answer: A]</div></div>
+
+<div class="question"><span class="qtag">14.</span> A sharp knife cuts easily because
+<ul class="options"><li>A. the contact area is large</li><li>B. the tiny contact area gives huge pressure</li><li>C. the knife is heavy</li><li>D. sharpness only reduces friction</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<div class="question"><span class="qtag">15.</span> Within the elastic limit, a spring returns to
+<ul class="options"><li>A. its stretched shape</li><li>B. its original length</li><li>C. a shorter length</li><li>D. a longer length</li></ul>
+<div class="ans-tag">[Answer: B]</div></div>
+
+<h2>Practice &mdash; Theory (show your working)</h2>
+
+<div class="question"><span class="qtag">T1.</span> A 20 N force stretches a spring 0.1 m. Find k, then the extension under 60 N.
+<div class="theory-final">[Final Answer: k = 200 N/m; x = 0.3 m]</div></div>
+
+<div class="question"><span class="qtag">T2.</span> Find the stress in a wire carrying 5000 N over a cross-section of 0.02 m&sup2;.
+<div class="theory-final">[Final Answer: 250,000 Pa = 2.5&times;10&#8309; Pa]</div></div>
+
+<div class="question"><span class="qtag">T3.</span> A 2 m wire stretches by 1 mm. Find the strain.
+<div class="theory-final">[Final Answer: 5&times;10&#8315;&#8308;]</div></div>
+
+<div class="question"><span class="qtag">T4.</span> A 60 kg person (g = 10) stands on both feet, each 0.015 m&sup2;. Find the pressure.
+<div class="theory-final">[Final Answer: 20,000 Pa]</div></div>
+
+<div class="question"><span class="qtag">T5.</span> A hydraulic press has A&#8321; = 0.01 m&sup2;, A&#8322; = 0.5 m&sup2; and F&#8321; = 200 N. Find F&#8322;.
+<div class="theory-final">[Final Answer: 10,000 N]</div></div>
+
+<div class="question"><span class="qtag">T6.</span> Find the gauge pressure 15 m underwater (&rho; = 1000, g = 10).
+<div class="theory-final">[Final Answer: 150,000 Pa = 1.5&times;10&#8309; Pa]</div></div>
+
+<div class="question"><span class="qtag">T7.</span> A wire has stress 4&times;10&#8310; Pa and strain 2&times;10&#8315;&sup3;. Find Young&rsquo;s modulus. <em>(Multi-concept: E = stress/strain.)</em>
+<div class="theory-final">[Final Answer: 2&times;10&sup1;&sup3; Pa]</div></div>
+
+<div class="question"><span class="qtag">T8.</span> Explain why dam walls are built thicker at the bottom. <em>(Cross-topic: links to Topic 10 &mdash; density and upthrust; and Topic 06 &mdash; force balances on structures.)</em>
+<div class="theory-final">[Final Answer: P = &rho;gh grows with depth; the base bears the largest pressure]</div></div>
+</div>
+
+<div class="answer-key-section">
+<h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
+
+<h3>Objective questions</h3>
+
+<div class="explanation"><strong>1. A (the applied force).</strong> F = kx: extension &prop; force within the limit.
+<span class="distractor-note">B (square) is the ENERGY law (&frac12;kx&sup2;), not the force law; C and D invert.</span>
+<span class="rel">Where to re-learn: Section 1, Key Rule; Mini-check 1.</span></div>
+
+<div class="explanation"><strong>2. B (20 N).</strong> F = 500 x 0.04 = 20.
+<span class="distractor-note">A (12.5) divides; C (0.08) is x/k; D (2000) multiplies by 100.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>3. A (force/area).</strong> Stress normalises force by the cross-section.
+<span class="distractor-note">B, C, D mis-arrange the definition.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>4. B (dimensionless).</strong> Strain = length/length &mdash; units cancel.
+<span class="distractor-note">A (Pa) is STRESS&rsquo;s unit; C (N/m) is a spring constant; D (J/m&sup3;) is energy density.</span>
+<span class="rel">Where to re-learn: Section 2, mistake box; Mini-check 2.</span></div>
+
+<div class="explanation"><strong>5. B (pascal).</strong> 1 Pa = 1 N/m&sup2;.
+<span class="distractor-note">A (N) is force; C (J) is energy; D (W) is power.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>6. A (depth, density, g).</strong> P = &rho;gh names all three.
+<span class="distractor-note">B and C keep only one factor; D (vessel shape) is the classic misconception &mdash; pressure at a point is shape-independent.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6.</span></div>
+
+<div class="explanation"><strong>7. C (200 N/m).</strong> Parallel: k_eq = k&#8321; + k&#8322; = 200.
+<span class="distractor-note">A (50) is the SERIES answer; B (100) is one spring; D (400) doubles twice.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2.</span></div>
+
+<div class="explanation"><strong>8. A (50 N/m).</strong> Series: 1/k_eq = 2/100 &rArr; k_eq = 50.
+<span class="distractor-note">B (100) is one spring; C (200) is parallel; D (25) squares wrongly.</span>
+<span class="rel">Where to re-learn: Section 1, Worked Example 2 and the &ldquo;why series weakens&rdquo; note.</span></div>
+
+<div class="explanation"><strong>9. A (1000 N per m&sup2;).</strong> Pa = N/m&sup2; by definition.
+<span class="distractor-note">B (per m) is a line load; C (J) and D (N) drop the area.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule.</span></div>
+
+<div class="explanation"><strong>10. B (permanent deformation).</strong> Past the elastic limit the material does not fully recover &mdash; a &ldquo;permanent set&rdquo;.
+<span class="distractor-note">A is the ELASTIC behaviour (below the limit); C and D are dramatic non-sequiturs.</span>
+<span class="rel">Where to re-learn: Section 1, elastic limit concept.</span></div>
+
+<div class="explanation"><strong>11. B (2&times;10&#8309; Pa).</strong> P = 1000 x 10 x 20 = 200,000 Pa.
+<span class="distractor-note">A (1&times;10&#8309;) is the 10 m value; C (3&times;10&#8309;) is 30 m; D (2&times;10&#8308;) mis-places a zero.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 6; Mini-check 3.</span></div>
+
+<div class="explanation"><strong>12. C (1000 N).</strong> F&#8322; = F&#8321; x A&#8322;/A&#8321; = 50 x 0.4/0.02 = 50 x 20 = 1000.
+<span class="distractor-note">A (2.5) inverts the ratio; B (100) doubles; D (20) is the ratio alone.</span>
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>13. A (stress/strain).</strong> E = (F/A)/(x/L) = FL/(Ax).
+<span class="distractor-note">B inverts; C and D mis-combine.</span>
+<span class="rel">Where to re-learn: Section 2, Key Rule.</span></div>
+
+<div class="explanation"><strong>14. B (tiny area &rArr; huge pressure).</strong> P = F/A: shrink A and P soars (100 N on 0.0001 m&sup2; = 10&#8310; Pa).
+<span class="distractor-note">A (large area) LOWERS pressure; C (heavy) adds force but sharpness is the area story; D reduces a different effect.</span>
+<span class="rel">Where to re-learn: Section 3, Key Rule; Worked Example 5.</span></div>
+
+<div class="explanation"><strong>15. B (original length).</strong> Elastic = recoverable; that is the DEFINITION of the elastic regime.
+<span class="distractor-note">A, C, D describe permanent (plastic) behaviour.</span>
+<span class="rel">Where to re-learn: Section 1, elastic limit.</span></div>
+
+<h3>Theory questions</h3>
+
+<div class="explanation"><strong>T1. k = 200 N/m; x = 0.3 m.</strong> k = F/x = 20/0.1 = 200. Then x = F/k = 60/200 = 0.3 m.
+<span class="rel">Where to re-learn: Section 1, Worked Example 1.</span></div>
+
+<div class="explanation"><strong>T2. 2.5&times;10&#8309; Pa.</strong> Stress = 5000/0.02 = 250,000 Pa.
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T3. 5&times;10&#8315;&#8308;.</strong> Strain = 0.001/2 = 0.0005 (unitless).
+<span class="distractor-note">Error: reporting 0.001 (the extension) instead of extension/length.</span>
+<span class="rel">Where to re-learn: Section 2, Worked Example 4.</span></div>
+
+<div class="explanation"><strong>T4. 20,000 Pa.</strong> F = 600 N; A = 2 x 0.015 = 0.03 m&sup2;; P = 600/0.03 = 20,000 Pa.
+<span class="rel">Where to re-learn: Section 3, Worked Example 5; the one-foot/both-feet mistake box.</span></div>
+
+<div class="explanation"><strong>T5. 10,000 N.</strong> F&#8322; = 200 x 0.5/0.01 = 200 x 50 = 10,000 N.
+<span class="rel">Where to re-learn: Section 3, Worked Example 7.</span></div>
+
+<div class="explanation"><strong>T6. 1.5&times;10&#8309; Pa.</strong> P = 1000 x 10 x 15 = 150,000 Pa (gauge). Absolute would add 1&times;10&#8309;.
+<span class="rel">Where to re-learn: Section 3, Worked Example 6 (gauge vs absolute).</span></div>
+
+<div class="explanation"><strong>T7. 2&times;10&sup1;&sup3; Pa.</strong> E = stress/strain = (4&times;10&#8310;)/(2&times;10&#8315;&sup3;). Coefficients: 4/2 = 2. Exponents: 10 &minus; (&minus;3) = 13. So E = 2&times;10&sup1;&sup3; Pa (a stiff material, comparable to steel&rsquo;s order of magnitude).
+<span class="rel">Where to re-learn: Section 2, Key Rule (E = stress/strain); exponent arithmetic from Topic 03.</span></div>
+
+<div class="explanation"><strong>T8. Explained.</strong> P = &rho;gh grows LINEARLY with depth, so the water pushes hardest near the base. The wall must resist the largest force there &mdash; hence thicker at the bottom (and the pressure acts horizontally too, per Pascal).
+<span class="rel">Where to re-learn: Section 3, &ldquo;why liquids push sideways&rdquo;; cross-reference Physics Topic 10 (density/upthrust, next topic).</span></div>
+
+</div><!-- /answer-key-section -->
+
+<div class="topic-nav" id="topic-nav"></div>
+<div class="build-stamp" id="build-stamp">Built: 2026-12-27T13:51:43Z</div>
+
+</div><!-- /page -->
+
+<script src="../topics.js"></script>
+<script src="../app.js"></script>
+<script>
+/* Physics 09 widgets — self-contained, offline, no fetch(). */
+(function () {
+  "use strict";
+  var G = 10;
+
+  /* ---- Hooke explorer ---- */
+  function hkRun() {
+    var f = parseFloat(document.getElementById("hk-f").value);
+    var k = parseFloat(document.getElementById("hk-k").value);
+    var out = document.getElementById("hk-out");
+    var fv = document.getElementById("hk-f-val"), kv = document.getElementById("hk-k-val");
+    if (fv) fv.textContent = f;
+    if (kv) kv.textContent = k;
+    if (isNaN(f) || isNaN(k) || k <= 0) { out.textContent = "Set valid force and k > 0."; return; }
+    var x = f / k;
+    var e = 0.5 * k * x * x;
+    out.textContent = "x = F/k = " + x.toFixed(4) + " m;  stored energy = \u00BDkx\u00B2 = " +
+      e.toFixed(3) + " J" + (f === 0 ? "  (no force, no stretch)" : "");
+  }
+  ["hk-f", "hk-k"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("input", hkRun);
+  });
+  window.JAMB.onDefault(hkRun);
+
+  /* ---- pressure calculator ---- */
+  function prRun() {
+    var mode = document.getElementById("pr-mode").value;
+    var out = document.getElementById("pr-out");
+    document.getElementById("pr-solid").style.display = mode === "solid" ? "" : "none";
+    document.getElementById("pr-liquid").style.display = mode === "liquid" ? "" : "none";
+    document.getElementById("pr-hydr").style.display = mode === "hydraulic" ? "" : "none";
+    if (mode === "solid") {
+      var f = parseFloat(document.getElementById("pr-f").value);
+      var a = parseInt(document.getElementById("pr-a").value, 10) / 100;
+      document.getElementById("pr-f-val").textContent = f;
+      document.getElementById("pr-a-val").textContent = a.toFixed(2);
+      if (isNaN(f) || a <= 0) { out.textContent = "Set valid force and area."; return; }
+      out.textContent = "P = F/A = " + f + "/" + a.toFixed(2) + " = " + (f / a).toFixed(0) + " Pa";
+    } else if (mode === "liquid") {
+      var h = parseFloat(document.getElementById("pr-h").value);
+      var rho = parseFloat(document.getElementById("pr-rho").value);
+      document.getElementById("pr-h-val").textContent = h;
+      document.getElementById("pr-rho-val").textContent = rho;
+      if (isNaN(h) || isNaN(rho)) { out.textContent = "Set valid depth and density."; return; }
+      var p = rho * G * h;
+      out.textContent = "P(gauge) = \u03C1gh = " + rho + "\u00D7" + G + "\u00D7" + h + " = " +
+        p.toFixed(0) + " Pa;  absolute \u2248 " + (p + 1e5).toFixed(0) + " Pa";
+    } else {
+      var f1 = parseFloat(document.getElementById("pr-f1").value);
+      var a1 = parseInt(document.getElementById("pr-a1").value, 10) / 1000;
+      var a2 = parseInt(document.getElementById("pr-a2").value, 10) / 1000;
+      document.getElementById("pr-f1-val").textContent = f1;
+      document.getElementById("pr-a1-val").textContent = a1.toFixed(3);
+      document.getElementById("pr-a2-val").textContent = a2.toFixed(3);
+      if (isNaN(f1) || a1 <= 0 || a2 <= 0) { out.textContent = "Set valid forces and areas."; return; }
+      var f2 = f1 * a2 / a1;
+      out.textContent = "P = " + (f1 / a1).toFixed(0) + " Pa spreads unchanged;  F\u2082 = F\u2081\u00D7A\u2082/A\u2081 = " +
+        f1 + "\u00D7" + a2.toFixed(3) + "/" + a1.toFixed(3) + " = " + f2.toFixed(0) + " N (×" + (a2 / a1).toFixed(1) + ")";
+    }
+  }
+  ["pr-mode", "pr-f", "pr-a", "pr-h", "pr-rho", "pr-f1", "pr-a1", "pr-a2"].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) { el.addEventListener("input", prRun); el.addEventListener("change", prRun); }
+  });
+  window.JAMB.onDefault(prRun);
+
+  /* ---- mini-checks ---- */
+  if (window.JAMB && window.JAMB.mcq) {
+    window.JAMB.mcq("mini-check-1",
+      ["The applied force", "The square of the force", "The reciprocal of the force", "Independent of force"], 0,
+      ["Correct: F = kx \u2014 extension \u221D force (that IS Hooke's law).",
+       "That is the ENERGY law (\u00BDkx\u00B2), not the force law.",
+       "That inverts the relationship.",
+       "Extension definitely depends on force."]);
+    window.JAMB.mcq("mini-check-2",
+      ["Measured in pascals", "Dimensionless (length/length)", "Measured in N/m", "Measured in J/m\u00B3"], 1,
+      ["That is STRESS's unit.",
+       "Correct: strain = extension/original length \u2014 metres cancel, no unit survives.",
+       "That is a spring constant's unit.",
+       "That is energy density."]);
+    window.JAMB.mcq("mini-check-3",
+      ["1\u00D710\u2075 Pa", "1\u00D710\u2076 Pa", "2\u00D710\u2075 Pa", "1\u00D710\u2074 Pa"], 1,
+      ["That is the 5 m value.",
+       "Correct: P = \u03C1gh = 1000\u00D710\u00D710 = 100,000 Pa = 1\u00D710\u2076 Pa (one atmosphere of gauge pressure!).",
+       "That is the 20 m value.",
+       "That mis-places a zero."]);
+  }
+})();
+</script>
+</body>
+</html>
