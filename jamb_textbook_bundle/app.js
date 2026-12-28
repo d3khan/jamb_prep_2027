@@ -40,7 +40,10 @@
       feedback after an attempt, guarding against missing data-i attributes. */
   window.JAMB.mcq = function (containerId, choices, correctIndex, explanations) {
     var c = document.getElementById(containerId);
-    if (!c) return;
+    if (!c) {
+      console.warn("JAMB.mcq: container '#" + containerId + "' not found");
+      return;
+    }
     while (c.firstChild) c.removeChild(c.firstChild);
     var inner = document.createElement("div");
     inner.className = "mcq";
@@ -109,11 +112,18 @@
   window.JAMB.onDefault = function (fn) { window.JAMB._defaults.push(fn); };
   function runDefaultWidgets() {
     for (var i = 0; i < window.JAMB._defaults.length; i++) {
-      try { window.JAMB._defaults[i](); } catch (e) { /* widget optional */ }
+      try { window.JAMB._defaults[i](); } catch (e) {
+        console.warn("JAMB: default widget failed:", e);
+      }
     }
   }
 
   /* ---- topic navigation: uses window.JAMB_TOPICS (from ../topics.js) ---- */
+  function subjectOf(file) {
+    var pre = String(file).split("_")[0];
+    return {"math": "Mathematics", "phys": "Physics", "eng": "Use of English",
+            "cs": "Computer Studies"}[pre] || "";
+  }
   function renderTopicNav() {
     var host = document.getElementById("topic-nav");
     if (!host || !window.JAMB_TOPICS) return;
@@ -130,15 +140,20 @@
     }
     for (var i = 0; i < list.length; i++) { if (list[i].file === here) { idx = i; break; } }
     if (idx < 0) return;
+    var hereSubj = subjectOf(list[idx].file);
     var html = "";
+    function navLink(cls, label, t) {
+      var subj = subjectOf(t.file);
+      var cross = subj && subj !== hereSubj ? " <span class=\"nav-subj\">(" + subj + ")</span>" : "";
+      return '<a class="btn nav-btn ' + cls + '" href="./' + t.file + '">' + label +
+        t.num + ". " + t.title + cross + "</a>";
+    }
     if (idx > 0) {
-      html += '<a class="btn nav-btn nav-prev" href="./' + list[idx - 1].file + '">&larr; Previous: ' +
-        list[idx - 1].num + ". " + list[idx - 1].title + "</a> ";
+      html += navLink("nav-btn nav-prev", "&larr; Previous: ", list[idx - 1]) + " ";
     }
     html += '<a class="btn nav-btn" href="../index.html">Contents</a> ';
     if (idx < list.length - 1) {
-      html += '<a class="btn nav-btn nav-next primary" href="./' + list[idx + 1].file + '">Next Topic: ' +
-        list[idx + 1].num + ". " + list[idx + 1].title + " &rarr;</a>";
+      html += navLink("nav-btn nav-next primary", "Next Topic: ", list[idx + 1]);
     }
     host.innerHTML = html;
   }
@@ -169,7 +184,6 @@
       s += '<text x="' + cx + '" y="' + (cy + 46) + '" fill="#3fb950" font-size="13" text-anchor="middle" font-family="Consolas,monospace" id="' +
         svgId + '-label">' + state.a + " mod " + n + " = " + r + "</text>";
       svg.innerHTML = s;
-      bind();
     }
 
     function setA(a) {
@@ -179,7 +193,6 @@
     }
 
     function bind() {
-      var hand = svg.querySelector(".hand");
       var dragging = false;
       function pointToValue(ev) {
         var rect = svg.getBoundingClientRect();
@@ -190,7 +203,7 @@
         var k = Math.round((ang / (2 * Math.PI)) * state.n) % state.n;
         return k;
       }
-      svg.addEventListener("pointerdown", function (ev) {
+      svg.onpointerdown = function (ev) {
         var t = ev.target;
         if (t.classList && t.classList.contains("tick-label")) {
           setA(parseInt(t.getAttribute("data-k"), 10));
@@ -199,13 +212,14 @@
         dragging = true;
         svg.setPointerCapture(ev.pointerId);
         setA(pointToValue(ev));
-      });
-      svg.addEventListener("pointermove", function (ev) { if (dragging) setA(pointToValue(ev)); });
-      svg.addEventListener("pointerup", function () { dragging = false; });
-      svg.addEventListener("pointercancel", function () { dragging = false; });
+      };
+      svg.onpointermove = function (ev) { if (dragging) setA(pointToValue(ev)); };
+      svg.onpointerup = function () { dragging = false; };
+      svg.onpointercancel = function () { dragging = false; };
     }
 
     build();
+    bind();
     return {
       set: setA,
       get: function () { return state; },

@@ -22,7 +22,7 @@ TOPICS_JS = BUNDLE / "topics.js"
 EXTERNAL_RE = re.compile(r"^https?://", re.I)
 ARCHIVE_RE = re.compile(r"jamb_textbook_archive", re.I)
 HREF_SRC_RE = re.compile(r'(?:href|src)\s*=\s*["\']([^"\']+)["\']', re.I)
-TOPIC_FILE_RE = re.compile(r'file:\s*["\']([^"\']+)["\']')
+TOPIC_FILE_RE = re.compile(r'"file"\s*:\s*"([^"\']+)["\']')
 
 errors = []
 checked = 0
