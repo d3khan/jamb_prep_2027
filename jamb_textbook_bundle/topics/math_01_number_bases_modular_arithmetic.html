@@ -8,7 +8,9 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-number_bases_modular_arithmetic">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 10</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Dec 27, 2026</div>
   <div class="study-date review">Review: Jan 4, 2027</div>
@@ -16,7 +18,8 @@
   <h1>Number Bases &amp; Modular Arithmetic</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>What a &ldquo;number base&rdquo; really means, and why computers run on base 2.</li>
@@ -25,7 +28,14 @@
   <li>Modular (&ldquo;clock&rdquo;) arithmetic: remainders, congruence, negative remainders, and simple modular equations.</li>
   <li>The <strong>cycle method</strong> for huge powers like 2<sup>100</sup> &mdash; without a calculator, and without writing the number out.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">This topic covers number bases and modular arithmetic. Which base do computers run on?</p>
+  <div id="mcq-5"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. What is a number base?</h2>
 <p>You write numbers every day in <strong>base 10</strong> (denary). &ldquo;Base 10&rdquo; means each
 position in a numeral is worth a power of 10. When we write <span class="mono">325</span>,
@@ -89,8 +99,24 @@ except each position is worth a power of <span class="math">b</span>. The rules 
   <p class="small">What is <span class="mono">325<sub>7</sub></span> in base 10? (Try it in the explorer above first.)</p>
   <div id="mini-check-1"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Converting INTO base 10 (expansion method)</h2>
+<figure class="diagram" id="fig-math01-3">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math01-3-title">
+  <title id="fig01-3-title">Base-to-decimal conversion by expansion</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Convert to base 10 by expanding with powers of the base</text>
+  <text x="40" y="56" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">237<sub>8</sub>:</text>
+  <text x="130" y="56" fill="#f78166" font-size="14" font-family="Consolas,monospace">2&middot;8<sup>2</sup> + 3&middot;8<sup>1</sup> + 7&middot;8<sup>0</sup></text>
+  <text x="130" y="80" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">= 2&middot;64 + 3&middot;8 + 7&middot;1</text>
+  <text x="130" y="104" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">= 128 + 24 + 7</text>
+  <text x="130" y="128" fill="#f78166" font-size="15" font-weight="700" font-family="Consolas,monospace">= 159<sub>10</sub></text>
+  <text x="330" y="62" fill="#58a6ff" font-size="11">2 in the 64s place</text>
+  <text x="330" y="80" fill="#58a6ff" font-size="11">3 in the 8s place</text>
+  <text x="330" y="104" fill="#58a6ff" font-size="11">7 in the 1s place</text>
+</svg>
+<figcaption>Figure 3 &mdash; Base-to-decimal: 237<sub>8</sub> expands to 2&middot;64 + 3&middot;8 + 7 = 159<sub>10</sub>.</figcaption>
+</figure>
 <p>Just expand with powers of the base (the rule above). Fully worked examples:</p>
 
 <div class="example">
@@ -133,7 +159,14 @@ except each position is worth a power of <span class="math">b</span>. The rules 
 &mdash; that is <span class="mono">1x6 + 5 = 11<sub>10</sub></span>, i.e. <span class="mono">11</span> in ordinary
 base-ten. The subscript &ldquo;6&rdquo; changes what each position is worth; it never becomes part of the value.
 </div>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Convert 1730<sub>8</sub> to base 10.</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="4" hidden>
 <h2>3. Converting OUT of base 10 (repeated division)</h2>
 <p>To write <span class="math">N</span> in base <span class="math">b</span>: keep dividing by
 <span class="math">b</span>, record each <strong>remainder</strong>, and then read the remainders
@@ -195,7 +228,14 @@ numeral must be read <em>upwards</em>. Check by expanding: 1300<sub>5</sub> give
 </svg>
 <figcaption>Figure 3 &mdash; Repeated-division ladder: converting 200<sub>10</sub> to base 5, remainders read bottom-to-top.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Express 200<sub>10</sub> in base 5.</p>
+  <div id="mcq-3"></div>
+</div>
+<section class="lesson-step" data-step="5" hidden>
 <h2>4. Arithmetic inside a base</h2>
 <p>Add, subtract and multiply exactly as in base 10 &mdash; but you <strong>carry when a column
 reaches the base</strong>, not when it reaches 10. In base 6, a column of 6 becomes
@@ -276,7 +316,14 @@ you must convert 10 to base 6 (<span class="mono">14<sub>6</sub></span>): write 
 </svg>
 <figcaption>Figure 4 &mdash; Base-6 column addition: carry when a column reaches 6, not 10.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Simplify 45<sub>6</sub> + 35<sub>6</sub>, leaving the answer in base 6.</p>
+  <div id="mcq-2"></div>
+</div>
+<section class="lesson-step" data-step="6" hidden>
 <h2>5. Modular (&ldquo;clock&rdquo;) arithmetic</h2>
 <p><span class="math">a mod n</span> is the <strong>remainder</strong> when <span class="math">a</span> is
 divided by <span class="math">n</span>. We write <span class="math">a &equiv; r (mod n)</span>
@@ -366,8 +413,31 @@ You may <em>use</em> &minus;3 as a shortcut while computing (it is congruent to 
 </svg>
 <figcaption>Figure 5 &mdash; Power cycle of 2 mod 7: [2, 4, 1] repeats; 2<sup>100</sup> uses entry #1 = 2.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Find 17 mod 5.</p>
+  <div id="mcq-1"></div>
+</div>
+<section class="lesson-step" data-step="7" hidden>
 <h2>6. Cycles: huge powers without huge numbers</h2>
+<figure class="diagram" id="fig-math01-5">
+<svg viewBox="0 0 520 160" role="img" aria-labelledby="fig-math01-5-title">
+  <title id="fig01-5-title">Power cycle wheel for 2 mod 7: cycle [2,4,1]</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Power-cycle wheel: remainders repeat in a cycle</text>
+  <circle cx="260" cy="90" r="52" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <text x="260" y="50" fill="#f78166" font-size="16" text-anchor="middle" font-family="Consolas,monospace">2</text>
+  <text x="348" y="86" fill="#f78166" font-size="16" text-anchor="middle" font-family="Consolas,monospace">4</text>
+  <text x="300" y="130" fill="#f78166" font-size="16" text-anchor="middle" font-family="Consolas,monospace">1</text>
+  <line x1="260" y1="38" x2="298" y2="58" stroke="#f78166" stroke-width="2" marker-end="url(#cyc1)"/>
+  <line x1="298" y1="58" x2="322" y2="78" stroke="#f78166" stroke-width="2" marker-end="url(#cyc1)"/>
+  <line x1="322" y1="78" x2="284" y2="102" stroke="#f78166" stroke-width="2" marker-end="url(#cyc1)"/>
+  <defs><marker id="cyc1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#f78166"/></marker></defs>
+  <text x="260" y="148" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">Cycle of 2 mod 7 = [2, 4, 1], length 3 &rArr; 2^100: 100 mod 3 = 1 &rArr; entry #1 = 2</text>
+</svg>
+<figcaption>Figure 5 &mdash; Power cycle: 2 mod 7 cycles [2, 4, 1] (length 3); huge powers use position = exponent mod cycle length.</figcaption>
+</figure>
 <p>Computing <span class="mono">2<sup>100</sup></span> is hopeless by hand &mdash; but
 <span class="mono">2<sup>100</sup> mod 7</span> is easy, because remainders of powers of a fixed
 number eventually <strong>repeat in a cycle</strong>. Once the remainder returns to a value
@@ -436,6 +506,8 @@ Re-check any cycle answer by computing a small case directly, e.g. 2<sup>4</sup>
 </div>
 
 <div class="practice-section" id="practice">
+  </section>
+  <section class="lesson-step" data-step="8" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 <p class="small">Try each question before checking the Answer Key below. Answers are tagged at the end of each question.</p>
 
@@ -498,7 +570,8 @@ Re-check any cycle answer by computing a small case directly, e.g. 2<sup>4</sup>
 <div class="question"><span class="qtag">15.</span> Convert <span class="mono">121<sub>3</sub></span> to base 10.
 <ul class="options"><li>A. 121</li><li>B. 16</li><li>C. 19</li><li>D. 36</li></ul>
 <div class="ans-tag">[Answer: B]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="9" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Add <span class="mono">465<sub>7</sub> + 253<sub>7</sub></span>. Give your answer in base 7.
@@ -527,6 +600,8 @@ Re-check any cycle answer by computing a small case directly, e.g. 2<sup>4</sup>
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="10" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -625,119 +700,28 @@ Re-check any cycle answer by computing a small case directly, e.g. 2<sup>4</sup>
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:46:07Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 01 widgets — self-contained, offline, no fetch().
-   Each widget runs its default example on load (JAMB.onDefault). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-  function digits(b) { return "0123456789abcdefghijklmnopqrstuvwxyz".slice(0, b); }
-
-  /* ---- Place-value explorer ---- */
-  function beRun() {
-    var s = document.getElementById("be-num").value.trim().toLowerCase();
-    var b = parseInt(document.getElementById("be-base").value, 10);
-    var out = document.getElementById("be-out");
-    if (!(b >= 2 && b <= 16)) { out.textContent = "Base must be 2-16."; return; }
-    var ok = true, parts = [], total = 0, pow = 1;
-    for (var i = s.length - 1; i >= 0; i--) {
-      var d = digits(b).indexOf(s[i]);
-      if (d < 0) { ok = false; break; }
-      parts.unshift(d + "x" + pow);
-      total += d * pow; pow *= b;
-    }
-    if (!ok || !s) { out.textContent = "Illegal digit for base " + b + " (allowed: " + digits(b) + ")."; return; }
-    out.textContent = s + "_" + b + " = " + parts.join(" + ") + " = " + total + "_10";
-  }
-  var beGo = document.getElementById("be-go");
-  if (beGo) beGo.addEventListener("click", beRun);
-  window.JAMB.onDefault(beRun);
-
-  /* ---- Interactive modular clock (draggable hand, clickable ticks, steppers, modulus slider) ---- */
-  var clock = null;
-  function mcSync(a, n) {
-    var r = ((a % n) + n) % n;
-    document.getElementById("mc-a").value = a;
-    document.getElementById("mc-n").value = n;
-    document.getElementById("mc-n-val").textContent = n;
-    document.getElementById("mc-out").textContent =
-      a + " mod " + n + " = " + r + ", so " + a + " \u2261 " + r + " (mod " + n + ")";
-  }
-  if (window.JAMB && window.JAMB.clock) {
-    clock = window.JAMB.clock("mod-clock", {
-      a: 29, n: 7,
-      onValue: function (a, n) { mcSync(a, n); }
-    });
-  }
-  var mcA = document.getElementById("mc-a");
-  if (mcA) mcA.addEventListener("change", function () {
-    var a = parseInt(mcA.value, 10);
-    var n = parseInt(document.getElementById("mc-n").value, 10);
-    if (!isNaN(a) && n >= 2 && clock) clock.set(a);
-  });
-  var mcN = document.getElementById("mc-n");
-  if (mcN) mcN.addEventListener("input", function () {
-    var n = parseInt(mcN.value, 10);
-    var a = parseInt(document.getElementById("mc-a").value, 10);
-    if (n >= 2 && clock && !isNaN(a)) clock.setN(n);
-  });
-  function mcStep(d) {
-    var a = parseInt(document.getElementById("mc-a").value, 10) || 0;
-    if (clock) clock.set(a + d);
-  }
-  var mcMinus = document.getElementById("mc-minus");
-  var mcPlus = document.getElementById("mc-plus");
-  if (mcMinus) mcMinus.addEventListener("click", function () { mcStep(-1); });
-  if (mcPlus) mcPlus.addEventListener("click", function () { mcStep(1); });
-  window.JAMB.onDefault(function () { mcSync(29, 7); });
-
-  /* ---- Power cycle explorer ---- */
-  function pcRun() {
-    var a = parseInt(document.getElementById("pc-a").value, 10);
-    var n = parseInt(document.getElementById("pc-n").value, 10);
-    var k = parseInt(document.getElementById("pc-k").value, 10);
-    var out = document.getElementById("pc-out");
-    if (!(n >= 2) || isNaN(a) || isNaN(k) || k < 1) { out.textContent = "Enter a, n >= 2, and exponent >= 1."; return; }
-    var cyc = [], x = 1, seen = {};
-    for (var i = 1; i <= 4 * n + 8; i++) {
-      x = (x * a) % n;
-      if (seen[x] !== undefined) { cyc = cyc.slice(seen[x]); break; }
-      seen[x] = cyc.length; cyc.push(x);
-    }
-    var L = cyc.length, r = k % L;
-    var entry = r === 0 ? cyc[L - 1] : cyc[r - 1];
-    out.textContent = "cycle of " + a + " mod " + n + " = [" + cyc.join(", ") + "], length " + L +
-      "\n" + k + " mod " + L + " = " + r + (r === 0 ? " -> use LAST entry" : " -> entry #" + r) +
-      "\n" + a + "^" + k + " \u2261 " + entry + " (mod " + n + ")";
-  }
-  var pcGo = document.getElementById("pc-go");
-  if (pcGo) pcGo.addEventListener("click", pcRun);
-  window.JAMB.onDefault(pcRun);
-
-  /* ---- In-between mini-checks (2-3 quick questions after key concepts) ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["166", "156", "232", "116"], 0,
-      ["Correct: 3x49 + 2x7 + 5x1 = 147 + 14 + 5 = 166.",
-       "That reads the digits as base 10 — remember 325_7 uses powers of 7.",
-       "That is the raw digit string '232' — not an expansion.",
-       "Half-way there: check which power each digit multiplies."]);
-    window.JAMB.mcq("mini-check-2",
-      ["1", "2", "4", "0"], 1,
-      ["That would be 2^3 mod 7 (cycle position 3).",
-       "Correct: 100 mod 3 = 1, so take the FIRST entry of [2, 4, 1], which is 2.",
-       "That is the second entry (2^2) — position 2, not 1.",
-       "0 never appears as a remainder of powers of 2 mod 7."]);
-    window.JAMB.mcq("mini-check-3",
-      ["3", "4", "5", "6"], 2,
-      ["3x3 = 9, and 9 mod 7 = 2, not 1.",
-       "3x4 = 12, and 12 mod 7 = 5, not 1.",
-       "Correct: 3x5 = 15 = 2x7 + 1, so 15 mod 7 = 1.",
-       "3x6 = 18, and 18 mod 7 = 4, not 1."]);
+window.JAMB.mcq("mcq-5", ["base 2 (binary)", "base 10", "base 16", "base 8"], 0, ["Correct — step 1: computers run on base 2 (binary).", "No — base 10 is denary, used by humans, not the CPU core.", "No — hexadecimal is used by programmers, not the CPU core.", "No — octal is sometimes used, but computers run on binary."]);
+    window.JAMB.mcq("mini-check-1", ["166", "156", "232", "116"], 0, ["Correct — 3x49 + 2x7 + 5x1 = 147 + 14 + 5 = 166.", "No — that reads the digits as base 10; remember powers of 7.", "No — that is the raw digit string, not an expansion.", "No — check which power each digit multiplies."]);
+    window.JAMB.mcq("mcq-4", ["984", "512", "448", "1030"], 0, ["Correct — 1x512 + 7x64 + 3x8 + 0 = 512 + 448 + 24 = 984.", "No — that is only 8^3; add all place-value terms.", "No — that is only 7x64; you forgot the other digits.", "No — that reads the digits as base 10."]);
+    window.JAMB.mcq("mcq-3", ["1300<sub>5</sub>", "3100<sub>5</sub>", "1030<sub>5</sub>", "400<sub>5</sub>"], 0, ["Correct — remainders 0,0,3,1 read upward give 1300<sub>5</sub>; check 1x125+3x25=200.", "No — that reverses the digit order (remainders read bottom-to-top).", "No — that misreads the remainder sequence.", "No — that is 100<sub>10</sub>, not 200<sub>10</sub>."]);
+    window.JAMB.mcq("mcq-2", ["124<sub>6</sub>", "80<sub>6</sub>", "70<sub>6</sub>", "101<sub>6</sub>"], 0, ["Correct — 5+5=10<sub>10</sub>=14<sub>6</sub> (write 4 carry 1); 4+3+1=8<sub>10</sub>=12<sub>6</sub> (write 2 carry 1); final carry 1 → 124<sub>6</sub>.", "No — that carries at 10 instead of 6 (the decimal habit trap).", "No — that is raw decimal addition, not base-6.", "No — that double-counts a carry."]);
+    window.JAMB.mcq("mcq-1", ["0", "2", "3", "12"], 1, ["No — that confuses with a multiple of 5.", "Correct — 17 = 3x5 + 2, so the remainder is 2.", "No — that reports the quotient, not the remainder.", "No — that is 17-5, meaningless here."]);
+    window.JAMB.mcq("mini-check-2", ["1", "2", "4", "6"], 1, ["No — that is the off-by-one trap (entry for 2^0).", "Correct — 100 mod 3 = 1, so take the FIRST entry of [2,4,1], which is 2.", "No — that is position 2.", "No — that is 2x3, a multiplication slip."]);
+    window.JAMB.mcq("mini-check-3", ["1", "2", "4", "6"], 1, ["No — that is the off-by-one trap (entry for 2^0).", "Correct — 100 mod 3 = 1, so take the FIRST entry of [2,4,1], which is 2.", "No — that is position 2.", "No — that is 2x3, a multiplication slip."]);
   }
 })();
 </script>

@@ -1,19 +1,16 @@
 /* JAMB 2027 bundle — theme toggle, shared interactive helpers, topic navigation.
-   Relative-only, no fetch(), localStorage-safe on file://. */
+   Relative-only, no fetch(), no storage on file://. */
 (function () {
   "use strict";
-  var KEY = "jamb-theme";
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     var btn = document.getElementById("theme-toggle");
     if (btn) btn.textContent = "Theme: " + theme;
-    try { localStorage.setItem(KEY, theme); } catch (e) { /* file:// storage may fail; ignore */ }
   }
 
   function currentTheme() {
-    var t = null;
-    try { t = localStorage.getItem(KEY); } catch (e) { /* ignore */ }
+    var t = document.documentElement.getAttribute("data-theme");
     return t === "light" ? "light" : "dark";
   }
 
@@ -30,6 +27,7 @@
     runDefaultWidgets();
     if (window.JAMB.widgets) window.JAMB.widgets.mountAll();
     createCalculator();
+    initLessonSteps();
   });
 
   window.JAMB = window.JAMB || {};
@@ -114,7 +112,7 @@
   function runDefaultWidgets() {
     for (var i = 0; i < window.JAMB._defaults.length; i++) {
       try { window.JAMB._defaults[i](); } catch (e) {
-        console.warn("JAMB: default widget failed:", e);
+        console.warn("[JAMB widget] default widget failed:", e);
       }
     }
   }
@@ -385,5 +383,83 @@
       panel.style.right = "auto"; panel.style.bottom = "auto";
     });
     window.addEventListener("mouseup", function () { dragging = false; panel.style.cursor = ""; });
+  };
+  /* ---- step navigation runtime: wraps .lesson-step sections ----
+     Step 1 visible, rest hidden; Prev/Next buttons; "Done" on last step
+     is in-memory only and resets on every page load. No storage. */
+  function initLessonSteps() {
+    var lesson = document.querySelector(".lesson");
+    if (!lesson) return;
+
+    var steps = Array.prototype.slice.call(
+      lesson.querySelectorAll(".lesson-step")
+    );
+    var prev = lesson.querySelector("#lesson-prev");
+    var next = lesson.querySelector("#lesson-next");
+    var progress = lesson.querySelector(".lesson-progress");
+    var current = 0;
+
+    function show(i) {
+      current = Math.max(0, Math.min(steps.length - 1, i));
+      steps.forEach(function (s, idx) { s.hidden = idx !== current; });
+      if (progress) {
+        progress.textContent = "Step " + (current + 1) + " of " + steps.length;
+      }
+      if (prev) prev.disabled = current === 0;
+      if (next) {
+        next.disabled = false;
+        next.textContent = current === steps.length - 1 ? "Done" : "Next &rarr;";
+      }
+      if (steps[current]) steps[current].scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    if (prev) prev.addEventListener("click", function () { show(current - 1); });
+    if (next) next.addEventListener("click", function () {
+      if (current < steps.length - 1) show(current + 1);
+      else { next.disabled = true; next.textContent = "Done"; }
+    });
+
+    show(0);
+  }
+
+  /* ---- short answer helper: numerical / short text answers (Pattern B) ----
+     opts: { answers: [...], hint: "...", explain: "..." } */
+  window.JAMB.shortAnswer = function (containerId, opts) {
+    var container = document.getElementById(containerId);
+    if (!container) { console.warn("[JAMB.shortAnswer] missing", containerId); return; }
+
+    var input = document.createElement("input");
+    input.type = "text";
+    input.className = "sa-input";
+    input.setAttribute("aria-label", "Your answer");
+    var check = document.createElement("button");
+    check.type = "button";
+    check.textContent = "Check";
+    var fb = document.createElement("div");
+    fb.className = "mcq-fb sa-fb";
+    fb.setAttribute("aria-live", "polite");
+
+    container.appendChild(input);
+    container.appendChild(check);
+    container.appendChild(fb);
+
+    function normalise(s) {
+      return String(s).trim().toLowerCase().replace(/\s+/g, " ");
+    }
+    check.addEventListener("click", function () {
+      var given = normalise(input.value);
+      if (!given) { fb.textContent = "Type an answer first."; fb.className = "mcq-fb sa-fb wrong"; return; }
+      var ok = opts.answers.some(function (a) { return normalise(a) === given; });
+      if (ok) {
+        fb.textContent = "Correct. " + (opts.explain || "");
+        fb.className = "mcq-fb sa-fb correct";
+      } else {
+        fb.textContent = "Not quite. " + (opts.hint || "Try again.");
+        fb.className = "mcq-fb sa-fb wrong";
+      }
+    });
+    input.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); check.click(); }
+    });
   };
 })();

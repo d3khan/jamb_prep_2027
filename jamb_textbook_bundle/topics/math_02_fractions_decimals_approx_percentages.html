@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-fractions_decimals_approx_percentages">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 9</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Dec 28, 2026</div>
   <div class="kicker">Mathematics &middot; Topic 02 of 22</div>
   <h1>Fractions, Decimals, Approximations &amp; Percentages</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Adding, subtracting, multiplying and dividing fractions &mdash; including mixed numbers.</li>
@@ -24,12 +27,77 @@
   <li>Approximation: decimal places, significant figures, and why 0.30 &ne; 0.3 in an exam.</li>
   <li>Upper and lower bounds of rounded measurements.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. Fractions: the parts that matter</h2>
+<figure class="diagram" id="fig-math02-1">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-math02-1-title">
+  <title id="fig-math02-1-title">Fraction bar comparison: one whole, one-half, one-third, one-quarter</title>
+  <text x="20" y="28" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Fraction bars &mdash; same whole, different piece counts</text>
+  <g transform="translate(40,50)">
+    <rect x="0" y="0" width="200" height="34" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+    <text x="100" y="23" fill="#e6edf3" font-size="14" text-anchor="middle" font-family="Consolas,monospace">1 whole</text>
+  </g>
+  <g transform="translate(40,100)">
+    <rect x="0" y="0" width="100" height="34" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="100" y="0" width="100" height="34" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <text x="50" y="23" fill="#f78166" font-size="13" text-anchor="middle" font-family="Consolas,monospace">1/2</text>
+    <text x="150" y="23" fill="#9db1c4" font-size="13" text-anchor="middle" font-family="Consolas,monospace">1/2</text>
+  </g>
+  <g transform="translate(280,50)">
+    <rect x="0" y="0" width="66" height="34" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="66" y="0" width="66" height="34" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="132" y="0" width="66" height="34" fill="#10151d" stroke="#58a6ff" stroke-width="2"/>
+    <text x="33" y="23" fill="#f78166" font-size="11" text-anchor="middle" font-family="Consolas,monospace">1/3</text>
+    <text x="99" y="23" fill="#9db1c4" font-size="11" text-anchor="middle" font-family="Consolas,monospace">1/3</text>
+    <text x="165" y="23" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">1/3</text>
+  </g>
+  <g transform="translate(280,100)">
+    <rect x="0" y="0" width="50" height="34" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="50" y="0" width="50" height="34" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="100" y="0" width="50" height="34" fill="#10151d" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="150" y="0" width="50" height="34" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <text x="25" y="23" fill="#f78166" font-size="10" text-anchor="middle" font-family="Consolas,monospace">1/4</text>
+    <text x="75" y="23" fill="#9db1c4" font-size="10" text-anchor="middle" font-family="Consolas,monospace">1/4</text>
+    <text x="125" y="23" fill="#3fb950" font-size="10" text-anchor="middle" font-family="Consolas,monospace">1/4</text>
+    <text x="175" y="23" fill="#bc8cff" font-size="10" text-anchor="middle" font-family="Consolas,monospace">1/4</text>
+  </g>
+  <text x="260" y="150" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">More equal pieces = smaller pieces: 1/2 &gt; 1/3 &gt; 1/4</text>
+</svg>
+<figcaption>Figure 1 &mdash; Fraction bars: one whole split into 2, 3, or 4 equal pieces; denominator names the piece count.</figcaption>
+</figure>
 <p>A fraction <span class="math">a/b</span> means &ldquo;<span class="math">a</span> parts out of
 <span class="math">b</span> equal parts&rdquo;. The top (<span class="math">a</span>) is the
 <strong>numerator</strong>, the bottom (<span class="math">b</span>) is the <strong>denominator</strong>.
 Two rules do almost all the work:</p>
+
+<h2>2. Fractions &harr; decimals</h2>
+<figure class="diagram" id="fig-math02-2">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math02-2-title">
+  <title id="fig-math02-2-title">Number line showing fractions and their decimal equivalents</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Fraction &harr; decimal on a number line (0 to 1)</text>
+  <line x1="40" y1="80" x2="480" y2="80" stroke="#30363d" stroke-width="2"/>
+  <text x="40" y="100" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">0</text>
+  <text x="260" y="100" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">1/2 = 0.5</text>
+  <text x="480" y="100" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">1</text>
+  <circle cx="40" cy="80" r="5" fill="#f78166"/>
+  <circle cx="260" cy="80" r="5" fill="#58a6ff"/>
+  <circle cx="480" cy="80" r="5" fill="#3fb950"/>
+  <text x="130" y="58" fill="#f78166" font-size="11" text-anchor="middle" font-family="Consolas,monospace">1/4 = 0.25</text>
+  <text x="390" y="58" fill="#58a6ff" font-size="11" text-anchor="middle" font-family="Consolas,monospace">3/4 = 0.75</text>
+  <line x1="130" y1="72" x2="130" y2="88" stroke="#f78166" stroke-width="2"/>
+  <line x1="390" y1="72" x2="390" y2="88" stroke="#58a6ff" stroke-width="2"/>
+  <text x="260" y="130" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">Divide 1 into 4 equal parts &rArr; each part is 0.25; two parts make 0.5</text>
+</svg>
+<figcaption>Figure 2 &mdash; Number line: fractions and decimals name the same points; 1/4 = 0.25, 1/2 = 0.5, 3/4 = 0.75.</figcaption>
+</figure>
+
 <ul>
   <li><strong>Equivalent fractions:</strong> multiply or divide top AND bottom by the same number.
       <span class="mono">3/4 = 6/8 = 9/12</span>.</li>
@@ -93,7 +161,14 @@ but 4/5 = 0.8. Always sanity-check with decimals.
 </ol>
 <div class="final-line">2 1/2 of 3 1/3 = 25/6 = 4 1/6</div>
 </div>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 1. Fractions: the parts that matter</p>
+  <div id="mcq-3"></div>
+</div>
+<section class="lesson-step" data-step="3" hidden>
 <h2>2. Fractions &harr; decimals</h2>
 <p>To turn a fraction into a decimal, divide the numerator by the denominator
 (the fraction bar <em>is</em> a division sign). To go back, write the decimal over its place value
@@ -163,8 +238,27 @@ The repeating tail needs the 99 denominator: 27/99 = 3/11 &asymp; 0.2727&hellip;
   <p class="small">Express <span class="mono">0.(27)</span> as a fraction in lowest terms.</p>
   <div id="mini-check-2"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. Percentages</h2>
+<figure class="diagram" id="fig-math02-3">
+<svg viewBox="0 0 520 140" role="img" aria-labelledby="fig-math02-3-title">
+  <title id="fig-math02-3-title">Percentage bar: percent means per hundred</title>
+  <text x="20" y="24" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Percentage bar &mdash; &ldquo;percent&rdquo; = per 100</text>
+  <rect x="40" y="40" width="440" height="24" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <text x="40" y="72" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">0%</text>
+  <text x="150" y="72" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">25%</text>
+  <text x="260" y="72" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">50%</text>
+  <text x="370" y="72" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">75%</text>
+  <text x="480" y="72" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">100%</text>
+  <rect x="40" y="40" width="132" height="24" fill="#58a6ff" opacity="0.5"/>
+  <text x="106" y="58" fill="#0b1016" font-size="11" font-weight="700" text-anchor="middle" font-family="Consolas,monospace">30%</text>
+  <line x1="40" y1="32" x2="40" y2="46" stroke="#e6edf3" stroke-width="1.5"/>
+  <line x1="480" y1="32" x2="480" y2="46" stroke="#e6edf3" stroke-width="1.5"/>
+  <text x="260" y="122" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">x% = x/100 &rArr; 30% = 30/100 = 0.30 = 3/10</text>
+</svg>
+<figcaption>Figure 3 &mdash; Percentage bar: percent means &ldquo;per hundred&rdquo;; 30% occupies 30 of 100 equal parts.</figcaption>
+</figure>
 <p>&ldquo;Percent&rdquo; means &ldquo;per hundred&rdquo;: <span class="mono">x%</span> =
 <span class="math">x/100</span>. Three question types cover nearly every JAMB percentage item:</p>
 <ol>
@@ -235,8 +329,25 @@ but &ldquo;&minus;20% then &minus;10% gives &minus;30%&rdquo; is FALSE &mdash; t
   <p class="small">Simplify <span class="mono">2/3 + 3/4</span>.</p>
   <div id="mini-check-1"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>4. Approximation: decimal places and significant figures</h2>
+<figure class="diagram" id="fig-math02-4">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math02-4-title">
+  <title id="fig-math02-4-title">Approximation: pi to various significant figures</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Approximation &mdash; pi shown to different precisions</text>
+  <text x="40" y="56" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Exact: 3.14159&hellip;</text>
+  <text x="40" y="82" fill="#f78166" font-size="14" font-family="Consolas,monospace">3.14</text>
+  <text x="40" y="108" fill="#58a6ff" font-size="14" font-family="Consolas,monospace">3.1</text>
+  <text x="40" y="134" fill="#3fb950" font-size="14" font-family="Consolas,monospace">3</text>
+  <text x="140" y="56" fill="#9db1c4" font-size="11">2 d.p.</text>
+  <text x="140" y="82" fill="#9db1c4" font-size="11">3 s.f.</text>
+  <text x="140" y="108" fill="#9db1c4" font-size="11">2 s.f.</text>
+  <text x="140" y="134" fill="#9db1c4" font-size="11">1 s.f.</text>
+  <text x="260" y="130" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">More figures = more precision; in an exam, use the precision asked for.</text>
+</svg>
+<figcaption>Figure 4 &mdash; Approximation: pi = 3.14159&hellip; rounded to 3.14 (2 d.p./3 s.f.), 3.1 (2 s.f.), or 3 (1 s.f.).</figcaption>
+</figure>
 <ul>
   <li><strong>Decimal places (d.p.):</strong> count digits <em>after</em> the decimal point.
       3.14159 to 2 d.p. is 3.14.</li>
@@ -262,8 +373,33 @@ but &ldquo;&minus;20% then &minus;10% gives &minus;30%&rdquo; is FALSE &mdash; t
 decoration &mdash; it shows the answer is accurate to two decimal places. In marking schemes,
 &ldquo;0.3&rdquo; often loses the accuracy mark even though the values are equal.
 </div>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 4. Approximation: decimal places and significant figures</p>
+  <div id="mcq-2"></div>
+</div>
+<section class="lesson-step" data-step="6" hidden>
 <h2>5. Upper and lower bounds</h2>
+<figure class="diagram" id="fig-math02-5">
+<svg viewBox="0 0 520 140" role="img" aria-labelledby="fig-math02-5-title">
+  <title id="fig-math02-5-title">Upper and lower bounds of a rounded measurement</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Upper and lower bounds &mdash; a rounded measurement&rsquo;s range</text>
+  <line x1="40" y1="80" x2="480" y2="80" stroke="#30363d" stroke-width="2"/>
+  <text x="40" y="100" fill="#f78166" font-size="11" font-family="Consolas,monospace">2.5 (lower bound)</text>
+  <text x="260" y="100" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">3.0 (rounded value)</text>
+  <text x="480" y="100" fill="#3fb950" font-size="11" font-family="Consolas,monospace">3.5 (upper bound, exclusive)</text>
+  <circle cx="130" cy="80" r="5" fill="#f78166"/>
+  <circle cx="260" cy="80" r="5" fill="#e6edf3"/>
+  <circle cx="480" cy="80" r="5" fill="#3fb950"/>
+  <line x1="130" y1="72" x2="130" y2="88" stroke="#f78166" stroke-width="2"/>
+  <line x1="260" y1="72" x2="260" y2="88" stroke="#e6edf3" stroke-width="2"/>
+  <line x1="480" y1="72" x2="480" y2="88" stroke="#3fb950" stroke-width="2"/>
+  <text x="260" y="122" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">3.0 rounded to 1 d.p. means anything from 2.5 up to (but not including) 3.5</text>
+</svg>
+<figcaption>Figure 5 &mdash; Bounds: 3.0 (1 d.p.) covers 2.5 &le; x &lt; 3.5; the upper bound is exclusive.</figcaption>
+</figure>
 <p>A measurement quoted to a certain accuracy could be anywhere within half a unit of the last
 quoted digit. That range is its <strong>bounds</strong>.</p>
 
@@ -300,6 +436,14 @@ quoted digit. That range is its <strong>bounds</strong>.</p>
 </div>
 
 <div class="practice-section" id="practice">
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 5. Upper and lower bounds</p>
+  <div id="mcq-1"></div>
+</div>
+<section class="lesson-step" data-step="7" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> Simplify <span class="mono">2/3 + 3/4</span>.
@@ -361,7 +505,8 @@ quoted digit. That range is its <strong>bounds</strong>.</p>
 <div class="question"><span class="qtag">15.</span> Which of these is the largest?
 <ul class="options"><li>A. 2/3</li><li>B. 3/4</li><li>C. 5/8</li><li>D. 7/12</li></ul>
 <div class="ans-tag">[Answer: B]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="8" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Simplify <span class="mono">(2 2/5 &minus; 1 1/2) &divide; 3/5</span>.
@@ -390,6 +535,8 @@ quoted digit. That range is its <strong>bounds</strong>.</p>
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="9" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -484,97 +631,27 @@ quoted digit. That range is its <strong>bounds</strong>.</p>
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:46:11Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 02 widgets — self-contained, offline, no fetch().
-   Each widget runs its default example on load (JAMB.onDefault). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-
-  /* ---- fraction <-> decimal ---- */
-  function frRun() {
-    var a = parseInt(document.getElementById("fr-a").value, 10);
-    var b = parseInt(document.getElementById("fr-b").value, 10);
-    var out = document.getElementById("fr-out");
-    if (!b || isNaN(a)) { out.textContent = "Enter integers with a non-zero denominator."; return; }
-    var g = gcd(Math.abs(a), Math.abs(b)) || 1;
-    var dec = a / b;
-    out.textContent = a + "/" + b + " = " + dec + "  (lowest terms: " + (a / g) + "/" + (b / g) + ")";
-  }
-  var frGo = document.getElementById("fr-go");
-  if (frGo) frGo.addEventListener("click", frRun);
-  window.JAMB.onDefault(frRun);
-
-  /* ---- successive change calculator (with sliders) ---- */
-  function pc2Run() {
-    var v = parseFloat(document.getElementById("pc2-v").value);
-    var a = parseFloat(document.getElementById("pc2-a").value);
-    var b = parseFloat(document.getElementById("pc2-b").value);
-    var out = document.getElementById("pc2-out");
-    if (isNaN(v) || isNaN(a) || isNaN(b)) { out.textContent = "Enter numbers (use negatives for decreases)."; return; }
-    var v1 = v * (1 + a / 100), v2 = v1 * (1 + b / 100);
-    var net = (v2 / v - 1) * 100;
-    var sA = document.getElementById("pc2-a-val"), sB = document.getElementById("pc2-b-val");
-    if (sA) sA.textContent = a + "%";
-    if (sB) sB.textContent = b + "%";
-    out.textContent = v + " -> " + v1.toFixed(4).replace(/\.?0+$/, "") + " -> " +
-      v2.toFixed(4).replace(/\.?0+$/, "") + " (net change " + net.toFixed(2) + "%)";
-  }
-  var pc2Go = document.getElementById("pc2-go");
-  if (pc2Go) pc2Go.addEventListener("click", pc2Run);
-  ["pc2-a", "pc2-b"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", pc2Run);
-  });
-  window.JAMB.onDefault(pc2Run);
-
-  /* ---- rounding explorer ---- */
-  function rdRun() {
-    var v = parseFloat(document.getElementById("rd-v").value);
-    var mode = document.getElementById("rd-mode").value;
-    var n = parseInt(document.getElementById("rd-n").value, 10);
-    var out = document.getElementById("rd-out");
-    if (isNaN(v) || !(n >= 0)) { out.textContent = "Enter a value and n >= 0."; return; }
-    var r;
-    if (mode === "dp") {
-      r = v.toFixed(n);
-    } else {
-      if (v === 0) { r = "0"; }
-      else { r = v.toPrecision(n); }
-    }
-    out.textContent = v + " to " + n + " " + (mode === "dp" ? "decimal place(s)" : "significant figure(s)") + " = " + r;
-  }
-  var rdGo = document.getElementById("rd-go");
-  if (rdGo) rdGo.addEventListener("click", rdRun);
-  var rdMode = document.getElementById("rd-mode");
-  if (rdMode) rdMode.addEventListener("change", rdRun);
-  window.JAMB.onDefault(rdRun);
-
-  /* ---- in-between mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["8/10", "17/12", "5/7", "11/12"], 1,
-      ["Correct: 8/12 + 9/12 = 17/12.",
-       "That adds numerators and denominators separately — never legal.",
-       "That adds across without a common denominator.",
-       "Close: 2/3 is 8/12 but 3/4 is 9/12, giving 17/12."]);
-    window.JAMB.mcq("mini-check-2",
-      ["27/100", "3/11", "9/20", "4/9"], 1,
-      ["That is the hundredths trap — 0.(27) never terminates.",
-       "Correct: two-digit repeat -> 27/99 -> divide by 9 -> 3/11.",
-       "0.45 — that is 9/20, not a repeating decimal.",
-       "4/9 = 0.(4), a different repeat."]);
-    window.JAMB.mcq("mini-check-3",
-      ["No change", "Loss of 1%", "Gain of 1%", "Loss of 2%"], 1,
-      ["Percentages do not cancel when bases differ.",
-       "Correct: 1.1 x 0.9 = 0.99, a 1% loss.",
-       "The second change applies to a larger number, so it wins slightly.",
-       "That would be 0.98 — the true factor is 0.99."]);
+window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-4", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

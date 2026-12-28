@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-variation">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 7</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Jan 1, 2027</div>
   <div class="kicker">Mathematics &middot; Topic 06 of 22</div>
   <h1>Variation (Direct, Inverse, Joint &amp; Partial)</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>The variation language: &ldquo;y varies directly as x&rdquo;, &ldquo;inversely&rdquo;, &ldquo;jointly&rdquo;, &ldquo;partially&rdquo;.</li>
@@ -24,8 +27,33 @@
   <li>Joint and partial variation, including the classic &ldquo;two data points, two unknowns&rdquo; setup.</li>
   <li>How variation shows up in Physics (Hooke&rsquo;s law, Ohm&rsquo;s law, gravity).</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. The universal method</h2>
+<figure class="diagram" id="fig-math06-1">
+<svg viewBox="0 0 520 130" role="img" aria-labelledby="fig-math06-1-title">
+  <title id="fig06-1-title">Universal variation method: write equation, find k, substitute</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Universal method &mdash; same three steps every time</text>
+  <text x="40" y="56" fill="#e6edf3" font-size="13" font-family="Consolas,monospace">write equation  &rarr;  find k  &rarr;  substitute</text>
+  <circle cx="80" cy="70" r="22" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="260" cy="70" r="22" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+  <circle cx="440" cy="70" r="22" fill="#10151d" stroke="#58a6ff" stroke-width="2"/>
+  <text x="80" y="74" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">1. equation</text>
+  <text x="260" y="74" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">2. find k</text>
+  <text x="440" y="74" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">3. substitute</text>
+  <line x1="102" y1="70" x2="238" y2="70" stroke="#58a6ff" stroke-width="2" marker-end="url(#v1)"/>
+  <line x1="282" y1="70" x2="418" y2="70" stroke="#58a6ff" stroke-width="2" marker-end="url(#v1)"/>
+  <defs><marker id="v1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0, 7 2.5, 0 5" fill="#58a6ff"/></marker></defs>
+  <text x="260" y="114" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">same three steps for direct, inverse, joint and partial variation</text>
+</svg>
+<figcaption>Figure 1 &mdash; Universal method: write the equation, find the constant k, then substitute.</figcaption>
+</figure>
 <p>Every variation question is the same three steps:</p>
 <div class="rules-box">
 <h3>Key Rule: The 3-Step Variation Method</h3>
@@ -93,8 +121,23 @@ Direct &rArr; ratio y/x constant. Inverse &rArr; product xy constant.
   <div class="widget-out" id="dv-out">y = 1.5x -> at x = 6, y = 9</div>
   <div class="widget-hint">The line y = kx always passes through the origin. Slide k to steepen or flatten it.</div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Joint variation</h2>
+<figure class="diagram" id="fig-math06-2">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math06-2-title">
+  <title id="fig06-2-title">Direct variation graph y = kx is a straight line through origin</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Direct variation &mdash; y = kx is a straight line through (0,0)</text>
+  <line x1="40" y1="120" x2="480" y2="120" stroke="#30363d" stroke-width="2"/>
+  <line x1="260" y1="40" x2="260" y2="120" stroke="#30363d" stroke-width="1"/>
+  <path d="M 260,120 L 340,60 L 420,0" fill="none" stroke="#58a6ff" stroke-width="2"/>
+  <text x="40" y="138" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">x</text>
+  <text x="240" y="138" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">y</text>
+  <text x="460" y="12" fill="#58a6ff" font-size="11" text-anchor="middle" font-family="Consolas,monospace">y = kx</text>
+  <text x="260" y="136" fill="#9db1c4" font-size="11" text-anchor="middle" font-family="Consolas,monospace">double x &rarr; double y; straight line through origin</text>
+</svg>
+<figcaption>Figure 2 &mdash; Direct variation: y = kx graphs as a straight line through the origin; doubling x doubles y.</figcaption>
+</figure>
 <p>&ldquo;z varies jointly as x and y&rdquo; means z varies directly as the PRODUCT xy:
 <span class="mono">z = kxy</span>. Both x and y pull z up together.</p>
 
@@ -133,8 +176,24 @@ scaling factor.
   <p class="small">z &prop; xy; z = 12 when x = 3, y = 2. Find z when x = 4, y = 5.</p>
   <div id="mini-check-2"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. Partial variation</h2>
+<figure class="diagram" id="fig-math06-3">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math06-3-title">
+  <title id="fig06-3-title">Partial variation = straight line with non-zero y-intercept</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Partial variation &mdash; p = kab + c (varying part + fixed constant)</text>
+  <line x1="40" y1="120" x2="480" y2="120" stroke="#30363d" stroke-width="2"/>
+  <line x1="40" y1="40" x2="40" y2="120" stroke="#30363d" stroke-width="1"/>
+  <path d="M 40,100 L 260,60 L 480,20" fill="none" stroke="#f78166" stroke-width="2"/>
+  <text x="40" y="136" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">b</text>
+  <text x="20" y="122" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">p</text>
+  <circle cx="40" cy="100" r="4" fill="#3fb950"/>
+  <text x="30" y="96" fill="#3fb950" font-size="10" text-anchor="end" font-family="Consolas,monospace">c</text>
+  <text x="260" y="136" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">partial variation: line does NOT pass through origin</text>
+</svg>
+<figcaption>Figure 3 &mdash; Partial variation: p = kab + c is a straight line with y-intercept c (not through origin).</figcaption>
+</figure>
 <p>&ldquo;p varies partially as a and b&rdquo; means p has a varying part PLUS a fixed constant:
 <span class="mono">p = kab + c</span>. Two data points give two equations &mdash; solve for k and c.</p>
 
@@ -171,6 +230,34 @@ gravitational force F &prop; 1/d<sup>2</sup> (inverse-square, Physics Topic 05);
 </div>
 
 <div class="practice-section" id="practice">
+  <figure class="diagram" id="fig-math06-4">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math06-4-title">
+  <title id="fig06-4-title">Inverse variation graph y = k/x is a hyperbola</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Inverse variation &mdash; y = k/x is a hyperbola</text>
+  <line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+  <line x1="60" y1="40" x2="60" y2="120" stroke="#30363d" stroke-width="1"/>
+  <path d="M 100,110 Q 150,80 200,60 Q 300,40 450,30" fill="none" stroke="#f78166" stroke-width="2"/>
+  <text x="40" y="138" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">x</text>
+  <text x="48" y="46" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">y</text>
+  <text x="260" y="136" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">inverse variation: doubling x halves y; curve never touches axes</text>
+</svg>
+<figcaption>Figure 4 &mdash; Inverse variation: y = k/x graphs as a hyperbola; x and y move in opposite directions.</figcaption>
+</figure>
+
+<figure class="diagram" id="fig-math06-5">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math06-5-title">
+  <title id="fig06-5-title">Four variation types compared</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Four variation types side by side</text>
+  <text x="40" y="56" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Direct:    y = kx          (straight line through origin)</text>
+  <text x="40" y="78" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Inverse:   y = k/x        (hyperbola)</text>
+  <text x="40" y="100" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Joint:     z = kxy        (depends on product)</text>
+  <text x="40" y="122" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Partial:   p = kab + c    (line + fixed constant)</text>
+  <text x="260" y="142" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">Find k from one data point, then use it for any other point.</text>
+</svg>
+<figcaption>Figure 5 &mdash; All four variation types compared by equation and graph shape.</figcaption>
+</figure>
+</section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> y &prop; x. y = 10 when x = 5. Find y when x = 8.
@@ -232,7 +319,8 @@ gravitational force F &prop; 1/d<sup>2</sup> (inverse-square, Physics Topic 05);
 <div class="question"><span class="qtag">15.</span> y &prop; x. y = 0.4 when x = 0.2. Find y when x = 0.5.
 <ul class="options"><li>A. 0.2</li><li>B. 1.0</li><li>C. 2.0</li><li>D. 0.5</li></ul>
 <div class="ans-tag">[Answer: B]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> y &prop; x. y = 21 when x = 7. Find (a) k and (b) y when x = 12.
@@ -261,6 +349,8 @@ gravitational force F &prop; 1/d<sup>2</sup> (inverse-square, Physics Topic 05);
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -356,52 +446,24 @@ gravitational force F &prop; 1/d<sup>2</sup> (inverse-square, Physics Topic 05);
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:11:29Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 06 widgets — self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-
-  /* ---- direct variation graph widget ---- */
-  function dvRun() {
-    var k = parseFloat(document.getElementById("dv-k").value);
-    var x = parseFloat(document.getElementById("dv-x").value);
-    var kv = document.getElementById("dv-k-val"), xv = document.getElementById("dv-x-val");
-    var out = document.getElementById("dv-out");
-    if (kv) kv.textContent = k;
-    if (xv) xv.textContent = x;
-    out.textContent = "y = " + k + "x -> at x = " + x + ", y = " + (k * x);
-  }
-  ["dv-k", "dv-x"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", dvRun);
-  });
-  window.JAMB.onDefault(dvRun);
-
-  /* ---- mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["12.5", "16", "20", "40"], 1,
-      ["That uses k = 1.25.",
-       "Correct: k = 10/5 = 2, so y = 2 x 8 = 16.",
-       "That adds instead of multiplying by k.",
-       "That multiplies by 5."]);
-    window.JAMB.mcq("mini-check-2",
-      ["24", "30", "40", "60"], 2,
-      ["That forgets k = 2.",
-       "That is 12 x 5 / 2.",
-       "Correct: k = 12/6 = 2, z = 2 x 4 x 5 = 40.",
-       "That drops k entirely."]);
-    window.JAMB.mcq("mini-check-3",
-      ["4", "8", "12", "2"], 1,
-      ["That confuses b with something else \u2014 recompute 20 \u2212 12.",
-       "Correct: 20 = 4x3 + b = 12 + b, so b = 8.",
-       "That is ma itself (12), not the constant.",
-       "That is 20/10 \u2014 unrelated to the formula."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-4", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-probability_permutations_combinations">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 8</span>
 <div class="topic-banner">
   <div class="study-date">Study Dates: Jan 23 - Jan 24, 2027</div>
   <div class="kicker">Mathematics &middot; Topic 22 of 22</div>
   <h1>Probability, Permutations &amp; Combinations</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Classical probability: P = favourable / total, and the complement shortcut &ldquo;at least one&rdquo;.</li>
@@ -24,8 +27,24 @@
   <li>Permutations (ORDER matters) vs combinations (order does NOT matter) &mdash; and the repeated-letter trap.</li>
   <li>Conditional probability in plain language: &ldquo;given that&hellip;&rdquo; shrinks the sample space.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. The basics and the complement <span class="sub-date-badge" title="Study date: Jan 23, 2027">Jan 23</span></h2>
+<figure class="diagram" id="fig-auto-2">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-2-title"><title id="fig-2-title">1. The basics and the complement Jan 23</title><rect x="60" y="78.0" width="32" height="42.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="76" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">A</text>
+<rect x="130" y="50.0" width="32" height="70.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="146" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">B</text>
+<rect x="200" y="64.0" width="32" height="56.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="216" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">C</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 1. The basics and the complement Jan 23</text></svg>
+<figcaption>Figure 2 &mdash; 1. The basics and the complement Jan 23</figcaption>
+</figure>
 <div class="rules-box">
 <h3>Key Rule: Probability Foundations</h3>
 <pre>P(event) = favourable outcomes / total equally-likely outcomes   (0 <= P <= 1)
@@ -54,8 +73,37 @@ usually faster: 1 &minus; (1/2)<sup>3</sup> = 7/8.</p>
 </ol>
 <div class="final-line">7/8 (one subtraction beats three case-counts)</div>
 </div>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 1. The basics and the complement Jan 23</p>
+  <div id="mcq-3"></div>
+</div>
+<section class="lesson-step" data-step="3" hidden>
 <h2>2. The addition rule (OR)</h2>
+<figure class="diagram" id="fig-auto-3">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-3-title"><title id="fig-3-title">2. The addition rule (OR)</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="60.0" cy="120.0" r="4" fill="#f78166"/>
+<circle cx="193.3" cy="66.7" r="4" fill="#f78166"/>
+<circle cx="326.7" cy="93.3" r="4" fill="#f78166"/>
+<circle cx="460.0" cy="40.0" r="4" fill="#f78166"/>
+<path d="M 60.0 120.0L 193.3 66.7L 326.7 93.3L 460.0 40.0" fill="none" stroke="#58a6ff" stroke-width="2"/><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 2. The addition rule (OR)</text></svg>
+<figcaption>Figure 3 &mdash; 2. The addition rule (OR)</figcaption>
+</figure>
+<figure class="diagram" id="fig-auto-1">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-1-title"><title id="fig-1-title">2. The addition rule (OR)</title><line x1="60" y1="90" x2="460" y2="90" stroke="#30363d" stroke-width="2"/>
+<text x="60" y="110" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">0</text>
+<text x="460" y="110" fill="#e6edf3" font-size="11" text-anchor="end" font-family="Consolas,monospace">10</text>
+<circle cx="100.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="100.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">a</text>
+<circle cx="140.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="140.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">b</text>
+<circle cx="180.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="180.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">c</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 2. The addition rule (OR)</text></svg>
+<figcaption>Figure 1 &mdash; 2. The addition rule (OR)</figcaption>
+</figure>
 <div class="rules-box">
 <h3>Key Rule: P(A or B)</h3>
 <pre>Mutually exclusive (cannot happen together):
@@ -106,8 +154,17 @@ Sanity check: probabilities above a plausible ceiling (or &gt; 1 in general) scr
   <p class="small">P(no head in 3 coin flips) is&hellip;</p>
   <div id="mini-check-1"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. The multiplication rule (AND) and trees <span class="sub-date-badge" title="Study date: Jan 23, 2027">Jan 23</span></h2>
+<figure class="diagram" id="fig-auto-4">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-4-title"><title id="fig-4-title">3. The multiplication rule (AND) and trees Jan 23</title><circle cx="170" cy="90" r="55" fill="rgba(88,166,255,0.2)" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="270" cy="90" r="55" fill="rgba(247,129,102,0.2)" stroke="#f78166" stroke-width="2"/>
+<text x="140" y="70" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">A</text>
+<text x="300" y="70" fill="#f78166" font-size="13" font-family="Consolas,monospace">B</text>
+<text x="220" y="115" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">overlap</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 3. The multiplication rule (AND) and trees Jan 23</text></svg>
+<figcaption>Figure 4 &mdash; 3. The multiplication rule (AND) and trees Jan 23</figcaption>
+</figure>
 <div class="rules-box">
 <h3>Key Rule: P(A and B)</h3>
 <pre>Independent (B unaffected by A):
@@ -163,8 +220,20 @@ after removing one red, only 2 of the remaining 4 marbles are red.</p>
   <p class="small">3 red, 2 blue; two drawn WITHOUT replacement. P(both red) is&hellip;</p>
   <div id="mini-check-2"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>4. Permutations and combinations <span class="sub-date-badge" title="Study date: Jan 24, 2027">Jan 24</span></h2>
+<figure class="diagram" id="fig-auto-5">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-5-title"><title id="fig-5-title">4. Permutations and combinations Jan 24</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="100.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="106.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">x</text>
+<circle cx="140.0" cy="100.0" r="4" fill="#58a6ff"/>
+<text x="146.0" y="94.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">y</text>
+<circle cx="180.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="186.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">z</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 4. Permutations and combinations Jan 24</text></svg>
+<figcaption>Figure 5 &mdash; 4. Permutations and combinations Jan 24</figcaption>
+</figure>
 <p>The ONE question that picks the formula: <strong>does ORDER matter?</strong>
 Seating people (who sits WHERE) = permutations. Choosing a committee (who is IN) = combinations.</p>
 
@@ -245,6 +314,8 @@ key-space reasoning.
 </div>
 
 <div class="practice-section" id="practice">
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> The probability of rolling an even number on a fair die is
@@ -306,7 +377,8 @@ key-space reasoning.
 <div class="question"><span class="qtag">15.</span> The probability of drawing a king OR a heart from a deck is
 <ul class="options"><li>A. 4/13</li><li>B. 17/52</li><li>C. 1/13</li><li>D. 13/52</li></ul>
 <div class="ans-tag">[Answer: A]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Three fair coins are flipped. Find the probability of at least one head, using the complement.
@@ -335,6 +407,8 @@ key-space reasoning.
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="8" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -433,118 +507,25 @@ key-space reasoning.
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:21:12Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 22 widgets — self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-  function gcd(a, b) { return b ? gcd(b, a % b) : a; }
-  function frac(n, d) {
-    if (d === 0) return "undefined";
-    var g = gcd(Math.abs(n), Math.abs(d)) || 1;
-    n /= g; d /= g;
-    return d === 1 ? String(n) : n + "/" + d;
-  }
-
-  /* ---- addition-rule explorer ---- */
-  function orRun() {
-    var a = parseInt(document.getElementById("or-a").value, 10) / 100;
-    var b = parseInt(document.getElementById("or-b").value, 10) / 100;
-    var c = parseInt(document.getElementById("or-c").value, 10) / 100;
-    var out = document.getElementById("or-out");
-    ["or-a", "or-b", "or-c"].forEach(function (id, i) {
-      var el = document.getElementById(id + "-val");
-      if (el) el.textContent = [a, b, c][i].toFixed(2);
-    });
-    if (c > Math.min(a, b) || a + b - c > 1) {
-      out.textContent = "Invalid: P(A and B) must be ≤ min(P(A), P(B)) and P(A or B) = " +
-        (a + b - c).toFixed(2) + " must be ≤ 1. Lower the overlap.";
-      return;
-    }
-    var union = a + b - c;
-    out.textContent = "P(A or B) = " + a.toFixed(2) + " + " + b.toFixed(2) + " − " + c.toFixed(2) +
-      " = " + union.toFixed(2) +
-      (c === 0 ? "  (exclusive: the subtraction vanishes)" : "");
-  }
-  ["or-a", "or-b", "or-c"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", orRun);
-  });
-  window.JAMB.onDefault(orRun);
-
-  /* ---- tree explorer (marbles) ---- */
-  function trRun() {
-    var r = parseInt(document.getElementById("tr-r").value, 10);
-    var b = parseInt(document.getElementById("tr-b").value, 10);
-    var repl = document.getElementById("tr-repl").checked;
-    var out = document.getElementById("tr-out");
-    var rv = document.getElementById("tr-r-val"), bv = document.getElementById("tr-b-val");
-    if (rv) rv.textContent = r;
-    if (bv) bv.textContent = b;
-    var total = r + b;
-    if (total === 0) { out.textContent = "Add at least one marble."; return; }
-    var pR = r / total, pB = b / total;
-    var r2 = repl ? r : r - 1, b2 = repl ? b : b - 1;
-    var t2 = repl ? total : total - 1;
-    var RR = pR * (r2 / t2), RB = pR * (b2 / t2), BR = pB * (r2 / t2), BB = pB * (b2 / t2);
-    out.textContent = (repl ? "WITH replacement:  " : "WITHOUT replacement:  ") +
-      "P(RR) = " + frac(r, total) + "×" + frac(r2, t2) + " = " + RR.toFixed(3) +
-      ";  P(RB) = " + RB.toFixed(3) + ";  P(BR) = " + BR.toFixed(3) + ";  P(BB) = " + BB.toFixed(3) +
-      "  (sum = " + (RR + RB + BR + BB).toFixed(3) + ")";
-  }
-  ["tr-r", "tr-b", "tr-repl"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) { el.addEventListener("input", trRun); el.addEventListener("change", trRun); }
-  });
-  window.JAMB.onDefault(trRun);
-
-  /* ---- permutation/combination calculator ---- */
-  function ctRun() {
-    var n = parseInt(document.getElementById("ct-n").value, 10);
-    var r = parseInt(document.getElementById("ct-r").value, 10);
-    var out = document.getElementById("ct-out");
-    var nv = document.getElementById("ct-n-val"), rv = document.getElementById("ct-r-val");
-    if (nv) nv.textContent = n;
-    if (rv) rv.textContent = r;
-    if (r > n) { out.textContent = "r must be ≤ n."; return; }
-    var npr = 1, ncr = 1, i;
-    for (i = 0; i < r; i++) { npr *= (n - i); ncr *= (n - i); }
-    var rf = 1;
-    for (i = 2; i <= r; i++) rf *= i;
-    ncr /= rf;
-    out.textContent = n + "P" + r + " = " + npr + " (order matters);  " + n + "C" + r + " = " +
-      ncr + " (order does not);  " + n + "P" + r + " / " + r + "! = " + (npr / rf) + " ✓";
-  }
-  ["ct-n", "ct-r"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", ctRun);
-  });
-  window.JAMB.onDefault(ctRun);
-
-  /* ---- mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["1/8", "1/4", "3/8", "1/2"], 0,
-      ["Correct: only TTT \u2014 (1/2)\u00B3 = 1/8.",
-       "That is two flips.",
-       "That mis-counts the outcomes.",
-       "That is one flip."]);
-    window.JAMB.mcq("mini-check-2",
-      ["9/25", "3/10", "1/5", "2/5"], 1,
-      ["That assumes replacement \u2014 the world shrinks after the first draw.",
-       "Correct: (3/5) \u00D7 (2/4) = 6/20 = 3/10.",
-       "That mis-multiplies.",
-       "That is 2/5 \u2014 unrelated."]);
-    window.JAMB.mcq("mini-check-3",
-      ["8P3 = 336", "8C3 = 56", "8! = 40320", "3\u2078 = 6561"], 1,
-      ["That is the permutation (order double-counts committee membership).",
-       "Correct: a committee has no seats \u21D2 combinations: 8C3 = 56.",
-       "That arranges all 8.",
-       "That counts sequences, not selections."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-4", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

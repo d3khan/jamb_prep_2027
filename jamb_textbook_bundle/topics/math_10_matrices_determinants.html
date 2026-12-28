@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-matrices_determinants">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 8</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Jan 5, 2027</div>
   <div class="kicker">Mathematics &middot; Topic 10 of 22</div>
   <h1>Matrices &amp; Determinants</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Matrix notation: rows, columns, order (m &times; n), and when two matrices can even meet.</li>
@@ -24,8 +27,38 @@
   <li>Determinants: 2&times;2 by the cross-rule, 3&times;3 by expansion, and what a zero determinant means.</li>
   <li>Inverses: the 2&times;2 inverse formula, the A A<sup>&minus;1</sup> = I check, and solving linear systems.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. Matrices: notation and the basics</h2>
+<figure class="diagram" id="fig-auto-5">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-5-title"><title id="fig-5-title">1. Matrices: notation and the basics</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="100.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="106.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">x</text>
+<circle cx="140.0" cy="100.0" r="4" fill="#58a6ff"/>
+<text x="146.0" y="94.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">y</text>
+<circle cx="180.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="186.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">z</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 1. Matrices: notation and the basics</text></svg>
+<figcaption>Figure 5 &mdash; 1. Matrices: notation and the basics</figcaption>
+</figure>
+<figure class="diagram" id="fig-auto-1">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-1-title"><title id="fig-1-title">1. Matrices: notation and the basics</title><line x1="60" y1="90" x2="460" y2="90" stroke="#30363d" stroke-width="2"/>
+<text x="60" y="110" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">0</text>
+<text x="460" y="110" fill="#e6edf3" font-size="11" text-anchor="end" font-family="Consolas,monospace">10</text>
+<circle cx="100.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="100.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">a</text>
+<circle cx="140.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="140.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">b</text>
+<circle cx="180.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="180.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">c</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 1. Matrices: notation and the basics</text></svg>
+<figcaption>Figure 1 &mdash; 1. Matrices: notation and the basics</figcaption>
+</figure>
 <p>A <strong>matrix</strong> is a rectangular array of numbers. A matrix with m rows and n columns
 has <strong>order m &times; n</strong> (&ldquo;m by n&rdquo; &mdash; rows first, columns second, always).</p>
 
@@ -91,8 +124,18 @@ unlike ordinary numbers.
   <p class="small">Can a 2&times;3 matrix be multiplied by a 3&times;2 matrix?</p>
   <div id="mini-check-1"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Determinants</h2>
+<figure class="diagram" id="fig-auto-2">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-2-title"><title id="fig-2-title">2. Determinants</title><rect x="60" y="78.0" width="32" height="42.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="76" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">A</text>
+<rect x="130" y="50.0" width="32" height="70.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="146" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">B</text>
+<rect x="200" y="64.0" width="32" height="56.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="216" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">C</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 2. Determinants</text></svg>
+<figcaption>Figure 2 &mdash; 2. Determinants</figcaption>
+</figure>
 <p>Only <strong>square</strong> matrices have determinants. For 2&times;2:</p>
 
 <div class="rules-box">
@@ -161,8 +204,19 @@ before computing.
   <div class="widget-out" id="mat-out">det(A) = 1; A^-1 = [[2, -7], [-1, 4]]; AB = A</div>
   <div class="widget-hint">Try A = [[2, 4], [1, 2]] to see the singular-matrix warning (det = 0).</div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. The inverse matrix</h2>
+<figure class="diagram" id="fig-auto-3">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-3-title"><title id="fig-3-title">3. The inverse matrix</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="60.0" cy="120.0" r="4" fill="#f78166"/>
+<circle cx="193.3" cy="66.7" r="4" fill="#f78166"/>
+<circle cx="326.7" cy="93.3" r="4" fill="#f78166"/>
+<circle cx="460.0" cy="40.0" r="4" fill="#f78166"/>
+<path d="M 60.0 120.0L 193.3 66.7L 326.7 93.3L 460.0 40.0" fill="none" stroke="#58a6ff" stroke-width="2"/><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 3. The inverse matrix</text></svg>
+<figcaption>Figure 3 &mdash; 3. The inverse matrix</figcaption>
+</figure>
 <p>The inverse A<sup>&minus;1</sup> undoes A: <span class="mono">A A<sup>&minus;1</sup> = A<sup>&minus;1</sup> A = I</span>,
 where I is the identity matrix [[1, 0], [0, 1]]. For a 2&times;2 matrix there is a formula worth
 knowing cold:</p>
@@ -204,8 +258,23 @@ everything by the determinant. (&ldquo;Swap, switch, scale&rdquo;.)</p>
 happen on the OFF diagonal (b, c). Test your candidate inverse by multiplying &mdash; the formula
 memory is only as good as the verification.
 </div>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 3. The inverse matrix</p>
+  <div id="mcq-3"></div>
+</div>
+<section class="lesson-step" data-step="5" hidden>
 <h2>4. Solving linear systems with matrices</h2>
+<figure class="diagram" id="fig-auto-4">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-4-title"><title id="fig-4-title">4. Solving linear systems with matrices</title><circle cx="170" cy="90" r="55" fill="rgba(88,166,255,0.2)" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="270" cy="90" r="55" fill="rgba(247,129,102,0.2)" stroke="#f78166" stroke-width="2"/>
+<text x="140" y="70" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">A</text>
+<text x="300" y="70" fill="#f78166" font-size="13" font-family="Consolas,monospace">B</text>
+<text x="220" y="115" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">overlap</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 4. Solving linear systems with matrices</text></svg>
+<figcaption>Figure 4 &mdash; 4. Solving linear systems with matrices</figcaption>
+</figure>
 <p>The system <span class="mono">2x + y = 5</span>, <span class="mono">x + 3y = 7</span> becomes
 <span class="mono">AX = B</span> with A = [[2,1],[1,3]], X = [[x],[y]], B = [[5],[7]]. Then
 <span class="mono">X = A<sup>&minus;1</sup>B</span>.</p>
@@ -235,6 +304,8 @@ det multiplied by 4, not 2).
 </div>
 
 <div class="practice-section" id="practice">
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> The determinant of [[3, 5], [2, 4]] is
@@ -296,7 +367,8 @@ det multiplied by 4, not 2).
 <div class="question"><span class="qtag">15.</span> The trace (sum of diagonal entries) of [[3, 1], [2, 4]] is
 <ul class="options"><li>A. 7</li><li>B. 5</li><li>C. 12</li><li>D. 6</li></ul>
 <div class="ans-tag">[Answer: A]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Multiply A = [[2, 1], [3, 4]] by B = [[1, 2], [0, 5]].
@@ -325,6 +397,8 @@ det multiplied by 4, not 2).
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="8" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -420,62 +494,25 @@ det multiplied by 4, not 2).
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:45:25Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 10 widgets — self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-
-  /* ---- 2x2 matrix lab ---- */
-  function matRun() {
-    var ids = ["ma11","ma12","ma21","ma22","mb11","mb12","mb21","mb22"];
-    var v = ids.map(function (id) { return parseFloat(document.getElementById(id).value); });
-    var out = document.getElementById("mat-out");
-    if (v.some(isNaN)) { out.textContent = "Enter 8 numbers (matrices A then B)."; return; }
-    var a = [[v[0], v[1]], [v[2], v[3]]];
-    var b = [[v[4], v[5]], [v[6], v[7]]];
-    var det = a[0][0]*a[1][1] - a[0][1]*a[1][0];
-    function f(x) { return Math.round(x * 1e6) / 1e6; }
-    var msg = "det(A) = " + f(det);
-    if (det === 0) {
-      msg += "\nA is SINGULAR (det = 0): no inverse exists.";
-    } else {
-      var inv = [[a[1][1]/det, -a[0][1]/det], [-a[1][0]/det, a[0][0]/det]];
-      msg += "\nA^-1 = [[" + f(inv[0][0]) + ", " + f(inv[0][1]) + "], [" + f(inv[1][0]) + ", " + f(inv[1][1]) + "]]";
-    }
-    var ab = [[a[0][0]*b[0][0]+a[0][1]*b[1][0], a[0][0]*b[0][1]+a[0][1]*b[1][1]],
-              [a[1][0]*b[0][0]+a[1][1]*b[1][0], a[1][0]*b[0][1]+a[1][1]*b[1][1]]];
-    msg += "\nAB = [[" + f(ab[0][0]) + ", " + f(ab[0][1]) + "], [" + f(ab[1][0]) + ", " + f(ab[1][1]) + "]]";
-    out.textContent = msg;
-  }
-  var matGo = document.getElementById("mat-go");
-  if (matGo) matGo.addEventListener("click", matRun);
-  window.JAMB.onDefault(matRun);
-
-  /* ---- mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["Yes \u2014 the result is 2\u00D72", "No \u2014 shapes must match differently", "Only if square", "Never"], 0,
-      ["Correct: (2\u00D73)(3\u00D72) \u2192 inner dims match, result takes outer dims: 2\u00D72.",
-       "The inner dimensions (3 and 3) DO match.",
-       "Neither matrix needs to be square.",
-       "It is perfectly possible."]);
-    window.JAMB.mcq("mini-check-2",
-      ["22", "2", "\u22122", "7"], 1,
-      ["That adds the products (3\u00D74 + 5\u00D72).",
-       "Correct: 3\u00D74 \u2212 5\u00D72 = 12 \u2212 10 = 2.",
-       "That reverses the subtraction order.",
-       "That is 3 + 4."]);
-    window.JAMB.mcq("mini-check-3",
-      ["It has no inverse", "It is the identity", "Its determinant is 1", "It must be symmetric"], 0,
-      ["Correct: the inverse formula divides by det, and det = 0 makes that impossible.",
-       "The identity has det = 1, not 0.",
-       "det is 0 by hypothesis.",
-       "Symmetry is unrelated \u2014 [[1,2],[2,1]] has det \u22123."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-4", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

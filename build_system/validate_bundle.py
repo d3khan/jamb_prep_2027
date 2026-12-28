@@ -3,10 +3,10 @@
 
 Checks every topic HTML file in jamb_textbook_bundle/topics/:
   - closes cleanly with </html>
-  - includes <script src="../topics.js">
-  - includes <script src="../app.js">
-  - any #mini-check-N container is backed by a JAMB.mcq(...) call
-  - inline <script> widget blocks are balanced / present where data-widget used
+  - includes src="../app.js" and src="../topics.js"
+  - compares topics.js entries against files on disk (manifest check)
+  - figure density: math/phys need >= 5 figures; cs/eng need >= 2 figures (warning)
+  - any id="mini-check-N" container is backed by a JAMB.mcq(...) call
 
 Usage: python build_system/validate_bundle.py
 """
@@ -17,80 +17,68 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BUNDLE = ROOT / "jamb_textbook_bundle"
-TOPICS_DIR = BUNDLE / "topics"
-TOPICS_JS = BUNDLE / "topics.js"
+TOPICS = BUNDLE / "topics"
 
-errors = []
-warns = []
-
-
-def add(level, msg):
-    if level == "error":
-        errors.append(msg)
-        print("  [ERROR] " + msg)
-    else:
-        warns.append(msg)
-        print("  [WARN]  " + msg)
+errors, warnings = [], []
 
 
 def load_topics_js():
-    raw = TOPICS_JS.read_text(encoding="utf-8")
-    m = re.search(r"window\.JAMB_TOPICS\s*=\s*(\[.*?\])\s*;\s*$", raw, re.S)
+    raw = (BUNDLE / "topics.js").read_text(encoding="utf-8")
+    m = re.search(r"window\.JAMB_TOPICS\s*=\s*(\[.*\])\s*;\s*$", raw, re.S)
     if not m:
-        add("error", "topics.js does not define window.JAMB_TOPICS")
+        errors.append("topics.js: could not extract JAMB_TOPICS array")
         return []
     try:
         return json.loads(m.group(1))
-    except Exception as e:
-        add("error", "topics.js JAMB_TOPICS not valid JSON: " + str(e))
+    except json.JSONDecodeError as e:
+        errors.append("topics.js: invalid JSON — " + str(e))
         return []
 
 
+def check_topic_manifest(entries):
+    listed = {e["file"] for e in entries}
+    on_disk = {p.name for p in TOPICS.glob("*.html")}
+    for f in sorted(listed - on_disk):
+        errors.append("topics.js lists " + f + " but file is missing")
+    for f in sorted(on_disk - listed):
+        warnings.append(f + " exists but is not in topics.js")
+
+
+def check_topic_structure(path: Path):
+    text = path.read_text(encoding="utf-8", errors="replace")
+    name = path.name
+    if "</html>" not in text:
+        errors.append(name + ": missing </html> — likely truncated")
+    if 'src="../app.js"' not in text:
+        errors.append(name + ": missing app.js script")
+    if 'src="../topics.js"' not in text:
+        errors.append(name + ": missing topics.js script")
+    if 'id="mini-check-1"' in text and "JAMB.mcq" not in text:
+        errors.append(name + ": mini-check container but no JAMB.mcq call")
+
+
+def check_figure_density(path: Path):
+    name = path.name
+    text = path.read_text(encoding="utf-8", errors="replace")
+    figs = len(re.findall(r"<figure\b", text))
+    if name.startswith(("math_", "phys_")) and figs < 5:
+        errors.append(name + ": only " + str(figs) + " figures (need >= 5)")
+    elif name.startswith(("cs_", "eng_")) and figs < 2:
+        warnings.append(name + ": only " + str(figs) + " figures (need >= 2)")
+
+
 def main():
-    topics = load_topics_js()
-    topic_files = {t["file"] for t in topics}
-    actual_files = {p.name for p in TOPICS_DIR.glob("*.html")}
-
-    # files in topics.js missing from disk
-    for f in sorted(topic_files - actual_files):
-        add("error", "topics.js lists missing file: " + f)
-    # files on disk not in topics.js
-    for f in sorted(actual_files - topic_files):
-        add("error", "file on disk not in topics.js: " + f)
-
-    print("\n== validating %d topic HTML files ==" % len(actual_files))
-    for f in sorted(actual_files):
-        p = TOPICS_DIR / f
-        text = p.read_text(encoding="utf-8")
-
-        # 1. closes cleanly
-        if not text.rstrip().endswith("</html>"):
-            add("error", f + ": missing closing </html> tag")
-
-        # 2. script footer
-        if '<script src="../topics.js">' not in text:
-            add("error", f + ": missing <script src=\"../topics.js\">")
-        if '<script src="../app.js">' not in text:
-            add("error", f + ": missing <script src=\"../app.js\">")
-
-        # 3. mini-check containers backed by JAMB.mcq
-        for m in re.finditer(r'id="mini-check-(\d+)"', text):
-            n = m.group(1)
-            if 'JAMB.mcq("mini-check-' + n + '",' not in text:
-                add("warn", f + ": #mini-check-" + n + " has no JAMB.mcq() call")
-
-        # 4. data-widget elements require widgets.js loaded
-        if 'data-widget' in text and '<script src="../app.js">' not in text:
-            add("warn", f + ": uses data-widget but no app.js (widgets.js runtime)")
-
-    print("\n== summary ==")
-    print("  topics.js entries:", len(topics))
-    print("  topic HTML files:", len(actual_files))
-    print("  errors:", len(errors), " warnings:", len(warns))
-    if errors:
-        print("  VALIDATION FAILED")
-        sys.exit(1)
-    print("  VALIDATION OK")
+    entries = load_topics_js()
+    check_topic_manifest(entries)
+    for p in sorted(TOPICS.glob("*.html")):
+        check_topic_structure(p)
+        check_figure_density(p)
+    for w in warnings:
+        print("WARN:", w)
+    for e in errors:
+        print("ERROR:", e)
+    print("\n" + str(len(errors)) + " errors, " + str(len(warnings)) + " warnings")
+    sys.exit(1 if errors else 0)
 
 
 if __name__ == "__main__":

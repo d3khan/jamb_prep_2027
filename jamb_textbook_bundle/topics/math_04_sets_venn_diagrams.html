@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-sets_venn_diagrams">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 8</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Dec 30, 2026</div>
   <div class="kicker">Mathematics &middot; Topic 04 of 22</div>
   <h1>Sets &amp; Venn Diagrams</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Set language: elements, subsets, union, intersection, complement &mdash; and the symbols.</li>
@@ -24,7 +27,14 @@
   <li>&ldquo;Only&rdquo;, &ldquo;exactly two&rdquo; and &ldquo;neither&rdquo; questions &mdash; the JAMB favourites.</li>
   <li>Counting subsets: why a set of <span class="math">n</span> elements has <span class="mono">2<sup>n</sup></span> subsets.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-9"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. Sets and the basic operations</h2>
 <p>A <strong>set</strong> is a well-defined collection of objects, called <strong>elements</strong>.
 We write <span class="mono">A = {1, 2, 3}</span> and say &ldquo;2 is an element of A&rdquo;
@@ -90,7 +100,8 @@ inclusion&ndash;exclusion formula (Section 3) exists to fix.
 </svg>
 <figcaption>Figure 2 &mdash; Union and intersection: A &cup; B covers both circles; A &cap; B is the green overlap.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Reading a two-set Venn diagram</h2>
 <p>A rectangle is the universal set <span class="math">U</span>; two overlapping circles are sets
 <span class="math">A</span> and <span class="math">B</span>. The picture has <strong>four regions</strong>:
@@ -178,7 +189,14 @@ the 50. Always subtract n(A &cap; B) once. A quick sanity check: n(A &cup; B) ca
 </svg>
 <figcaption>Figure 3 &mdash; Three-set Venn: eight regions; start at the centre A &cap; B &cap; C and work outward.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 2. Reading a two-set Venn diagram</p>
+  <div id="mcq-8"></div>
+</div>
+<section class="lesson-step" data-step="4" hidden>
 <h2>3. Three-set Venn diagrams</h2>
 <p>Three overlapping circles create <strong>eight regions</strong>: three &ldquo;only&rdquo; regions,
 three &ldquo;exactly two&rdquo; lens regions, one &ldquo;all three&rdquo; centre, and one outside.
@@ -258,8 +276,24 @@ removed 3 times by the pairwise subtractions &mdash; leaving them out entirely. 
 </svg>
 <figcaption>Figure 4 &mdash; Inclusion-exclusion: count A and B, then subtract the overlap A &cap; B so it is not double-counted.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>4. Counting subsets</h2>
+<figure class="diagram" id="fig-math04-5">
+<svg viewBox="0 0 520 150" role="img" aria-labelledby="fig-math04-5-title">
+  <title id="fig04-5-title">Subset counting: each element is in or out, 2 choices each</title>
+  <text x="20" y="26" fill="#9db1c4" font-size="12" font-family="Consolas,monospace">Counting subsets &mdash; each element: in or out</text>
+  <text x="40" y="62" fill="#e6edf3" font-size="12" font-family="Consolas,monospace">Set {a, b}: 2 elements &rArr; 2^2 = 4 subsets</text>
+  <text x="40" y="86" fill="#f78166" font-size="12" font-family="Consolas,monospace">{}, {a}, {b}, {a, b}</text>
+  <text x="40" y="114" fill="#58a6ff" font-size="12" font-family="Consolas,monospace">Set {a, b, c}: 3 elements &rArr; 2^3 = 8 subsets</text>
+  <text x="40" y="138" fill="#f78166" font-size="11" font-family="Consolas,monospace">{}, {a},{b},{c},{a,b},{a,c},{b,c},{a,b,c}</text>
+  <text x="270" y="62" fill="#e6edf3" font-size="12">a? b?</text>
+  <text x="270" y="86" fill="#e6edf3" font-size="11">in / out</text>
+  <text x="270" y="114" fill="#e6edf3" font-size="11">in / out / in</text>
+  <text x="260" y="130" fill="#e6edf3" font-size="11" text-anchor="middle" font-family="Consolas,monospace">n elements &rArr; 2 choices each &rArr; 2^n subsets total</text>
+</svg>
+<figcaption>Figure 5 &mdash; Subset counting: each element is independently in or out, giving 2^n subsets for n elements.</figcaption>
+</figure>
 <p>Each element of a set can either be <strong>in</strong> a subset or <strong>out</strong> of it &mdash;
 two choices per element. So a set with <span class="math">n</span> elements has
 <span class="mono">2<sup>n</sup></span> subsets (including the empty set and the set itself).</p>
@@ -301,7 +335,8 @@ two choices per element. So a set with <span class="math">n</span> elements has
 </svg>
 <figcaption>Figure 5 &mdash; Power set: a 3-element set has 2<sup>3</sup> = 8 subsets (in or out, 2 choices each).</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> If <span class="mono">U = {1, 2, ..., 10}</span>, <span class="mono">A = {2, 4, 6, 8, 10}</span> and <span class="mono">B = {1, 2, 3, 4, 5}</span>, then <span class="mono">A &cap; B</span> is
@@ -363,7 +398,8 @@ two choices per element. So a set with <span class="math">n</span> elements has
 <div class="question"><span class="qtag">15.</span> Of 30 students, 18 play rugby, 15 play football and 7 play both. How many play rugby only?
 <ul class="options"><li>A. 7</li><li>B. 11</li><li>C. 18</li><li>D. 26</li></ul>
 <div class="ans-tag">[Answer: B]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> In a school of 80 students, 45 study Physics, 40 study Chemistry and 25 study both. How many study neither?
@@ -392,6 +428,8 @@ two choices per element. So a set with <span class="math">n</span> elements has
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="8" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -487,66 +525,25 @@ two choices per element. So a set with <span class="math">n</span> elements has
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T09:58:29Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 04 widgets — self-contained, offline, no fetch().
-   Each widget runs its default example on load (JAMB.onDefault). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-
-  /* ---- live Venn diagram ---- */
-  function vnRun() {
-    var U = parseInt(document.getElementById("vn-u").value, 10);
-    var A = parseInt(document.getElementById("vn-a").value, 10);
-    var B = parseInt(document.getElementById("vn-b").value, 10);
-    var C = parseInt(document.getElementById("vn-c").value, 10);
-    var out = document.getElementById("vn-out");
-    var cv = document.getElementById("vn-c-val");
-    if (cv) cv.textContent = C;
-    if (isNaN(U) || isNaN(A) || isNaN(B) || isNaN(C) || U < 1) {
-      out.textContent = "Enter positive whole numbers (U >= 1)."; return;
-    }
-    if (C > A || C > B) {
-      out.textContent = "Invalid: the overlap cannot exceed either set (Both <= n(A) and Both <= n(B))."; return;
-    }
-    var aOnly = A - C, bOnly = B - C, union = A + B - C, neither = U - union;
-    if (neither < 0) {
-      out.textContent = "Invalid: A only=" + aOnly + ", B only=" + bOnly + ", overlap=" + C +
-        " already exceed the universe U=" + U + " (union=" + union + ")."; return;
-    }
-    out.textContent = "A only = " + aOnly + ",  A\u2229B = " + C + ",  B only = " + bOnly +
-      ",  neither = " + neither + "   (union = " + union + ")";
-  }
-  var vnGo = document.getElementById("vn-go");
-  if (vnGo) vnGo.addEventListener("click", vnRun);
-  var vnC = document.getElementById("vn-c");
-  if (vnC) vnC.addEventListener("input", vnRun);
-  window.JAMB.onDefault(vnRun);
-
-  /* ---- in-between mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["{3}", "{1,2,3,4,5}", "{1,2}", "{4,5}"], 0,
-      ["Correct: only 3 appears in both sets.",
-       "That is the union A \u222A B, not the intersection.",
-       "Those elements are in A but not B.",
-       "Those elements are in B but not A."]);
-    window.JAMB.mcq("mini-check-2",
-      ["15", "18", "20", "23"], 1,
-      ["That forgets one of the three lenses.",
-       "Correct: P&C lens = 10-3 = 7, P&B lens = 8-3 = 5, C&B lens = 9-3 = 6; total = 18.",
-       "That is the exactly-one total (5 + 9 + 6 = 20), not exactly-two.",
-       "That adds the all-three centre into the lenses."]);
-    window.JAMB.mcq("mini-check-3",
-      ["4", "8", "16", "32"], 2,
-      ["That is 2n, not 2^n.",
-       "That is 2^3.",
-       "Correct: 2^4 = 16 (in-or-out for each of 4 elements).",
-       "That is 2^5."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-8", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-9", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

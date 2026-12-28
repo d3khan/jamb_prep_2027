@@ -34,7 +34,8 @@
       if (!name) return;
       var factory = registry[name];
       if (!factory) {
-        console.warn("JAMB.widgets: no factory registered for '" + name + "'");
+        console.warn("[JAMB widget] no factory registered for '" + name + "'");
+        el.setAttribute("data-widget-error", "true");
         showFallback(el, "diagram unavailable: widget '" + name + "' not registered");
         return;
       }
@@ -42,8 +43,10 @@
         var teardown = factory(el);
         el._jambTeardown = typeof teardown === "function" ? teardown : null;
         el._jambOk = true;
+        el.removeAttribute("data-widget-error");
       } catch (err) {
-        console.warn("JAMB.widgets: widget '" + name + "' threw:", err);
+        console.warn("[JAMB widget] widget '" + name + "' threw:", err);
+        el.setAttribute("data-widget-error", "true");
         showFallback(el, "diagram unavailable: '" + name + "' failed to load");
       }
     },
@@ -63,7 +66,7 @@
       });
     },
 
-    /* ---- reusable, dependency-free widget helpers (no localStorage, no fetch) ---- */
+    /* ---- reusable, dependency-free widget helpers (no storage, no fetch) ---- */
     helpers: {
       /* makeSlider(container, opts) -> {el, input, readout, setValue, destroy}
          opts: min, max, value, step, onChange(value), label, readoutPrefix */

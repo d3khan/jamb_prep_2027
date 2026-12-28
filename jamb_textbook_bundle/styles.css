@@ -11,14 +11,14 @@
   --text: #e6edf3;
   --text-dim: #9db1c4;
   --head: #f0f6fc;
-  --accent: #f78166;
-  --accent-2: #58a6ff;
-  --green: #3fb950;
-  --red: #f85149;
-  --purple: #bc8cff;
+  --accent: #d4a27f;
+  --accent-2: #79b8ff;
+  --green: #56d364;
+  --red: #f47067;
+  --purple: #b392f0;
   --border: #30363d;
   --code-bg: #10151d;
-  --link: #58a6ff;
+  --link: #79b8ff;
 }
 
 [data-theme="light"] {
@@ -29,7 +29,7 @@
   --text: #1a2330;
   --text-dim: #4d5c6e;
   --head: #0d1117;
-  --accent: #bc4c00;
+  --accent: #9a6700;
   --accent-2: #0969da;
   --green: #1a7f37;
   --red: #cf222e;
@@ -47,15 +47,15 @@
     --panel-2: #212a3d;
     --text: #e6edf3;
     --text-dim: #9db1c4;
-    --head: #f0f6fc;
-    --accent: #f78166;
-    --accent-2: #58a6ff;
-    --green: #3fb950;
-    --red: #f85149;
-    --purple: #bc8cff;
-    --border: #30363d;
+  --head: #f0f6fc;
+  --accent: #d4a27f;
+  --accent-2: #79b8ff;
+  --green: #56d364;
+  --red: #f47067;
+  --purple: #b392f0;
+  --border: #30363d;
     --code-bg: #10151d;
-    --link: #58a6ff;
+    --link: #79b8ff;
   }
 }
 
@@ -114,7 +114,7 @@ a { color: var(--link); }
 .topic-banner {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-left: 6px solid var(--accent);
+  border-left: 3px solid var(--accent);
   color: var(--text);
   padding: 10px 14px;
   border-radius: 6px;
@@ -135,8 +135,8 @@ a { color: var(--link); }
 
 /* ---------- callout boxes ---------- */
 .formula-box, .rules-box, .keyfacts-box, .traps-box, .tip-box {
-  border: 1.5px solid var(--accent-2);
-  border-left: 6px solid var(--accent-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2);
   background: var(--bg-soft);
   border-radius: 4px;
   padding: 8px 11px;
@@ -144,13 +144,13 @@ a { color: var(--link); }
   break-inside: avoid;
   page-break-inside: avoid;
 }
-.rules-box { border-color: var(--green); border-left-color: var(--green); }
+.rules-box { border-color: var(--accent-2); border-left-color: var(--accent-2); }
 .rules-box h3 { color: var(--green); }
-.keyfacts-box { border-color: var(--purple); border-left-color: var(--purple); }
+.keyfacts-box { border-color: var(--accent-2); border-left-color: var(--accent-2); }
 .keyfacts-box h3 { color: var(--purple); }
-.traps-box { border-color: var(--red); border-left-color: var(--red); }
+.traps-box { border-color: var(--accent-2); border-left-color: var(--accent-2); }
 .traps-box h3 { color: var(--red); }
-.tip-box { border-left-width: 4px; border-color: var(--accent); border-left-color: var(--accent); background: var(--panel); }
+.tip-box { border-left-width: 3px; border-color: var(--accent-2); border-left-color: var(--accent-2); background: var(--panel); }
 .formula-box h3, .rules-box h3, .keyfacts-box h3, .traps-box h3, .tip-box h3 { margin-top: 0; }
 
 /* ---------- worked examples ---------- */
@@ -241,7 +241,8 @@ figcaption { font-size: 8.5pt; color: var(--text-dim); margin-top: 4px; }
 
 /* ---------- interactive widgets ---------- */
 .widget {
-  border: 1px solid var(--accent-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-2);
   border-radius: 6px;
   background: var(--panel);
   padding: 10px 13px;
@@ -294,19 +295,17 @@ input[type="range"] {
 }
 input[type="range"]::-webkit-slider-runnable-track {
   height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-2), var(--purple));
-  border: 1px solid var(--border);
+  background: var(--border); border: 1px solid var(--border);
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
   width: 16px; height: 16px; border-radius: 50%;
   background: var(--accent); border: 2px solid var(--head);
-  margin-top: -6px; box-shadow: 0 0 4px rgba(0,0,0,.5);
+  margin-top: -6px; box-shadow: none;
 }
 input[type="range"]::-moz-range-track {
   height: 6px; border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent-2), var(--purple));
-  border: 1px solid var(--border);
+  background: var(--border); border: 1px solid var(--border);
 }
 input[type="range"]::-moz-range-thumb {
   width: 14px; height: 14px; border-radius: 50%;
@@ -336,8 +335,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-2); outline-
 .date-badge {
   display: inline-block; margin-left: 7px; padding: 1px 7px;
   font-size: 8pt; font-weight: 700; font-family: "Consolas", monospace;
-  color: var(--accent); border: 1px solid var(--accent);
-  border-radius: 10px; vertical-align: middle; white-space: nowrap;
+  color: var(--accent); background: transparent;
+  border: 1px solid var(--border); border-radius: 10px; vertical-align: middle; white-space: nowrap;
 }
 .review-badge {
   display: inline-block; margin-left: 5px; padding: 1px 6px;
@@ -348,8 +347,8 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-2); outline-
 .study-date {
   display: inline-block; margin: 4px 8px 0 0; padding: 2px 9px;
   font-size: 9pt; font-weight: 600; font-family: "Consolas", monospace;
-  color: var(--accent); background: rgba(247, 129, 102, 0.08);
-  border: 1px solid var(--accent); border-radius: 12px;
+  color: var(--accent); background: var(--bg-soft);
+  border: 1px solid var(--border); border-radius: 12px;
 }
 .study-date.review { color: var(--text-dim); border-color: var(--border); background: transparent; }
 .sub-date-badge {
@@ -452,7 +451,7 @@ body.bundle { padding: 18px 22px 40px; }
   position: fixed; top: 12px; right: 12px; z-index: 9999;
   background: var(--accent-2); color: #0b1016; border: 1px solid var(--border);
   border-radius: 6px; width: 44px; height: 44px; font-size: 14px; font-weight: 700;
-  cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
 }
 .calc-btn:hover { background: #79c2ff; }
 .calc-btn:active { transform: translateY(1px); }
@@ -460,7 +459,7 @@ body.bundle { padding: 18px 22px 40px; }
 
 .calc-panel {
   display: none; position: fixed; z-index: 10000; background: var(--panel);
-  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 20px rgba(0,0,0,.45);
+  border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.30);
   font-family: "Consolas","Monaco",monospace;
 }
 .calc-panel.desktop { width: 252px; height: 328px; top: 70px; right: 14px; }

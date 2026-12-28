@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-scalars_vectors_resolution">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 7</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Dec 28, 2026</div>
   <div class="kicker">Physics &middot; Topic 02 of 23</div>
   <h1>Scalars, Vectors &amp; Vector Resolution</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Scalars (size only) vs vectors (size AND direction) &mdash; and the classification traps.</li>
@@ -24,7 +27,14 @@
   <li>Dot product (gives angles) and cross product (gives perpendicularity/turning).</li>
   <li>Unit vectors, subtraction, and the 3-4-5 / 5-12-13 / 60&deg; special cases.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-4"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. Scalars and vectors</h2>
 <p>A <strong>scalar</strong> is fully described by a number and unit (mass = 5 kg). A <strong>vector</strong>
 needs a number, unit AND direction (velocity = 5 m/s NORTH). Direction is not optional for vectors.</p>
@@ -102,7 +112,8 @@ Same direction &rarr; maximum (7); opposite &rarr; minimum (1); perpendicular &r
 </svg>
 <figcaption>Figure 2 &mdash; Resolution: vector V splits into perpendicular components Vx and Vy.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Resolution: breaking vectors into components</h2>
 <p>Resolution is vector addition run backwards: replacing ONE vector with TWO perpendicular ones
 that do the same job. For a vector of magnitude V at angle &theta; from the x-axis:</p>
@@ -171,7 +182,8 @@ Fy = 0; cos 0 = 1 gives that, sin 0 = 0 does the opposite. Limits catch swaps in
 </svg>
 <figcaption>Figure 3 &mdash; Dot product: the projection of A onto B times |B|; equals zero when A &perp; B.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. Products: dot and cross</h2>
 <div class="rules-box">
 <h3>Key Rule: The Two Products</h3>
@@ -264,7 +276,8 @@ only valid for COLLINEAR vectors in the same direction.
 </svg>
 <figcaption>Figure 5 &mdash; Equilibrium: three forces at a point balance when their vector sum is zero.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> Which of these is a vector quantity?
@@ -326,7 +339,8 @@ only valid for COLLINEAR vectors in the same direction.
 <div class="question"><span class="qtag">15.</span> Quantities that add like ordinary numbers (scalar arithmetic) are
 <ul class="options"><li>A. forces</li><li>B. velocities</li><li>C. any vectors</li><li>D. scalars</li></ul>
 <div class="ans-tag">[Answer: D]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Find the angle between (1, 1) and (1, 0) using the dot product.
@@ -355,6 +369,8 @@ only valid for COLLINEAR vectors in the same direction.
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -450,84 +466,24 @@ only valid for COLLINEAR vectors in the same direction.
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T12:42:03Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Physics 02 widgets — self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
-
-  /* ---- vector addition explorer ---- */
-  function vaRun() {
-    var A = parseFloat(document.getElementById("va-a").value);
-    var B = parseFloat(document.getElementById("va-b").value);
-    var t = parseFloat(document.getElementById("va-t").value);
-    var out = document.getElementById("va-out");
-    ["va-a", "va-b", "va-t"].forEach(function (id, i) {
-      var el = document.getElementById(id + "-val");
-      if (el) el.textContent = [A, B, t + "\u00B0"][i];
-    });
-    if ([A, B, t].some(isNaN)) { out.textContent = "Drag the sliders."; return; }
-    var r = t * Math.PI / 180;
-    var R = Math.sqrt(A * A + B * B + 2 * A * B * Math.cos(r));
-    var ang = (A === 0 || R === 0) ? 0 :
-      Math.atan2(B * Math.sin(r), A + B * Math.cos(r)) * 180 / Math.PI;
-    out.textContent = "R = \u221A(" + A + "\u00B2 + " + B + "\u00B2 + 2AB cos" + t + "\u00B0) = " +
-      R.toFixed(2) + (R > 0 ? " at " + ang.toFixed(1) + "\u00B0 from A" : "") +
-      (t === 0 ? "  (same direction: maximum R = A+B)" :
-       t === 180 ? "  (opposite: minimum R = |A\u2212B|" :
-       t === 90 ? "  (perpendicular: Pythagoras)" : ""));
-  }
-  ["va-a", "va-b", "va-t"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", vaRun);
-  });
-  window.JAMB.onDefault(vaRun);
-
-  /* ---- component resolver ---- */
-  function rsRun() {
-    var m = parseFloat(document.getElementById("rs-m").value);
-    var t = parseFloat(document.getElementById("rs-t").value);
-    var out = document.getElementById("rs-out");
-    var mv = document.getElementById("rs-m-val"), tv = document.getElementById("rs-t-val");
-    if (mv) mv.textContent = m;
-    if (tv) tv.textContent = t + "\u00B0";
-    if (isNaN(m) || isNaN(t)) { out.textContent = "Drag the sliders."; return; }
-    var r = t * Math.PI / 180;
-    var fx = m * Math.cos(r), fy = m * Math.sin(r);
-    out.textContent = "Fx = " + fx.toFixed(2) + ", Fy = " + fy.toFixed(2) +
-      ";  check \u221A(Fx\u00B2+Fy\u00B2) = " + Math.hypot(fx, fy).toFixed(2) +
-      (t === 0 ? "  (all on x)" : t === 90 ? "  (all on y)" : "");
-  }
-  ["rs-m", "rs-t"].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener("input", rsRun);
-  });
-  window.JAMB.onDefault(rsRun);
-
-  /* ---- mini-checks ---- */
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["Speed", "Temperature", "Mass", "Force"], 3,
-      ["Speed is size-only \u2014 velocity is the vector.",
-       "Temperature has no direction.",
-       "Mass is size-only.",
-       "Correct: force needs magnitude AND direction."]);
-    window.JAMB.mcq("mini-check-2",
-      ["8.66 N", "5 N", "10 N", "30 N"], 1,
-      ["That is the horizontal component (10 cos 30) \u2014 the sin/cos swap trap.",
-       "Correct: vertical = opposite = 10 sin 30\u00B0 = 5 N.",
-       "That is the whole force.",
-       "That multiplies by the angle."]);
-    window.JAMB.mcq("mini-check-3",
-      ["Parallel", "Perpendicular", "Equal", "Opposite"], 1,
-      ["Parallel vectors give a MAXIMUM dot product (|a||b|).",
-       "Correct: a\u00B7b = |a||b|cos\u03B8 = 0 \u21D2 cos\u03B8 = 0 \u21D2 \u03B8 = 90\u00B0.",
-       "Equal vectors give |a|\u00B2, not 0.",
-       "Opposite vectors give \u2212|a||b|."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-4", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

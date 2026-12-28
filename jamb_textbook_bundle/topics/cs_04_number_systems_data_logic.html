@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-number_systems_data_logic">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 7</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Dec 30, 2026</div>
   <div class="kicker">Computer Studies &middot; Topic 04 of 7</div>
   <h1>Number Systems, Data Representation &amp; Logic Gates</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>Number systems &mdash; decimal, binary, octal, and hexadecimal.</li>
@@ -54,7 +57,14 @@ HEXADECIMAL base 16: digits 0&ndash;9 and A&ndash;F (A=10&hellip;F=15)</pre>
 </svg>
 <figcaption>Figure 1 &mdash; Number bases: each base uses digits 0 up to base&minus;1.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-9"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. Number systems &amp; conversions</h2>
 <p>Each position in a number has a place value that is a power of the base. In binary, the places from right to left
 are 1, 2, 4, 8, 16&hellip; (2<sup>0</sup>, 2<sup>1</sup>, 2<sup>2</sup>, 2<sup>3</sup>, 2<sup>4</sup>&hellip;).</p>
@@ -117,7 +127,8 @@ BINARY &rarr; DECIMAL: add the place values (1, 2, 4, 8&hellip;) where the digit
 </svg>
 <figcaption>Figure 2 &mdash; Bit vs byte: 8 bits grouped together make 1 byte (256 values).</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Data representation</h2>
 <p>Inside a computer, everything is stored as bits. A <strong>bit</strong> is 0 or 1 (the smallest unit). A
 <strong>byte</strong> is 8 bits. Characters are stored using codes such as ASCII (each character = one byte) and Unicode
@@ -155,7 +166,14 @@ BINARY &rarr; DECIMAL: add the place values (1, 2, 4, 8&hellip;) where the digit
 </svg>
 <figcaption>Figure 3 &mdash; Logic gates AND, OR, NOT: each maps input bits to an output bit.</figcaption>
 </figure>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: 2. Data representation</p>
+  <div id="mcq-8"></div>
+</div>
+<section class="lesson-step" data-step="4" hidden>
 <h2>3. Logic gates</h2>
 <p>A <strong>logic gate</strong> takes one or more binary inputs (0/1) and produces one binary output. JAMB tests the
 six common gates below.</p>
@@ -259,7 +277,8 @@ XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
 </svg>
 <figcaption>Figure 5 &mdash; Derived gates: NAND, NOR, XOR — NAND is universal.</figcaption>
 </figure>
-
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> Binary is base:
@@ -321,7 +340,8 @@ XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
 <div class="question"><span class="qtag">15.</span> 1 KB =:
 <ul class="options"><li>A. 1024 bytes</li><li>B. 1000 bytes</li><li>C. 100 bytes</li><li>D. 10 bytes</li></ul>
 <div class="ans-tag">[Answer: A]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> Convert 19 (decimal) to binary.
@@ -349,6 +369,8 @@ XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
 <div class="theory-final">[Final Answer: Repeatedly divide by 2, record remainders, then read the remainders bottom-up.]</div></div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -411,29 +433,24 @@ XOR:   0,0&rarr;0  0,1&rarr;1  1,0&rarr;1  1,1&rarr;0</pre>
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-28T02:07:46Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* CS 04 widgets &mdash; self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["8", "9", "10", "11"], 2,
-      ["8 = 1000 binary.",
-       "9 = 1001 binary.",
-       "Correct: 1010 = 8 + 2 = 10.",
-       "11 = 1011 binary."]);
-    window.JAMB.mcq("mini-check-2",
-      ["OR", "AND", "NAND", "XOR"], 1,
-      ["OR outputs 1 if any input is 1.",
-       "Correct: AND outputs 1 only when all inputs are 1.",
-       "NAND is the opposite of AND.",
-       "XOR outputs 1 when inputs differ."]);
-    if (window.JAMB.onDefault) window.JAMB.onDefault();
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-8", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-9", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>

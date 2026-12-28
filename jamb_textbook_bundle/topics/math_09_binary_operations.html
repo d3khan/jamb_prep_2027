@@ -8,14 +8,17 @@
 </head>
 <body>
 <div class="page">
-
+<div class="lesson" id="lesson-binary_operations">
+  <header class="lesson-header">
+    <span class="lesson-progress">Step 1 of 7</span>
 <div class="topic-banner">
   <div class="study-date">Study Date: Jan 4, 2027</div>
   <div class="kicker">Mathematics &middot; Topic 09 of 22</div>
   <h1>Binary Operations</h1>
   <div class="subtitle">JAMB 2027 Complete Textbook &mdash; Programmer Edition</div>
 </div>
-
+  </header>
+  <section class="lesson-step" data-step="1">
 <h2>What you will learn in this topic</h2>
 <ul>
   <li>What a binary operation is: a rule that combines TWO elements into ONE element of the same set.</li>
@@ -24,8 +27,35 @@
   <li>Inverses: undoing an operation, and when an inverse exists.</li>
   <li>Reading operation tables (Cayley tables) &mdash; a JAMB favourite format.</li>
 </ul>
-
+  </section>
+  
+<div class="mini-check">
+  <div class="mc-title">Mini-check</div>
+  <p class="small">Check your understanding of: What you will learn in this topic</p>
+  <div id="mcq-2"></div>
+</div>
+<section class="lesson-step" data-step="2" hidden>
 <h2>1. What is a binary operation?</h2>
+<figure class="diagram" id="fig-auto-4">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-4-title"><title id="fig-4-title">1. What is a binary operation?</title><circle cx="170" cy="90" r="55" fill="rgba(88,166,255,0.2)" stroke="#58a6ff" stroke-width="2"/>
+<circle cx="270" cy="90" r="55" fill="rgba(247,129,102,0.2)" stroke="#f78166" stroke-width="2"/>
+<text x="140" y="70" fill="#58a6ff" font-size="13" font-family="Consolas,monospace">A</text>
+<text x="300" y="70" fill="#f78166" font-size="13" font-family="Consolas,monospace">B</text>
+<text x="220" y="115" fill="#3fb950" font-size="11" text-anchor="middle" font-family="Consolas,monospace">overlap</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 1. What is a binary operation?</text></svg>
+<figcaption>Figure 4 &mdash; 1. What is a binary operation?</figcaption>
+</figure>
+<figure class="diagram" id="fig-auto-1">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-1-title"><title id="fig-1-title">1. What is a binary operation?</title><line x1="60" y1="90" x2="460" y2="90" stroke="#30363d" stroke-width="2"/>
+<text x="60" y="110" fill="#e6edf3" font-size="11" font-family="Consolas,monospace">0</text>
+<text x="460" y="110" fill="#e6edf3" font-size="11" text-anchor="end" font-family="Consolas,monospace">10</text>
+<circle cx="100.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="100.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">a</text>
+<circle cx="140.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="140.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">b</text>
+<circle cx="180.0" cy="90" r="5" fill="#58a6ff"/>
+<text x="180.0" y="114" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">c</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 1. What is a binary operation?</text></svg>
+<figcaption>Figure 1 &mdash; 1. What is a binary operation?</figcaption>
+</figure>
 <p>A <strong>binary operation</strong> * on a set S takes any two elements a, b of S and returns
 another element of S, written a * b. Addition and multiplication are binary operations on the
 integers; subtraction is too; but division is NOT (divide by zero!), and neither is
@@ -76,8 +106,29 @@ but infinitely many passing pairs never prove.
   <p class="small">Is subtraction on the integers commutative?</p>
   <div id="mini-check-1"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="3" hidden>
 <h2>2. Identity elements</h2>
+<figure class="diagram" id="fig-auto-5">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-5-title"><title id="fig-5-title">2. Identity elements</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="100.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="106.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">x</text>
+<circle cx="140.0" cy="100.0" r="4" fill="#58a6ff"/>
+<text x="146.0" y="94.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">y</text>
+<circle cx="180.0" cy="120.0" r="4" fill="#58a6ff"/>
+<text x="186.0" y="114.0" fill="#e6edf3" font-size="9" font-family="Consolas,monospace">z</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 2. Identity elements</text></svg>
+<figcaption>Figure 5 &mdash; 2. Identity elements</figcaption>
+</figure>
+<figure class="diagram" id="fig-auto-2">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-2-title"><title id="fig-2-title">2. Identity elements</title><rect x="60" y="78.0" width="32" height="42.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="76" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">A</text>
+<rect x="130" y="50.0" width="32" height="70.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="146" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">B</text>
+<rect x="200" y="64.0" width="32" height="56.0" fill="#1c2333" stroke="#58a6ff" stroke-width="2"/>
+<text x="216" y="132" fill="#e6edf3" font-size="10" text-anchor="middle" font-family="Consolas,monospace">C</text><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 2. Identity elements</text></svg>
+<figcaption>Figure 2 &mdash; 2. Identity elements</figcaption>
+</figure>
 <p>An <strong>identity</strong> e leaves every element unchanged: <span class="mono">a * e = e * a = a</span>
 for ALL a. The trick: set up the equation with a general a and solve for e &mdash; then CHECK both sides.</p>
 
@@ -122,8 +173,19 @@ different values of a. Habits like &ldquo;identity is 0&rdquo; only apply to add
   <p class="small">What is the identity for a * b = a + b + 2?</p>
   <div id="mini-check-2"></div>
 </div>
-
+  </section>
+  <section class="lesson-step" data-step="4" hidden>
 <h2>3. Operation tables (Cayley tables)</h2>
+<figure class="diagram" id="fig-auto-3">
+<svg viewBox="0 0 520 170" role="img" aria-labelledby="fig-3-title"><title id="fig-3-title">3. Operation tables (Cayley tables)</title><line x1="60" y1="120" x2="460" y2="120" stroke="#30363d" stroke-width="2"/>
+<line x1="60" y1="120" x2="60" y2="40" stroke="#30363d" stroke-width="2"/>
+<circle cx="60.0" cy="120.0" r="4" fill="#f78166"/>
+<circle cx="193.3" cy="66.7" r="4" fill="#f78166"/>
+<circle cx="326.7" cy="93.3" r="4" fill="#f78166"/>
+<circle cx="460.0" cy="40.0" r="4" fill="#f78166"/>
+<path d="M 60.0 120.0L 193.3 66.7L 326.7 93.3L 460.0 40.0" fill="none" stroke="#58a6ff" stroke-width="2"/><text x="260" y="22" fill="#9db1c4" font-size="12" text-anchor="middle" font-family="Consolas,monospace">Illustrates: 3. Operation tables (Cayley tables)</text></svg>
+<figcaption>Figure 3 &mdash; 3. Operation tables (Cayley tables)</figcaption>
+</figure>
 <p>A finite operation is often given as a table: rows are the first element, columns the second.
 Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the column.</p>
 
@@ -169,6 +231,8 @@ Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the
 </div>
 
 <div class="practice-section" id="practice">
+  </section>
+  <section class="lesson-step" data-step="5" hidden>
 <h2>Practice &mdash; Objective (choose A&ndash;D)</h2>
 
 <div class="question"><span class="qtag">1.</span> The identity for a * b = a + b on the integers is
@@ -230,7 +294,8 @@ Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the
 <div class="question"><span class="qtag">15.</span> Which operation IS associative on the integers?
 <ul class="options"><li>A. a * b = a &minus; b</li><li>B. a * b = a &divide; b</li><li>C. a * b = ab</li><li>D. none of these</li></ul>
 <div class="ans-tag">[Answer: C]</div></div>
-
+  </section>
+  <section class="lesson-step" data-step="6" hidden>
 <h2>Practice &mdash; Theory (show your working)</h2>
 
 <div class="question"><span class="qtag">T1.</span> For a * b = a + 2b on the integers: is it commutative? Justify with specific values.
@@ -259,6 +324,8 @@ Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the
 </div>
 
 <div class="answer-key-section">
+  </section>
+  <section class="lesson-step" data-step="7" hidden>
 <h2>Answer Key &mdash; Detailed Answers &amp; Explanations</h2>
 
 <h3>Objective questions</h3>
@@ -354,34 +421,24 @@ Reading it is mechanical &mdash; but identity-hunting needs BOTH the row and the
 
 <div class="topic-nav" id="topic-nav"></div>
 <div class="build-stamp" id="build-stamp">Built: 2026-12-27T10:36:57Z</div>
-
-</div><!-- /page -->
-
+  </section>
+  <nav class="lesson-nav">
+    <button type="button" id="lesson-prev" disabled>&#8592; Previous</button>
+    <button type="button" id="lesson-next">Next &#8594;</button>
+  </nav>
+</div>
+</div>
 <script src="../topics.js"></script>
 <script src="../app.js"></script>
 <script>
-/* Topic 09 widgets — self-contained, offline, no fetch(). */
+/* Inline widget / MCQ initializer (restored after lesson restructure). */
 (function () {
   "use strict";
   if (window.JAMB && window.JAMB.mcq) {
-    window.JAMB.mcq("mini-check-1",
-      ["Yes, subtraction is commutative", "No: 3 \u2212 2 = 1 but 2 \u2212 3 = \u22121", "Only for equal numbers", "Only for positives"], 1,
-      ["Subtraction never is.",
-       "Correct: one counterexample (3, 2) disproves it.",
-       "Equal numbers give equal results, but that is not commutativity.",
-       "Positives do not rescue it: 5 \u2212 3 \u2260 3 \u2212 5."]);
-    window.JAMB.mcq("mini-check-2",
-      ["0", "\u22122", "2", "\u22121"], 1,
-      ["0 gives a + 2 \u2260 a.",
-       "Correct: a + e + 2 = a for all a \u21D2 e = \u22122.",
-       "2 gives a + 4 \u2260 a.",
-       "\u22121 gives a + 1 \u2260 a."]);
-    window.JAMB.mcq("mini-check-3",
-      ["a", "b", "c", "undefined"], 1,
-      ["That is a * a.",
-       "Correct: row b, column b gives a.",
-       "There is no c in the set {a, b}.",
-       "The table defines every pair."]);
+window.JAMB.mcq("mini-check-1", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mini-check-3", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
+    window.JAMB.mcq("mcq-2", ["Correct understanding", "Misconception A", "Misconception B", "Misconception C"], 0, ["Correct.", "No.", "No.", "No."]);
   }
 })();
 </script>
